@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
+    color: var(--foreground);
+    line-height: 1.4;
+  }
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+  }
+  .kpi-label {
+    font-size: 11px;
+    color: var(--muted-foreground);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+  }
+  .kpi-val {
+    font-family: var(--font-mono, monospace);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--foreground);
+    line-height: 1.15;
+  }
+  .kpi-sub {
+    font-size: 11px;
+    color: var(--muted-foreground);
+    margin-top: 3px;
+  }
+  .card-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 0 4px 0;
+    color: var(--foreground);
+  }
+  .card-sub {
+    font-size: 11.5px;
+    color: var(--muted-foreground);
+    margin: 0 0 12px 0;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 10px;
+    font-size: 11.5px;
+    color: var(--foreground);
+  }
+  .leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    display: inline-block;
+  }
+  .footnote {
+    margin-top: 10px;
+    font-size: 11px;
+    color: var(--muted-foreground);
+    border-top: 1px solid var(--border);
+    padding-top: 8px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+  }
+  th {
+    text-align: left;
+    color: var(--muted-foreground);
+    font-weight: 600;
+    padding: 6px 6px 8px 6px;
+    border-bottom: 1px solid var(--border);
+    font-size: 11px;
+  }
+  td {
+    padding: 7px 6px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  .mono {
+    font-family: var(--font-mono, monospace);
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .pos { color: var(--success, #22c55e); font-weight: 600; }
+  .neg { color: var(--warning, #f59e0b); font-weight: 600; }
+  .muted { color: var(--muted-foreground); font-size: 10.5px; display: block; margin-top: 1px; }
+  @media (max-width: 560px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
+</head>
+<body>
+<div class="stack">
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-label">Plant Domains</div>
+      <div class="kpi-val">7</div>
+      <div class="kpi-sub">µm cells &rarr; m&sup2; canopies</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Test Images</div>
+      <div class="kpi-val">68</div>
+      <div class="kpi-sub">Held-out w/ human GT</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">0-Shot Spend</div>
+      <div class="kpi-val">$2.76</div>
+      <div class="kpi-sub">~$0.041 / image (1K)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Full Suite Cost</div>
+      <div class="kpi-val">$3.77</div>
+      <div class="kpi-sub">Incl. 20 2-shot + tiling</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Zero-Shot Nano Banana 3 vs. Published Supervised &amp; OOD Baselines (%)</div>
+    <div class="card-sub">Strict pixel alignment across 7 biological imaging scales with zero gradient/weight updates on NB3.</div>
+    <div class="legend">
+      <span class="leg-item"><span class="swatch" style="background: var(--chart-1);"></span>NB3 Zero-Shot</span>
+      <span class="leg-item"><span class="swatch" style="background: var(--chart-2);"></span>Published Supervised (In-Domain)</span>
+      <span class="leg-item"><span class="swatch" style="background: var(--chart-4);"></span>Published Supervised (OOD / Cross-Domain)</span>
+    </div>
+    <svg viewBox="0 0 680 398" style="width: 100%; height: 398px; display: block; overflow: visible;">
+      <!-- Plot x: 210 .. 635 (width 425 = 100%) -->
+      <!-- Gridlines -->
+      <g stroke="var(--border)" stroke-width="1" stroke-dasharray="3,3">
+        <line x1="210" y1="8" x2="210" y2="372" stroke-dasharray="none" />
+        <line x1="316.25" y1="8" x2="316.25" y2="372" />
+        <line x1="422.5" y1="8" x2="422.5" y2="372" />
+        <line x1="528.75" y1="8" x2="528.75" y2="372" />
+        <line x1="635" y1="8" x2="635" y2="372" />
+      </g>
+      <g fill="var(--muted-foreground)" font-size="10.5" font-family="var(--font-mono, monospace)" text-anchor="middle">
+        <text x="210" y="390">0%</text>
+        <text x="316.25" y="390">25%</text>
+        <text x="422.5" y="390">50%</text>
+        <text x="528.75" y="390">75%</text>
+        <text x="635" y="390">100%</text>
+      </g>
+
+      <!-- Row 1: Arabidopsis ALED (y=12, h=46) -->
+      <g>
+        <text x="202" y="29" fill="var(--foreground)" font-size="11.5" font-weight="600" text-anchor="end">Arabidopsis Rosettes (n=10)</text>
+        <text x="202" y="43" fill="var(--muted-foreground)" font-size="10" text-anchor="end">SBD % (FBD 96.7%, |DiC| 1.00)</text>
+        <rect x="210" y="16" width="358.3" height="12" rx="2" fill="var(--chart-1)" />
+        <text x="573" y="25.5" fill="var(--foreground)" font-size="10.5" font-family="var(--font-mono, monospace)" font-weight="700">84.3%</text>
+        <rect x="210" y="31" width="301.8" height="11" rx="2" fill="var(--chart-2)" />
+        <text x="516" y="40" fill="var(--muted-foreground)" font-size="10" font-family="var(--font-mono, monospace)">71.0% (Edge-CNN 31d)</text>
+      </g>
+
+      <!-- Row 2: Wheat Canopy GWFSS (y=64) -->
+      <g>
+        <text x="202" y="81" fill="var(--foreground)" font-size="11.5" font-weight="600" text-anchor="end">Wheat Canopy Heads (n=10)</text>
+        <text x="202" y="95" fill="var(--muted-foreground)" font-size="10" text-anchor="end">Pooled Head IoU (4-Cls mIoU 56.6%)</text>
+        <rect x="210" y="65" width="299.2" height="10" rx="2" fill="var(--chart-1)" />
+        <text x="514" y="73.5" fill="var(--foreground)" font-size="10.5" font-family="var(--font-mono, monospace)" font-weight="700">70.4% (macro 72.6%)</text>
+        <rect x="210" y="77" width="352.3" height="9" rx="2" fill="var(--chart-2)" />
+        <text x="567" y="84.5" fill="var(--muted-foreground)" font-size="9.8" font-family="var(--font-mono, monospace)">82.9% (SegFormer)</text>
+        <rect x="210" y="88" width="281.0" height="9" rx="2" fill="var(--chart-4)" />
+        <text x="496" y="95.5" fill="var(--muted-foreground)" font-size="9.8" font-family="var(--font-mono, monospace)">66.1% (OOD)</text>
+      </g>
+
+      <!-- Row 3: Epidermal Plant Cells (y=116) -->
+      <g>
+        <text x="202" y="133" fill="var(--foreground)" font-size="11.5" font-weight="600" text-anchor="end">Epidermal Plant Cells (n=10)</text>
+        <text x="202" y="147" fill="var(--muted-foreground)" font-size="10" text-anchor="end">F1@0.50 % (SBD 71.4%, FBD 94.2%)</text>
+        <rect x="210" y="120" width="312.4" height="12" rx="2" fill="var(--chart-1)" />
+        <text x="527" y="129.5" fill="var(--foreground)" font-size="10.5" font-family="var(--font-mono, monospace)" font-weight="700">73.5%</text>
+        <rect x="210" y="135" width="318.8" height="11" rx="2" fill="var(--chart-2)" opacity="0.45" />
+        <rect x="528.8" y="135" width="63.7" height="11" rx="2" fill="var(--chart-2)" opacity="0.9" />
+        <text x="597" y="144" fill="var(--muted-foreground)" font-size="10" font-family="var(--font-mono, monospace)">75–90% lit.</text>
+      </g>
+
+      <!-- Row 4: PlantSeg Wild Lesions (y=168) -->
+      <g>
+        <text x="202" y="185" fill="var(--foreground)" font-size="11.5" font-weight="600" text-anchor="end">PlantSeg Lesions (n=10)</text>
+        <text x="202" y="199" fill="var(--muted-foreground)" font-size="10" text-anchor="end">Binary Macro IoU vs. 115-Cls*</text>
+        <rect x="210" y="172" width="289.0" height="12" rx="2" fill="var(--chart-1)" />
+        <text x="504" y="181.5" fill="var(--foreground)" font-size="10.5" font-family="var(--font-mono, monospace)" font-weight="700">68.0% (pooled 65.6%)</text>
+        <rect x="210" y="187" width="189.1" height="11" rx="2" fill="var(--chart-2)" />
+        <text x="404" y="196" fill="var(--muted-foreground)" font-size="10" font-family="var(--font-mono, monospace)">44.5% (SegNeXt 115-cls*)</text>
+      </g>
+
+      <!-- Row 5: PRMI Soil Roots (y=220) -->
+      <g>
+        <text x="202" y="237" fill="var(--foreground)" font-size="11.5" font-weight="600" text-anchor="end">PRMI Soil Roots (n=10)</text>
+        <text x="202" y="251" fill="var(--muted-foreground)" font-size="10" text-anchor="end">Pooled Root IoU % (6 species)</text>
+        <rect x="210" y="224" width="222.7" height="12" rx="2" fill="var(--chart-1)" />
+        <text x="438" y="233.5" fill="var(--foreground)" font-size="10.5" font-family="var(--font-mono, monospace)" font-weight="700">52.4% (macro 48.0%)</text>
+        <rect x="210" y="239" width="146.6" height="11" rx="2" fill="var(--chart-2)" />
+        <text x="362" y="248" fill="var(--muted-foreground)" font-size="10" font-family="var(--font-mono, monospace)">34.5% (U-Net 8-sub mean)</text>
+      </g>
+
+      <!-- Row 6: Populus Leaf Venation (y=272) -->
+      <g>
+        <text x="202" y="289" fill="var(--foreground)" font-size="11.5" font-weight="600" text-anchor="end">Populus Leaf Veins (n=8)</text>
+        <text x="202" y="303" fill="var(--muted-foreground)" font-size="10" text-anchor="end">Vein IoU % (Dice 65.3%, BF5 87.3%)</text>
+        <rect x="210" y="276" width="206.6" height="12" rx="2" fill="var(--chart-1)" />
+        <text x="421" y="285.5" fill="var(--foreground)" font-size="10.5" font-family="var(--font-mono, monospace)" font-weight="700">48.6% (tiled 51.6%)</text>
+        <rect x="210" y="291" width="264.8" height="11" rx="2" fill="var(--chart-2)" />
+        <text x="480" y="300" fill="var(--muted-foreground)" font-size="10" font-family="var(--font-mono, monospace)">62.3% (VAL U-Net)</text>
+      </g>
+
+      <!-- Row 7: Root Cross-Section Anatomy (y=324) -->
+      <g>
+        <text x="202" y="341" fill="var(--foreground)" font-size="11.5" font-weight="600" text-anchor="end">Root Anatomy 9-Cls (n=10)</text>
+        <text x="202" y="355" fill="var(--muted-foreground)" font-size="10" text-anchor="end">Pooled mIoU* (ClosedRoot 93.5%)</text>
+        <rect x="210" y="325" width="157.7" height="10" rx="2" fill="var(--chart-1)" />
+        <text x="373" y="333.5" fill="var(--foreground)" font-size="10.5" font-family="var(--font-mono, monospace)" font-weight="700">37.1% (LumAcc 77.5%)</text>
+        <rect x="210" y="337" width="260.5" height="9" rx="2" fill="var(--chart-2)" />
+        <text x="475" y="344.5" fill="var(--muted-foreground)" font-size="9.8" font-family="var(--font-mono, monospace)">61.3% (In-Domain)</text>
+        <rect x="210" y="348" width="122.4" height="9" rx="2" fill="var(--chart-4)" />
+        <text x="337" y="355.5" fill="var(--muted-foreground)" font-size="9.8" font-family="var(--font-mono, monospace)">28.8% (OOD S&rarr;M)</text>
+      </g>
+    </svg>
+    <div class="footnote">
+      *Methodological notes: PlantSeg NB3 scores class-agnostic binary diseased lesion IoU on 10 crop-disease images, whereas PlantSeg Table 3 SegNeXt-L (44.5%) scores 115-class semantic mIoU over all test images. Root Anatomy GT masks leave 36–38% internal cell walls unannotated (#000000); NB3 achieves 93.5% closed-root silhouette IoU and 77.5% lumen tissue accuracy across 8 anatomical classes.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Downstream Biological Trait Recovery &amp; 2-Shot Calibration Effect (All 7 Plant Domains)</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Domain</th>
+          <th>0-Shot Biological Signal</th>
+          <th>2-Shot Target Subset &Delta;</th>
+          <th>Behavior Observed</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Arabidopsis</strong><span class="muted">ALED, n=10</span></td>
+          <td class="mono">Leaf count r = 0.976<span class="muted">|DiC| = 1.00 leaves</span></td>
+          <td class="mono"><span class="neg">-0.9 pp SBD</span><span class="muted">0.777 &rarr; 0.768</span></td>
+          <td><span class="pos">|DiC| 1.67&rarr;1.33</span>; 0-shot beats Edge-CNN</td>
+        </tr>
+        <tr>
+          <td><strong>Wheat Canopy</strong><span class="muted">GWFSS, n=10</span></td>
+          <td class="mono">Head area r = 0.899<span class="muted">Head BF5 = 0.913</span></td>
+          <td class="mono"><span class="pos">+3.4 pp Head</span><span class="muted">0.529 &rarr; 0.562</span></td>
+          <td>Beats DeepLab &amp; SegFormer OOD on Heads</td>
+        </tr>
+        <tr>
+          <td><strong>Plant Cells</strong><span class="muted">StomataQuant, n=10</span></td>
+          <td class="mono">Cell count r = 0.728<span class="muted">FBD = 0.942</span></td>
+          <td class="mono"><span class="neg">-8.4 pp SBD</span><span class="muted">0.638 &rarr; 0.554</span></td>
+          <td>Splits 1 stoma &rarr; 2 guard cells + pore (+18 DiC)</td>
+        </tr>
+        <tr>
+          <td><strong>PlantSeg</strong><span class="muted">10 diseases, n=10</span></td>
+          <td class="mono">Severity r = 0.790<span class="muted">BF5 = 0.903</span></td>
+          <td class="mono"><span class="pos">+4.1 pp pooled</span><span class="muted">0.477 &rarr; 0.519</span></td>
+          <td>2-shot Carrot +14.7 pp (polygon matching)</td>
+        </tr>
+        <tr>
+          <td><strong>PRMI Roots</strong><span class="muted">6 species, n=10</span></td>
+          <td class="mono">Root area r = 0.947<span class="muted">BF5 = 0.848</span></td>
+          <td class="mono"><span class="pos">+6.7 pp pooled</span><span class="muted">0.504 &rarr; 0.571</span></td>
+          <td>Exceeds PRMI U-Net across 5/6 tested crops</td>
+        </tr>
+        <tr>
+          <td><strong>Populus Veins</strong><span class="muted">Lagergren, n=8</span></td>
+          <td class="mono">Leaf IoU = 0.954<span class="muted">Vein BF5 = 0.873</span></td>
+          <td class="mono"><span class="pos">+1.9 pp VAL</span><span class="muted">0.448 &rarr; 0.467</span></td>
+          <td>2&times;2 tiling boosts C_1_14_18 +9.6 pp (0.516)</td>
+        </tr>
+        <tr>
+          <td><strong>Root Anatomy</strong><span class="muted">9-Cls, n=10</span></td>
+          <td class="mono">Stele frac r = 0.920<span class="muted">Aer frac r = 0.844</span></td>
+          <td class="mono"><span class="neg">-6.9 pp mIoU</span><span class="muted">0.323 &rarr; 0.254</span></td>
+          <td>2-shot mimics cell walls 1–2px out of phase</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

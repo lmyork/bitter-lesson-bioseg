@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<benchmark_suite name="bitter-lesson-plant-seg" default_model="google/gemini-nano-banana-3">
+  <description>
+    7-domain multi-scale plant phenomics segmentation benchmark (n=68 held-out test images
+    spanning micrometer cellular microscopy to meter-scale field canopies) testing zero-shot
+    and 2-shot general-purpose image generation models against published specialist baselines.
+  </description>
+
+  <!-- 1. Populus Leaf Venation -->
+  <dataset id="populus_veins" order="1">
+    <title>Populus trichocarpa Leaf Venation &amp; Blade Segmentation</title>
+    <short_name>Populus Leaf Veins</short_name>
+    <biological_scale>Leaf organ / macro-scanner (cm-scale)</biological_scale>
+    <task_type>semantic</task_type>
+    <n_test>8</n_test>
+    <n_exemplars>2</n_exemplars>
+    <citation>
+      <authors>Lagergren J, Pavicic M, Chhetri HB, York LM, Hyatt PD, Kainer D, Rutter EM, Flores K, Bailey-Bale J, Klein M, Taylor G, Jacobson D, Streich J</authors>
+      <year>2023</year>
+      <paper_title>Few-Shot Learning Enables Population-Scale Analysis of Leaf Traits in Populus trichocarpa</paper_title>
+      <venue>Plant Phenomics / arXiv:2301.10351</venue>
+      <paper_doi>arXiv:2301.10351</paper_doi>
+      <dataset_doi>10.13139/ORNLNCCS/1908723</dataset_doi>
+      <code_doi>10.11578/dc.20230321.1</code_doi>
+      <license>Public Research / ORNL Constellation</license>
+    </citation>
+    <source type="ornl_constellation">
+      <url>https://doi.org/10.13139/ORNLNCCS/1908723</url>
+      <notes>Manual Globus / portal download from ORNL Constellation DOI (8 ground-truth flatbed scans + human vein/leaf masks). Supports --populus-source-dir during download.</notes>
+    </source>
+    <sampling>
+      <stems>C_1_14_18_bot,C_1_8_1_bot,C_1_21_27_bot,C_1_29_24_bot,C_1_4_19_bot,C_1_7_2_bot,C_1_8_12_bot,C_2_26_51_bot</stems>
+      <val_stems>C_1_14_18_bot,C_1_8_1_bot</val_stems>
+      <exemplar_stems>C_1_21_27_bot,C_1_4_19_bot</exemplar_stems>
+      <tiled_test_stem>C_1_14_18_bot</tiled_test_stem>
+    </sampling>
+    <inference aspect_ratio="3:4" image_size="2K" tiled_aspect_ratio="1:1" tiled_image_size="2K" />
+    <palette>
+      <class id="0" name="background" hex="#000000" rgb="0,0,0" bgr="0,0,0" />
+      <class id="1" name="lamina" hex="#00FF00" rgb="0,255,0" bgr="0,255,0" />
+      <class id="2" name="vein" hex="#FF0000" rgb="255,0,0" bgr="0,0,255" />
+    </palette>
+    <published_baselines>
+      <baseline id="veingrower_val" label="VeinGrower Ensemble (VAL n=2)" metric="vein_iou" value="0.623" dice="0.768" bf1_5px="0.938" />
+      <baseline id="unet_val" label="Supervised U-Net (VAL n=2)" metric="vein_iou" value="0.623" dice="0.767" />
+    </published_baselines>
+    <prompts>
+      <zero_shot><![CDATA[Create a flat, unshaded 3-color semantic segmentation label map with the exact same framing, scale, and pixel alignment as this flatbed poplar leaf scan (zero crop, zero zoom, zero shift). Paint every pixel using ONLY these 3 solid flat colors with zero gradients, zero shading, and zero text:
+- Pure Black (#000000): the white flatbed scanner background and any dust or border outside the leaf
+- Pure Green (#00FF00): the green/gray/yellow leaf lamina (interveinal blade surface) between veins
+- Pure Red (#FF0000): ALL visible leaf venation (petiole, thick central midrib, primary lateral veins, secondary veins, and fine reticulated tertiary veins) drawn as crisp, continuous lines at their exact visible width.
+Rules:
+- Whenever any vein sits on leaf lamina or connects into the petiole, paint Pure Red (#FF0000), never Green (#00FF00).
+- Trace fine branching veins across necrotic spots, leaf folds, or scanner streaks continuously; do not break veins into dots.
+- Keep exact geometric pixel alignment with the input leaf scan.]]></zero_shot>
+      <two_shot_prefix><![CDATA[You are performing biological leaf vein semantic segmentation matching the exact pixel classes, vein hierarchy depth, and line widths of the 2 human-annotated training examples below (Pure Black #000000 = background outside leaf, Pure Green #00FF00 = interveinal leaf blade, Pure Red #FF0000 = petiole + central midrib + primary/secondary/tertiary venation). Keep exact pixel alignment with the query leaf (zero crop, zero zoom, zero shift).]]></two_shot_prefix>
+      <tiled><![CDATA[Create a flat, unshaded 3-color semantic segmentation label map with the exact same framing, scale, and pixel alignment as this close-up leaf tile (zero crop, zero zoom, zero shift). Paint every pixel using ONLY these 3 solid flat colors with zero gradients and zero text:
+- Pure Black (#000000): any white flatbed scanner background outside the leaf edge (omit if tile is all leaf)
+- Pure Green (#00FF00): leaf lamina (interveinal tissue between veins)
+- Pure Red (#FF0000): ALL visible leaf venation in this tile—midrib, primary, secondary, and fine reticulated tertiary vein loops—traced continuously as crisp lines at their exact visible width.]]></tiled>
+    </prompts>
+  </dataset>
+
+  <!-- 2. Global Wheat Canopy Organs -->
+  <dataset id="wheat_gwfss" order="2">
+    <title>Global Wheat Full Semantic Organ Segmentation (GWFSS v1.0)</title>
+    <short_name>Wheat Canopy Organs</short_name>
+    <biological_scale>Field canopy (m-scale close-range crop plots)</biological_scale>
+    <task_type>semantic</task_type>
+    <n_test>10</n_test>
+    <n_exemplars>2</n_exemplars>
+    <citation>
+      <authors>Wang S, et al. (Global Wheat GWFSS Consortium)</authors>
+      <year>2025</year>
+      <paper_title>The Global Wheat Full Semantic Organ Segmentation (GWFSS) Dataset</paper_title>
+      <venue>Plant Phenomics</venue>
+      <paper_doi>10.1016/j.plaphe.2025.100084</paper_doi>
+      <dataset_doi>GlobalWheat/GWFSS_v1.0</dataset_doi>
+      <license>cc-by-4.0</license>
+    </citation>
+    <source type="huggingface_rows">
+      <url>https://datasets-server.huggingface.co/rows</url>
+      <hf_dataset>GlobalWheat/GWFSS_v1.0</hf_dataset>
+      <hf_config>default</hf_config>
+      <hf_split>labelled</hf_split>
+    </source>
+    <sampling>
+      <test_offsets>100,200,250,350,400,500,600,750,800,900</test_offsets>
+      <exemplar_offsets>150,950</exemplar_offsets>
+      <two_shot_selector>2 lowest + median head_iou</two_shot_selector>
+    </sampling>
+    <inference aspect_ratio="1:1" image_size="1K" />
+    <palette>
+      <class id="0" name="background" hex="#000000" rgb="0,0,0" bgr="0,0,0" />
+      <class id="1" name="head" hex="#FFFF00" rgb="255,255,0" bgr="0,255,255" />
+      <class id="2" name="stem" hex="#0000FF" rgb="0,0,255" bgr="255,0,0" />
+      <class id="3" name="leaf" hex="#00FF00" rgb="0,255,0" bgr="0,255,0" />
+    </palette>
+    <published_baselines>
+      <baseline id="segformer_b1_random" label="SegFormer-B1 (Random Split, 1096 GT)" split="in_domain" head_iou="0.8285" stem_iou="0.4492" leaf_iou="0.8235" bg_iou="0.8451" miou="0.7366" />
+      <baseline id="segformer_b1_region" label="SegFormer-B1 (Region OOD Split)" split="ood" head_iou="0.6611" stem_iou="0.1923" leaf_iou="0.8175" bg_iou="0.7546" miou="0.6064" />
+      <baseline id="deeplabv3p_r101_random" label="DeepLabV3+ R101 (Random Split, 1096 GT)" split="in_domain" head_iou="0.8146" stem_iou="0.3940" leaf_iou="0.8093" bg_iou="0.8159" miou="0.7085" />
+      <baseline id="deeplabv3p_r101_region" label="DeepLabV3+ R101 (Region OOD Split)" split="ood" head_iou="0.4625" stem_iou="0.0664" leaf_iou="0.8140" bg_iou="0.7432" miou="0.5215" />
+    </published_baselines>
+    <prompts>
+      <zero_shot><![CDATA[Create a flat, unshaded 4-color semantic segmentation label map with the exact same framing, scale, and pixel alignment as this field wheat canopy photo (zero crop, zero zoom, zero shift). Paint every pixel using ONLY these 4 solid flat colors with zero gradients, zero shading, and zero text:
+- Pure Black (#000000): soil, dark deep-canopy shadows without visible plant structure, weeds, and detached dead crop residue or straw litter lying on the ground
+- Pure Yellow (#FFFF00): wheat heads / ears / spikes — paint ONLY the solid spikelets, glumes, and grain-bearing ear bodies. Treat thin bristle-like awns/whiskers as completely invisible (paint whatever wheat organ or background lies behind the awns, never paint awns yellow)
+- Pure Blue (#0000FF): wheat stems / culms, including peduncles (naked stalks supporting heads) and cylindrical leaf sheaths wrapping cleanly around upright stems
+- Pure Green (#00FF00): wheat leaf blades / laminae, including green leaves as well as attached yellowing, senescent, or necrotic wheat leaves still part of standing wheat plants.
+Rules:
+- Maintain exact geometric pixel alignment with the input wheat photo.
+- Never use anti-aliased blending, extra colors, borders, or labels.]]></zero_shot>
+      <two_shot_prefix><![CDATA[You are performing 4-class field wheat organ semantic segmentation following the exact class definitions, awn-exclusion convention (treat thin bristle awns as invisible so only solid spikelets are Pure Yellow #FFFF00), stem/sheath boundaries (Pure Blue #0000FF), attached wheat leaf inclusion including senescent blades (Pure Green #00FF00), and soil/shadow/detached-residue background (Pure Black #000000) shown in the 2 human-annotated GWFSS training pairs below. Keep exact pixel alignment with the query photo (zero crop, zero zoom, zero shift).]]></two_shot_prefix>
+    </prompts>
+  </dataset>
+
+  <!-- 3. Arabidopsis Rosette Leaf Instances -->
+  <dataset id="arabidopsis_aled" order="3">
+    <title>Aberystwyth Leaf Evaluation Dataset (ALED, PSI_Tray032)</title>
+    <short_name>Arabidopsis Rosettes</short_name>
+    <biological_scale>Whole plant rosette (10 cm growth tray top-view)</biological_scale>
+    <task_type>instance</task_type>
+    <n_test>10</n_test>
+    <n_exemplars>2</n_exemplars>
+    <citation>
+      <authors>Bell J, Dee HM</authors>
+      <year>2016</year>
+      <paper_title>Aberystwyth Leaf Evaluation Dataset: Edge-CNN / Leaf Instance Segmentation (PSI Tray 031/032)</paper_title>
+      <venue>Zenodo / Plant Methods follow-up (2019)</venue>
+      <paper_doi>10.5281/zenodo.168158</paper_doi>
+      <dataset_doi>10.5281/zenodo.168158</dataset_doi>
+      <license>cc-by-4.0</license>
+    </citation>
+    <source type="zenodo_remote_zip">
+      <url>https://zenodo.org/api/records/168158/files/images_and_annotations.zip/content</url>
+    </source>
+    <sampling>
+      <test_tray>PSI_Tray032</test_tray>
+      <exemplar_tray>PSI_Tray031</exemplar_tray>
+      <timepoints>21,25,28,31,34,37,40,43 DAS (10 plants from PSI_Tray032)</timepoints>
+      <two_shot_selector>2 lowest + median sbd</two_shot_selector>
+    </sampling>
+    <inference aspect_ratio="1:1" image_size="1K" />
+    <published_baselines>
+      <baseline id="edge_cnn_aled_31das_baseline" label="Bell &amp; Dee Edge-CNN (ALED 31 DAS, p=16)" fbd="0.95" sbd="0.68" abs_dic="1.39" dic="1.06" />
+      <baseline id="edge_cnn_aled_31das_4way" label="Bell &amp; Dee Edge-CNN (ALED 31 DAS, 4-Way)" fbd="0.94" sbd="0.71" abs_dic="2.06" dic="-0.83" />
+      <baseline id="edge_cnn_aled_37das" label="Bell &amp; Dee Edge-CNN (ALED 37 DAS older)" fbd="0.96" sbd="0.58" abs_dic="5.19" dic="-0.94" />
+      <baseline id="rf_aled" label="Random Forest (ALED, Table 5)" fbd="0.95" sbd="0.53" abs_dic="3.6" dic="-2.4" />
+    </published_baselines>
+    <prompts>
+      <zero_shot><![CDATA[Create a flat, unshaded, pixel-aligned instance segmentation label map of the central Arabidopsis thaliana rosette in this photo (exact framing, exact scale, zero crop, zero zoom, zero shift, zero text or numbers inside the image).
+Rules:
+- Paint ALL non-plant background (dark compost soil, grit sand, plastic pot rim, blue tray, moss/algae, shadows, and any peripheral corner fragments from neighboring pots) Pure Black (#000000).
+- Paint EVERY distinct visible leaf of the rosette (leaf blade plus its attached petiole together as one uniform region, including tiny newly emerging leaves in the center) in a DIFFERENT, vivid, highly saturated flat solid color (bright red, cyan, yellow, magenta, blue, green, orange, purple, lime, pink, turquoise, coral, etc. — never give two touching or overlapping leaves the same or similar color).
+- Draw a crisp 2-pixel Pure Black (#000000) boundary line cleanly separating every pair of touching or overlapping leaves so adjacent leaves never merge into a single region.
+- Zero shading, zero gradients, zero texture.
+In your short text response alongside the image, output ONLY: LEAF_COUNT: <integer>]]></zero_shot>
+      <two_shot_prefix><![CDATA[You are performing Arabidopsis thaliana leaf instance segmentation following the exact leaf separation granularity (including tiny emergent center leaves and petiole-to-blade grouping), vivid per-leaf flat colors, and crisp 2-pixel Pure Black (#000000) inter-leaf dividing boundaries shown in the 2 human-annotated training pairs below. Paint all non-plant background (soil, grit, pot rim, shadows) Pure Black (#000000) and keep exact pixel alignment with the target rosette (zero crop, zero zoom, zero shift). Zero text inside the image. In your short text response alongside the image, output ONLY: LEAF_COUNT: <integer>]]></two_shot_prefix>
+    </prompts>
+  </dataset>
+
+  <!-- 4. Epidermal Pavement Cells & Stomata -->
+  <dataset id="plant_cells" order="4">
+    <title>StomataQuant Leaf Epidermal Pavement Cells &amp; Stomata (S2)</title>
+    <short_name>Epidermal Plant Cells</short_name>
+    <biological_scale>Epidermal tissue microscopy (µm–100 µm)</biological_scale>
+    <task_type>instance</task_type>
+    <n_test>10</n_test>
+    <n_exemplars>2</n_exemplars>
+    <citation>
+      <authors>Liu M, Ren Z, Wei J, Zhang H, Li Y, Wang G, et al.</authors>
+      <year>2026</year>
+      <paper_title>Integrating Automated Detection and Segmentation for Quantitative Analysis of Stomata and Pavement Cells using StomataQuant</paper_title>
+      <venue>Journal of Plant Ecology</venue>
+      <paper_doi>10.1093/jpe/rtag063</paper_doi>
+      <dataset_doi>10.5281/zenodo.18934358</dataset_doi>
+      <license>cc-by-4.0</license>
+    </citation>
+    <source type="zenodo_remote_zip">
+      <url id="s2">https://zenodo.org/api/records/18934358/files/Supplementary%20Dataset%20S2.zip/content</url>
+      <url id="s1_3">https://zenodo.org/api/records/18934358/files/Supplementary%20Dataset%20S1-3_Stomata_and_pavement_cells_segmentation_model.zip/content</url>
+    </source>
+    <sampling>
+      <crop_rule>Centered square crop targeting ~35-85 cells per frame (S2 test, S1-3 train exemplars)</crop_rule>
+      <two_shot_selector>2 lowest + median f1_050_090</two_shot_selector>
+    </sampling>
+    <inference aspect_ratio="1:1" image_size="1K" />
+    <published_baselines>
+      <baseline id="epidermal_literature" label="Specialist Epidermal Cell Models (LeafNet/PlantSeg/Cellpose/StomataQuant)" f1_050_low="0.75" f1_050_high="0.90" sbd_low="0.75" sbd_high="0.90" />
+    </published_baselines>
+    <prompts>
+      <zero_shot><![CDATA[Create a flat, unshaded, pixel-aligned instance segmentation label map of ALL plant epidermal cells (interlocking jigsaw puzzle-shaped pavement cells AND smaller stomatal complexes) in this micrograph (exact framing, exact scale, zero crop, zero zoom, zero shift, zero text inside image).
+Rules:
+- Paint EVERY distinct individual epidermal pavement cell and stomatal complex in a DIFFERENT vivid, highly saturated flat solid color (bright cyan, yellow, red, magenta, lime, blue, orange, pink, turquoise, purple, etc. — never give two adjacent touching cells the same or similar color).
+- Draw a crisp 2-pixel Pure Black (#000000) boundary line strictly along EVERY cell-wall junction so adjacent cells never merge together.
+- Paint only empty slide margins or out-of-tissue holes Pure Black (#000000); inside the leaf epidermis every cell interior must be filled solidly in its own flat color.
+- Zero shading, zero gradients, zero internal texture.]]></zero_shot>
+      <two_shot_prefix><![CDATA[You are performing plant epidermal cell instance segmentation following the exact cell-wall boundary delineation (interlocking jigsaw pavement cells and smaller stomata as separate regions), vivid per-cell flat solid colors, and crisp 2-pixel Pure Black (#000000) cell-wall seams shown in the 2 human-annotated training examples below. Keep exact geometric pixel alignment with the target micrograph (zero crop, zero zoom, zero shift).]]></two_shot_prefix>
+    </prompts>
+  </dataset>
+
+  <!-- 5. PlantSeg In-the-Wild Disease Lesions -->
+  <dataset id="plantseg_disease" order="5">
+    <title>PlantSeg Large-Scale In-the-Wild Plant Disease Segmentation</title>
+    <short_name>PlantSeg Wild Lesions</short_name>
+    <biological_scale>Field disease pathology (cm–dm plant &amp; leaf photos)</biological_scale>
+    <task_type>binary</task_type>
+    <n_test>10</n_test>
+    <n_exemplars>2</n_exemplars>
+    <citation>
+      <authors>Wei T, Chen Z, Yu X, Chapman S, Melloy P, Huang Z</authors>
+      <year>2024</year>
+      <paper_title>PlantSeg: A Large-Scale In-the-Wild Dataset for Plant Disease Segmentation</paper_title>
+      <venue>Scientific Data / arXiv:2409.04038</venue>
+      <paper_doi>arXiv:2409.04038</paper_doi>
+      <dataset_doi>10.5281/zenodo.17719108</dataset_doi>
+      <license>cc-by-nc-4.0</license>
+    </citation>
+    <source type="zenodo_remote_zip">
+      <url>https://zenodo.org/api/records/17719108/files/plantseg.zip/content</url>
+    </source>
+    <sampling>
+      <split>Test (10 distinct crop-disease pairs) + Train (2 disjoint exemplars: apple rust, basil downy mildew)</split>
+      <two_shot_selector>2 lowest + median lesion_iou</two_shot_selector>
+    </sampling>
+    <inference aspect_ratio="dynamic" image_size="1K" />
+    <palette>
+      <class id="0" name="background" hex="#000000" rgb="0,0,0" bgr="0,0,0" />
+      <class id="1" name="diseased_lesion" hex="#FF0000" rgb="255,0,0" bgr="0,0,255" />
+    </palette>
+    <published_baselines>
+      <baseline id="segnext_mscan_l_115cls" label="SegNeXt MSCAN-L (115-class dataset mIoU*)" miou="0.4452" />
+      <baseline id="san_vit_l14_115cls" label="SAN ViT-L/14 (115-class dataset mIoU*)" miou="0.3691" />
+      <baseline id="deeplabv3p_r101_115cls" label="DeepLabV3+ R101 (115-class dataset mIoU*)" miou="0.2718" />
+    </published_baselines>
+    <prompts>
+      <zero_shot><![CDATA[Create a flat, unshaded 2-color semantic segmentation label map with the exact same framing, scale, and pixel alignment as this field plant disease photograph (zero crop, zero zoom, zero shift, zero text inside the image). Paint every pixel using ONLY these 2 solid flat colors:
+- Pure Black (#000000): all healthy green plant leaves, stems, fruits, plus background soil, sky, hands, and shadows
+- Pure Red (#FF0000): ALL visible diseased plant lesions — fungal spots, necrotic brown/black blotches, chlorotic yellow halos, powdery/downy mildew patches, rust pustules, blighted leaf margins, or infected fruit rot.
+Rules:
+- Zero gradients, zero shading, zero anti-aliasing, zero borders.
+- Maintain exact geometric pixel alignment with the input photograph.]]></zero_shot>
+      <two_shot_prefix><![CDATA[You are segmenting plant disease lesions in field photographs following the exact lesion inclusion criteria and boundary precision shown in the 2 human-annotated PlantSeg training pairs below (Pure Black #000000 = healthy plant tissue and all background; Pure Red #FF0000 = diseased lesion regions). Keep exact pixel alignment with the query photo (zero crop, zero zoom, zero shift).]]></two_shot_prefix>
+    </prompts>
+  </dataset>
+
+  <!-- 6. Root Cross-Section Anatomy (9 Classes) -->
+  <dataset id="root_anatomy" order="6">
+    <title>Root Segmentation Beyond Species Boundaries (9-Class Root Cross-Section Histology)</title>
+    <short_name>Root Cross-Section Anatomy</short_name>
+    <biological_scale>Fluorescence cross-section microscopy (µm–mm radial anatomy)</biological_scale>
+    <task_type>semantic_multiclass</task_type>
+    <n_test>10</n_test>
+    <n_exemplars>2</n_exemplars>
+    <citation>
+      <authors>Qian Y, Kok YE, Janes G, Nakombo-Gbassault P, Atkinson B, Atkinson JA, et al.</authors>
+      <year>2025</year>
+      <paper_title>Root Segmentation Beyond Species Boundaries: A Generalizable Framework for Anatomical Analysis</paper_title>
+      <venue>Plant Phenomics (PMC13043615)</venue>
+      <paper_doi>PMC13043615</paper_doi>
+      <dataset_doi>10.5281/zenodo.17726414</dataset_doi>
+      <license>cc-by-4.0</license>
+    </citation>
+    <source type="zenodo_remote_zip">
+      <url>https://zenodo.org/api/records/17726414/files/plant_data.zip/content</url>
+    </source>
+    <sampling>
+      <test_species>PearlMillet (5), Sorghum (5)</test_species>
+      <exemplars>PearlMillet (id=49), Sorghum (id=94)</exemplars>
+      <two_shot_selector>2 lowest + median miou_9cls</two_shot_selector>
+    </sampling>
+    <inference aspect_ratio="1:1" image_size="1K" />
+    <palette>
+      <class id="0" name="background" hex="#000000" rgb="0,0,0" bgr="0,0,0" />
+      <class id="1" name="cortex" hex="#00FF00" rgb="0,255,0" bgr="0,255,0" />
+      <class id="2" name="metaxylem" hex="#FF0000" rgb="255,0,0" bgr="0,0,255" />
+      <class id="3" name="stele tissue" hex="#0000FF" rgb="0,0,255" bgr="255,0,0" />
+      <class id="4" name="aerenchyma" hex="#FFFF00" rgb="255,255,0" bgr="0,255,255" />
+      <class id="5" name="vascular bundle" hex="#00FFFF" rgb="0,255,255" bgr="255,255,0" />
+      <class id="6" name="sclerenchyma" hex="#FF00FF" rgb="255,0,255" bgr="255,0,255" />
+      <class id="7" name="epidermis" hex="#FFFFFF" rgb="255,255,255" bgr="255,255,255" />
+      <class id="8" name="endodermis" hex="#FF8000" rgb="255,128,0" bgr="0,128,255" />
+    </palette>
+    <published_baselines>
+      <baseline id="joint_millet_ours" label="Two-Stage ResNet34 U-Net (In-Domain Millet)" split="in_domain" miou="0.6125" dice="0.7512" />
+      <baseline id="joint_sorghum_ours" label="Two-Stage ResNet34 U-Net (In-Domain Sorghum)" split="in_domain" miou="0.5921" dice="0.7311" />
+      <baseline id="ood_millet_to_sorghum_ours" label="Two-Stage U-Net OOD (Millet -&gt; Sorghum)" split="ood" miou="0.4926" dice="0.6357" />
+      <baseline id="ood_sorghum_to_millet_ours" label="Two-Stage U-Net OOD (Sorghum -&gt; Millet)" split="ood" miou="0.2879" dice="0.4192" />
+      <baseline id="stage1_binary_root" label="Stage-1 Binary Whole Root U-Net" split="in_domain" miou="0.7990" dice="0.8851" />
+    </published_baselines>
+    <prompts>
+      <zero_shot><![CDATA[Create a flat, unshaded 9-color histological semantic segmentation label map with the exact same framing, scale, and pixel alignment as this plant root cross-section micrograph (zero crop, zero zoom, zero shift, zero text or legends inside the image). Concentric tissues from outside to center are:
+- Pure Black (#000000): slide background outside the root
+- Pure White (#FFFFFF): epidermis (thin outermost single-cell protective skin ring)
+- Pure Magenta (#FF00FF): sclerenchyma (thick-walled sub-epidermal outer ring just inside epidermis)
+- Pure Green (#00FF00): intact cortex parenchyma (cellular ring between sclerenchyma and endodermis)
+- Pure Yellow (#FFFF00): aerenchyma (large hollow lysigenous air cavities / torn radial lacunae inside the cortex; omit if intact without cavities)
+- Bright Orange (#FF8000): endodermis (narrow 1-cell ring forming the inner boundary between cortex and central stele)
+- Pure Blue (#0000FF): stele ground tissue / pith inside the endodermis
+- Pure Cyan (#00FFFF): small peripheral vascular bundles / protoxylem & phloem poles along the outer rim of the stele
+- Pure Red (#FF0000): large circular central or ringed metaxylem vessel lumens inside the stele.
+Rules:
+- Use ONLY these 9 solid flat colors with zero gradients, zero lighting, and zero text.
+- Maintain exact geometric pixel alignment with the input cross-section.]]></zero_shot>
+      <two_shot_prefix><![CDATA[You are segmenting plant root cross-section histology into the exact 9 anatomical tissue classes (#000000 BG, #FFFFFF epidermis, #FF00FF sclerenchyma, #00FF00 cortex, #FFFF00 aerenchyma cavities, #FF8000 endodermis ring, #0000FF stele tissue, #00FFFF vascular bundles, #FF0000 metaxylem vessels) matching the exact radial thickness and tissue boundaries in these 2 human-annotated training pairs (1 Pearl Millet with aerenchyma, 1 Sorghum). Keep exact pixel alignment (zero crop, zero zoom, zero shift).]]></two_shot_prefix>
+    </prompts>
+  </dataset>
+
+  <!-- 7. PRMI Minirhizotron Soil Roots -->
+  <dataset id="roots_prmi" order="7">
+    <title>Plant Root Minirhizotron Images (PRMI, 6 Soil-Root Species)</title>
+    <short_name>PRMI Soil Roots</short_name>
+    <biological_scale>Belowground minirhizotron soil-tube imaging (mm–cm)</biological_scale>
+    <task_type>binary</task_type>
+    <n_test>10</n_test>
+    <n_exemplars>2</n_exemplars>
+    <citation>
+      <authors>Xu W, Yu G, Cui Y, Gloaguen R, Zare A, Bonnette J, et al.</authors>
+      <year>2022</year>
+      <paper_title>PRMI: A Dataset of Minirhizotron Images for Diverse Plant Root Study</paper_title>
+      <venue>AAAI / arXiv:2201.08002 (Dryad / Zenodo 5974905)</venue>
+      <paper_doi>arXiv:2201.08002</paper_doi>
+      <dataset_doi>10.5061/dryad.2v6wwpzp4</dataset_doi>
+      <zenodo_record>5974905</zenodo_record>
+      <license>cc-zero</license>
+    </citation>
+    <source type="zenodo_remote_zip">
+      <url>https://zenodo.org/api/records/5974905/files/PRMI_official.zip/content</url>
+    </source>
+    <sampling>
+      <subcollections>Switchgrass_720x510_DPI300 (2), Cotton_736x552_DPI150 (2), Peanut_736x552_DPI150 (2), Sunflower_640x480_DPI120 (2), Sesame_736x552_DPI150 (1), Papaya_736x552_DPI150 (1)</subcollections>
+      <exemplars>Switchgrass_720x510_DPI300 (1), Peanut_736x552_DPI150 (1)</exemplars>
+      <two_shot_selector>2 lowest + median root_iou</two_shot_selector>
+    </sampling>
+    <inference aspect_ratio="dynamic" image_size="1K" notes="3:4 portrait for Switchgrass 510x720; 4:3 landscape for remaining 5 species" />
+    <palette>
+      <class id="0" name="background" hex="#000000" rgb="0,0,0" bgr="0,0,0" />
+      <class id="1" name="root" hex="#00FF00" rgb="0,255,0" bgr="0,255,0" />
+    </palette>
+    <published_baselines>
+      <baseline id="unet_mean_8sub" label="Supervised U-Net (8-subcollection mean)" iou="0.3449" f1="0.4871" />
+      <baseline id="irnet_mean_8sub" label="IRNet (8-subcollection mean)" iou="0.0556" f1="0.0976" />
+      <baseline id="unet_switchgrass_300" label="U-Net (Switchgrass-300)" iou="0.402" f1="0.574" />
+      <baseline id="unet_cotton_150" label="U-Net (Cotton-150)" iou="0.048" f1="0.092" />
+      <baseline id="unet_peanut_150" label="U-Net (Peanut-150)" iou="0.368" f1="0.538" />
+      <baseline id="unet_sunflower_120" label="U-Net (Sunflower-120)" iou="0.297" f1="0.458" />
+      <baseline id="unet_sesame_150" label="U-Net (Sesame-150)" iou="0.206" f1="0.341" />
+      <baseline id="unet_papaya_150" label="U-Net (Papaya-150)" iou="0.560" f1="0.718" />
+    </published_baselines>
+    <prompts>
+      <zero_shot><![CDATA[Create a flat, unshaded 2-color semantic segmentation label map with the exact same framing, scale, and pixel alignment as this minirhizotron soil-root photo (zero crop, zero zoom, zero shift). Paint every pixel using ONLY these 2 solid flat colors with zero gradients, zero shading, and zero text:
+- Pure Black (#000000): soil particles, pebbles, dark voids, glass tube reflections or scratches, condensation moisture droplets, and dead unattached organic debris
+- Pure Green (#00FF00): ALL visible plant roots — thick white/tan/brown primary roots as well as thin translucent, pale, or fine branching lateral roots and root hairs visible against the soil — traced continuously at their exact visible thickness.
+Keep exact pixel alignment with the input minirhizotron image.]]></zero_shot>
+      <two_shot_prefix><![CDATA[You are segmenting plant roots from soil in minirhizotron images following the exact root inclusion threshold and line thickness shown in the 2 human-annotated training pairs below (Pure Black #000000 = soil, pebbles, reflections, moisture; Pure Green #00FF00 = all attached plant roots). Keep exact pixel alignment with the query photo (zero crop, zero zoom, zero shift).]]></two_shot_prefix>
+    </prompts>
+  </dataset>
+</benchmark_suite>

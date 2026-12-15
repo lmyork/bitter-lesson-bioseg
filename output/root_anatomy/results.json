@@ -1,0 +1,1398 @@
+{
+  "model_id": "google/gemini-nano-banana-3",
+  "dataset": "Root Segmentation Beyond Species Boundaries (9-Class Root Cross-Section Histology)",
+  "published_baselines": {
+    "joint_millet_ours": {
+      "label": "Two-Stage ResNet34 U-Net (In-Domain Millet)",
+      "split": "in_domain",
+      "miou": 0.6125,
+      "dice": 0.7512
+    },
+    "joint_sorghum_ours": {
+      "label": "Two-Stage ResNet34 U-Net (In-Domain Sorghum)",
+      "split": "in_domain",
+      "miou": 0.5921,
+      "dice": 0.7311
+    },
+    "ood_millet_to_sorghum_ours": {
+      "label": "Two-Stage U-Net OOD (Millet -> Sorghum)",
+      "split": "ood",
+      "miou": 0.4926,
+      "dice": 0.6357
+    },
+    "ood_sorghum_to_millet_ours": {
+      "label": "Two-Stage U-Net OOD (Sorghum -> Millet)",
+      "split": "ood",
+      "miou": 0.2879,
+      "dice": 0.4192
+    },
+    "stage1_binary_root": {
+      "label": "Stage-1 Binary Whole Root U-Net",
+      "split": "in_domain",
+      "miou": 0.799,
+      "dice": 0.8851
+    }
+  },
+  "key_snapshot_before": null,
+  "key_snapshot_after": null,
+  "aggregate_zero_shot_all10": {
+    "n_images": 10,
+    "macro_mean": {
+      "miou_9cls": 0.3586,
+      "mdice_9cls": 0.4725,
+      "root_iou": 0.5965,
+      "root_dice": 0.7467,
+      "closed_root_iou": 0.9352,
+      "closed_root_dice": 0.9656,
+      "lumen_8cls_acc": 0.7752,
+      "lumen_8cls_miou": 0.4836,
+      "full_stele_iou": 0.5663,
+      "full_stele_dice": 0.7212
+    },
+    "pooled": {
+      "miou_9cls": 0.3708,
+      "mdice_9cls": 0.5059,
+      "per_class": {
+        "background": {
+          "iou": 0.685,
+          "dice": 0.813
+        },
+        "cortex": {
+          "iou": 0.5388,
+          "dice": 0.7003
+        },
+        "metaxylem": {
+          "iou": 0.6249,
+          "dice": 0.7692
+        },
+        "stele tissue": {
+          "iou": 0.4648,
+          "dice": 0.6347
+        },
+        "aerenchyma": {
+          "iou": 0.3444,
+          "dice": 0.5123
+        },
+        "vascular bundle": {
+          "iou": 0.029,
+          "dice": 0.0563
+        },
+        "sclerenchyma": {
+          "iou": 0.2306,
+          "dice": 0.3748
+        },
+        "epidermis": {
+          "iou": 0.2227,
+          "dice": 0.3642
+        },
+        "endodermis": {
+          "iou": 0.1967,
+          "dice": 0.3287
+        }
+      }
+    },
+    "by_species": {
+      "PearlMillet": {
+        "n": 5,
+        "miou_9cls_mean": 0.3882,
+        "mdice_9cls_mean": 0.5145,
+        "root_iou_mean": 0.6064,
+        "closed_root_iou_mean": 0.9482,
+        "lumen_8cls_acc_mean": 0.7577,
+        "full_stele_iou_mean": 0.5146
+      },
+      "Sorghum": {
+        "n": 5,
+        "miou_9cls_mean": 0.329,
+        "mdice_9cls_mean": 0.4305,
+        "root_iou_mean": 0.5866,
+        "closed_root_iou_mean": 0.9222,
+        "lumen_8cls_acc_mean": 0.7926,
+        "full_stele_iou_mean": 0.618
+      }
+    },
+    "trait_correlations": {
+      "stele_frac_of_root": {
+        "pearson_r": 0.9197,
+        "r2": 0.8458,
+        "mae_pp": 5.23
+      },
+      "aerenchyma_frac_of_cortex": {
+        "pearson_r": 0.8442,
+        "r2": 0.7127,
+        "mae_pp": 7.52
+      },
+      "metaxylem_area_pct": {
+        "pearson_r": 0.721,
+        "r2": 0.5198,
+        "mae_pp": 1.097
+      }
+    },
+    "mean_palette_qc_60": 95.76,
+    "total_cost_usd": 0.4027
+  },
+  "aggregate_zero_shot_subset3": {
+    "n_images": 3,
+    "macro_mean": {
+      "miou_9cls": 0.3226,
+      "mdice_9cls": 0.4302,
+      "root_iou": 0.5729,
+      "root_dice": 0.7284,
+      "closed_root_iou": 0.882,
+      "closed_root_dice": 0.9365,
+      "lumen_8cls_acc": 0.6662,
+      "lumen_8cls_miou": 0.4085,
+      "full_stele_iou": 0.5514,
+      "full_stele_dice": 0.7079
+    },
+    "pooled": {
+      "miou_9cls": 0.3256,
+      "mdice_9cls": 0.4453,
+      "per_class": {
+        "background": {
+          "iou": 0.6535,
+          "dice": 0.7904
+        },
+        "cortex": {
+          "iou": 0.4001,
+          "dice": 0.5715
+        },
+        "metaxylem": {
+          "iou": 0.6813,
+          "dice": 0.8105
+        },
+        "stele tissue": {
+          "iou": 0.4899,
+          "dice": 0.6577
+        },
+        "aerenchyma": {
+          "iou": 0.298,
+          "dice": 0.4592
+        },
+        "vascular bundle": {
+          "iou": 0.0254,
+          "dice": 0.0496
+        },
+        "sclerenchyma": {
+          "iou": 0.1727,
+          "dice": 0.2945
+        },
+        "epidermis": {
+          "iou": 0.063,
+          "dice": 0.1185
+        },
+        "endodermis": {
+          "iou": 0.1467,
+          "dice": 0.2559
+        }
+      }
+    },
+    "by_species": {
+      "PearlMillet": {
+        "n": 1,
+        "miou_9cls_mean": 0.3181,
+        "mdice_9cls_mean": 0.4406,
+        "root_iou_mean": 0.5607,
+        "closed_root_iou_mean": 0.8132,
+        "lumen_8cls_acc_mean": 0.4871,
+        "full_stele_iou_mean": 0.4497
+      },
+      "Sorghum": {
+        "n": 2,
+        "miou_9cls_mean": 0.3248,
+        "mdice_9cls_mean": 0.425,
+        "root_iou_mean": 0.5789,
+        "closed_root_iou_mean": 0.9163,
+        "lumen_8cls_acc_mean": 0.7558,
+        "full_stele_iou_mean": 0.6022
+      }
+    },
+    "trait_correlations": {
+      "stele_frac_of_root": {
+        "pearson_r": 0.9911,
+        "r2": 0.9823,
+        "mae_pp": 5.383
+      },
+      "aerenchyma_frac_of_cortex": {
+        "pearson_r": 0.9885,
+        "r2": 0.9771,
+        "mae_pp": 14.41
+      },
+      "metaxylem_area_pct": {
+        "pearson_r": 0.9881,
+        "r2": 0.9763,
+        "mae_pp": 0.477
+      }
+    },
+    "mean_palette_qc_60": 95.34,
+    "total_cost_usd": 0.1208
+  },
+  "aggregate_two_shot_subset3": {
+    "n_images": 3,
+    "macro_mean": {
+      "miou_9cls": 0.2541,
+      "mdice_9cls": 0.3428,
+      "root_iou": 0.3696,
+      "root_dice": 0.5395,
+      "closed_root_iou": 0.8218,
+      "closed_root_dice": 0.8995,
+      "lumen_8cls_acc": 0.3745,
+      "lumen_8cls_miou": 0.2616,
+      "full_stele_iou": 0.4244,
+      "full_stele_dice": 0.5924
+    },
+    "pooled": {
+      "miou_9cls": 0.2542,
+      "mdice_9cls": 0.353,
+      "per_class": {
+        "background": {
+          "iou": 0.6501,
+          "dice": 0.7879
+        },
+        "cortex": {
+          "iou": 0.337,
+          "dice": 0.5042
+        },
+        "metaxylem": {
+          "iou": 0.6549,
+          "dice": 0.7914
+        },
+        "stele tissue": {
+          "iou": 0.2679,
+          "dice": 0.4225
+        },
+        "aerenchyma": {
+          "iou": 0.0058,
+          "dice": 0.0115
+        },
+        "vascular bundle": {
+          "iou": 0.0095,
+          "dice": 0.0188
+        },
+        "sclerenchyma": {
+          "iou": 0.0989,
+          "dice": 0.1801
+        },
+        "epidermis": {
+          "iou": 0.0875,
+          "dice": 0.1609
+        },
+        "endodermis": {
+          "iou": 0.1765,
+          "dice": 0.3
+        }
+      }
+    },
+    "by_species": {
+      "PearlMillet": {
+        "n": 1,
+        "miou_9cls_mean": 0.2798,
+        "mdice_9cls_mean": 0.3874,
+        "root_iou_mean": 0.3943,
+        "closed_root_iou_mean": 0.7027,
+        "lumen_8cls_acc_mean": 0.3737,
+        "full_stele_iou_mean": 0.4962
+      },
+      "Sorghum": {
+        "n": 2,
+        "miou_9cls_mean": 0.2412,
+        "mdice_9cls_mean": 0.3205,
+        "root_iou_mean": 0.3573,
+        "closed_root_iou_mean": 0.8813,
+        "lumen_8cls_acc_mean": 0.3749,
+        "full_stele_iou_mean": 0.3885
+      }
+    },
+    "trait_correlations": {
+      "stele_frac_of_root": {
+        "pearson_r": 0.9789,
+        "r2": 0.9583,
+        "mae_pp": 4.253
+      },
+      "aerenchyma_frac_of_cortex": {
+        "pearson_r": 0.9301,
+        "r2": 0.865,
+        "mae_pp": 11.353
+      },
+      "metaxylem_area_pct": {
+        "pearson_r": -0.0785,
+        "r2": 0.0062,
+        "mae_pp": 0.565
+      }
+    },
+    "mean_palette_qc_60": 81.85,
+    "total_cost_usd": 0.149
+  },
+  "two_shot_targets": [
+    "root_10_sorghum_123",
+    "root_04_millet_37",
+    "root_09_sorghum_116"
+  ],
+  "runs": [
+    {
+      "arm": "zero_shot",
+      "stem": "root_01_millet_64",
+      "species": "PearlMillet",
+      "telemetry": {
+        "generation_id": "gen-1797373586-lPqoDRiBBYRdRw5Ggk5r",
+        "latency_s": 7.13,
+        "mime_type": "image/jpeg",
+        "native_width": 1024,
+        "native_height": 1024,
+        "file_bytes": 453074,
+        "cost_usd": 0.040083
+      },
+      "qc": {
+        "palette_qc_pct_60": 96.504,
+        "mean_rgb_residual": 6.562
+      },
+      "metrics": {
+        "miou_9cls": 0.438,
+        "mdice_9cls": 0.5692,
+        "root_iou": 0.612,
+        "root_dice": 0.7593,
+        "closed_root_iou": 0.9857,
+        "closed_root_dice": 0.9928,
+        "lumen_8cls_acc": 0.8887,
+        "lumen_8cls_miou": 0.6202,
+        "full_stele_iou": 0.5309,
+        "full_stele_dice": 0.6936,
+        "per_class": {
+          "background": {
+            "iou": 0.6774,
+            "dice": 0.8077
+          },
+          "cortex": {
+            "iou": 0.6509,
+            "dice": 0.7885
+          },
+          "metaxylem": {
+            "iou": 0.6932,
+            "dice": 0.8188
+          },
+          "stele tissue": {
+            "iou": 0.4002,
+            "dice": 0.5716
+          },
+          "aerenchyma": {
+            "iou": 0.0,
+            "dice": 0.0
+          },
+          "vascular bundle": {
+            "iou": 0.1676,
+            "dice": 0.2871
+          },
+          "sclerenchyma": {
+            "iou": 0.3474,
+            "dice": 0.5157
+          },
+          "epidermis": {
+            "iou": 0.568,
+            "dice": 0.7245
+          },
+          "endodermis": {
+            "iou": 0.4374,
+            "dice": 0.6086
+          }
+        },
+        "traits": {
+          "gt_stele_frac_of_root_pct": 30.35,
+          "pred_stele_frac_of_root_pct": 34.71,
+          "gt_aer_frac_of_cortex_pct": 6.71,
+          "pred_aer_frac_of_cortex_pct": 0.07,
+          "gt_mx_pct": 2.815,
+          "pred_mx_pct": 3.985
+        },
+        "shift": {
+          "best_shift_dx_px": 0,
+          "best_shift_dy_px": -2,
+          "iou_gain": 0.0005
+        }
+      }
+    },
+    {
+      "arm": "zero_shot",
+      "stem": "root_02_millet_45",
+      "species": "PearlMillet",
+      "telemetry": {
+        "generation_id": "gen-1797373594-Vxd3wFTXy0pQZb3jNAsY",
+        "latency_s": 6.655,
+        "mime_type": "image/jpeg",
+        "native_width": 1024,
+        "native_height": 1024,
+        "file_bytes": 429313,
+        "cost_usd": 0.040377
+      },
+      "qc": {
+        "palette_qc_pct_60": 96.726,
+        "mean_rgb_residual": 6.25
+      },
+      "metrics": {
+        "miou_9cls": 0.3944,
+        "mdice_9cls": 0.5115,
+        "root_iou": 0.6239,
+        "root_dice": 0.7684,
+        "closed_root_iou": 0.9799,
+        "closed_root_dice": 0.9898,
+        "lumen_8cls_acc": 0.8566,
+        "lumen_8cls_miou": 0.522,
+        "full_stele_iou": 0.5663,
+        "full_stele_dice": 0.7231,
+        "per_class": {
+          "background": {
+            "iou": 0.7128,
+            "dice": 0.8323
+          },
+          "cortex": {
+            "iou": 0.6262,
+            "dice": 0.7701
+          },
+          "metaxylem": {
+            "iou": 0.6783,
+            "dice": 0.8083
+          },
+          "stele tissue": {
+            "iou": 0.4419,
+            "dice": 0.6129
+          },
+          "aerenchyma": {
+            "iou": 0.0,
+            "dice": 0.0
+          },
+          "vascular bundle": {
+            "iou": 0.0,
+            "dice": 0.0
+          },
+          "sclerenchyma": {
+            "iou": 0.24,
+            "dice": 0.3871
+          },
+          "epidermis": {
+            "iou": 0.4105,
+            "dice": 0.582
+          },
+          "endodermis": {
+            "iou": 0.4395,
+            "dice": 0.6106
+          }
+        },
+        "traits": {
+          "gt_stele_frac_of_root_pct": 27.43,
+          "pred_stele_frac_of_root_pct": 29.97,
+          "gt_aer_frac_of_cortex_pct": 1.91,
+          "pred_aer_frac_of_cortex_pct": 0.07,
+          "gt_mx_pct": 2.561,
+          "pred_mx_pct": 3.741
+        },
+        "shift": {
+          "best_shift_dx_px": 0,
+          "best_shift_dy_px": 0,
+          "iou_gain": 0.0
+        }
+      }
+    },
+    {
+      "arm": "zero_shot",
+      "stem": "root_03_millet_44",
+      "species": "PearlMillet",
+      "telemetry": {
+        "generation_id": "gen-1797373713-fbmdQdA5RHeZbcBobpsL",
+        "latency_s": 6.97,
+        "mime_type": "image/jpeg",
+        "native_width": 1024,
+        "native_height": 1024,
+        "file_bytes": 577978,
+        "cost_usd": 0.040347
+      },
+      "qc": {
+        "palette_qc_pct_60": 94.837,
+        "mean_rgb_residual": 9.398
+      },
+      "metrics": {
+        "miou_9cls": 0.3714,
+        "mdice_9cls": 0.5083,
+        "root_iou": 0.5982,
+        "root_dice": 0.7486,
+        "closed_root_iou": 0.9883,
+        "closed_root_dice": 0.9941,
+        "lumen_8cls_acc": 0.7629,
+        "lumen_8cls_miou": 0.5028,
+        "full_stele_iou": 0.4969,
+        "full_stele_dice": 0.6639,
+        "per_class": {
+          "background": {
+            "iou": 0.662,
+            "dice": 0.7966
+          },
+          "cortex": {
+            "iou": 0.5469,
+            "dice": 0.7071
+          },
+          "metaxylem": {
+            "iou": 0.4777,
+            "dice": 0.6465
+          },
+          "stele tissue": {
+            "iou": 0.2581,
+            "dice": 0.4103
+          },
+          "aerenchyma": {
+            "iou": 0.1458,
+            "dice": 0.2546
+          },
+          "vascular bundle": {
+            "iou": 0.0308,
+            "dice": 0.0598
+          },
+          "sclerenchyma": {
+            "iou": 0.2983,
+            "dice": 0.4595
+          },
+          "epidermis": {
+            "iou": 0.596,
+            "dice": 0.7469
+          },
+          "endodermis": {
+            "iou": 0.3272,
+            "dice": 0.4931
+          }
+        },
+        "traits": {
+          "gt_stele_frac_of_root_pct": 29.33,
+          "pred_stele_frac_of_root_pct": 34.9,
+          "gt_aer_frac_of_cortex_pct": 3.6,
+          "pred_aer_frac_of_cortex_pct": 13.06,
+          "gt_mx_pct": 2.857,
+          "pred_mx_pct": 5.94
+        },
+        "shift": {
+          "best_shift_dx_px": 0,
+          "best_shift_dy_px": -2,
+          "iou_gain": 0.0013
+        }
+      }
+    },
+    {
+      "arm": "zero_shot",
+      "stem": "root_04_millet_37",
+      "species": "PearlMillet",
+      "telemetry": {
+        "generation_id": "gen-1797373720-fnY6RNHXgXk3KLfQzJQw",
+        "latency_s": 8.285,
+        "mime_type": "image/jpeg",
+        "native_width": 1024,
+        "native_height": 1024,
+        "file_bytes": 676609,
+        "cost_usd": 0.0396405
+      },
+      "qc": {
+        "palette_qc_pct_60": 95.044,
+        "mean_rgb_residual": 9.453
+      },
+      "metrics": {
+        "miou_9cls": 0.3181,
+        "mdice_9cls": 0.4406,
+        "root_iou": 0.5607,
+        "root_dice": 0.7185,
+        "closed_root_iou": 0.8132,
+        "closed_root_dice": 0.8969,
+        "lumen_8cls_acc": 0.4871,
+        "lumen_8cls_miou": 0.4057,
+        "full_stele_iou": 0.4497,
+        "full_stele_dice": 0.6204,
+        "per_class": {
+          "background": {
+            "iou": 0.6438,
+            "dice": 0.7833
+          },
+          "cortex": {
+            "iou": 0.2126,
+            "dice": 0.3507
+          },
+          "metaxylem": {
+            "iou": 0.5627,
+            "dice": 0.7202
+          },
+          "stele tissue": {
+            "iou": 0.2512,
+            "dice": 0.4016
+          },
+          "aerenchyma": {
+            "iou": 0.288,
+            "dice": 0.4471
+          },
+          "vascular bundle": {
+            "iou": 0.0613,
+            "dice": 0.1156
+          },
+          "sclerenchyma": {
+            "iou": 0.1902,
+            "dice": 0.3196
+          },
+          "epidermis": {
+            "iou": 0.0312,
+            "dice": 0.0605
+          },
+          "endodermis": {
+            "iou": 0.6222,
+            "dice": 0.7671
+          }
+        },
+        "traits": {
+          "gt_stele_frac_of_root_pct": 10.55,
+          "pred_stele_frac_of_root_pct": 13.82,
+          "gt_aer_frac_of_cortex_pct": 27.99,
+          "pred_aer_frac_of_cortex_pct": 50.95,
+          "gt_mx_pct": 1.043,
+          "pred_mx_pct": 1.843
+        },
+        "shift": {
+          "best_shift_dx_px": -8,
+          "best_shift_dy_px": 8,
+          "iou_gain": 0.0135
+        }
+      }
+    },
+    {
+      "arm": "zero_shot",
+      "stem": "root_05_millet_30",
+      "species": "PearlMillet",
+      "telemetry": {
+        "generation_id": "gen-1797373729-EKPwgatCfohaIBINiJGY",
+        "latency_s": 7.281,
+        "mime_type": "image/jpeg",
+        "native_width": 1024,
+        "native_height": 1024,
+        "file_bytes": 495130,
+        "cost_usd": 0.0409395
+      },
+      "qc": {
+        "palette_qc_pct_60": 95.76,
+        "mean_rgb_residual": 7.533
+      },
+      "metrics": {
+        "miou_9cls": 0.4193,
+        "mdice_9cls": 0.5427,
+        "root_iou": 0.6372,
+        "root_dice": 0.7784,
+        "closed_root_iou": 0.9738,
+        "closed_root_dice": 0.9867,
+        "lumen_8cls_acc": 0.7931,
+        "lumen_8cls_miou": 0.519,
+        "full_stele_iou": 0.5292,
+        "full_stele_dice": 0.6921,
+        "per_class": {
+          "background": {
+            "iou": 0.7824,
+            "dice": 0.8779
+          },
+          "cortex": {
+            "iou": 0.5513,
+            "dice": 0.7108
+          },
+          "metaxylem": {
+            "iou": 0.5348,
+            "dice": 0.6969
+          },
+          "stele tissue": {
+            "iou": 0.3059,
+            "dice": 0.4685
+          },
+          "aerenchyma": {
+            "iou": 0.7776,
+            "dice": 0.8749
+          },
+          "vascular bundle": {
+            "iou": 0.0077,
+            "dice": 0.0152
+          },
+          "sclerenchyma": {
+            "iou": 0.2464,
+            "dice": 0.3954
+          },
+          "epidermis": {
+            "iou": 0.1408,
+            "dice": 0.2469
+          },
+          "endodermis": {
+            "iou": 0.4265,
+            "dice": 0.5979
+          }
+        },
+        "traits": {
+          "gt_stele_frac_of_root_pct": 27.3,
+          "pred_stele_frac_of_root_pct": 32.49,
+          "gt_aer_frac_of_cortex_pct": 35.74,
+          "pred_aer_frac_of_cortex_pct": 23.4,
+          "gt_mx_pct": 2.487,
+          "pred_mx_pct": 4.646
+        },
+        "shift": {
+          "best_shift_dx_px": 2,
+          "best_shift_dy_px": -4,
+          "iou_gain": 0.002
+        }
+      }
+    },
+    {
+      "arm": "zero_shot",
+      "stem": "root_06_sorghum_88",
+      "species": "Sorghum",
+      "telemetry": {
+        "generation_id": "gen-1797373737-JTsPPRrwkDVX2KqUrykX",
+        "latency_s": 6.472,
+        "mime_type": "image/jpeg",
+        "native_width": 1024,
+        "native_height": 1024,
+        "file_bytes": 427718,
+        "cost_usd": 0.040167
+      },
+      "qc": {
+        "palette_qc_pct_60": 95.654,
+        "mean_rgb_residual": 8.147
+      },
+      "metrics": {
+        "miou_9cls": 0.3386,
+        "mdice_9cls": 0.4452,
+        "root_iou": 0.646,
+        "root_dice": 0.7849,
+        "closed_root_iou": 0.9833,
+        "closed_root_dice": 0.9916,
+        "lumen_8cls_acc": 0.8188,
+        "lumen_8cls_miou": 0.5008,
+        "full_stele_iou": 0.6317,
+        "full_stele_dice": 0.7743,
+        "per_class": {
+          "background": {
+            "iou": 0.6958,
+            "dice": 0.8206
+          },
+          "cortex": {
+            "iou": 0.6352,
+            "dice": 0.7769
+          },
+          "metaxylem": {
+            "iou": 0.5756,
+            "dice": 0.7306
+          },
+          "stele tissue": {
+            "iou": 0.5657,
+            "dice": 0.7226
+          },
+          "aerenchyma": {
+            "iou": 0.0,
+            "dice": 0.0
+          },
+          "vascular bundle": {
+            "iou": 0.015,
+            "dice": 0.0296
+          },
+          "sclerenchyma": {
+            "iou": 0.2619,
+            "dice": 0.4151
+          },
+          "epidermis": {
+            "iou": 0.2034,
+            "dice": 0.338
+          },
+          "endodermis": {
+            "iou": 0.0947,
+            "dice": 0.173
+          }
+        },
+        "traits": {
+          "gt_stele_frac_of_root_pct": 57.27,
+          "pred_stele_frac_of_root_pct": 54.7,
+          "gt_aer_frac_of_cortex_pct": 0.0,
+          "pred_aer_frac_of_cortex_pct": 0.17,
+          "gt_mx_pct": 1.831,
+          "pred_mx_pct": 2.552
+        },
+        "shift": {
+          "best_shift_dx_px": 4,
+          "best_shift_dy_px": 0,
+          "iou_gain": 0.001
+        }
+      }
+    },
+    {
+      "arm": "zero_shot",
+      "stem": "root_07_sorghum_98",
+      "species": "Sorghum",
+      "telemetry": {
+        "generation_id": "gen-1797373744-Miq5ToZcPPGE5CyFILoN",
+        "latency_s": 6.983,
+        "mime_type": "image/jpeg",
+        "native_width": 1024,
+        "native_height": 1024,
+        "file_bytes": 444928,
+        "cost_usd": 0.039897
+      },
+      "qc": {
+        "palette_qc_pct_60": 96.26,
+        "mean_rgb_residual": 6.694
+      },
+      "metrics": {
+        "miou_9cls": 0.3196,
+        "mdice_9cls": 0.413,
+        "root_iou": 0.5324,
+        "root_dice": 0.6949,
+        "closed_root_iou": 0.8557,
+        "closed_root_dice": 0.9223,
+        "lumen_8cls_acc": 0.8076,
+        "lumen_8cls_miou": 0.4524,
+        "full_stele_iou": 0.6183,
+        "full_stele_dice": 0.7641,
+        "per_class": {
+          "background": {
+            "iou": 0.7121,
+            "dice": 0.8318
+          },
+          "cortex": {
+            "iou": 0.5261,
+            "dice": 0.6895
+          },
+          "metaxylem": {
+            "iou": 0.7305,
+            "dice": 0.8443
+          },
+          "stele tissue": {
+            "iou": 0.533,
+            "dice": 0.6954
+          },
+          "aerenchyma": {
+            "iou": 0.0,
+            "dice": 0.0
+          },
+          "vascular bundle": {
+            "iou": 0.0324,
+            "dice": 0.0627
+          },
+          "sclerenchyma": {
+            "iou": 0.1963,
+            "dice": 0.3281
+          },
+          "epidermis": {
+            "iou": 0.1189,
+            "dice": 0.2125
+          },
+          "endodermis": {
+            "iou": 0.0269,
+            "dice": 0.0524
+          }
+        },
+        "traits": {
+          "gt_stele_frac_of_root_pct": 47.45,
+          "pred_stele_frac_of_root_pct": 37.41,
+          "gt_aer_frac_of_cortex_pct": 0.18,
+          "pred_aer_frac_of_cortex_pct": 0.08,
+          "gt_mx_pct": 2.211,
+          "pred_mx_pct": 2.59
+        },
+        "shift": {
+          "best_shift_dx_px": 4,
+          "best_shift_dy_px": 8,
+          "iou_gain": 0.0028
+        }
+      }
+    },
+    {
+      "arm": "zero_shot",
+      "stem": "root_08_sorghum_108",
+      "species": "Sorghum",
+      "telemetry": {
+        "generation_id": "gen-1797373752-j6tNykURJ9tAQWAsbOMQ",
+        "latency_s": 8.589,
+        "mime_type": "image/jpeg",
+        "native_width": 1024,
+        "native_height": 1024,
+        "file_bytes": 487163,
+        "cost_usd": 0.040143
+      },
+      "qc": {
+        "palette_qc_pct_60": 95.892,
+        "mean_rgb_residual": 7.588
+      },
+      "metrics": {
+        "miou_9cls": 0.3372,
+        "mdice_9cls": 0.4443,
+        "root_iou": 0.5968,
+        "root_dice": 0.7475,
+        "closed_root_iou": 0.9395,
+        "closed_root_dice": 0.9688,
+        "lumen_8cls_acc": 0.8251,
+        "lumen_8cls_miou": 0.493,
+        "full_stele_iou": 0.6354,
+        "full_stele_dice": 0.7771,
+        "per_class": {
+          "background": {
+            "iou": 0.6358,
+            "dice": 0.7774
+          },
+          "cortex": {
+            "iou": 0.6112,
+            "dice": 0.7587
+          },
+          "metaxylem": {
+            "iou": 0.6843,
+            "dice": 0.8126
+          },
+          "stele tissue": {
+            "iou": 0.5471,
+            "dice": 0.7073
+          },
+          "aerenchyma": {
+            "iou": 0.1797,
+            "dice": 0.3046
+          },
+          "vascular bundle": {
+            "iou": 0.0321,
+            "dice": 0.0622
+          },
+          "sclerenchyma": {
+            "iou": 0.2535,
+            "dice": 0.4044
+          },
+          "epidermis": {
+            "iou": 0.0745,
+            "dice": 0.1388
+          },
+          "endodermis": {
+            "iou": 0.0165,
+            "dice": 0.0326
+          }
+        },
+        "traits": {
+          "gt_stele_frac_of_root_pct": 46.05,
+          "pred_stele_frac_of_root_pct": 40.17,
+          "gt_aer_frac_of_cortex_pct": 0.58,
+          "pred_aer_frac_of_cortex_pct": 2.0,
+          "gt_mx_pct": 2.616,
+          "pred_mx_pct": 3.465
+        },
+        "shift": {
+          "best_shift_dx_px": 2,
+          "best_shift_dy_px": 4,
+          "iou_gain": 0.0017
+        }
+      }
+    },
+    {
+      "arm": "zero_shot",
+      "stem": "root_09_sorghum_116",
+      "species": "Sorghum",
+      "telemetry": {
+        "generation_id": "gen-1797373761-G3J7zZuaD5bI9JlbEhFM",
+        "latency_s": 6.982,
+        "mime_type": "image/jpeg",
+        "native_width": 1024,
+        "native_height": 1024,
+        "file_bytes": 583621,
+        "cost_usd": 0.039927
+      },
+      "qc": {
+        "palette_qc_pct_60": 94.894,
+        "mean_rgb_residual": 9.104
+      },
+      "metrics": {
+        "miou_9cls": 0.357,
+        "mdice_9cls": 0.4766,
+        "root_iou": 0.5667,
+        "root_dice": 0.7235,
+        "closed_root_iou": 0.8987,
+        "closed_root_dice": 0.9466,
+        "lumen_8cls_acc": 0.7419,
+        "lumen_8cls_miou": 0.4817,
+        "full_stele_iou": 0.6121,
+        "full_stele_dice": 0.7594,
+        "per_class": {
+          "background": {
+            "iou": 0.6655,
+            "dice": 0.7991
+          },
+          "cortex": {
+            "iou": 0.4017,
+            "dice": 0.5732
+          },
+          "metaxylem": {
+            "iou": 0.7446,
+            "dice": 0.8536
+          },
+          "stele tissue": {
+            "iou": 0.5495,
+            "dice": 0.7093
+          },
+          "aerenchyma": {
+            "iou": 0.3574,
+            "dice": 0.5265
+          },
+          "vascular bundle": {
+            "iou": 0.0159,
+            "dice": 0.0312
+          },
+          "sclerenchyma": {
+            "iou": 0.2357,
+            "dice": 0.3815
+          },
+          "epidermis": {
+            "iou": 0.2001,
+            "dice": 0.3334
+          },
+          "endodermis": {
+            "iou": 0.0423,
+            "dice": 0.0811
+          }
+        },
+        "traits": {
+          "gt_stele_frac_of_root_pct": 42.98,
+          "pred_stele_frac_of_root_pct": 34.96,
+          "gt_aer_frac_of_cortex_pct": 26.9,
+          "pred_aer_frac_of_cortex_pct": 42.04,
+          "gt_mx_pct": 2.655,
+          "pred_mx_pct": 2.823
+        },
+        "shift": {
+          "best_shift_dx_px": 4,
+          "best_shift_dy_px": 2,
+          "iou_gain": 0.0018
+        }
+      }
+    },
+    {
+      "arm": "zero_shot",
+      "stem": "root_10_sorghum_123",
+      "species": "Sorghum",
+      "telemetry": {
+        "generation_id": "gen-1797373768-GiKqZ7ZZMtZsRSnT6slu",
+        "latency_s": 7.11,
+        "mime_type": "image/jpeg",
+        "native_width": 1024,
+        "native_height": 1024,
+        "file_bytes": 489496,
+        "cost_usd": 0.0411945
+      },
+      "qc": {
+        "palette_qc_pct_60": 96.074,
+        "mean_rgb_residual": 7.57
+      },
+      "metrics": {
+        "miou_9cls": 0.2926,
+        "mdice_9cls": 0.3733,
+        "root_iou": 0.5912,
+        "root_dice": 0.7431,
+        "closed_root_iou": 0.934,
+        "closed_root_dice": 0.9659,
+        "lumen_8cls_acc": 0.7697,
+        "lumen_8cls_miou": 0.3382,
+        "full_stele_iou": 0.5924,
+        "full_stele_dice": 0.744,
+        "per_class": {
+          "background": {
+            "iou": 0.651,
+            "dice": 0.7886
+          },
+          "cortex": {
+            "iou": 0.605,
+            "dice": 0.7539
+          },
+          "metaxylem": {
+            "iou": 0.6881,
+            "dice": 0.8152
+          },
+          "stele tissue": {
+            "iou": 0.5214,
+            "dice": 0.6854
+          },
+          "aerenchyma": {
+            "iou": 0.0,
+            "dice": 0.0
+          },
+          "vascular bundle": {
+            "iou": 0.0278,
+            "dice": 0.0541
+          },
+          "sclerenchyma": {
+            "iou": 0.0946,
+            "dice": 0.1729
+          },
+          "epidermis": {
+            "iou": 0.0196,
+            "dice": 0.0385
+          },
+          "endodermis": {
+            "iou": 0.026,
+            "dice": 0.0507
+          }
+        },
+        "traits": {
+          "gt_stele_frac_of_root_pct": 44.83,
+          "pred_stele_frac_of_root_pct": 39.97,
+          "gt_aer_frac_of_cortex_pct": 0.55,
+          "pred_aer_frac_of_cortex_pct": 5.68,
+          "gt_mx_pct": 2.297,
+          "pred_mx_pct": 2.759
+        },
+        "shift": {
+          "best_shift_dx_px": 2,
+          "best_shift_dy_px": 6,
+          "iou_gain": 0.0019
+        }
+      }
+    },
+    {
+      "arm": "two_shot",
+      "stem": "root_10_sorghum_123",
+      "species": "Sorghum",
+      "exemplars": [
+        "ex_01_millet_49",
+        "ex_02_sorghum_94"
+      ],
+      "telemetry": {
+        "generation_id": "gen-1797373776-wczmdUynSkbPcOkJVTNY",
+        "latency_s": 10.361,
+        "mime_type": "image/jpeg",
+        "native_width": 1024,
+        "native_height": 1024,
+        "file_bytes": 1066852,
+        "cost_usd": 0.048756
+      },
+      "qc": {
+        "palette_qc_pct_60": 79.925,
+        "mean_rgb_residual": 28.086
+      },
+      "metrics": {
+        "miou_9cls": 0.2074,
+        "mdice_9cls": 0.2792,
+        "root_iou": 0.3549,
+        "root_dice": 0.5239,
+        "closed_root_iou": 0.9157,
+        "closed_root_dice": 0.956,
+        "lumen_8cls_acc": 0.3373,
+        "lumen_8cls_miou": 0.1835,
+        "full_stele_iou": 0.3296,
+        "full_stele_dice": 0.4958,
+        "per_class": {
+          "background": {
+            "iou": 0.6205,
+            "dice": 0.7658
+          },
+          "cortex": {
+            "iou": 0.3106,
+            "dice": 0.4739
+          },
+          "metaxylem": {
+            "iou": 0.6628,
+            "dice": 0.7972
+          },
+          "stele tissue": {
+            "iou": 0.1992,
+            "dice": 0.3323
+          },
+          "aerenchyma": {
+            "iou": 0.0,
+            "dice": 0.0
+          },
+          "vascular bundle": {
+            "iou": 0.0147,
+            "dice": 0.0291
+          },
+          "sclerenchyma": {
+            "iou": 0.0321,
+            "dice": 0.0623
+          },
+          "epidermis": {
+            "iou": 0.0208,
+            "dice": 0.0408
+          },
+          "endodermis": {
+            "iou": 0.0058,
+            "dice": 0.0116
+          }
+        },
+        "traits": {
+          "gt_stele_frac_of_root_pct": 44.83,
+          "pred_stele_frac_of_root_pct": 40.7,
+          "gt_aer_frac_of_cortex_pct": 0.55,
+          "pred_aer_frac_of_cortex_pct": 4.91,
+          "gt_mx_pct": 2.297,
+          "pred_mx_pct": 2.209
+        },
+        "shift": {
+          "best_shift_dx_px": 4,
+          "best_shift_dy_px": -2,
+          "iou_gain": 0.0493
+        }
+      }
+    },
+    {
+      "arm": "two_shot",
+      "stem": "root_04_millet_37",
+      "species": "PearlMillet",
+      "exemplars": [
+        "ex_01_millet_49",
+        "ex_02_sorghum_94"
+      ],
+      "telemetry": {
+        "generation_id": "gen-1797373787-tkYGJIGSgGvs7j2w4qv9",
+        "latency_s": 13.853,
+        "mime_type": "image/jpeg",
+        "native_width": 1024,
+        "native_height": 1024,
+        "file_bytes": 946439,
+        "cost_usd": 0.0526185
+      },
+      "qc": {
+        "palette_qc_pct_60": 87.897,
+        "mean_rgb_residual": 18.376
+      },
+      "metrics": {
+        "miou_9cls": 0.2798,
+        "mdice_9cls": 0.3874,
+        "root_iou": 0.3943,
+        "root_dice": 0.5656,
+        "closed_root_iou": 0.7027,
+        "closed_root_dice": 0.8254,
+        "lumen_8cls_acc": 0.3737,
+        "lumen_8cls_miou": 0.3177,
+        "full_stele_iou": 0.4962,
+        "full_stele_dice": 0.6633,
+        "per_class": {
+          "background": {
+            "iou": 0.6573,
+            "dice": 0.7932
+          },
+          "cortex": {
+            "iou": 0.3415,
+            "dice": 0.5091
+          },
+          "metaxylem": {
+            "iou": 0.4664,
+            "dice": 0.6361
+          },
+          "stele tissue": {
+            "iou": 0.2079,
+            "dice": 0.3443
+          },
+          "aerenchyma": {
+            "iou": 0.0002,
+            "dice": 0.0004
+          },
+          "vascular bundle": {
+            "iou": 0.0,
+            "dice": 0.0
+          },
+          "sclerenchyma": {
+            "iou": 0.1287,
+            "dice": 0.2281
+          },
+          "epidermis": {
+            "iou": 0.1383,
+            "dice": 0.2429
+          },
+          "endodermis": {
+            "iou": 0.5781,
+            "dice": 0.7327
+          }
+        },
+        "traits": {
+          "gt_stele_frac_of_root_pct": 10.55,
+          "pred_stele_frac_of_root_pct": 16.59,
+          "gt_aer_frac_of_cortex_pct": 27.99,
+          "pred_aer_frac_of_cortex_pct": 11.02,
+          "gt_mx_pct": 1.043,
+          "pred_mx_pct": 2.228
+        },
+        "shift": {
+          "best_shift_dx_px": 2,
+          "best_shift_dy_px": 0,
+          "iou_gain": 0.0018
+        }
+      }
+    },
+    {
+      "arm": "two_shot",
+      "stem": "root_09_sorghum_116",
+      "species": "Sorghum",
+      "exemplars": [
+        "ex_01_millet_49",
+        "ex_02_sorghum_94"
+      ],
+      "telemetry": {
+        "generation_id": "gen-1797373802-J5dz014QNt2KtWOxoqgm",
+        "latency_s": 8.844,
+        "mime_type": "image/jpeg",
+        "native_width": 1024,
+        "native_height": 1024,
+        "file_bytes": 987079,
+        "cost_usd": 0.047616
+      },
+      "qc": {
+        "palette_qc_pct_60": 77.732,
+        "mean_rgb_residual": 28.885
+      },
+      "metrics": {
+        "miou_9cls": 0.275,
+        "mdice_9cls": 0.3618,
+        "root_iou": 0.3597,
+        "root_dice": 0.5291,
+        "closed_root_iou": 0.8469,
+        "closed_root_dice": 0.9171,
+        "lumen_8cls_acc": 0.4125,
+        "lumen_8cls_miou": 0.2835,
+        "full_stele_iou": 0.4474,
+        "full_stele_dice": 0.6182,
+        "per_class": {
+          "background": {
+            "iou": 0.672,
+            "dice": 0.8038
+          },
+          "cortex": {
+            "iou": 0.3697,
+            "dice": 0.5399
+          },
+          "metaxylem": {
+            "iou": 0.8019,
+            "dice": 0.89
+          },
+          "stele tissue": {
+            "iou": 0.3731,
+            "dice": 0.5435
+          },
+          "aerenchyma": {
+            "iou": 0.0148,
+            "dice": 0.0292
+          },
+          "vascular bundle": {
+            "iou": 0.005,
+            "dice": 0.0099
+          },
+          "sclerenchyma": {
+            "iou": 0.1129,
+            "dice": 0.2029
+          },
+          "epidermis": {
+            "iou": 0.0605,
+            "dice": 0.1141
+          },
+          "endodermis": {
+            "iou": 0.0654,
+            "dice": 0.1227
+          }
+        },
+        "traits": {
+          "gt_stele_frac_of_root_pct": 42.98,
+          "pred_stele_frac_of_root_pct": 45.57,
+          "gt_aer_frac_of_cortex_pct": 26.9,
+          "pred_aer_frac_of_cortex_pct": 14.17,
+          "gt_mx_pct": 2.655,
+          "pred_mx_pct": 2.234
+        },
+        "shift": {
+          "best_shift_dx_px": 4,
+          "best_shift_dy_px": 4,
+          "iou_gain": 0.0371
+        }
+      }
+    }
+  ]
+}

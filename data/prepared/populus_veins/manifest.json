@@ -1,0 +1,193 @@
+{
+  "dataset": "Populus trichocarpa Leaf Venation & Blade Segmentation",
+  "doi": "10.13139/ORNLNCCS/1908723",
+  "test_stems": [
+    "C_1_14_18_bot",
+    "C_1_8_1_bot",
+    "C_1_21_27_bot",
+    "C_1_29_24_bot",
+    "C_1_4_19_bot",
+    "C_1_7_2_bot",
+    "C_1_8_12_bot",
+    "C_2_26_51_bot"
+  ],
+  "val_stems": [
+    "C_1_14_18_bot",
+    "C_1_8_1_bot"
+  ],
+  "exemplar_stems": [
+    "C_1_21_27_bot",
+    "C_1_4_19_bot"
+  ],
+  "tiled_test_stem": "C_1_14_18_bot",
+  "records": [
+    {
+      "stem": "C_1_14_18_bot",
+      "role": "test",
+      "split": "VAL",
+      "is_exemplar_for_2shot": false,
+      "width": 2550,
+      "height": 3510,
+      "roi_xyxy": [
+        833,
+        96,
+        1958,
+        3258
+      ],
+      "gt_vein_pct_of_leaf": 12.24,
+      "image_path": "images/C_1_14_18_bot.jpeg",
+      "vein_mask_path": "vein_masks/C_1_14_18_bot.png",
+      "leaf_pred_path": "leaf_preds/C_1_14_18_bot.png",
+      "mask_vis_path": "masks_vis/C_1_14_18_bot.png",
+      "preview_img_path": "preview_rois/C_1_14_18_bot_img.jpg",
+      "preview_vis_path": "preview_rois/C_1_14_18_bot_vis.png"
+    },
+    {
+      "stem": "C_1_8_1_bot",
+      "role": "test",
+      "split": "VAL",
+      "is_exemplar_for_2shot": false,
+      "width": 2545,
+      "height": 3502,
+      "roi_xyxy": [
+        919,
+        912,
+        1598,
+        2726
+      ],
+      "gt_vein_pct_of_leaf": 13.76,
+      "image_path": "images/C_1_8_1_bot.jpeg",
+      "vein_mask_path": "vein_masks/C_1_8_1_bot.png",
+      "leaf_pred_path": "leaf_preds/C_1_8_1_bot.png",
+      "mask_vis_path": "masks_vis/C_1_8_1_bot.png",
+      "preview_img_path": "preview_rois/C_1_8_1_bot_img.jpg",
+      "preview_vis_path": "preview_rois/C_1_8_1_bot_vis.png"
+    },
+    {
+      "stem": "C_1_21_27_bot",
+      "role": "test",
+      "split": "TRAIN",
+      "is_exemplar_for_2shot": true,
+      "width": 2550,
+      "height": 3510,
+      "roi_xyxy": [
+        798,
+        199,
+        1848,
+        3218
+      ],
+      "gt_vein_pct_of_leaf": 14.84,
+      "image_path": "images/C_1_21_27_bot.jpeg",
+      "vein_mask_path": "vein_masks/C_1_21_27_bot.png",
+      "leaf_pred_path": "leaf_preds/C_1_21_27_bot.png",
+      "mask_vis_path": "masks_vis/C_1_21_27_bot.png",
+      "preview_img_path": "preview_rois/C_1_21_27_bot_img.jpg",
+      "preview_vis_path": "preview_rois/C_1_21_27_bot_vis.png"
+    },
+    {
+      "stem": "C_1_29_24_bot",
+      "role": "test",
+      "split": "TRAIN",
+      "is_exemplar_for_2shot": false,
+      "width": 2550,
+      "height": 3510,
+      "roi_xyxy": [
+        829,
+        466,
+        1849,
+        2980
+      ],
+      "gt_vein_pct_of_leaf": 13.9,
+      "image_path": "images/C_1_29_24_bot.jpeg",
+      "vein_mask_path": "vein_masks/C_1_29_24_bot.png",
+      "leaf_pred_path": "leaf_preds/C_1_29_24_bot.png",
+      "mask_vis_path": "masks_vis/C_1_29_24_bot.png",
+      "preview_img_path": "preview_rois/C_1_29_24_bot_img.jpg",
+      "preview_vis_path": "preview_rois/C_1_29_24_bot_vis.png"
+    },
+    {
+      "stem": "C_1_4_19_bot",
+      "role": "test",
+      "split": "TRAIN",
+      "is_exemplar_for_2shot": true,
+      "width": 2550,
+      "height": 3510,
+      "roi_xyxy": [
+        689,
+        985,
+        1712,
+        3114
+      ],
+      "gt_vein_pct_of_leaf": 15.62,
+      "image_path": "images/C_1_4_19_bot.jpeg",
+      "vein_mask_path": "vein_masks/C_1_4_19_bot.png",
+      "leaf_pred_path": "leaf_preds/C_1_4_19_bot.png",
+      "mask_vis_path": "masks_vis/C_1_4_19_bot.png",
+      "preview_img_path": "preview_rois/C_1_4_19_bot_img.jpg",
+      "preview_vis_path": "preview_rois/C_1_4_19_bot_vis.png"
+    },
+    {
+      "stem": "C_1_7_2_bot",
+      "role": "test",
+      "split": "TRAIN",
+      "is_exemplar_for_2shot": false,
+      "width": 2545,
+      "height": 3502,
+      "roi_xyxy": [
+        779,
+        948,
+        1673,
+        2921
+      ],
+      "gt_vein_pct_of_leaf": 16.25,
+      "image_path": "images/C_1_7_2_bot.jpeg",
+      "vein_mask_path": "vein_masks/C_1_7_2_bot.png",
+      "leaf_pred_path": "leaf_preds/C_1_7_2_bot.png",
+      "mask_vis_path": "masks_vis/C_1_7_2_bot.png",
+      "preview_img_path": "preview_rois/C_1_7_2_bot_img.jpg",
+      "preview_vis_path": "preview_rois/C_1_7_2_bot_vis.png"
+    },
+    {
+      "stem": "C_1_8_12_bot",
+      "role": "test",
+      "split": "TRAIN",
+      "is_exemplar_for_2shot": false,
+      "width": 2545,
+      "height": 3502,
+      "roi_xyxy": [
+        1035,
+        812,
+        1807,
+        2687
+      ],
+      "gt_vein_pct_of_leaf": 12.49,
+      "image_path": "images/C_1_8_12_bot.jpeg",
+      "vein_mask_path": "vein_masks/C_1_8_12_bot.png",
+      "leaf_pred_path": "leaf_preds/C_1_8_12_bot.png",
+      "mask_vis_path": "masks_vis/C_1_8_12_bot.png",
+      "preview_img_path": "preview_rois/C_1_8_12_bot_img.jpg",
+      "preview_vis_path": "preview_rois/C_1_8_12_bot_vis.png"
+    },
+    {
+      "stem": "C_2_26_51_bot",
+      "role": "test",
+      "split": "TRAIN",
+      "is_exemplar_for_2shot": false,
+      "width": 2550,
+      "height": 3510,
+      "roi_xyxy": [
+        940,
+        807,
+        1808,
+        2774
+      ],
+      "gt_vein_pct_of_leaf": 9.15,
+      "image_path": "images/C_2_26_51_bot.jpeg",
+      "vein_mask_path": "vein_masks/C_2_26_51_bot.png",
+      "leaf_pred_path": "leaf_preds/C_2_26_51_bot.png",
+      "mask_vis_path": "masks_vis/C_2_26_51_bot.png",
+      "preview_img_path": "preview_rois/C_2_26_51_bot_img.jpg",
+      "preview_vis_path": "preview_rois/C_2_26_51_bot_vis.png"
+    }
+  ]
+}

@@ -1,0 +1,367 @@
+{
+  "dataset": "Root Segmentation Beyond Species Boundaries (Zenodo 17726414, PMC13043615)",
+  "class_names": [
+    "background",
+    "cortex",
+    "metaxylem",
+    "stele tissue",
+    "aerenchyma",
+    "vascular bundle",
+    "sclerenchyma",
+    "epidermis",
+    "endodermis"
+  ],
+  "palette_hex": [
+    "#000000",
+    "#00FF00",
+    "#FF0000",
+    "#0000FF",
+    "#FFFF00",
+    "#00FFFF",
+    "#FF00FF",
+    "#FFFFFF",
+    "#FF8000"
+  ],
+  "test_stems": [
+    "root_01_millet_64",
+    "root_02_millet_45",
+    "root_03_millet_44",
+    "root_04_millet_37",
+    "root_05_millet_30",
+    "root_06_sorghum_88",
+    "root_07_sorghum_98",
+    "root_08_sorghum_108",
+    "root_09_sorghum_116",
+    "root_10_sorghum_123"
+  ],
+  "exemplar_stems": [
+    "ex_01_millet_49",
+    "ex_02_sorghum_94"
+  ],
+  "records": [
+    {
+      "stem": "root_01_millet_64",
+      "role": "test",
+      "species": "PearlMillet",
+      "orig_id": "64",
+      "width": 1024,
+      "height": 1024,
+      "crop_info": {
+        "orig_w": 3266,
+        "orig_h": 2534,
+        "crop_side": 2809
+      },
+      "class_pcts": {
+        "background": 65.93,
+        "cortex": 16.88,
+        "metaxylem": 2.82,
+        "stele tissue": 6.12,
+        "aerenchyma": 1.21,
+        "vascular bundle": 1.41,
+        "sclerenchyma": 2.69,
+        "epidermis": 2.15,
+        "endodermis": 0.8
+      },
+      "image_path": "images/root_01_millet_64.png",
+      "mask_cls_path": "masks_cls/root_01_millet_64.png",
+      "mask_vis_path": "masks_vis/root_01_millet_64.png"
+    },
+    {
+      "stem": "root_02_millet_45",
+      "role": "test",
+      "species": "PearlMillet",
+      "orig_id": "45",
+      "width": 1024,
+      "height": 1024,
+      "crop_info": {
+        "orig_w": 1634,
+        "orig_h": 1500,
+        "crop_side": 1853
+      },
+      "class_pcts": {
+        "background": 67.65,
+        "cortex": 18.44,
+        "metaxylem": 2.56,
+        "stele tissue": 5.27,
+        "aerenchyma": 0.36,
+        "vascular bundle": 1.05,
+        "sclerenchyma": 1.98,
+        "epidermis": 1.5,
+        "endodermis": 1.19
+      },
+      "image_path": "images/root_02_millet_45.png",
+      "mask_cls_path": "masks_cls/root_02_millet_45.png",
+      "mask_vis_path": "masks_vis/root_02_millet_45.png"
+    },
+    {
+      "stem": "root_03_millet_44",
+      "role": "test",
+      "species": "PearlMillet",
+      "orig_id": "44",
+      "width": 1024,
+      "height": 1024,
+      "crop_info": {
+        "orig_w": 1525,
+        "orig_h": 1300,
+        "crop_side": 1306
+      },
+      "class_pcts": {
+        "background": 66.33,
+        "cortex": 15.8,
+        "metaxylem": 2.86,
+        "stele tissue": 5.16,
+        "aerenchyma": 0.59,
+        "vascular bundle": 1.86,
+        "sclerenchyma": 3.0,
+        "epidermis": 2.51,
+        "endodermis": 1.89
+      },
+      "image_path": "images/root_03_millet_44.png",
+      "mask_cls_path": "masks_cls/root_03_millet_44.png",
+      "mask_vis_path": "masks_vis/root_03_millet_44.png"
+    },
+    {
+      "stem": "root_04_millet_37",
+      "role": "test",
+      "species": "PearlMillet",
+      "orig_id": "37",
+      "width": 1024,
+      "height": 1024,
+      "crop_info": {
+        "orig_w": 2847,
+        "orig_h": 1984,
+        "crop_side": 1521
+      },
+      "class_pcts": {
+        "background": 67.34,
+        "cortex": 13.68,
+        "metaxylem": 1.04,
+        "stele tissue": 1.94,
+        "aerenchyma": 5.32,
+        "vascular bundle": 0.46,
+        "sclerenchyma": 4.66,
+        "epidermis": 4.53,
+        "endodermis": 1.03
+      },
+      "image_path": "images/root_04_millet_37.png",
+      "mask_cls_path": "masks_cls/root_04_millet_37.png",
+      "mask_vis_path": "masks_vis/root_04_millet_37.png"
+    },
+    {
+      "stem": "root_05_millet_30",
+      "role": "test",
+      "species": "PearlMillet",
+      "orig_id": "30",
+      "width": 1024,
+      "height": 1024,
+      "crop_info": {
+        "orig_w": 1799,
+        "orig_h": 1447,
+        "crop_side": 1867
+      },
+      "class_pcts": {
+        "background": 72.2,
+        "cortex": 10.34,
+        "metaxylem": 2.49,
+        "stele tissue": 4.22,
+        "aerenchyma": 5.75,
+        "vascular bundle": 0.88,
+        "sclerenchyma": 1.61,
+        "epidermis": 1.37,
+        "endodermis": 1.13
+      },
+      "image_path": "images/root_05_millet_30.png",
+      "mask_cls_path": "masks_cls/root_05_millet_30.png",
+      "mask_vis_path": "masks_vis/root_05_millet_30.png"
+    },
+    {
+      "stem": "root_06_sorghum_88",
+      "role": "test",
+      "species": "Sorghum",
+      "orig_id": "88",
+      "width": 1024,
+      "height": 1024,
+      "crop_info": {
+        "orig_w": 4096,
+        "orig_h": 3000,
+        "crop_side": 4404
+      },
+      "class_pcts": {
+        "background": 64.06,
+        "cortex": 13.07,
+        "metaxylem": 1.83,
+        "stele tissue": 17.82,
+        "aerenchyma": 0.0,
+        "vascular bundle": 0.92,
+        "sclerenchyma": 0.77,
+        "epidermis": 0.28,
+        "endodermis": 1.23
+      },
+      "image_path": "images/root_06_sorghum_88.png",
+      "mask_cls_path": "masks_cls/root_06_sorghum_88.png",
+      "mask_vis_path": "masks_vis/root_06_sorghum_88.png"
+    },
+    {
+      "stem": "root_07_sorghum_98",
+      "role": "test",
+      "species": "Sorghum",
+      "orig_id": "98",
+      "width": 1024,
+      "height": 1024,
+      "crop_info": {
+        "orig_w": 4096,
+        "orig_h": 3000,
+        "crop_side": 3832
+      },
+      "class_pcts": {
+        "background": 75.13,
+        "cortex": 10.51,
+        "metaxylem": 2.21,
+        "stele tissue": 9.03,
+        "aerenchyma": 0.02,
+        "vascular bundle": 0.56,
+        "sclerenchyma": 1.46,
+        "epidermis": 0.48,
+        "endodermis": 0.6
+      },
+      "image_path": "images/root_07_sorghum_98.png",
+      "mask_cls_path": "masks_cls/root_07_sorghum_98.png",
+      "mask_vis_path": "masks_vis/root_07_sorghum_98.png"
+    },
+    {
+      "stem": "root_08_sorghum_108",
+      "role": "test",
+      "species": "Sorghum",
+      "orig_id": "108",
+      "width": 1024,
+      "height": 1024,
+      "crop_info": {
+        "orig_w": 4096,
+        "orig_h": 3000,
+        "crop_side": 3318
+      },
+      "class_pcts": {
+        "background": 64.83,
+        "cortex": 14.83,
+        "metaxylem": 2.62,
+        "stele tissue": 12.57,
+        "aerenchyma": 0.09,
+        "vascular bundle": 1.01,
+        "sclerenchyma": 2.52,
+        "epidermis": 0.63,
+        "endodermis": 0.91
+      },
+      "image_path": "images/root_08_sorghum_108.png",
+      "mask_cls_path": "masks_cls/root_08_sorghum_108.png",
+      "mask_vis_path": "masks_vis/root_08_sorghum_108.png"
+    },
+    {
+      "stem": "root_09_sorghum_116",
+      "role": "test",
+      "species": "Sorghum",
+      "orig_id": "116",
+      "width": 1024,
+      "height": 1024,
+      "crop_info": {
+        "orig_w": 4096,
+        "orig_h": 3000,
+        "crop_side": 3694
+      },
+      "class_pcts": {
+        "background": 69.42,
+        "cortex": 10.17,
+        "metaxylem": 2.66,
+        "stele tissue": 10.06,
+        "aerenchyma": 3.74,
+        "vascular bundle": 0.43,
+        "sclerenchyma": 1.95,
+        "epidermis": 0.83,
+        "endodermis": 0.75
+      },
+      "image_path": "images/root_09_sorghum_116.png",
+      "mask_cls_path": "masks_cls/root_09_sorghum_116.png",
+      "mask_vis_path": "masks_vis/root_09_sorghum_116.png"
+    },
+    {
+      "stem": "root_10_sorghum_123",
+      "role": "test",
+      "species": "Sorghum",
+      "orig_id": "123",
+      "width": 1024,
+      "height": 1024,
+      "crop_info": {
+        "orig_w": 4096,
+        "orig_h": 3000,
+        "crop_side": 3846
+      },
+      "class_pcts": {
+        "background": 66.2,
+        "cortex": 16.37,
+        "metaxylem": 2.3,
+        "stele tissue": 12.16,
+        "aerenchyma": 0.09,
+        "vascular bundle": 0.7,
+        "sclerenchyma": 0.77,
+        "epidermis": 0.44,
+        "endodermis": 0.97
+      },
+      "image_path": "images/root_10_sorghum_123.png",
+      "mask_cls_path": "masks_cls/root_10_sorghum_123.png",
+      "mask_vis_path": "masks_vis/root_10_sorghum_123.png"
+    },
+    {
+      "stem": "ex_01_millet_49",
+      "role": "exemplar",
+      "species": "PearlMillet",
+      "orig_id": "49",
+      "width": 1024,
+      "height": 1024,
+      "crop_info": {
+        "orig_w": 1362,
+        "orig_h": 1142,
+        "crop_side": 1096
+      },
+      "class_pcts": {
+        "background": 68.38,
+        "cortex": 11.75,
+        "metaxylem": 2.51,
+        "stele tissue": 5.77,
+        "aerenchyma": 2.23,
+        "vascular bundle": 1.2,
+        "sclerenchyma": 4.42,
+        "epidermis": 2.02,
+        "endodermis": 1.71
+      },
+      "image_path": "images/ex_01_millet_49.png",
+      "mask_cls_path": "masks_cls/ex_01_millet_49.png",
+      "mask_vis_path": "masks_vis/ex_01_millet_49.png"
+    },
+    {
+      "stem": "ex_02_sorghum_94",
+      "role": "exemplar",
+      "species": "Sorghum",
+      "orig_id": "94",
+      "width": 1024,
+      "height": 1024,
+      "crop_info": {
+        "orig_w": 4096,
+        "orig_h": 3000,
+        "crop_side": 4710
+      },
+      "class_pcts": {
+        "background": 71.01,
+        "cortex": 16.52,
+        "metaxylem": 1.77,
+        "stele tissue": 7.47,
+        "aerenchyma": 0.0,
+        "vascular bundle": 0.4,
+        "sclerenchyma": 1.59,
+        "epidermis": 0.68,
+        "endodermis": 0.57
+      },
+      "image_path": "images/ex_02_sorghum_94.png",
+      "mask_cls_path": "masks_cls/ex_02_sorghum_94.png",
+      "mask_vis_path": "masks_vis/ex_02_sorghum_94.png"
+    }
+  ]
+}

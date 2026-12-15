@@ -1,0 +1,35 @@
+# Secrets and local environment overrides (NEVER commit keys)
+.env
+.env.*
+!.env.example
+
+# Python caches & virtualenvs
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+
+# Downloaded raw archives & extracted heavy images/masks (reproducible via scripts/01 & 02)
+data/raw/
+data/prepared/*/images/
+data/prepared/*/masks_*/
+data/prepared/*/leaf_masks/
+data/prepared/*/vein_masks/
+data/prepared/*/leaf_preds/
+data/prepared/*/vein_*_preds/
+data/prepared/*/preview_rois/
+
+# Cached raw model outputs & heavy PNG visualizations (metrics/JSON/CSVs remain tracked)
+output/*/zero_shot/
+output/*/two_shot/
+output/*/tiled_2x2/
+output/figures/**/*.png
+output/figures/*.png

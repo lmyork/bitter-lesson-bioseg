@@ -1,0 +1,274 @@
+{
+  "dataset": "Aberystwyth Leaf Evaluation Dataset (Zenodo 168158)",
+  "doi": "10.5281/zenodo.168158",
+  "test_stems": [
+    "aled_01_d21",
+    "aled_02_d25",
+    "aled_03_d28",
+    "aled_04_d31",
+    "aled_05_d31",
+    "aled_06_d34",
+    "aled_07_d37",
+    "aled_08_d37",
+    "aled_09_d40",
+    "aled_10_d43"
+  ],
+  "exemplar_stems": [
+    "exemplar_01_d31",
+    "exemplar_02_d39"
+  ],
+  "records": [
+    {
+      "stem": "aled_01_d21",
+      "role": "test",
+      "tray": "PSI_Tray032",
+      "stamp": "2015-12-14--12-54-51",
+      "das": 21,
+      "crop_box_xyxy": [
+        293,
+        220,
+        469,
+        396
+      ],
+      "native_side": 176,
+      "other_plant_px_in_crop": 0,
+      "gt_leaf_count": 8,
+      "gt_fg_pct": 5.83,
+      "min_leaf_area_512": 211,
+      "image_path": "images/aled_01_d21.png",
+      "mask_inst_path": "masks_inst/aled_01_d21.png",
+      "mask_vis_path": "masks_vis/aled_01_d21.png"
+    },
+    {
+      "stem": "aled_02_d25",
+      "role": "test",
+      "tray": "PSI_Tray032",
+      "stamp": "2015-12-18--14-08-19",
+      "das": 25,
+      "crop_box_xyxy": [
+        1632,
+        216,
+        1821,
+        405
+      ],
+      "native_side": 189,
+      "other_plant_px_in_crop": 0,
+      "gt_leaf_count": 8,
+      "gt_fg_pct": 8.38,
+      "min_leaf_area_512": 569,
+      "image_path": "images/aled_02_d25.png",
+      "mask_inst_path": "masks_inst/aled_02_d25.png",
+      "mask_vis_path": "masks_vis/aled_02_d25.png"
+    },
+    {
+      "stem": "aled_03_d28",
+      "role": "test",
+      "tray": "PSI_Tray032",
+      "stamp": "2015-12-21--14-11-41",
+      "das": 28,
+      "crop_box_xyxy": [
+        282,
+        660,
+        486,
+        864
+      ],
+      "native_side": 204,
+      "other_plant_px_in_crop": 0,
+      "gt_leaf_count": 8,
+      "gt_fg_pct": 11.59,
+      "min_leaf_area_512": 515,
+      "image_path": "images/aled_03_d28.png",
+      "mask_inst_path": "masks_inst/aled_03_d28.png",
+      "mask_vis_path": "masks_vis/aled_03_d28.png"
+    },
+    {
+      "stem": "aled_04_d31",
+      "role": "test",
+      "tray": "PSI_Tray032",
+      "stamp": "2015-12-24--14-11-42",
+      "das": 31,
+      "crop_box_xyxy": [
+        263,
+        1085,
+        513,
+        1335
+      ],
+      "native_side": 250,
+      "other_plant_px_in_crop": 0,
+      "gt_leaf_count": 10,
+      "gt_fg_pct": 13.99,
+      "min_leaf_area_512": 418,
+      "image_path": "images/aled_04_d31.png",
+      "mask_inst_path": "masks_inst/aled_04_d31.png",
+      "mask_vis_path": "masks_vis/aled_04_d31.png"
+    },
+    {
+      "stem": "aled_05_d31",
+      "role": "test",
+      "tray": "PSI_Tray032",
+      "stamp": "2015-12-24--14-11-42",
+      "das": 31,
+      "crop_box_xyxy": [
+        257,
+        1504,
+        525,
+        1772
+      ],
+      "native_side": 268,
+      "other_plant_px_in_crop": 0,
+      "gt_leaf_count": 12,
+      "gt_fg_pct": 14.65,
+      "min_leaf_area_512": 183,
+      "image_path": "images/aled_05_d31.png",
+      "mask_inst_path": "masks_inst/aled_05_d31.png",
+      "mask_vis_path": "masks_vis/aled_05_d31.png"
+    },
+    {
+      "stem": "aled_06_d34",
+      "role": "test",
+      "tray": "PSI_Tray032",
+      "stamp": "2015-12-27--14-09-25",
+      "das": 34,
+      "crop_box_xyxy": [
+        1566,
+        1007,
+        1928,
+        1369
+      ],
+      "native_side": 362,
+      "other_plant_px_in_crop": 0,
+      "gt_leaf_count": 12,
+      "gt_fg_pct": 14.9,
+      "min_leaf_area_512": 233,
+      "image_path": "images/aled_06_d34.png",
+      "mask_inst_path": "masks_inst/aled_06_d34.png",
+      "mask_vis_path": "masks_vis/aled_06_d34.png"
+    },
+    {
+      "stem": "aled_07_d37",
+      "role": "test",
+      "tray": "PSI_Tray032",
+      "stamp": "2015-12-30--14-03-50",
+      "das": 37,
+      "crop_box_xyxy": [
+        583,
+        31,
+        1109,
+        557
+      ],
+      "native_side": 526,
+      "other_plant_px_in_crop": 0,
+      "gt_leaf_count": 17,
+      "gt_fg_pct": 15.01,
+      "min_leaf_area_512": 210,
+      "image_path": "images/aled_07_d37.png",
+      "mask_inst_path": "masks_inst/aled_07_d37.png",
+      "mask_vis_path": "masks_vis/aled_07_d37.png"
+    },
+    {
+      "stem": "aled_08_d37",
+      "role": "test",
+      "tray": "PSI_Tray032",
+      "stamp": "2015-12-30--14-03-50",
+      "das": 37,
+      "crop_box_xyxy": [
+        1548,
+        562,
+        1881,
+        895
+      ],
+      "native_side": 333,
+      "other_plant_px_in_crop": 0,
+      "gt_leaf_count": 14,
+      "gt_fg_pct": 17.38,
+      "min_leaf_area_512": 24,
+      "image_path": "images/aled_08_d37.png",
+      "mask_inst_path": "masks_inst/aled_08_d37.png",
+      "mask_vis_path": "masks_vis/aled_08_d37.png"
+    },
+    {
+      "stem": "aled_09_d40",
+      "role": "test",
+      "tray": "PSI_Tray032",
+      "stamp": "2016-01-02--14-10-55",
+      "das": 40,
+      "crop_box_xyxy": [
+        139,
+        989,
+        582,
+        1432
+      ],
+      "native_side": 443,
+      "other_plant_px_in_crop": 0,
+      "gt_leaf_count": 16,
+      "gt_fg_pct": 17.13,
+      "min_leaf_area_512": 184,
+      "image_path": "images/aled_09_d40.png",
+      "mask_inst_path": "masks_inst/aled_09_d40.png",
+      "mask_vis_path": "masks_vis/aled_09_d40.png"
+    },
+    {
+      "stem": "aled_10_d43",
+      "role": "test",
+      "tray": "PSI_Tray032",
+      "stamp": "2016-01-05--14-08-11",
+      "das": 43,
+      "crop_box_xyxy": [
+        1415,
+        1280,
+        2055,
+        1920
+      ],
+      "native_side": 640,
+      "other_plant_px_in_crop": 0,
+      "gt_leaf_count": 21,
+      "gt_fg_pct": 21.95,
+      "min_leaf_area_512": 186,
+      "image_path": "images/aled_10_d43.png",
+      "mask_inst_path": "masks_inst/aled_10_d43.png",
+      "mask_vis_path": "masks_vis/aled_10_d43.png"
+    },
+    {
+      "stem": "exemplar_01_d31",
+      "role": "exemplar",
+      "tray": "PSI_Tray031",
+      "stamp": "2015-12-24--21-01-09",
+      "das": 31,
+      "crop_box_xyxy": [
+        252,
+        1073,
+        483,
+        1304
+      ],
+      "native_side": 231,
+      "other_plant_px_in_crop": 0,
+      "gt_leaf_count": 10,
+      "gt_fg_pct": 15.14,
+      "min_leaf_area_512": 445,
+      "image_path": "images/exemplar_01_d31.png",
+      "mask_inst_path": "masks_inst/exemplar_01_d31.png",
+      "mask_vis_path": "masks_vis/exemplar_01_d31.png"
+    },
+    {
+      "stem": "exemplar_02_d39",
+      "role": "exemplar",
+      "tray": "PSI_Tray031",
+      "stamp": "2016-01-01--10-01-36",
+      "das": 39,
+      "crop_box_xyxy": [
+        1066,
+        73,
+        1504,
+        511
+      ],
+      "native_side": 438,
+      "other_plant_px_in_crop": 0,
+      "gt_leaf_count": 15,
+      "gt_fg_pct": 19.02,
+      "min_leaf_area_512": 344,
+      "image_path": "images/exemplar_02_d39.png",
+      "mask_inst_path": "masks_inst/exemplar_02_d39.png",
+      "mask_vis_path": "masks_vis/exemplar_02_d39.png"
+    }
+  ]
+}

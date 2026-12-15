@@ -1,0 +1,276 @@
+{
+  "dataset": "GlobalWheat/GWFSS_v1.0",
+  "split": "labelled",
+  "test_offsets": [
+    100,
+    200,
+    250,
+    350,
+    400,
+    500,
+    600,
+    750,
+    800,
+    900
+  ],
+  "exemplar_offsets": [
+    150,
+    950
+  ],
+  "class_names": [
+    "background",
+    "head",
+    "stem",
+    "leaf"
+  ],
+  "gwfss_palette_rgb": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      50,
+      255,
+      132
+    ],
+    [
+      50,
+      132,
+      255
+    ],
+    [
+      214,
+      255,
+      50
+    ]
+  ],
+  "vis_palette_rgb": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      255,
+      255,
+      0
+    ],
+    [
+      0,
+      0,
+      255
+    ],
+    [
+      0,
+      255,
+      0
+    ]
+  ],
+  "records": [
+    {
+      "offset": 100,
+      "stem": "gwfss_0100",
+      "role": "test",
+      "width": 512,
+      "height": 512,
+      "gt_mask_palette_qc_40": 91.05,
+      "class_pcts": {
+        "background": 32.15,
+        "head": 18.88,
+        "stem": 2.14,
+        "leaf": 46.83
+      },
+      "image_path": "images/gwfss_0100.png",
+      "mask_cls_path": "masks_cls/gwfss_0100.png",
+      "mask_vis_path": "masks_vis/gwfss_0100.png"
+    },
+    {
+      "offset": 200,
+      "stem": "gwfss_0200",
+      "role": "test",
+      "width": 512,
+      "height": 512,
+      "gt_mask_palette_qc_40": 95.32,
+      "class_pcts": {
+        "background": 11.03,
+        "head": 8.24,
+        "stem": 4.77,
+        "leaf": 75.96
+      },
+      "image_path": "images/gwfss_0200.png",
+      "mask_cls_path": "masks_cls/gwfss_0200.png",
+      "mask_vis_path": "masks_vis/gwfss_0200.png"
+    },
+    {
+      "offset": 250,
+      "stem": "gwfss_0250",
+      "role": "test",
+      "width": 512,
+      "height": 512,
+      "gt_mask_palette_qc_40": 90.85,
+      "class_pcts": {
+        "background": 18.3,
+        "head": 14.1,
+        "stem": 2.44,
+        "leaf": 65.16
+      },
+      "image_path": "images/gwfss_0250.png",
+      "mask_cls_path": "masks_cls/gwfss_0250.png",
+      "mask_vis_path": "masks_vis/gwfss_0250.png"
+    },
+    {
+      "offset": 350,
+      "stem": "gwfss_0350",
+      "role": "test",
+      "width": 512,
+      "height": 512,
+      "gt_mask_palette_qc_40": 88.85,
+      "class_pcts": {
+        "background": 1.53,
+        "head": 38.75,
+        "stem": 7.82,
+        "leaf": 51.91
+      },
+      "image_path": "images/gwfss_0350.png",
+      "mask_cls_path": "masks_cls/gwfss_0350.png",
+      "mask_vis_path": "masks_vis/gwfss_0350.png"
+    },
+    {
+      "offset": 400,
+      "stem": "gwfss_0400",
+      "role": "test",
+      "width": 512,
+      "height": 512,
+      "gt_mask_palette_qc_40": 94.06,
+      "class_pcts": {
+        "background": 15.51,
+        "head": 16.92,
+        "stem": 1.35,
+        "leaf": 66.22
+      },
+      "image_path": "images/gwfss_0400.png",
+      "mask_cls_path": "masks_cls/gwfss_0400.png",
+      "mask_vis_path": "masks_vis/gwfss_0400.png"
+    },
+    {
+      "offset": 500,
+      "stem": "gwfss_0500",
+      "role": "test",
+      "width": 512,
+      "height": 512,
+      "gt_mask_palette_qc_40": 94.99,
+      "class_pcts": {
+        "background": 1.12,
+        "head": 18.92,
+        "stem": 9.03,
+        "leaf": 70.93
+      },
+      "image_path": "images/gwfss_0500.png",
+      "mask_cls_path": "masks_cls/gwfss_0500.png",
+      "mask_vis_path": "masks_vis/gwfss_0500.png"
+    },
+    {
+      "offset": 600,
+      "stem": "gwfss_0600",
+      "role": "test",
+      "width": 512,
+      "height": 512,
+      "gt_mask_palette_qc_40": 93.72,
+      "class_pcts": {
+        "background": 3.89,
+        "head": 11.03,
+        "stem": 10.9,
+        "leaf": 74.17
+      },
+      "image_path": "images/gwfss_0600.png",
+      "mask_cls_path": "masks_cls/gwfss_0600.png",
+      "mask_vis_path": "masks_vis/gwfss_0600.png"
+    },
+    {
+      "offset": 750,
+      "stem": "gwfss_0750",
+      "role": "test",
+      "width": 512,
+      "height": 512,
+      "gt_mask_palette_qc_40": 92.32,
+      "class_pcts": {
+        "background": 24.84,
+        "head": 28.97,
+        "stem": 3.15,
+        "leaf": 43.04
+      },
+      "image_path": "images/gwfss_0750.png",
+      "mask_cls_path": "masks_cls/gwfss_0750.png",
+      "mask_vis_path": "masks_vis/gwfss_0750.png"
+    },
+    {
+      "offset": 800,
+      "stem": "gwfss_0800",
+      "role": "test",
+      "width": 512,
+      "height": 512,
+      "gt_mask_palette_qc_40": 97.17,
+      "class_pcts": {
+        "background": 9.3,
+        "head": 3.03,
+        "stem": 1.08,
+        "leaf": 86.59
+      },
+      "image_path": "images/gwfss_0800.png",
+      "mask_cls_path": "masks_cls/gwfss_0800.png",
+      "mask_vis_path": "masks_vis/gwfss_0800.png"
+    },
+    {
+      "offset": 900,
+      "stem": "gwfss_0900",
+      "role": "test",
+      "width": 512,
+      "height": 512,
+      "gt_mask_palette_qc_40": 89.29,
+      "class_pcts": {
+        "background": 29.99,
+        "head": 18.7,
+        "stem": 8.72,
+        "leaf": 42.59
+      },
+      "image_path": "images/gwfss_0900.png",
+      "mask_cls_path": "masks_cls/gwfss_0900.png",
+      "mask_vis_path": "masks_vis/gwfss_0900.png"
+    },
+    {
+      "offset": 150,
+      "stem": "gwfss_0150",
+      "role": "exemplar",
+      "width": 512,
+      "height": 512,
+      "gt_mask_palette_qc_40": 96.35,
+      "class_pcts": {
+        "background": 6.09,
+        "head": 7.34,
+        "stem": 2.29,
+        "leaf": 84.27
+      },
+      "image_path": "images/gwfss_0150.png",
+      "mask_cls_path": "masks_cls/gwfss_0150.png",
+      "mask_vis_path": "masks_vis/gwfss_0150.png"
+    },
+    {
+      "offset": 950,
+      "stem": "gwfss_0950",
+      "role": "exemplar",
+      "width": 512,
+      "height": 512,
+      "gt_mask_palette_qc_40": 94.51,
+      "class_pcts": {
+        "background": 22.15,
+        "head": 9.68,
+        "stem": 3.18,
+        "leaf": 64.99
+      },
+      "image_path": "images/gwfss_0950.png",
+      "mask_cls_path": "masks_cls/gwfss_0950.png",
+      "mask_vis_path": "masks_vis/gwfss_0950.png"
+    }
+  ]
+}

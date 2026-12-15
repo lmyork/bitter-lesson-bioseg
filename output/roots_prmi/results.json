@@ -1,0 +1,631 @@
+{
+  "model_id": "google/gemini-nano-banana-3",
+  "dataset": "Plant Root Minirhizotron Images (PRMI, 6 Soil-Root Species)",
+  "published_baselines": {
+    "unet_mean_8sub": {
+      "label": "Supervised U-Net (8-subcollection mean)",
+      "iou": 0.3449,
+      "f1": 0.4871
+    },
+    "irnet_mean_8sub": {
+      "label": "IRNet (8-subcollection mean)",
+      "iou": 0.0556,
+      "f1": 0.0976
+    },
+    "unet_switchgrass_300": {
+      "label": "U-Net (Switchgrass-300)",
+      "iou": 0.402,
+      "f1": 0.574
+    },
+    "unet_cotton_150": {
+      "label": "U-Net (Cotton-150)",
+      "iou": 0.048,
+      "f1": 0.092
+    },
+    "unet_peanut_150": {
+      "label": "U-Net (Peanut-150)",
+      "iou": 0.368,
+      "f1": 0.538
+    },
+    "unet_sunflower_120": {
+      "label": "U-Net (Sunflower-120)",
+      "iou": 0.297,
+      "f1": 0.458
+    },
+    "unet_sesame_150": {
+      "label": "U-Net (Sesame-150)",
+      "iou": 0.206,
+      "f1": 0.341
+    },
+    "unet_papaya_150": {
+      "label": "U-Net (Papaya-150)",
+      "iou": 0.56,
+      "f1": 0.718
+    }
+  },
+  "key_snapshot_before": null,
+  "key_snapshot_after": null,
+  "aggregate_zero_shot_all10": {
+    "n_images": 10,
+    "pooled": {
+      "root_iou": 0.5244,
+      "root_f1": 0.688,
+      "root_precision": 0.6154,
+      "root_recall": 0.78
+    },
+    "macro_mean": {
+      "root_iou": 0.48,
+      "root_f1": 0.6291,
+      "root_precision": 0.591,
+      "root_recall": 0.715,
+      "root_bf5": 0.8481
+    },
+    "by_species": {
+      "Cotton": {
+        "n": 2,
+        "mean_root_iou": 0.4086,
+        "mean_root_f1": 0.5455
+      },
+      "Papaya": {
+        "n": 1,
+        "mean_root_iou": 0.6105,
+        "mean_root_f1": 0.7581
+      },
+      "Peanut": {
+        "n": 2,
+        "mean_root_iou": 0.5765,
+        "mean_root_f1": 0.7305
+      },
+      "Sesame": {
+        "n": 1,
+        "mean_root_iou": 0.4629,
+        "mean_root_f1": 0.6328
+      },
+      "Sunflower": {
+        "n": 2,
+        "mean_root_iou": 0.2593,
+        "mean_root_f1": 0.4096
+      },
+      "Switchgrass": {
+        "n": 2,
+        "mean_root_iou": 0.6189,
+        "mean_root_f1": 0.7645
+      }
+    },
+    "root_area_correlation": {
+      "pearson_r": 0.9465,
+      "r2": 0.8959,
+      "mae_pp": 1.492
+    },
+    "mean_palette_qc_60": 99.38,
+    "total_cost_usd": 0.3882
+  },
+  "aggregate_zero_shot_subset3": {
+    "n_images": 3,
+    "pooled": {
+      "root_iou": 0.5042,
+      "root_f1": 0.6704,
+      "root_precision": 0.5588,
+      "root_recall": 0.8376
+    },
+    "macro_mean": {
+      "root_iou": 0.3378,
+      "root_f1": 0.4762,
+      "root_precision": 0.386,
+      "root_recall": 0.6562,
+      "root_bf5": 0.7314
+    },
+    "by_species": {
+      "Cotton": {
+        "n": 1,
+        "mean_root_iou": 0.1912,
+        "mean_root_f1": 0.321
+      },
+      "Papaya": {
+        "n": 1,
+        "mean_root_iou": 0.6105,
+        "mean_root_f1": 0.7581
+      },
+      "Sunflower": {
+        "n": 1,
+        "mean_root_iou": 0.2117,
+        "mean_root_f1": 0.3495
+      }
+    },
+    "root_area_correlation": {
+      "pearson_r": 0.9942,
+      "r2": 0.9884,
+      "mae_pp": 2.824
+    },
+    "mean_palette_qc_60": 99.17,
+    "total_cost_usd": 0.1167
+  },
+  "aggregate_two_shot_subset3": {
+    "n_images": 3,
+    "pooled": {
+      "root_iou": 0.5712,
+      "root_f1": 0.7271,
+      "root_precision": 0.6531,
+      "root_recall": 0.8202
+    },
+    "macro_mean": {
+      "root_iou": 0.3486,
+      "root_f1": 0.4798,
+      "root_precision": 0.5073,
+      "root_recall": 0.5119,
+      "root_bf5": 0.7333
+    },
+    "by_species": {
+      "Cotton": {
+        "n": 1,
+        "mean_root_iou": 0.2148,
+        "mean_root_f1": 0.3536
+      },
+      "Papaya": {
+        "n": 1,
+        "mean_root_iou": 0.6623,
+        "mean_root_f1": 0.7969
+      },
+      "Sunflower": {
+        "n": 1,
+        "mean_root_iou": 0.1687,
+        "mean_root_f1": 0.2888
+      }
+    },
+    "root_area_correlation": {
+      "pearson_r": 0.9975,
+      "r2": 0.995,
+      "mae_pp": 1.84
+    },
+    "mean_palette_qc_60": 99.51,
+    "total_cost_usd": 0.1394
+  },
+  "two_shot_targets": [
+    "prmi_04_cotton",
+    "prmi_07_sunflower",
+    "prmi_10_papaya"
+  ],
+  "runs": [
+    {
+      "arm": "zero_shot",
+      "stem": "prmi_01_switchgrass",
+      "species": "Switchgrass",
+      "subcollection": "Switchgrass_720x510_DPI300",
+      "telemetry": {
+        "generation_id": "gen-1797373487-nwCppipucRRbrC62OSDY",
+        "latency_s": 5.272,
+        "mime_type": "image/jpeg",
+        "native_width": 864,
+        "native_height": 1152,
+        "file_bytes": 225064,
+        "cost_usd": 0.038637
+      },
+      "qc": {
+        "palette_qc_pct_60": 98.884,
+        "mean_rgb_residual": 1.878
+      },
+      "metrics": {
+        "root_iou": 0.6229,
+        "root_f1": 0.7676,
+        "root_precision": 0.6837,
+        "root_recall": 0.875,
+        "root_bf5": 0.8638,
+        "gt_root_pct": 2.195,
+        "pred_root_pct": 2.809,
+        "shift": {
+          "best_shift_dx_px": 0,
+          "best_shift_dy_px": 0,
+          "iou_gain": 0.0
+        }
+      }
+    },
+    {
+      "arm": "zero_shot",
+      "stem": "prmi_02_switchgrass",
+      "species": "Switchgrass",
+      "subcollection": "Switchgrass_720x510_DPI300",
+      "telemetry": {
+        "generation_id": "gen-1797373493-TV1mQ9EKVz2ilviVt08Z",
+        "latency_s": 6.972,
+        "mime_type": "image/jpeg",
+        "native_width": 864,
+        "native_height": 1152,
+        "file_bytes": 148474,
+        "cost_usd": 0.0385695
+      },
+      "qc": {
+        "palette_qc_pct_60": 99.795,
+        "mean_rgb_residual": 0.68
+      },
+      "metrics": {
+        "root_iou": 0.6148,
+        "root_f1": 0.7615,
+        "root_precision": 0.6682,
+        "root_recall": 0.885,
+        "root_bf5": 0.9353,
+        "gt_root_pct": 2.354,
+        "pred_root_pct": 3.118,
+        "shift": {
+          "best_shift_dx_px": 0,
+          "best_shift_dy_px": 2,
+          "iou_gain": 0.0012
+        }
+      }
+    },
+    {
+      "arm": "zero_shot",
+      "stem": "prmi_03_cotton",
+      "species": "Cotton",
+      "subcollection": "Cotton_736x552_DPI150",
+      "telemetry": {
+        "generation_id": "gen-1797373500-sKf2sKQrTj3r87hNe57p",
+        "latency_s": 5.887,
+        "mime_type": "image/jpeg",
+        "native_width": 1152,
+        "native_height": 864,
+        "file_bytes": 172223,
+        "cost_usd": 0.038547
+      },
+      "qc": {
+        "palette_qc_pct_60": 99.681,
+        "mean_rgb_residual": 0.947
+      },
+      "metrics": {
+        "root_iou": 0.626,
+        "root_f1": 0.77,
+        "root_precision": 0.6326,
+        "root_recall": 0.9835,
+        "root_bf5": 0.9503,
+        "gt_root_pct": 4.068,
+        "pred_root_pct": 6.325,
+        "shift": {
+          "best_shift_dx_px": 4,
+          "best_shift_dy_px": -4,
+          "iou_gain": 0.0146
+        }
+      }
+    },
+    {
+      "arm": "zero_shot",
+      "stem": "prmi_04_cotton",
+      "species": "Cotton",
+      "subcollection": "Cotton_736x552_DPI150",
+      "telemetry": {
+        "generation_id": "gen-1797373506-7xOX41xqQp135HaiQE7o",
+        "latency_s": 6.111,
+        "mime_type": "image/jpeg",
+        "native_width": 1152,
+        "native_height": 864,
+        "file_bytes": 184372,
+        "cost_usd": 0.0389445
+      },
+      "qc": {
+        "palette_qc_pct_60": 99.538,
+        "mean_rgb_residual": 1.084
+      },
+      "metrics": {
+        "root_iou": 0.1912,
+        "root_f1": 0.321,
+        "root_precision": 0.2708,
+        "root_recall": 0.394,
+        "root_bf5": 0.7699,
+        "gt_root_pct": 1.672,
+        "pred_root_pct": 2.434,
+        "shift": {
+          "best_shift_dx_px": -2,
+          "best_shift_dy_px": -8,
+          "iou_gain": 0.1135
+        }
+      }
+    },
+    {
+      "arm": "zero_shot",
+      "stem": "prmi_05_peanut",
+      "species": "Peanut",
+      "subcollection": "Peanut_736x552_DPI150",
+      "telemetry": {
+        "generation_id": "gen-1797373512-zTrdmfUCbuAA7fhJ7FEd",
+        "latency_s": 6.321,
+        "mime_type": "image/jpeg",
+        "native_width": 1152,
+        "native_height": 864,
+        "file_bytes": 158932,
+        "cost_usd": 0.038997
+      },
+      "qc": {
+        "palette_qc_pct_60": 99.622,
+        "mean_rgb_residual": 0.895
+      },
+      "metrics": {
+        "root_iou": 0.5362,
+        "root_f1": 0.6981,
+        "root_precision": 0.6396,
+        "root_recall": 0.7683,
+        "root_bf5": 0.9873,
+        "gt_root_pct": 1.47,
+        "pred_root_pct": 1.766,
+        "shift": {
+          "best_shift_dx_px": -2,
+          "best_shift_dy_px": -2,
+          "iou_gain": 0.1322
+        }
+      }
+    },
+    {
+      "arm": "zero_shot",
+      "stem": "prmi_06_peanut",
+      "species": "Peanut",
+      "subcollection": "Peanut_736x552_DPI150",
+      "telemetry": {
+        "generation_id": "gen-1797373519-m0eUcJt1QQoqsFKUGefK",
+        "latency_s": 7.025,
+        "mime_type": "image/jpeg",
+        "native_width": 1152,
+        "native_height": 864,
+        "file_bytes": 149466,
+        "cost_usd": 0.038553
+      },
+      "qc": {
+        "palette_qc_pct_60": 99.765,
+        "mean_rgb_residual": 0.646
+      },
+      "metrics": {
+        "root_iou": 0.6167,
+        "root_f1": 0.7629,
+        "root_precision": 0.8322,
+        "root_recall": 0.7043,
+        "root_bf5": 0.9745,
+        "gt_root_pct": 1.423,
+        "pred_root_pct": 1.204,
+        "shift": {
+          "best_shift_dx_px": -6,
+          "best_shift_dy_px": -4,
+          "iou_gain": 0.0481
+        }
+      }
+    },
+    {
+      "arm": "zero_shot",
+      "stem": "prmi_07_sunflower",
+      "species": "Sunflower",
+      "subcollection": "Sunflower_640x480_DPI120",
+      "telemetry": {
+        "generation_id": "gen-1797373526-E8m3TG32Z9Na2LfatWAe",
+        "latency_s": 6.155,
+        "mime_type": "image/jpeg",
+        "native_width": 1152,
+        "native_height": 864,
+        "file_bytes": 235114,
+        "cost_usd": 0.0386895
+      },
+      "qc": {
+        "palette_qc_pct_60": 99.054,
+        "mean_rgb_residual": 1.884
+      },
+      "metrics": {
+        "root_iou": 0.2117,
+        "root_f1": 0.3495,
+        "root_precision": 0.2369,
+        "root_recall": 0.666,
+        "root_bf5": 0.5258,
+        "gt_root_pct": 1.405,
+        "pred_root_pct": 3.951,
+        "shift": {
+          "best_shift_dx_px": -2,
+          "best_shift_dy_px": -2,
+          "iou_gain": 0.031
+        }
+      }
+    },
+    {
+      "arm": "zero_shot",
+      "stem": "prmi_08_sunflower",
+      "species": "Sunflower",
+      "subcollection": "Sunflower_640x480_DPI120",
+      "telemetry": {
+        "generation_id": "gen-1797373532-2qdTt6j30P6txWFs9Zzi",
+        "latency_s": 6.647,
+        "mime_type": "image/jpeg",
+        "native_width": 1152,
+        "native_height": 864,
+        "file_bytes": 162088,
+        "cost_usd": 0.0388905
+      },
+      "qc": {
+        "palette_qc_pct_60": 99.62,
+        "mean_rgb_residual": 0.89
+      },
+      "metrics": {
+        "root_iou": 0.307,
+        "root_f1": 0.4698,
+        "root_precision": 0.5079,
+        "root_recall": 0.437,
+        "root_bf5": 0.6618,
+        "gt_root_pct": 1.752,
+        "pred_root_pct": 1.507,
+        "shift": {
+          "best_shift_dx_px": -2,
+          "best_shift_dy_px": -2,
+          "iou_gain": 0.0771
+        }
+      }
+    },
+    {
+      "arm": "zero_shot",
+      "stem": "prmi_09_sesame",
+      "species": "Sesame",
+      "subcollection": "Sesame_736x552_DPI150",
+      "telemetry": {
+        "generation_id": "gen-1797373539-zbFcFQpjGWZqaWRn793T",
+        "latency_s": 7.443,
+        "mime_type": "image/jpeg",
+        "native_width": 1152,
+        "native_height": 864,
+        "file_bytes": 247810,
+        "cost_usd": 0.039318
+      },
+      "qc": {
+        "palette_qc_pct_60": 98.923,
+        "mean_rgb_residual": 2.063
+      },
+      "metrics": {
+        "root_iou": 0.4629,
+        "root_f1": 0.6328,
+        "root_precision": 0.7882,
+        "root_recall": 0.5286,
+        "root_bf5": 0.9133,
+        "gt_root_pct": 6.226,
+        "pred_root_pct": 4.175,
+        "shift": {
+          "best_shift_dx_px": -2,
+          "best_shift_dy_px": -2,
+          "iou_gain": 0.0324
+        }
+      }
+    },
+    {
+      "arm": "zero_shot",
+      "stem": "prmi_10_papaya",
+      "species": "Papaya",
+      "subcollection": "Papaya_736x552_DPI150",
+      "telemetry": {
+        "generation_id": "gen-1797373547-TwNizifBG45A2TSbBoEN",
+        "latency_s": 6.37,
+        "mime_type": "image/jpeg",
+        "native_width": 1152,
+        "native_height": 864,
+        "file_bytes": 297026,
+        "cost_usd": 0.039057
+      },
+      "qc": {
+        "palette_qc_pct_60": 98.917,
+        "mean_rgb_residual": 2.74
+      },
+      "metrics": {
+        "root_iou": 0.6105,
+        "root_f1": 0.7581,
+        "root_precision": 0.6504,
+        "root_recall": 0.9087,
+        "root_bf5": 0.8985,
+        "gt_root_pct": 12.997,
+        "pred_root_pct": 18.16,
+        "shift": {
+          "best_shift_dx_px": 0,
+          "best_shift_dy_px": 0,
+          "iou_gain": 0.0
+        }
+      }
+    },
+    {
+      "arm": "two_shot",
+      "stem": "prmi_04_cotton",
+      "species": "Cotton",
+      "subcollection": "Cotton_736x552_DPI150",
+      "exemplars": [
+        "ex_01_switchgrass",
+        "ex_02_peanut"
+      ],
+      "telemetry": {
+        "generation_id": "gen-1797373554-8v5hHQvReqRGZtUxtP4j",
+        "latency_s": 6.822,
+        "mime_type": "image/jpeg",
+        "native_width": 1152,
+        "native_height": 864,
+        "file_bytes": 179621,
+        "cost_usd": 0.0467775
+      },
+      "qc": {
+        "palette_qc_pct_60": 99.594,
+        "mean_rgb_residual": 0.998
+      },
+      "metrics": {
+        "root_iou": 0.2148,
+        "root_f1": 0.3536,
+        "root_precision": 0.3104,
+        "root_recall": 0.411,
+        "root_bf5": 0.7935,
+        "gt_root_pct": 1.672,
+        "pred_root_pct": 2.214,
+        "shift": {
+          "best_shift_dx_px": -2,
+          "best_shift_dy_px": -8,
+          "iou_gain": 0.0808
+        }
+      }
+    },
+    {
+      "arm": "two_shot",
+      "stem": "prmi_07_sunflower",
+      "species": "Sunflower",
+      "subcollection": "Sunflower_640x480_DPI120",
+      "exemplars": [
+        "ex_01_switchgrass",
+        "ex_02_peanut"
+      ],
+      "telemetry": {
+        "generation_id": "gen-1797373560-94eumAsTi3KUBov5Vupx",
+        "latency_s": 6.082,
+        "mime_type": "image/jpeg",
+        "native_width": 1152,
+        "native_height": 864,
+        "file_bytes": 139594,
+        "cost_usd": 0.045969
+      },
+      "qc": {
+        "palette_qc_pct_60": 99.848,
+        "mean_rgb_residual": 0.456
+      },
+      "metrics": {
+        "root_iou": 0.1687,
+        "root_f1": 0.2888,
+        "root_precision": 0.5106,
+        "root_recall": 0.2013,
+        "root_bf5": 0.4713,
+        "gt_root_pct": 1.405,
+        "pred_root_pct": 0.554,
+        "shift": {
+          "best_shift_dx_px": 0,
+          "best_shift_dy_px": -4,
+          "iou_gain": 0.0539
+        }
+      }
+    },
+    {
+      "arm": "two_shot",
+      "stem": "prmi_10_papaya",
+      "species": "Papaya",
+      "subcollection": "Papaya_736x552_DPI150",
+      "exemplars": [
+        "ex_01_switchgrass",
+        "ex_02_peanut"
+      ],
+      "telemetry": {
+        "generation_id": "gen-1797373567-NJF45knEsYwPkdo6pCkb",
+        "latency_s": 7.219,
+        "mime_type": "image/jpeg",
+        "native_width": 1152,
+        "native_height": 864,
+        "file_bytes": 277211,
+        "cost_usd": 0.0466965
+      },
+      "qc": {
+        "palette_qc_pct_60": 99.099,
+        "mean_rgb_residual": 2.436
+      },
+      "metrics": {
+        "root_iou": 0.6623,
+        "root_f1": 0.7969,
+        "root_precision": 0.7009,
+        "root_recall": 0.9234,
+        "root_bf5": 0.9352,
+        "gt_root_pct": 12.997,
+        "pred_root_pct": 17.124,
+        "shift": {
+          "best_shift_dx_px": 0,
+          "best_shift_dy_px": 0,
+          "iou_gain": 0.0
+        }
+      }
+    }
+  ]
+}

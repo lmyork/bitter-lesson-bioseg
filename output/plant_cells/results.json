@@ -1,0 +1,561 @@
+{
+  "model_id": "google/gemini-nano-banana-3",
+  "dataset": "StomataQuant Leaf Epidermal Pavement Cells & Stomata (S2)",
+  "published_baselines": {
+    "epidermal_literature": {
+      "label": "Specialist Epidermal Cell Models (LeafNet/PlantSeg/Cellpose/StomataQuant)",
+      "f1_050_low": 0.75,
+      "f1_050_high": 0.9,
+      "sbd_low": 0.75,
+      "sbd_high": 0.9
+    }
+  },
+  "key_snapshot_before": null,
+  "key_snapshot_after": null,
+  "aggregate_zero_shot_all10": {
+    "n_images": 10,
+    "fbd_mean": 0.9423,
+    "fbd_sd": 0.0271,
+    "sbd_mean": 0.7141,
+    "sbd_sd": 0.0927,
+    "f1_050_mean": 0.7346,
+    "f1_050_sd": 0.1368,
+    "f1_070_mean": 0.6279,
+    "f1_070_sd": 0.1437,
+    "f1_050_090_mean": 0.5398,
+    "f1_050_090_sd": 0.1431,
+    "dic_mean": 18.1,
+    "dic_sd": 9.0609,
+    "abs_dic_mean": 18.1,
+    "abs_dic_sd": 9.0609,
+    "count_mape_pct_mean": 37.344,
+    "count_mape_pct_sd": 22.4141,
+    "count_pearson_r": 0.7278,
+    "count_r2": 0.5297,
+    "mean_cell_area_r": 0.5026,
+    "mean_cell_area_r2": 0.2527,
+    "total_cost_usd": 0.3879
+  },
+  "aggregate_zero_shot_subset3": {
+    "n_images": 3,
+    "fbd_mean": 0.9549,
+    "fbd_sd": 0.0097,
+    "sbd_mean": 0.6375,
+    "sbd_sd": 0.0607,
+    "f1_050_mean": 0.5945,
+    "f1_050_sd": 0.0918,
+    "f1_070_mean": 0.4879,
+    "f1_070_sd": 0.1171,
+    "f1_050_090_mean": 0.429,
+    "f1_050_090_sd": 0.0988,
+    "dic_mean": 24.0,
+    "dic_sd": 10.4403,
+    "abs_dic_mean": 24.0,
+    "abs_dic_sd": 10.4403,
+    "count_mape_pct_mean": 56.26,
+    "count_mape_pct_sd": 26.7531,
+    "count_pearson_r": -0.273,
+    "count_r2": 0.0745,
+    "mean_cell_area_r": -0.3079,
+    "mean_cell_area_r2": 0.0948,
+    "total_cost_usd": 0.1164
+  },
+  "aggregate_two_shot_subset3": {
+    "n_images": 3,
+    "fbd_mean": 0.9549,
+    "fbd_sd": 0.0097,
+    "sbd_mean": 0.554,
+    "sbd_sd": 0.0656,
+    "f1_050_mean": 0.4767,
+    "f1_050_sd": 0.093,
+    "f1_070_mean": 0.36,
+    "f1_070_sd": 0.1094,
+    "f1_050_090_mean": 0.3234,
+    "f1_050_090_sd": 0.0934,
+    "dic_mean": 37.6667,
+    "dic_sd": 11.5902,
+    "abs_dic_mean": 37.6667,
+    "abs_dic_sd": 11.5902,
+    "count_mape_pct_mean": 88.51,
+    "count_mape_pct_sd": 36.6051,
+    "count_pearson_r": -0.8761,
+    "count_r2": 0.7676,
+    "mean_cell_area_r": -0.8739,
+    "mean_cell_area_r2": 0.7638,
+    "total_cost_usd": 0.1397
+  },
+  "two_shot_targets": [
+    "cell_10",
+    "cell_03",
+    "cell_02"
+  ],
+  "runs": [
+    {
+      "arm": "zero_shot",
+      "stem": "cell_01",
+      "orig_stem": "9.01.2.1",
+      "telemetry": {
+        "generation_id": "gen-1797373197-cJ36v4g5OP6vwEHzCF2X",
+        "latency_s": 5.751,
+        "mime_type": "image/jpeg",
+        "native_width": 1024,
+        "native_height": 1024,
+        "file_bytes": 531412,
+        "cost_usd": 0.0385125
+      },
+      "qc": {
+        "n_raw_seeds_dropped": 1,
+        "n_decoded_instances": 50,
+        "fg_flatness_pct": 94.84,
+        "fg_area_pct": 99.98,
+        "n_decoded_cells": 50
+      },
+      "metrics": {
+        "fbd": 0.9376,
+        "sbd": 0.8924,
+        "f1_050": 0.9899,
+        "f1_070": 0.8687,
+        "f1_050_090": 0.8081,
+        "gt_cell_count": 49,
+        "pred_cell_count": 50,
+        "dic": 1,
+        "abs_dic": 1,
+        "count_mape_pct": 2.04,
+        "gt_mean_cell_area_px": 4720.7,
+        "pred_mean_cell_area_px": 5241.7
+      }
+    },
+    {
+      "arm": "zero_shot",
+      "stem": "cell_02",
+      "orig_stem": "cby_Arabidopsis_NewLeaf_2-2",
+      "telemetry": {
+        "generation_id": "gen-1797373203-jfnSOmNr1dlkujIMk2qT",
+        "latency_s": 8.327,
+        "mime_type": "image/jpeg",
+        "native_width": 1024,
+        "native_height": 1024,
+        "file_bytes": 621728,
+        "cost_usd": 0.0385035
+      },
+      "qc": {
+        "n_raw_seeds_dropped": 3,
+        "n_decoded_instances": 59,
+        "fg_flatness_pct": 93.36,
+        "fg_area_pct": 99.98,
+        "n_decoded_cells": 59
+      },
+      "metrics": {
+        "fbd": 0.9627,
+        "sbd": 0.7075,
+        "f1_050": 0.6981,
+        "f1_070": 0.6226,
+        "f1_050_090": 0.543,
+        "gt_cell_count": 47,
+        "pred_cell_count": 59,
+        "dic": 12,
+        "abs_dic": 12,
+        "count_mape_pct": 25.53,
+        "gt_mean_cell_area_px": 5177.4,
+        "pred_mean_cell_area_px": 4442.1
+      }
+    },
+    {
+      "arm": "zero_shot",
+      "stem": "cell_03",
+      "orig_stem": "czq_0030",
+      "telemetry": {
+        "generation_id": "gen-1797373211-mvJHr8DTzzDnKJ0Y5din",
+        "latency_s": 5.693,
+        "mime_type": "image/jpeg",
+        "native_width": 1024,
+        "native_height": 1024,
+        "file_bytes": 673138,
+        "cost_usd": 0.0386325
+      },
+      "qc": {
+        "n_raw_seeds_dropped": 1,
+        "n_decoded_instances": 76,
+        "fg_flatness_pct": 92.11,
+        "fg_area_pct": 99.97,
+        "n_decoded_cells": 76
+      },
+      "metrics": {
+        "fbd": 0.958,
+        "sbd": 0.602,
+        "f1_050": 0.562,
+        "f1_070": 0.4298,
+        "f1_050_090": 0.3765,
+        "gt_cell_count": 45,
+        "pred_cell_count": 76,
+        "dic": 31,
+        "abs_dic": 31,
+        "count_mape_pct": 68.89,
+        "gt_mean_cell_area_px": 5358.0,
+        "pred_mean_cell_area_px": 3448.2
+      }
+    },
+    {
+      "arm": "zero_shot",
+      "stem": "cell_04",
+      "orig_stem": "fsq_0015",
+      "telemetry": {
+        "generation_id": "gen-1797373217-eGJN6wfU5krBDSByODyh",
+        "latency_s": 6.653,
+        "mime_type": "image/jpeg",
+        "native_width": 1024,
+        "native_height": 1024,
+        "file_bytes": 692334,
+        "cost_usd": 0.0388875
+      },
+      "qc": {
+        "n_raw_seeds_dropped": 7,
+        "n_decoded_instances": 68,
+        "fg_flatness_pct": 91.64,
+        "fg_area_pct": 99.95,
+        "n_decoded_cells": 68
+      },
+      "metrics": {
+        "fbd": 0.9567,
+        "sbd": 0.6909,
+        "f1_050": 0.6667,
+        "f1_070": 0.6154,
+        "f1_050_090": 0.4824,
+        "gt_cell_count": 49,
+        "pred_cell_count": 68,
+        "dic": 19,
+        "abs_dic": 19,
+        "count_mape_pct": 38.78,
+        "gt_mean_cell_area_px": 4908.0,
+        "pred_mean_cell_area_px": 3853.0
+      }
+    },
+    {
+      "arm": "zero_shot",
+      "stem": "cell_05",
+      "orig_stem": "gp15-001-001z",
+      "telemetry": {
+        "generation_id": "gen-1797373224-1msWv60De7wjFNjCgbRO",
+        "latency_s": 9.018,
+        "mime_type": "image/jpeg",
+        "native_width": 1024,
+        "native_height": 1024,
+        "file_bytes": 676226,
+        "cost_usd": 0.038946
+      },
+      "qc": {
+        "n_raw_seeds_dropped": 2,
+        "n_decoded_instances": 97,
+        "fg_flatness_pct": 92.81,
+        "fg_area_pct": 99.98,
+        "n_decoded_cells": 97
+      },
+      "metrics": {
+        "fbd": 0.9008,
+        "sbd": 0.7426,
+        "f1_050": 0.7931,
+        "f1_070": 0.7241,
+        "f1_050_090": 0.5517,
+        "gt_cell_count": 77,
+        "pred_cell_count": 97,
+        "dic": 20,
+        "abs_dic": 20,
+        "count_mape_pct": 25.97,
+        "gt_mean_cell_area_px": 2789.2,
+        "pred_mean_cell_area_px": 2702.0
+      }
+    },
+    {
+      "arm": "zero_shot",
+      "stem": "cell_06",
+      "orig_stem": "gp17-009-ab-edit_mb",
+      "telemetry": {
+        "generation_id": "gen-1797373234-5OiDNeaLB06Ew82u3i9H",
+        "latency_s": 5.623,
+        "mime_type": "image/jpeg",
+        "native_width": 1024,
+        "native_height": 1024,
+        "file_bytes": 640011,
+        "cost_usd": 0.038355
+      },
+      "qc": {
+        "n_raw_seeds_dropped": 1,
+        "n_decoded_instances": 66,
+        "fg_flatness_pct": 92.63,
+        "fg_area_pct": 99.95,
+        "n_decoded_cells": 66
+      },
+      "metrics": {
+        "fbd": 0.8937,
+        "sbd": 0.6624,
+        "f1_050": 0.7027,
+        "f1_070": 0.5225,
+        "f1_050_090": 0.4344,
+        "gt_cell_count": 45,
+        "pred_cell_count": 66,
+        "dic": 21,
+        "abs_dic": 21,
+        "count_mape_pct": 46.67,
+        "gt_mean_cell_area_px": 4706.4,
+        "pred_mean_cell_area_px": 3969.9
+      }
+    },
+    {
+      "arm": "zero_shot",
+      "stem": "cell_07",
+      "orig_stem": "hlz_Arabidopsis_abaxial_1-4",
+      "telemetry": {
+        "generation_id": "gen-1797373240-8IDB13H04eYRXPXXRLB1",
+        "latency_s": 7.834,
+        "mime_type": "image/jpeg",
+        "native_width": 1024,
+        "native_height": 1024,
+        "file_bytes": 697941,
+        "cost_usd": 0.039255
+      },
+      "qc": {
+        "n_raw_seeds_dropped": 3,
+        "n_decoded_instances": 64,
+        "fg_flatness_pct": 91.83,
+        "fg_area_pct": 99.97,
+        "n_decoded_cells": 64
+      },
+      "metrics": {
+        "fbd": 0.9307,
+        "sbd": 0.6691,
+        "f1_050": 0.8073,
+        "f1_070": 0.6789,
+        "f1_050_090": 0.5117,
+        "gt_cell_count": 45,
+        "pred_cell_count": 64,
+        "dic": 19,
+        "abs_dic": 19,
+        "count_mape_pct": 42.22,
+        "gt_mean_cell_area_px": 5069.5,
+        "pred_mean_cell_area_px": 4094.8
+      }
+    },
+    {
+      "arm": "zero_shot",
+      "stem": "cell_08",
+      "orig_stem": "wt 0.01 DCB- d7 PI 1-3-260",
+      "telemetry": {
+        "generation_id": "gen-1797373248-4Vy7xGodIRZp3F7j2F8A",
+        "latency_s": 6.088,
+        "mime_type": "image/jpeg",
+        "native_width": 1024,
+        "native_height": 1024,
+        "file_bytes": 625807,
+        "cost_usd": 0.0386025
+      },
+      "qc": {
+        "n_raw_seeds_dropped": 1,
+        "n_decoded_instances": 63,
+        "fg_flatness_pct": 93.86,
+        "fg_area_pct": 99.97,
+        "n_decoded_cells": 63
+      },
+      "metrics": {
+        "fbd": 0.9723,
+        "sbd": 0.832,
+        "f1_050": 0.8475,
+        "f1_070": 0.7627,
+        "f1_050_090": 0.7363,
+        "gt_cell_count": 55,
+        "pred_cell_count": 63,
+        "dic": 8,
+        "abs_dic": 8,
+        "count_mape_pct": 14.55,
+        "gt_mean_cell_area_px": 4508.1,
+        "pred_mean_cell_area_px": 4159.8
+      }
+    },
+    {
+      "arm": "zero_shot",
+      "stem": "cell_09",
+      "orig_stem": "wt- d5 PI 1-2-18",
+      "telemetry": {
+        "generation_id": "gen-1797373254-GLcx6OWWOIGjJI4XrL2V",
+        "latency_s": 7.269,
+        "mime_type": "image/jpeg",
+        "native_width": 1024,
+        "native_height": 1024,
+        "file_bytes": 628995,
+        "cost_usd": 0.03897
+      },
+      "qc": {
+        "n_raw_seeds_dropped": 7,
+        "n_decoded_instances": 82,
+        "fg_flatness_pct": 93.18,
+        "fg_area_pct": 99.98,
+        "n_decoded_cells": 82
+      },
+      "metrics": {
+        "fbd": 0.9667,
+        "sbd": 0.7389,
+        "f1_050": 0.7552,
+        "f1_070": 0.6434,
+        "f1_050_090": 0.5859,
+        "gt_cell_count": 61,
+        "pred_cell_count": 82,
+        "dic": 21,
+        "abs_dic": 21,
+        "count_mape_pct": 34.43,
+        "gt_mean_cell_area_px": 4020.2,
+        "pred_mean_cell_area_px": 3196.2
+      }
+    },
+    {
+      "arm": "zero_shot",
+      "stem": "cell_10",
+      "orig_stem": "wyy_Arabidopsis_adaxial_-2_1 pixel_0.3059um",
+      "telemetry": {
+        "generation_id": "gen-1797373262-7JO9aHVIP6DliUVgVd50",
+        "latency_s": 6.475,
+        "mime_type": "image/jpeg",
+        "native_width": 1024,
+        "native_height": 1024,
+        "file_bytes": 582438,
+        "cost_usd": 0.03924
+      },
+      "qc": {
+        "n_raw_seeds_dropped": 9,
+        "n_decoded_instances": 68,
+        "fg_flatness_pct": 94.72,
+        "fg_area_pct": 99.98,
+        "n_decoded_cells": 68
+      },
+      "metrics": {
+        "fbd": 0.944,
+        "sbd": 0.6029,
+        "f1_050": 0.5234,
+        "f1_070": 0.4112,
+        "f1_050_090": 0.3676,
+        "gt_cell_count": 39,
+        "pred_cell_count": 68,
+        "dic": 29,
+        "abs_dic": 29,
+        "count_mape_pct": 74.36,
+        "gt_mean_cell_area_px": 6009.0,
+        "pred_mean_cell_area_px": 3854.4
+      }
+    },
+    {
+      "arm": "two_shot",
+      "stem": "cell_10",
+      "orig_stem": "wyy_Arabidopsis_adaxial_-2_1 pixel_0.3059um",
+      "exemplars": [
+        "ex_01",
+        "ex_02"
+      ],
+      "telemetry": {
+        "generation_id": "gen-1797373269-D8IINnISV8GGEaFMR62s",
+        "latency_s": 10.974,
+        "mime_type": "image/jpeg",
+        "native_width": 1024,
+        "native_height": 1024,
+        "file_bytes": 670634,
+        "cost_usd": 0.047013
+      },
+      "qc": {
+        "n_raw_seeds_dropped": 20,
+        "n_decoded_instances": 90,
+        "fg_flatness_pct": 91.69,
+        "fg_area_pct": 99.93,
+        "n_decoded_cells": 90
+      },
+      "metrics": {
+        "fbd": 0.944,
+        "sbd": 0.4806,
+        "f1_050": 0.3721,
+        "f1_070": 0.2481,
+        "f1_050_090": 0.2239,
+        "gt_cell_count": 39,
+        "pred_cell_count": 90,
+        "dic": 51,
+        "abs_dic": 51,
+        "count_mape_pct": 130.77,
+        "gt_mean_cell_area_px": 6009.0,
+        "pred_mean_cell_area_px": 2910.8
+      }
+    },
+    {
+      "arm": "two_shot",
+      "stem": "cell_03",
+      "orig_stem": "czq_0030",
+      "exemplars": [
+        "ex_01",
+        "ex_02"
+      ],
+      "telemetry": {
+        "generation_id": "gen-1797373281-dsEg2EI2aO1oB1xKKh1P",
+        "latency_s": 8.127,
+        "mime_type": "image/jpeg",
+        "native_width": 1024,
+        "native_height": 1024,
+        "file_bytes": 685440,
+        "cost_usd": 0.0460095
+      },
+      "qc": {
+        "n_raw_seeds_dropped": 3,
+        "n_decoded_instances": 75,
+        "fg_flatness_pct": 93.29,
+        "fg_area_pct": 99.97,
+        "n_decoded_cells": 75
+      },
+      "metrics": {
+        "fbd": 0.9581,
+        "sbd": 0.6071,
+        "f1_050": 0.55,
+        "f1_070": 0.4667,
+        "f1_050_090": 0.4093,
+        "gt_cell_count": 45,
+        "pred_cell_count": 75,
+        "dic": 30,
+        "abs_dic": 30,
+        "count_mape_pct": 66.67,
+        "gt_mean_cell_area_px": 5358.0,
+        "pred_mean_cell_area_px": 3494.2
+      }
+    },
+    {
+      "arm": "two_shot",
+      "stem": "cell_02",
+      "orig_stem": "cby_Arabidopsis_NewLeaf_2-2",
+      "exemplars": [
+        "ex_01",
+        "ex_02"
+      ],
+      "telemetry": {
+        "generation_id": "gen-1797373289-ovedL2SZxzkkRIqwrKPX",
+        "latency_s": 7.062,
+        "mime_type": "image/jpeg",
+        "native_width": 1024,
+        "native_height": 1024,
+        "file_bytes": 678175,
+        "cost_usd": 0.046662
+      },
+      "qc": {
+        "n_raw_seeds_dropped": 3,
+        "n_decoded_instances": 79,
+        "fg_flatness_pct": 91.68,
+        "fg_area_pct": 99.98,
+        "n_decoded_cells": 79
+      },
+      "metrics": {
+        "fbd": 0.9627,
+        "sbd": 0.5742,
+        "f1_050": 0.5079,
+        "f1_070": 0.3651,
+        "f1_050_090": 0.3369,
+        "gt_cell_count": 47,
+        "pred_cell_count": 79,
+        "dic": 32,
+        "abs_dic": 32,
+        "count_mape_pct": 68.09,
+        "gt_mean_cell_area_px": 5177.4,
+        "pred_mean_cell_area_px": 3317.6
+      }
+    }
+  ]
+}

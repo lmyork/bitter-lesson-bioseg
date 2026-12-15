@@ -1,0 +1,121 @@
+# The Bitter Lesson for Plant Image Segmentation
+
+A reproducible, **7-domain multi-scale benchmark** (`n = 68` held-out test images spanning micrometer plant-cell microscopy to meter-scale field canopies) evaluating general-purpose frontier image generation (`google/gemini-nano-banana-3`)—both **zero-shot** and **2-shot**—against published specialist supervised baselines (**U-Net**, **SegFormer**, **DeepLabV3+**, **SAN**, **SegNeXt**, **Edge-CNN**).
+
+Everything is driven from a single machine-readable registry ([`datasets.xml`](datasets.xml)), a standalone OpenRouter client with **zero embedded secrets** ([`src/bitter_lesson/openrouter_client.py`](src/bitter_lesson/openrouter_client.py)), and four reproducible CLI stages (`download -> prepare -> run -> analyze`).
+
+---
+
+## Repository Structure
+
+```text
+bitter-lesson-plant-seg/
+├── datasets.xml                   # Authoritative registry: URLs, DOIs, licenses, palettes, prompts, baselines
+├── pyproject.toml                 # Installable Python package definition (src layout)
+├── requirements.txt               # Core dependencies (numpy, opencv-python, scipy, pillow, matplotlib)
+├── .env.example                   # Template for OPENROUTER_API_KEY (never commit .env or API keys)
+├── src/bitter_lesson/
+│   ├── registry.py                # Stdlib XML parser for datasets.xml
+│   ├── openrouter_client.py       # Standalone OpenRouter multimodal image-gen client + telemetry caching
+│   ├── metrics.py                 # Palette decoder, Hungarian/BestDice instance evaluator, BF5, IoU/Dice
+│   └── datasets/                  # 7 dataset adapters + shared HTTP-Range remote ZIP streamer
+├── scripts/
+│   ├── 01_download_datasets.py    # Stage 1: Fetch raw image/mask slices from Zenodo / Hugging Face / local ORNL
+│   ├── 02_prepare_nanobanana.py   # Stage 2: Extract crops, palettes, relative manifests, sanity sheets
+│   ├── 03_run_nanobanana.py       # Stage 3: Query OpenRouter (or run --cache-only offline) -> output/<id>/
+│   └── 04_analyze_results.py      # Stage 4: Aggregate all 7 datasets -> master_summary.json & tidy CSVs
+├── data/
+│   ├── raw/<dataset_id>/          # Downloaded raw source files (gitignored)
+│   └── prepared/<dataset_id>/     # Portable manifests (tracked) + prepared images & GT masks
+└── output/
+    ├── <dataset_id>/              # results.json, metrics_table.csv (tracked) + raw/decoded masks & .telem.json
+    ├── figures/                   # Sanity sheets, 10-image visual proof panels, master HTML chart
+    └── analysis/                  # Cross-domain master_summary.json, domain_summary.csv, all_68_images.csv
+```
+
+---
+
+## Datasets & Citations
+
+All 7 benchmarks focus on plant biological phenomics and must cite the original authors and data repositories listed below (all metadata is also recorded in [`datasets.xml`](datasets.xml)):
+
+| # | Dataset ID | Biological Scale & Task | `n` Test (+2-Shot Ex.) | License | Source / DOI |
+|---:|---|---|---:|---|---|
+| 1 | `populus_veins` | Flatbed `Populus trichocarpa` leaves (cm-scale semantic veins + blade) | `8` *(2)* | ORNL Public | [arXiv:2301.10351](https://arxiv.org/abs/2301.10351) · Dataset [`10.13139/ORNLNCCS/1908723`](https://doi.org/10.13139/ORNLNCCS/1908723) |
+| 2 | `wheat_gwfss` | Field wheat canopy organs (`GWFSS v1.0`, 4 classes: head, stem, leaf, bg) | `10` *(2)* | `cc-by-4.0` | [`10.1016/j.plaphe.2025.100084`](https://doi.org/10.1016/j.plaphe.2025.100084) · [`GlobalWheat/GWFSS_v1.0`](https://huggingface.co/datasets/GlobalWheat/GWFSS_v1.0) |
+| 3 | `arabidopsis_aled` | Arabidopsis rosettes (`ALED` `PSI_Tray032` leaf instances + counts) | `10` *(2)* | `cc-by-4.0` | [`10.5281/zenodo.168158`](https://doi.org/10.5281/zenodo.168158) |
+| 4 | `plant_cells` | Leaf epidermal pavement cells & stomata (`StomataQuant` `S2` microscopy) | `10` *(2)* | `cc-by-4.0` | [`10.1093/jpe/rtag063`](https://doi.org/10.1093/jpe/rtag063) · [`10.5281/zenodo.18934358`](https://doi.org/10.5281/zenodo.18934358) |
+| 5 | `plantseg_disease` | Wild crop disease lesions (`PlantSeg`, 10 crop-disease pairs) | `10` *(2)* | `cc-by-nc-4.0` | [arXiv:2409.04038](https://arxiv.org/abs/2409.04038) · [`10.5281/zenodo.17719108`](https://doi.org/10.5281/zenodo.17719108) |
+| 6 | `root_anatomy` | Pearl Millet & Sorghum root cross-sections (9 histological classes) | `10` *(2)* | `cc-by-4.0` | `PMC13043615` · [`10.5281/zenodo.17726414`](https://doi.org/10.5281/zenodo.17726414) |
+| 7 | `roots_prmi` | Belowground minirhizotron soil roots (`PRMI`, 6 crop species) | `10` *(2)* | `cc-zero` | [arXiv:2201.08002](https://arxiv.org/abs/2201.08002) · [`10.5061/dryad.2v6wwpzp4`](https://doi.org/10.5061/dryad.2v6wwpzp4) / [Zenodo 5974905](https://zenodo.org/records/5974905) |
+
+### Full Reference Citations
+
+1. **Populus Leaf Venation:** Lagergren J, Pavicic M, Chhetri HB, York LM, Hyatt PD, Kainer D, Rutter EM, Flores K, Bailey-Bale J, Klein M, Taylor G, Jacobson D, Streich J (2023). *Few-Shot Learning Enables Population-Scale Analysis of Leaf Traits in Populus trichocarpa*. Plant Phenomics / arXiv:2301.10351. Dataset DOI: [`10.13139/ORNLNCCS/1908723`](https://doi.org/10.13139/ORNLNCCS/1908723); Code DOI: [`10.11578/dc.20230321.1`](https://doi.org/10.11578/dc.20230321.1).
+2. **GWFSS Wheat Canopy Organs:** Wang S, et al. (2025). *The Global Wheat Full Semantic Organ Segmentation (GWFSS) Dataset*. Plant Phenomics. DOI: [`10.1016/j.plaphe.2025.100084`](https://doi.org/10.1016/j.plaphe.2025.100084); Dataset: `GlobalWheat/GWFSS_v1.0`.
+3. **ALED Arabidopsis Rosettes:** Bell J, Dee HM (2016/2019). *Aberystwyth Leaf Evaluation Dataset* (`PSI_Tray031` / `PSI_Tray032`). Zenodo DOI: [`10.5281/zenodo.168158`](https://doi.org/10.5281/zenodo.168158).
+4. **StomataQuant Epidermal Cells:** Liu M, Ren Z, Wei J, Zhang H, Li Y, Wang G, et al. (2026). *Integrating Automated Detection and Segmentation for Quantitative Analysis of Stomata and Pavement Cells using StomataQuant*. Journal of Plant Ecology. DOI: [`10.1093/jpe/rtag063`](https://doi.org/10.1093/jpe/rtag063); Dataset DOI: [`10.5281/zenodo.18934358`](https://doi.org/10.5281/zenodo.18934358).
+5. **PlantSeg Wild Diseases:** Wei T, Chen Z, Yu X, Chapman S, Melloy P, Huang Z (2024). *PlantSeg: A Large-Scale In-the-Wild Dataset for Plant Disease Segmentation*. Scientific Data / arXiv:2409.04038. Dataset DOI: [`10.5281/zenodo.17719108`](https://doi.org/10.5281/zenodo.17719108).
+6. **Root Cross-Section Anatomy:** Qian Y, Kok YE, Janes G, Nakombo-Gbassault P, Atkinson B, Atkinson JA, et al. (2025). *Root Segmentation Beyond Species Boundaries: A Generalizable Framework for Anatomical Analysis*. Plant Phenomics (`PMC13043615`). Dataset DOI: [`10.5281/zenodo.17726414`](https://doi.org/10.5281/zenodo.17726414).
+7. **PRMI Soil Roots:** Xu W, Yu G, Cui Y, Gloaguen R, Zare A, Bonnette J, et al. (2022). *PRMI: A Dataset of Minirhizotron Images for Diverse Plant Root Study*. AAAI / arXiv:2201.08002. Dryad DOI: [`10.5061/dryad.2v6wwpzp4`](https://doi.org/10.5061/dryad.2v6wwpzp4) / Zenodo `5974905`.
+
+---
+
+## Reproducing the Benchmark
+
+### 1. Environment Setup
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+pip install -e .
+```
+
+Copy `.env.example` to `.env` (gitignored) and add your OpenRouter key when running live inference:
+
+```bash
+cp .env.example .env
+# Edit .env to set OPENROUTER_API_KEY=... (or export OPENROUTER_API_KEY in your shell)
+```
+
+> **Security note:** API keys are never stored in the repository or written into telemetry artifacts. Running with `--cache-only` requires no API key at all.
+
+### 2. Four-Stage Pipeline
+
+```bash
+# Stage 1: Download selective raw test + exemplar slices from Zenodo / Hugging Face
+# (Downloads only needed images via HTTP Range requests rather than multi-GB full zips.
+#  For populus_veins, pass --populus-source-dir <path> after downloading ORNL DOI 10.13139/ORNLNCCS/1908723.)
+python scripts/01_download_datasets.py --dataset all
+
+# Stage 2: Crop/standardize images & masks for Nano Banana + write relative manifests & sanity sheets
+python scripts/02_prepare_nanobanana.py --dataset all
+
+# Stage 3a (Live API): Query OpenRouter and write masks + telemetry + scores to output/<id>/
+python scripts/03_run_nanobanana.py --dataset all --model google/gemini-nano-banana-3
+
+# Stage 3b (Offline verification at $0.00 cost): Re-decode & verify existing cached predictions
+python scripts/03_run_nanobanana.py --dataset all --cache-only
+
+# Stage 4: Aggregate all 7 benchmarks -> output/analysis/{master_summary.json,domain_summary.csv,all_68_images.csv}
+python scripts/04_analyze_results.py
+```
+
+Every CLI stage also accepts a single dataset ID or comma-separated subset (e.g. `--dataset wheat_gwfss,roots_prmi`) and `--dry-run`.
+
+---
+
+## Summary of Benchmarked Results (`google/gemini-nano-banana-3`)
+
+Sourced from `output/analysis/domain_summary.csv` and per-domain `output/<id>/results.json` (`n = 68` zero-shot test images; `$2.76` logged zero-shot spend / `~$0.041` per 1K image):
+
+| # | Domain (`n`) | Primary 0-Shot Score | Boundary / Silhouette Metric | Downstream Trait Correlation | 2-Shot Target Subset Δ | Published Supervised / OOD Reference |
+|---:|---|---|---|---|---|---|
+| 1 | `populus_veins` (`8`) | Vein IoU `0.4861` *(2×2 tiled `0.5164`)* | Vein `BF5` `0.8734` *(Dice `0.6529`)* | Leaf IoU `0.9537` | `+0.0191` VAL IoU | VeinGrower / U-Net VAL `0.623` |
+| 2 | `wheat_gwfss` (`10`) | Pooled Head IoU `0.7039` *(4-Cls mIoU `0.5658`)* | Head `BF5` `0.9132` *(Dice `0.8314`)* | Head area `r = 0.8993` | `+0.0336` pooled Head IoU | SegFormer OOD `0.6611` Head / In-Domain `0.8285` |
+| 3 | `arabidopsis_aled` (`10`) | Rosette `SBD` `0.8428` | Foreground `FBD` `0.9671` | Leaf count `r = 0.9764` *(`|DiC|=1.00`)* | `-0.0090` SBD *(`|DiC| 1.67→1.33`)* | Bell & Dee Edge-CNN `0.58–0.71` SBD |
+| 4 | `plant_cells` (`10`) | Cell `SBD` `0.7141` *(`F1@0.50` `0.7346`)* | Foreground `FBD` `0.9423` | Cell count `r = 0.7278` | `-0.0835` SBD | LeafNet/PlantSeg/Cellpose/StomataQuant `0.75–0.90` |
+| 5 | `plantseg_disease` (`10`) | Macro Lesion IoU `0.6799` *(Pooled `0.6561`)* | Lesion `BF5` `0.9025` *(F1 `0.7955`)* | Severity `r = 0.7899` | `+0.0414` pooled IoU *(Carrot `+0.1465`)* | SegNeXt-L `0.4452` *(115-class dataset mIoU)* |
+| 6 | `root_anatomy` (`10`) | Pooled 9-Cls mIoU `0.3708` *(Macro `0.3586`)* | ClosedRoot `0.9352` · LumAcc `0.7752` | Stele `r = 0.9197` · Aer `r = 0.8442` | `-0.0685` mIoU | Two-Stage U-Net In-Domain `0.592–0.613` / OOD `0.288` |
+| 7 | `roots_prmi` (`10`) | Pooled Root IoU `0.5244` *(Macro `0.4800`)* | Root `BF5` `0.8481` *(Pooled F1 `0.6880`)* | Root area `r = 0.9465` | `+0.0670` pooled IoU | PRMI U-Net 8-subcollection mean `0.3449` IoU |

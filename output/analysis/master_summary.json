@@ -1,0 +1,1181 @@
+{
+  "benchmark": "bitter-lesson-plant-seg",
+  "model_id": "google/gemini-nano-banana-3",
+  "n_domains": 7,
+  "n_zero_shot_test_images": 68,
+  "n_total_evaluated_runs": 89,
+  "logged_zero_shot_cost_usd": 2.7617,
+  "logged_total_cost_usd": 3.9825,
+  "domains": {
+    "populus_veins": {
+      "meta": {
+        "order": 1,
+        "dataset_id": "populus_veins",
+        "short_name": "Populus Leaf Veins",
+        "biological_scale": "Leaf organ / macro-scanner (cm-scale)",
+        "task_type": "semantic",
+        "dataset_doi": "10.13139/ORNLNCCS/1908723",
+        "n_test": 8,
+        "n_two_shot": 2,
+        "primary_metric": "vein_iou",
+        "zero_shot_macro_mean": 0.4861,
+        "zero_shot_cost_usd": 0.3945,
+        "two_shot_cost_usd": 0.1274,
+        "tiled_cost_usd": 0.226,
+        "headline_label": "Vein IoU 0.4861 (Dice 0.6529, Tiled 2x2 0.5164)",
+        "two_shot_delta": 0.0191,
+        "trait_corr": "Leaf IoU 0.9537"
+      },
+      "aggregate_zero_shot": {
+        "n_images": 8,
+        "macro_mean": {
+          "vein_iou": 0.4861,
+          "vein_dice": 0.6529,
+          "vein_precision": 0.8151,
+          "vein_recall": 0.5486,
+          "vein_bf5": 0.8734,
+          "leaf_iou_with_petiole": 0.9537
+        },
+        "mean_palette_qc_60": 91.43,
+        "total_cost_usd": 0.3945
+      },
+      "aggregate_zero_shot_subset": {
+        "n_images": 2,
+        "vein_iou_mean": 0.4479
+      },
+      "aggregate_two_shot_subset": {
+        "n_images": 2,
+        "vein_iou_mean": 0.467,
+        "total_cost_usd": 0.1274
+      },
+      "published_baselines": {
+        "veingrower_val": {
+          "label": "VeinGrower Ensemble (VAL n=2)",
+          "metric": "vein_iou",
+          "value": 0.623,
+          "dice": 0.768,
+          "bf1_5px": 0.938
+        },
+        "unet_val": {
+          "label": "Supervised U-Net (VAL n=2)",
+          "metric": "vein_iou",
+          "value": 0.623,
+          "dice": 0.767
+        }
+      }
+    },
+    "wheat_gwfss": {
+      "meta": {
+        "order": 2,
+        "dataset_id": "wheat_gwfss",
+        "short_name": "Wheat Canopy Organs",
+        "biological_scale": "Field canopy (m-scale close-range crop plots)",
+        "task_type": "semantic",
+        "dataset_doi": "GlobalWheat/GWFSS_v1.0",
+        "n_test": 10,
+        "n_two_shot": 3,
+        "primary_metric": "head_iou",
+        "zero_shot_macro_mean": 0.7257,
+        "zero_shot_cost_usd": 0.4007,
+        "two_shot_cost_usd": 0.1511,
+        "tiled_cost_usd": 0,
+        "headline_label": "Pooled Head IoU 0.7039 (Macro 0.7257, 4-Cls mIoU 0.5658)",
+        "two_shot_delta": 0.0336,
+        "trait_corr": "Head area r=0.8993"
+      },
+      "aggregate_zero_shot": {
+        "n_images": 10,
+        "pooled": {
+          "background_iou": 0.4672,
+          "head_iou": 0.7039,
+          "stem_iou": 0.4424,
+          "leaf_iou": 0.6498,
+          "miou": 0.5658,
+          "background_acc": 0.8829,
+          "head_acc": 0.9344,
+          "stem_acc": 0.7349,
+          "leaf_acc": 0.6734,
+          "macc": 0.8064,
+          "confusion_matrix": [
+            [
+              341779,
+              12922,
+              5892,
+              26498
+            ],
+            [
+              9862,
+              434857,
+              6909,
+              13767
+            ],
+            [
+              7727,
+              8874,
+              99038,
+              19130
+            ],
+            [
+              326845,
+              130609,
+              76294,
+              1100437
+            ]
+          ]
+        },
+        "macro_mean": {
+          "bg_iou": 0.3977,
+          "head_iou": 0.7257,
+          "stem_iou": 0.4786,
+          "leaf_iou": 0.636,
+          "miou": 0.5595,
+          "macc": 0.793,
+          "head_dice": 0.8314,
+          "head_precision": 0.7727,
+          "head_recall": 0.932,
+          "head_boundary_f1_5px": 0.9132,
+          "pixel_acc": 0.7538
+        },
+        "head_area_correlation": {
+          "pearson_r": 0.8993,
+          "r2": 0.8087,
+          "mae_percentage_points": 5.061
+        },
+        "mean_palette_qc_pct_60": 92.42,
+        "total_cost_usd": 0.4007
+      },
+      "aggregate_zero_shot_subset": {
+        "n_images": 3,
+        "pooled": {
+          "background_iou": 0.2526,
+          "head_iou": 0.5286,
+          "stem_iou": 0.646,
+          "leaf_iou": 0.7245,
+          "miou": 0.5379,
+          "background_acc": 0.6824,
+          "head_acc": 0.9187,
+          "stem_acc": 0.8233,
+          "leaf_acc": 0.7458,
+          "macc": 0.7925,
+          "confusion_matrix": [
+            [
+              28694,
+              6691,
+              968,
+              5698
+            ],
+            [
+              1150,
+              91972,
+              2132,
+              4857
+            ],
+            [
+              1945,
+              2990,
+              53318,
+              6508
+            ],
+            [
+              68431,
+              64200,
+              14669,
+              432209
+            ]
+          ]
+        },
+        "macro_mean": {
+          "bg_iou": 0.2219,
+          "head_iou": 0.5794,
+          "stem_iou": 0.6713,
+          "leaf_iou": 0.7219,
+          "miou": 0.5486,
+          "macc": 0.8107,
+          "head_dice": 0.7219,
+          "head_precision": 0.6353,
+          "head_recall": 0.9114,
+          "head_boundary_f1_5px": 0.8184,
+          "pixel_acc": 0.7708
+        },
+        "head_area_correlation": {
+          "pearson_r": 0.8885,
+          "r2": 0.7895,
+          "mae_percentage_points": 9.148
+        },
+        "mean_palette_qc_pct_60": 95.26,
+        "total_cost_usd": 0.1204
+      },
+      "aggregate_two_shot_subset": {
+        "n_images": 3,
+        "pooled": {
+          "background_iou": 0.1796,
+          "head_iou": 0.5622,
+          "stem_iou": 0.5625,
+          "leaf_iou": 0.6621,
+          "miou": 0.4916,
+          "background_acc": 0.6667,
+          "head_acc": 0.914,
+          "stem_acc": 0.7205,
+          "leaf_acc": 0.6908,
+          "macc": 0.748,
+          "confusion_matrix": [
+            [
+              28037,
+              6359,
+              134,
+              7521
+            ],
+            [
+              1477,
+              91503,
+              1912,
+              5219
+            ],
+            [
+              3278,
+              2504,
+              46662,
+              12317
+            ],
+            [
+              109274,
+              53779,
+              16145,
+              400311
+            ]
+          ]
+        },
+        "macro_mean": {
+          "bg_iou": 0.1668,
+          "head_iou": 0.6011,
+          "stem_iou": 0.5652,
+          "leaf_iou": 0.6609,
+          "miou": 0.4985,
+          "macc": 0.7883,
+          "head_dice": 0.7413,
+          "head_precision": 0.6576,
+          "head_recall": 0.9094,
+          "head_boundary_f1_5px": 0.8333,
+          "pixel_acc": 0.7204
+        },
+        "head_area_correlation": {
+          "pearson_r": 0.8831,
+          "r2": 0.7799,
+          "mae_percentage_points": 7.605
+        },
+        "mean_palette_qc_pct_60": 95.09,
+        "total_cost_usd": 0.1511
+      },
+      "published_baselines": {
+        "segformer_b1_random": {
+          "label": "SegFormer-B1 (Random Split, 1096 GT)",
+          "split": "in_domain",
+          "head_iou": 0.8285,
+          "stem_iou": 0.4492,
+          "leaf_iou": 0.8235,
+          "bg_iou": 0.8451,
+          "miou": 0.7366
+        },
+        "segformer_b1_region": {
+          "label": "SegFormer-B1 (Region OOD Split)",
+          "split": "ood",
+          "head_iou": 0.6611,
+          "stem_iou": 0.1923,
+          "leaf_iou": 0.8175,
+          "bg_iou": 0.7546,
+          "miou": 0.6064
+        },
+        "deeplabv3p_r101_random": {
+          "label": "DeepLabV3+ R101 (Random Split, 1096 GT)",
+          "split": "in_domain",
+          "head_iou": 0.8146,
+          "stem_iou": 0.394,
+          "leaf_iou": 0.8093,
+          "bg_iou": 0.8159,
+          "miou": 0.7085
+        },
+        "deeplabv3p_r101_region": {
+          "label": "DeepLabV3+ R101 (Region OOD Split)",
+          "split": "ood",
+          "head_iou": 0.4625,
+          "stem_iou": 0.0664,
+          "leaf_iou": 0.814,
+          "bg_iou": 0.7432,
+          "miou": 0.5215
+        }
+      }
+    },
+    "arabidopsis_aled": {
+      "meta": {
+        "order": 3,
+        "dataset_id": "arabidopsis_aled",
+        "short_name": "Arabidopsis Rosettes",
+        "biological_scale": "Whole plant rosette (10 cm growth tray top-view)",
+        "task_type": "instance",
+        "dataset_doi": "10.5281/zenodo.168158",
+        "n_test": 10,
+        "n_two_shot": 3,
+        "primary_metric": "sbd",
+        "zero_shot_macro_mean": 0.8428,
+        "zero_shot_cost_usd": 0.3986,
+        "two_shot_cost_usd": 0.1423,
+        "tiled_cost_usd": 0,
+        "headline_label": "SBD 0.8428 (FBD 0.9671, |DiC| 1.00)",
+        "two_shot_delta": -0.009,
+        "trait_corr": "Leaf count r=0.9764"
+      },
+      "aggregate_zero_shot": {
+        "n_plants": 10,
+        "fbd_mean": 0.9671,
+        "fbd_sd": 0.015,
+        "fg_iou_mean": 0.9367,
+        "fg_iou_sd": 0.0279,
+        "fg_precision_mean": 0.9551,
+        "fg_precision_sd": 0.0276,
+        "fg_recall_mean": 0.98,
+        "fg_recall_sd": 0.0136,
+        "bd_pred_gt_mean": 0.8979,
+        "bd_pred_gt_sd": 0.0541,
+        "bd_gt_pred_mean": 0.847,
+        "bd_gt_pred_sd": 0.0616,
+        "sbd_mean": 0.8428,
+        "sbd_sd": 0.0661,
+        "dic_mean": -0.8,
+        "dic_sd": 1.1353,
+        "abs_dic_mean": 1.0,
+        "abs_dic_sd": 0.9428,
+        "exact_count_pct": 30.0,
+        "within_1_leaf_pct": 80.0,
+        "count_rmse": 1.342,
+        "count_pearson_r": 0.9764,
+        "count_r2": 0.9533,
+        "total_cost_usd": 0.3986
+      },
+      "aggregate_zero_shot_subset": {
+        "n_plants": 3,
+        "fbd_mean": 0.9633,
+        "fbd_sd": 0.0094,
+        "fg_iou_mean": 0.9294,
+        "fg_iou_sd": 0.0174,
+        "fg_precision_mean": 0.9512,
+        "fg_precision_sd": 0.0246,
+        "fg_recall_mean": 0.9761,
+        "fg_recall_sd": 0.0068,
+        "bd_pred_gt_mean": 0.8648,
+        "bd_pred_gt_sd": 0.0903,
+        "bd_gt_pred_mean": 0.7907,
+        "bd_gt_pred_sd": 0.0763,
+        "sbd_mean": 0.7769,
+        "sbd_sd": 0.0768,
+        "dic_mean": -1.0,
+        "dic_sd": 2.0,
+        "abs_dic_mean": 1.6667,
+        "abs_dic_sd": 1.1547,
+        "exact_count_pct": 0.0,
+        "within_1_leaf_pct": 66.7,
+        "count_rmse": 1.915,
+        "count_pearson_r": 0.9449,
+        "count_r2": 0.8929,
+        "total_cost_usd": 0.1183
+      },
+      "aggregate_two_shot_subset": {
+        "n_plants": 3,
+        "fbd_mean": 0.9561,
+        "fbd_sd": 0.0159,
+        "fg_iou_mean": 0.9162,
+        "fg_iou_sd": 0.0293,
+        "fg_precision_mean": 0.9447,
+        "fg_precision_sd": 0.0363,
+        "fg_recall_mean": 0.9687,
+        "fg_recall_sd": 0.0184,
+        "bd_pred_gt_mean": 0.8054,
+        "bd_pred_gt_sd": 0.062,
+        "bd_gt_pred_mean": 0.8264,
+        "bd_gt_pred_sd": 0.0998,
+        "sbd_mean": 0.7679,
+        "sbd_sd": 0.0546,
+        "dic_mean": 0.6667,
+        "dic_sd": 1.5275,
+        "abs_dic_mean": 1.3333,
+        "abs_dic_sd": 0.5774,
+        "exact_count_pct": 0.0,
+        "within_1_leaf_pct": 66.7,
+        "count_rmse": 1.414,
+        "count_pearson_r": 0.9449,
+        "count_r2": 0.8929,
+        "total_cost_usd": 0.1423
+      },
+      "published_baselines": {
+        "edge_cnn_aled_31das_baseline": {
+          "label": "Bell & Dee Edge-CNN (ALED 31 DAS, p=16)",
+          "fbd": 0.95,
+          "sbd": 0.68,
+          "abs_dic": 1.39,
+          "dic": 1.06
+        },
+        "edge_cnn_aled_31das_4way": {
+          "label": "Bell & Dee Edge-CNN (ALED 31 DAS, 4-Way)",
+          "fbd": 0.94,
+          "sbd": 0.71,
+          "abs_dic": 2.06,
+          "dic": -0.83
+        },
+        "edge_cnn_aled_37das": {
+          "label": "Bell & Dee Edge-CNN (ALED 37 DAS older)",
+          "fbd": 0.96,
+          "sbd": 0.58,
+          "abs_dic": 5.19,
+          "dic": -0.94
+        },
+        "rf_aled": {
+          "label": "Random Forest (ALED, Table 5)",
+          "fbd": 0.95,
+          "sbd": 0.53,
+          "abs_dic": 3.6,
+          "dic": -2.4
+        }
+      }
+    },
+    "plant_cells": {
+      "meta": {
+        "order": 4,
+        "dataset_id": "plant_cells",
+        "short_name": "Epidermal Plant Cells",
+        "biological_scale": "Epidermal tissue microscopy (\u00b5m\u2013100 \u00b5m)",
+        "task_type": "instance",
+        "dataset_doi": "10.5281/zenodo.18934358",
+        "n_test": 10,
+        "n_two_shot": 3,
+        "primary_metric": "sbd",
+        "zero_shot_macro_mean": 0.7141,
+        "zero_shot_cost_usd": 0.3879,
+        "two_shot_cost_usd": 0.1397,
+        "tiled_cost_usd": 0,
+        "headline_label": "SBD 0.7141, F1@0.50 0.7346 (FBD 0.9423)",
+        "two_shot_delta": -0.0835,
+        "trait_corr": "Cell count r=0.7278"
+      },
+      "aggregate_zero_shot": {
+        "n_images": 10,
+        "fbd_mean": 0.9423,
+        "fbd_sd": 0.0271,
+        "sbd_mean": 0.7141,
+        "sbd_sd": 0.0927,
+        "f1_050_mean": 0.7346,
+        "f1_050_sd": 0.1368,
+        "f1_070_mean": 0.6279,
+        "f1_070_sd": 0.1437,
+        "f1_050_090_mean": 0.5398,
+        "f1_050_090_sd": 0.1431,
+        "dic_mean": 18.1,
+        "dic_sd": 9.0609,
+        "abs_dic_mean": 18.1,
+        "abs_dic_sd": 9.0609,
+        "count_mape_pct_mean": 37.344,
+        "count_mape_pct_sd": 22.4141,
+        "count_pearson_r": 0.7278,
+        "count_r2": 0.5297,
+        "mean_cell_area_r": 0.5026,
+        "mean_cell_area_r2": 0.2527,
+        "total_cost_usd": 0.3879
+      },
+      "aggregate_zero_shot_subset": {
+        "n_images": 3,
+        "fbd_mean": 0.9549,
+        "fbd_sd": 0.0097,
+        "sbd_mean": 0.6375,
+        "sbd_sd": 0.0607,
+        "f1_050_mean": 0.5945,
+        "f1_050_sd": 0.0918,
+        "f1_070_mean": 0.4879,
+        "f1_070_sd": 0.1171,
+        "f1_050_090_mean": 0.429,
+        "f1_050_090_sd": 0.0988,
+        "dic_mean": 24.0,
+        "dic_sd": 10.4403,
+        "abs_dic_mean": 24.0,
+        "abs_dic_sd": 10.4403,
+        "count_mape_pct_mean": 56.26,
+        "count_mape_pct_sd": 26.7531,
+        "count_pearson_r": -0.273,
+        "count_r2": 0.0745,
+        "mean_cell_area_r": -0.3079,
+        "mean_cell_area_r2": 0.0948,
+        "total_cost_usd": 0.1164
+      },
+      "aggregate_two_shot_subset": {
+        "n_images": 3,
+        "fbd_mean": 0.9549,
+        "fbd_sd": 0.0097,
+        "sbd_mean": 0.554,
+        "sbd_sd": 0.0656,
+        "f1_050_mean": 0.4767,
+        "f1_050_sd": 0.093,
+        "f1_070_mean": 0.36,
+        "f1_070_sd": 0.1094,
+        "f1_050_090_mean": 0.3234,
+        "f1_050_090_sd": 0.0934,
+        "dic_mean": 37.6667,
+        "dic_sd": 11.5902,
+        "abs_dic_mean": 37.6667,
+        "abs_dic_sd": 11.5902,
+        "count_mape_pct_mean": 88.51,
+        "count_mape_pct_sd": 36.6051,
+        "count_pearson_r": -0.8761,
+        "count_r2": 0.7676,
+        "mean_cell_area_r": -0.8739,
+        "mean_cell_area_r2": 0.7638,
+        "total_cost_usd": 0.1397
+      },
+      "published_baselines": {
+        "epidermal_literature": {
+          "label": "Specialist Epidermal Cell Models (LeafNet/PlantSeg/Cellpose/StomataQuant)",
+          "f1_050_low": 0.75,
+          "f1_050_high": 0.9,
+          "sbd_low": 0.75,
+          "sbd_high": 0.9
+        }
+      }
+    },
+    "plantseg_disease": {
+      "meta": {
+        "order": 5,
+        "dataset_id": "plantseg_disease",
+        "short_name": "PlantSeg Wild Lesions",
+        "biological_scale": "Field disease pathology (cm\u2013dm plant & leaf photos)",
+        "task_type": "binary",
+        "dataset_doi": "10.5281/zenodo.17719108",
+        "n_test": 10,
+        "n_two_shot": 3,
+        "primary_metric": "lesion_iou",
+        "zero_shot_macro_mean": 0.6799,
+        "zero_shot_cost_usd": 0.3891,
+        "two_shot_cost_usd": 0.1459,
+        "tiled_cost_usd": 0,
+        "headline_label": "Macro Lesion IoU 0.6799 (Pooled 0.6561, F1 0.7955)",
+        "two_shot_delta": 0.0414,
+        "trait_corr": "Severity r=0.7899"
+      },
+      "aggregate_zero_shot": {
+        "n_images": 10,
+        "pooled": {
+          "lesion_iou": 0.6561,
+          "lesion_f1": 0.7923,
+          "lesion_precision": 0.8897,
+          "lesion_recall": 0.7141
+        },
+        "macro_mean": {
+          "lesion_iou": 0.6799,
+          "lesion_f1": 0.7955,
+          "lesion_precision": 0.9042,
+          "lesion_recall": 0.7374,
+          "lesion_bf5": 0.9025
+        },
+        "severity_correlation": {
+          "pearson_r": 0.7899,
+          "r2": 0.624,
+          "mae_pp": 4.41
+        },
+        "mean_palette_qc_60": 98.56,
+        "total_cost_usd": 0.3891
+      },
+      "aggregate_zero_shot_subset": {
+        "n_images": 3,
+        "pooled": {
+          "lesion_iou": 0.4771,
+          "lesion_f1": 0.646,
+          "lesion_precision": 0.8603,
+          "lesion_recall": 0.5171
+        },
+        "macro_mean": {
+          "lesion_iou": 0.5403,
+          "lesion_f1": 0.684,
+          "lesion_precision": 0.8848,
+          "lesion_recall": 0.5822,
+          "lesion_bf5": 0.8139
+        },
+        "severity_correlation": {
+          "pearson_r": -0.0771,
+          "r2": 0.0059,
+          "mae_pp": 5.55
+        },
+        "mean_palette_qc_60": 98.3,
+        "total_cost_usd": 0.1166
+      },
+      "aggregate_two_shot_subset": {
+        "n_images": 3,
+        "pooled": {
+          "lesion_iou": 0.5185,
+          "lesion_f1": 0.6829,
+          "lesion_precision": 0.8831,
+          "lesion_recall": 0.5567
+        },
+        "macro_mean": {
+          "lesion_iou": 0.5585,
+          "lesion_f1": 0.7009,
+          "lesion_precision": 0.9065,
+          "lesion_recall": 0.6002,
+          "lesion_bf5": 0.8065
+        },
+        "severity_correlation": {
+          "pearson_r": 0.3499,
+          "r2": 0.1224,
+          "mae_pp": 5.33
+        },
+        "mean_palette_qc_60": 98.32,
+        "total_cost_usd": 0.1459
+      },
+      "published_baselines": {
+        "segnext_mscan_l_115cls": {
+          "label": "SegNeXt MSCAN-L (115-class dataset mIoU*)",
+          "miou": 0.4452
+        },
+        "san_vit_l14_115cls": {
+          "label": "SAN ViT-L/14 (115-class dataset mIoU*)",
+          "miou": 0.3691
+        },
+        "deeplabv3p_r101_115cls": {
+          "label": "DeepLabV3+ R101 (115-class dataset mIoU*)",
+          "miou": 0.2718
+        }
+      }
+    },
+    "root_anatomy": {
+      "meta": {
+        "order": 6,
+        "dataset_id": "root_anatomy",
+        "short_name": "Root Cross-Section Anatomy",
+        "biological_scale": "Fluorescence cross-section microscopy (\u00b5m\u2013mm radial anatomy)",
+        "task_type": "semantic_multiclass",
+        "dataset_doi": "10.5281/zenodo.17726414",
+        "n_test": 10,
+        "n_two_shot": 3,
+        "primary_metric": "miou_9cls",
+        "zero_shot_macro_mean": 0.3586,
+        "zero_shot_cost_usd": 0.4027,
+        "two_shot_cost_usd": 0.149,
+        "tiled_cost_usd": 0,
+        "headline_label": "Pooled 9-Cls mIoU 0.3708 (ClosedRoot 0.9352, LumAcc 0.7752)",
+        "two_shot_delta": -0.0685,
+        "trait_corr": "Stele r=0.9197, Aer r=0.8442"
+      },
+      "aggregate_zero_shot": {
+        "n_images": 10,
+        "macro_mean": {
+          "miou_9cls": 0.3586,
+          "mdice_9cls": 0.4725,
+          "root_iou": 0.5965,
+          "root_dice": 0.7467,
+          "closed_root_iou": 0.9352,
+          "closed_root_dice": 0.9656,
+          "lumen_8cls_acc": 0.7752,
+          "lumen_8cls_miou": 0.4836,
+          "full_stele_iou": 0.5663,
+          "full_stele_dice": 0.7212
+        },
+        "pooled": {
+          "miou_9cls": 0.3708,
+          "mdice_9cls": 0.5059,
+          "per_class": {
+            "background": {
+              "iou": 0.685,
+              "dice": 0.813
+            },
+            "cortex": {
+              "iou": 0.5388,
+              "dice": 0.7003
+            },
+            "metaxylem": {
+              "iou": 0.6249,
+              "dice": 0.7692
+            },
+            "stele tissue": {
+              "iou": 0.4648,
+              "dice": 0.6347
+            },
+            "aerenchyma": {
+              "iou": 0.3444,
+              "dice": 0.5123
+            },
+            "vascular bundle": {
+              "iou": 0.029,
+              "dice": 0.0563
+            },
+            "sclerenchyma": {
+              "iou": 0.2306,
+              "dice": 0.3748
+            },
+            "epidermis": {
+              "iou": 0.2227,
+              "dice": 0.3642
+            },
+            "endodermis": {
+              "iou": 0.1967,
+              "dice": 0.3287
+            }
+          }
+        },
+        "by_species": {
+          "PearlMillet": {
+            "n": 5,
+            "miou_9cls_mean": 0.3882,
+            "mdice_9cls_mean": 0.5145,
+            "root_iou_mean": 0.6064,
+            "closed_root_iou_mean": 0.9482,
+            "lumen_8cls_acc_mean": 0.7577,
+            "full_stele_iou_mean": 0.5146
+          },
+          "Sorghum": {
+            "n": 5,
+            "miou_9cls_mean": 0.329,
+            "mdice_9cls_mean": 0.4305,
+            "root_iou_mean": 0.5866,
+            "closed_root_iou_mean": 0.9222,
+            "lumen_8cls_acc_mean": 0.7926,
+            "full_stele_iou_mean": 0.618
+          }
+        },
+        "trait_correlations": {
+          "stele_frac_of_root": {
+            "pearson_r": 0.9197,
+            "r2": 0.8458,
+            "mae_pp": 5.23
+          },
+          "aerenchyma_frac_of_cortex": {
+            "pearson_r": 0.8442,
+            "r2": 0.7127,
+            "mae_pp": 7.52
+          },
+          "metaxylem_area_pct": {
+            "pearson_r": 0.721,
+            "r2": 0.5198,
+            "mae_pp": 1.097
+          }
+        },
+        "mean_palette_qc_60": 95.76,
+        "total_cost_usd": 0.4027
+      },
+      "aggregate_zero_shot_subset": {
+        "n_images": 3,
+        "macro_mean": {
+          "miou_9cls": 0.3226,
+          "mdice_9cls": 0.4302,
+          "root_iou": 0.5729,
+          "root_dice": 0.7284,
+          "closed_root_iou": 0.882,
+          "closed_root_dice": 0.9365,
+          "lumen_8cls_acc": 0.6662,
+          "lumen_8cls_miou": 0.4085,
+          "full_stele_iou": 0.5514,
+          "full_stele_dice": 0.7079
+        },
+        "pooled": {
+          "miou_9cls": 0.3256,
+          "mdice_9cls": 0.4453,
+          "per_class": {
+            "background": {
+              "iou": 0.6535,
+              "dice": 0.7904
+            },
+            "cortex": {
+              "iou": 0.4001,
+              "dice": 0.5715
+            },
+            "metaxylem": {
+              "iou": 0.6813,
+              "dice": 0.8105
+            },
+            "stele tissue": {
+              "iou": 0.4899,
+              "dice": 0.6577
+            },
+            "aerenchyma": {
+              "iou": 0.298,
+              "dice": 0.4592
+            },
+            "vascular bundle": {
+              "iou": 0.0254,
+              "dice": 0.0496
+            },
+            "sclerenchyma": {
+              "iou": 0.1727,
+              "dice": 0.2945
+            },
+            "epidermis": {
+              "iou": 0.063,
+              "dice": 0.1185
+            },
+            "endodermis": {
+              "iou": 0.1467,
+              "dice": 0.2559
+            }
+          }
+        },
+        "by_species": {
+          "PearlMillet": {
+            "n": 1,
+            "miou_9cls_mean": 0.3181,
+            "mdice_9cls_mean": 0.4406,
+            "root_iou_mean": 0.5607,
+            "closed_root_iou_mean": 0.8132,
+            "lumen_8cls_acc_mean": 0.4871,
+            "full_stele_iou_mean": 0.4497
+          },
+          "Sorghum": {
+            "n": 2,
+            "miou_9cls_mean": 0.3248,
+            "mdice_9cls_mean": 0.425,
+            "root_iou_mean": 0.5789,
+            "closed_root_iou_mean": 0.9163,
+            "lumen_8cls_acc_mean": 0.7558,
+            "full_stele_iou_mean": 0.6022
+          }
+        },
+        "trait_correlations": {
+          "stele_frac_of_root": {
+            "pearson_r": 0.9911,
+            "r2": 0.9823,
+            "mae_pp": 5.383
+          },
+          "aerenchyma_frac_of_cortex": {
+            "pearson_r": 0.9885,
+            "r2": 0.9771,
+            "mae_pp": 14.41
+          },
+          "metaxylem_area_pct": {
+            "pearson_r": 0.9881,
+            "r2": 0.9763,
+            "mae_pp": 0.477
+          }
+        },
+        "mean_palette_qc_60": 95.34,
+        "total_cost_usd": 0.1208
+      },
+      "aggregate_two_shot_subset": {
+        "n_images": 3,
+        "macro_mean": {
+          "miou_9cls": 0.2541,
+          "mdice_9cls": 0.3428,
+          "root_iou": 0.3696,
+          "root_dice": 0.5395,
+          "closed_root_iou": 0.8218,
+          "closed_root_dice": 0.8995,
+          "lumen_8cls_acc": 0.3745,
+          "lumen_8cls_miou": 0.2616,
+          "full_stele_iou": 0.4244,
+          "full_stele_dice": 0.5924
+        },
+        "pooled": {
+          "miou_9cls": 0.2542,
+          "mdice_9cls": 0.353,
+          "per_class": {
+            "background": {
+              "iou": 0.6501,
+              "dice": 0.7879
+            },
+            "cortex": {
+              "iou": 0.337,
+              "dice": 0.5042
+            },
+            "metaxylem": {
+              "iou": 0.6549,
+              "dice": 0.7914
+            },
+            "stele tissue": {
+              "iou": 0.2679,
+              "dice": 0.4225
+            },
+            "aerenchyma": {
+              "iou": 0.0058,
+              "dice": 0.0115
+            },
+            "vascular bundle": {
+              "iou": 0.0095,
+              "dice": 0.0188
+            },
+            "sclerenchyma": {
+              "iou": 0.0989,
+              "dice": 0.1801
+            },
+            "epidermis": {
+              "iou": 0.0875,
+              "dice": 0.1609
+            },
+            "endodermis": {
+              "iou": 0.1765,
+              "dice": 0.3
+            }
+          }
+        },
+        "by_species": {
+          "PearlMillet": {
+            "n": 1,
+            "miou_9cls_mean": 0.2798,
+            "mdice_9cls_mean": 0.3874,
+            "root_iou_mean": 0.3943,
+            "closed_root_iou_mean": 0.7027,
+            "lumen_8cls_acc_mean": 0.3737,
+            "full_stele_iou_mean": 0.4962
+          },
+          "Sorghum": {
+            "n": 2,
+            "miou_9cls_mean": 0.2412,
+            "mdice_9cls_mean": 0.3205,
+            "root_iou_mean": 0.3573,
+            "closed_root_iou_mean": 0.8813,
+            "lumen_8cls_acc_mean": 0.3749,
+            "full_stele_iou_mean": 0.3885
+          }
+        },
+        "trait_correlations": {
+          "stele_frac_of_root": {
+            "pearson_r": 0.9789,
+            "r2": 0.9583,
+            "mae_pp": 4.253
+          },
+          "aerenchyma_frac_of_cortex": {
+            "pearson_r": 0.9301,
+            "r2": 0.865,
+            "mae_pp": 11.353
+          },
+          "metaxylem_area_pct": {
+            "pearson_r": -0.0785,
+            "r2": 0.0062,
+            "mae_pp": 0.565
+          }
+        },
+        "mean_palette_qc_60": 81.85,
+        "total_cost_usd": 0.149
+      },
+      "published_baselines": {
+        "joint_millet_ours": {
+          "label": "Two-Stage ResNet34 U-Net (In-Domain Millet)",
+          "split": "in_domain",
+          "miou": 0.6125,
+          "dice": 0.7512
+        },
+        "joint_sorghum_ours": {
+          "label": "Two-Stage ResNet34 U-Net (In-Domain Sorghum)",
+          "split": "in_domain",
+          "miou": 0.5921,
+          "dice": 0.7311
+        },
+        "ood_millet_to_sorghum_ours": {
+          "label": "Two-Stage U-Net OOD (Millet -> Sorghum)",
+          "split": "ood",
+          "miou": 0.4926,
+          "dice": 0.6357
+        },
+        "ood_sorghum_to_millet_ours": {
+          "label": "Two-Stage U-Net OOD (Sorghum -> Millet)",
+          "split": "ood",
+          "miou": 0.2879,
+          "dice": 0.4192
+        },
+        "stage1_binary_root": {
+          "label": "Stage-1 Binary Whole Root U-Net",
+          "split": "in_domain",
+          "miou": 0.799,
+          "dice": 0.8851
+        }
+      }
+    },
+    "roots_prmi": {
+      "meta": {
+        "order": 7,
+        "dataset_id": "roots_prmi",
+        "short_name": "PRMI Soil Roots",
+        "biological_scale": "Belowground minirhizotron soil-tube imaging (mm\u2013cm)",
+        "task_type": "binary",
+        "dataset_doi": "10.5061/dryad.2v6wwpzp4",
+        "n_test": 10,
+        "n_two_shot": 3,
+        "primary_metric": "root_iou",
+        "zero_shot_macro_mean": 0.48,
+        "zero_shot_cost_usd": 0.3882,
+        "two_shot_cost_usd": 0.1394,
+        "tiled_cost_usd": 0,
+        "headline_label": "Pooled Root IoU 0.5244 (Macro 0.4800, F1 0.6880)",
+        "two_shot_delta": 0.067,
+        "trait_corr": "Root area r=0.9465"
+      },
+      "aggregate_zero_shot": {
+        "n_images": 10,
+        "pooled": {
+          "root_iou": 0.5244,
+          "root_f1": 0.688,
+          "root_precision": 0.6154,
+          "root_recall": 0.78
+        },
+        "macro_mean": {
+          "root_iou": 0.48,
+          "root_f1": 0.6291,
+          "root_precision": 0.591,
+          "root_recall": 0.715,
+          "root_bf5": 0.8481
+        },
+        "by_species": {
+          "Cotton": {
+            "n": 2,
+            "mean_root_iou": 0.4086,
+            "mean_root_f1": 0.5455
+          },
+          "Papaya": {
+            "n": 1,
+            "mean_root_iou": 0.6105,
+            "mean_root_f1": 0.7581
+          },
+          "Peanut": {
+            "n": 2,
+            "mean_root_iou": 0.5765,
+            "mean_root_f1": 0.7305
+          },
+          "Sesame": {
+            "n": 1,
+            "mean_root_iou": 0.4629,
+            "mean_root_f1": 0.6328
+          },
+          "Sunflower": {
+            "n": 2,
+            "mean_root_iou": 0.2593,
+            "mean_root_f1": 0.4096
+          },
+          "Switchgrass": {
+            "n": 2,
+            "mean_root_iou": 0.6189,
+            "mean_root_f1": 0.7645
+          }
+        },
+        "root_area_correlation": {
+          "pearson_r": 0.9465,
+          "r2": 0.8959,
+          "mae_pp": 1.492
+        },
+        "mean_palette_qc_60": 99.38,
+        "total_cost_usd": 0.3882
+      },
+      "aggregate_zero_shot_subset": {
+        "n_images": 3,
+        "pooled": {
+          "root_iou": 0.5042,
+          "root_f1": 0.6704,
+          "root_precision": 0.5588,
+          "root_recall": 0.8376
+        },
+        "macro_mean": {
+          "root_iou": 0.3378,
+          "root_f1": 0.4762,
+          "root_precision": 0.386,
+          "root_recall": 0.6562,
+          "root_bf5": 0.7314
+        },
+        "by_species": {
+          "Cotton": {
+            "n": 1,
+            "mean_root_iou": 0.1912,
+            "mean_root_f1": 0.321
+          },
+          "Papaya": {
+            "n": 1,
+            "mean_root_iou": 0.6105,
+            "mean_root_f1": 0.7581
+          },
+          "Sunflower": {
+            "n": 1,
+            "mean_root_iou": 0.2117,
+            "mean_root_f1": 0.3495
+          }
+        },
+        "root_area_correlation": {
+          "pearson_r": 0.9942,
+          "r2": 0.9884,
+          "mae_pp": 2.824
+        },
+        "mean_palette_qc_60": 99.17,
+        "total_cost_usd": 0.1167
+      },
+      "aggregate_two_shot_subset": {
+        "n_images": 3,
+        "pooled": {
+          "root_iou": 0.5712,
+          "root_f1": 0.7271,
+          "root_precision": 0.6531,
+          "root_recall": 0.8202
+        },
+        "macro_mean": {
+          "root_iou": 0.3486,
+          "root_f1": 0.4798,
+          "root_precision": 0.5073,
+          "root_recall": 0.5119,
+          "root_bf5": 0.7333
+        },
+        "by_species": {
+          "Cotton": {
+            "n": 1,
+            "mean_root_iou": 0.2148,
+            "mean_root_f1": 0.3536
+          },
+          "Papaya": {
+            "n": 1,
+            "mean_root_iou": 0.6623,
+            "mean_root_f1": 0.7969
+          },
+          "Sunflower": {
+            "n": 1,
+            "mean_root_iou": 0.1687,
+            "mean_root_f1": 0.2888
+          }
+        },
+        "root_area_correlation": {
+          "pearson_r": 0.9975,
+          "r2": 0.995,
+          "mae_pp": 1.84
+        },
+        "mean_palette_qc_60": 99.51,
+        "total_cost_usd": 0.1394
+      },
+      "published_baselines": {
+        "unet_mean_8sub": {
+          "label": "Supervised U-Net (8-subcollection mean)",
+          "iou": 0.3449,
+          "f1": 0.4871
+        },
+        "irnet_mean_8sub": {
+          "label": "IRNet (8-subcollection mean)",
+          "iou": 0.0556,
+          "f1": 0.0976
+        },
+        "unet_switchgrass_300": {
+          "label": "U-Net (Switchgrass-300)",
+          "iou": 0.402,
+          "f1": 0.574
+        },
+        "unet_cotton_150": {
+          "label": "U-Net (Cotton-150)",
+          "iou": 0.048,
+          "f1": 0.092
+        },
+        "unet_peanut_150": {
+          "label": "U-Net (Peanut-150)",
+          "iou": 0.368,
+          "f1": 0.538
+        },
+        "unet_sunflower_120": {
+          "label": "U-Net (Sunflower-120)",
+          "iou": 0.297,
+          "f1": 0.458
+        },
+        "unet_sesame_150": {
+          "label": "U-Net (Sesame-150)",
+          "iou": 0.206,
+          "f1": 0.341
+        },
+        "unet_papaya_150": {
+          "label": "U-Net (Papaya-150)",
+          "iou": 0.56,
+          "f1": 0.718
+        }
+      }
+    }
+  }
+}

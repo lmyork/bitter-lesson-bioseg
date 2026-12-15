@@ -1,0 +1,594 @@
+{
+  "model_id": "google/gemini-nano-banana-3",
+  "dataset": "Populus trichocarpa Leaf Venation & Blade Segmentation",
+  "published_baselines": {
+    "veingrower_val": {
+      "label": "VeinGrower Ensemble (VAL n=2)",
+      "metric": "vein_iou",
+      "value": 0.623,
+      "dice": 0.768,
+      "bf1_5px": 0.938
+    },
+    "unet_val": {
+      "label": "Supervised U-Net (VAL n=2)",
+      "metric": "vein_iou",
+      "value": 0.623,
+      "dice": 0.767
+    }
+  },
+  "key_snapshot_before": null,
+  "key_snapshot_after": null,
+  "aggregate_zero_shot_all": {
+    "n_images": 8,
+    "macro_mean": {
+      "vein_iou": 0.4861,
+      "vein_dice": 0.6529,
+      "vein_precision": 0.8151,
+      "vein_recall": 0.5486,
+      "vein_bf5": 0.8734,
+      "leaf_iou_with_petiole": 0.9537
+    },
+    "mean_palette_qc_60": 91.43,
+    "total_cost_usd": 0.3945
+  },
+  "runs": [
+    {
+      "arm": "zero_shot",
+      "stem": "C_1_14_18_bot",
+      "split": "VAL",
+      "roi": [
+        833,
+        96,
+        1958,
+        3258
+      ],
+      "telemetry": {
+        "cost_usd": 0.0565,
+        "latency_s": 0.0,
+        "cached": true
+      },
+      "qc": {
+        "palette_qc_pct_60": 89.365,
+        "mean_rgb_residual": 16.901,
+        "palette_qc_pct_90": 92.589
+      },
+      "metrics": {
+        "vein_iou": 0.4207862891012707,
+        "vein_dice": 0.5923287581377806,
+        "vein_precision": 0.7869866833995678,
+        "vein_recall": 0.47487129327254274,
+        "vein_bf3": 0.7418731573272364,
+        "vein_bf5": 0.7797482066240129,
+        "vein_cc_pred": 1324,
+        "vein_cc_gt": 30,
+        "vein_density_pred_pct": 7.798812071765057,
+        "vein_density_gt_pct": 12.236573365644855,
+        "leaf_iou_vs_tracer": 0.9299874547226028,
+        "leaf_iou_with_petiole": 0.9442278006917462,
+        "pred_vein_px": 114744,
+        "gt_vein_px": 190161,
+        "shift": {
+          "best_shift_dx_px": 0,
+          "best_shift_dy_px": 0,
+          "iou_gain_2x": 0.0
+        }
+      }
+    },
+    {
+      "arm": "zero_shot",
+      "stem": "C_1_8_1_bot",
+      "split": "VAL",
+      "roi": [
+        919,
+        912,
+        1598,
+        2726
+      ],
+      "telemetry": {
+        "cost_usd": 0.0563,
+        "latency_s": 0.0,
+        "cached": true
+      },
+      "qc": {
+        "palette_qc_pct_60": 94.583,
+        "mean_rgb_residual": 9.645,
+        "palette_qc_pct_90": 96.177
+      },
+      "metrics": {
+        "vein_iou": 0.47498164138664506,
+        "vein_dice": 0.6440509197661742,
+        "vein_precision": 0.8115913811007269,
+        "vein_recall": 0.5338465698063267,
+        "vein_bf3": 0.8273175441549121,
+        "vein_bf5": 0.8537140604887389,
+        "vein_cc_pred": 663,
+        "vein_cc_gt": 26,
+        "vein_density_pred_pct": 9.27347358031032,
+        "vein_density_gt_pct": 13.762208126151778,
+        "leaf_iou_vs_tracer": 0.9616328460507446,
+        "leaf_iou_with_petiole": 0.9714041226358143,
+        "pred_vein_px": 46224,
+        "gt_vein_px": 70273,
+        "shift": {
+          "best_shift_dx_px": 0,
+          "best_shift_dy_px": 0,
+          "iou_gain_2x": 0.0
+        }
+      }
+    },
+    {
+      "arm": "zero_shot",
+      "stem": "C_1_21_27_bot",
+      "split": "TRAIN",
+      "roi": [
+        798,
+        199,
+        1848,
+        3218
+      ],
+      "telemetry": {
+        "cost_usd": 0.056,
+        "latency_s": 0.0,
+        "cached": true
+      },
+      "qc": {
+        "palette_qc_pct_60": 89.184,
+        "mean_rgb_residual": 17.223,
+        "palette_qc_pct_90": 92.102
+      },
+      "metrics": {
+        "vein_iou": 0.4723489077423058,
+        "vein_dice": 0.6416263227533531,
+        "vein_precision": 0.8606796356388674,
+        "vein_recall": 0.5114549022870651,
+        "vein_bf3": 0.8091107224648558,
+        "vein_bf5": 0.8462001994090981,
+        "vein_cc_pred": 2115,
+        "vein_cc_gt": 247,
+        "vein_density_pred_pct": 9.353646379812677,
+        "vein_density_gt_pct": 14.841073841102896,
+        "leaf_iou_vs_tracer": 0.9240500092024584,
+        "leaf_iou_with_petiole": 0.9379861136771513,
+        "pred_vein_px": 121418,
+        "gt_vein_px": 204323,
+        "shift": {
+          "best_shift_dx_px": 0,
+          "best_shift_dy_px": 0,
+          "iou_gain_2x": 0.0
+        }
+      }
+    },
+    {
+      "arm": "zero_shot",
+      "stem": "C_1_29_24_bot",
+      "split": "TRAIN",
+      "roi": [
+        829,
+        466,
+        1849,
+        2980
+      ],
+      "telemetry": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0,
+        "cached": true
+      },
+      "qc": {
+        "palette_qc_pct_60": 90.88,
+        "mean_rgb_residual": 15.183,
+        "palette_qc_pct_90": 93.414
+      },
+      "metrics": {
+        "vein_iou": 0.4804738313359719,
+        "vein_dice": 0.6490811538389636,
+        "vein_precision": 0.8238029706259195,
+        "vein_recall": 0.5355049663767043,
+        "vein_bf3": 0.8354246547147285,
+        "vein_bf5": 0.869719401604189,
+        "vein_cc_pred": 1975,
+        "vein_cc_gt": 23,
+        "vein_density_pred_pct": 9.438432735546517,
+        "vein_density_gt_pct": 13.900764203280987,
+        "leaf_iou_vs_tracer": 0.9448536435954883,
+        "leaf_iou_with_petiole": 0.9553340118430792,
+        "pred_vein_px": 105365,
+        "gt_vein_px": 162090,
+        "shift": {
+          "best_shift_dx_px": 0,
+          "best_shift_dy_px": 0,
+          "iou_gain_2x": 0.0
+        }
+      }
+    },
+    {
+      "arm": "zero_shot",
+      "stem": "C_1_4_19_bot",
+      "split": "TRAIN",
+      "roi": [
+        689,
+        985,
+        1712,
+        3114
+      ],
+      "telemetry": {
+        "generation_id": "gen-1797368148-cyq7h15HKq3ERwtmVFrp",
+        "latency_s": 10.271,
+        "mime_type": "image/jpeg",
+        "native_width": 1752,
+        "native_height": 2336,
+        "file_bytes": 1620820,
+        "prompt_tokens": 1367,
+        "completion_tokens": 2246,
+        "cost_usd": 0.0566955
+      },
+      "qc": {
+        "palette_qc_pct_60": 89.606,
+        "mean_rgb_residual": 16.395,
+        "palette_qc_pct_90": 92.355
+      },
+      "metrics": {
+        "vein_iou": 0.47079808252096467,
+        "vein_dice": 0.640194039026773,
+        "vein_precision": 0.7522984808748577,
+        "vein_recall": 0.5571672542566681,
+        "vein_bf3": 0.8799892244261629,
+        "vein_bf5": 0.9178786463105951,
+        "vein_cc_pred": 2544,
+        "vein_cc_gt": 131,
+        "vein_density_pred_pct": 12.264141783164584,
+        "vein_density_gt_pct": 15.617634500671373,
+        "leaf_iou_vs_tracer": 0.9275060347822907,
+        "leaf_iou_with_petiole": 0.940113813128398,
+        "pred_vein_px": 101045,
+        "gt_vein_px": 136433,
+        "shift": {
+          "best_shift_dx_px": 0,
+          "best_shift_dy_px": 0,
+          "iou_gain_2x": 0.0
+        }
+      }
+    },
+    {
+      "arm": "zero_shot",
+      "stem": "C_1_7_2_bot",
+      "split": "TRAIN",
+      "roi": [
+        779,
+        948,
+        1673,
+        2921
+      ],
+      "telemetry": {
+        "generation_id": "gen-1797368161-P7q6qjgsacHBF1ESMzFI",
+        "latency_s": 10.522,
+        "mime_type": "image/jpeg",
+        "native_width": 1752,
+        "native_height": 2336,
+        "file_bytes": 1567136,
+        "prompt_tokens": 1367,
+        "completion_tokens": 2202,
+        "cost_usd": 0.0563655
+      },
+      "qc": {
+        "palette_qc_pct_60": 90.437,
+        "mean_rgb_residual": 15.517,
+        "palette_qc_pct_90": 92.959
+      },
+      "metrics": {
+        "vein_iou": 0.4602224888047746,
+        "vein_dice": 0.6303457073606328,
+        "vein_precision": 0.8048421354390628,
+        "vein_recall": 0.5180320719269995,
+        "vein_bf3": 0.8677500736704854,
+        "vein_bf5": 0.9057154234918791,
+        "vein_cc_pred": 1972,
+        "vein_cc_gt": 30,
+        "vein_density_pred_pct": 11.005720628537748,
+        "vein_density_gt_pct": 16.248126243492955,
+        "leaf_iou_vs_tracer": 0.9328497891063902,
+        "leaf_iou_with_petiole": 0.9450789314522979,
+        "pred_vein_px": 76743,
+        "gt_vein_px": 119232,
+        "shift": {
+          "best_shift_dx_px": 0,
+          "best_shift_dy_px": 0,
+          "iou_gain_2x": 0.0
+        }
+      }
+    },
+    {
+      "arm": "zero_shot",
+      "stem": "C_1_8_12_bot",
+      "split": "TRAIN",
+      "roi": [
+        1035,
+        812,
+        1807,
+        2687
+      ],
+      "telemetry": {
+        "generation_id": "gen-1797368173-3uR2cP3j4HakKJYWPm8S",
+        "latency_s": 10.409,
+        "mime_type": "image/jpeg",
+        "native_width": 1752,
+        "native_height": 2336,
+        "file_bytes": 1348805,
+        "prompt_tokens": 1367,
+        "completion_tokens": 2217,
+        "cost_usd": 0.056478
+      },
+      "qc": {
+        "palette_qc_pct_60": 93.19,
+        "mean_rgb_residual": 11.838,
+        "palette_qc_pct_90": 95.214
+      },
+      "metrics": {
+        "vein_iou": 0.5180789776893265,
+        "vein_dice": 0.6825454871628568,
+        "vein_precision": 0.8984251539425644,
+        "vein_recall": 0.5503126460312868,
+        "vein_bf3": 0.8442265830871042,
+        "vein_bf5": 0.8765056364834255,
+        "vein_cc_pred": 1083,
+        "vein_cc_gt": 59,
+        "vein_density_pred_pct": 7.919585700927858,
+        "vein_density_gt_pct": 12.490740830816739,
+        "leaf_iou_vs_tracer": 0.9607597836727043,
+        "leaf_iou_with_petiole": 0.9641833691541294,
+        "pred_vein_px": 55053,
+        "gt_vein_px": 89878,
+        "shift": {
+          "best_shift_dx_px": 0,
+          "best_shift_dy_px": 0,
+          "iou_gain_2x": 0.0
+        }
+      }
+    },
+    {
+      "arm": "zero_shot",
+      "stem": "C_2_26_51_bot",
+      "split": "TRAIN",
+      "roi": [
+        940,
+        807,
+        1808,
+        2774
+      ],
+      "telemetry": {
+        "generation_id": "gen-1797368185-BG5rgGCMVP41dZDRZh0A",
+        "latency_s": 9.878,
+        "mime_type": "image/jpeg",
+        "native_width": 1752,
+        "native_height": 2336,
+        "file_bytes": 1260040,
+        "prompt_tokens": 1366,
+        "completion_tokens": 2169,
+        "cost_usd": 0.0561165
+      },
+      "qc": {
+        "palette_qc_pct_60": 94.189,
+        "mean_rgb_residual": 10.187,
+        "palette_qc_pct_90": 95.803
+      },
+      "metrics": {
+        "vein_iou": 0.5911152936634332,
+        "vein_dice": 0.7430200639985441,
+        "vein_precision": 0.7820396175517567,
+        "vein_recall": 0.7077091970128125,
+        "vein_bf3": 0.9118687410556852,
+        "vein_bf5": 0.9377821383355439,
+        "vein_cc_pred": 1429,
+        "vein_cc_gt": 41,
+        "vein_density_pred_pct": 8.50906334973148,
+        "vein_density_gt_pct": 9.145311226451112,
+        "leaf_iou_vs_tracer": 0.9580015419060494,
+        "leaf_iou_with_petiole": 0.9709267870318186,
+        "pred_vein_px": 62649,
+        "gt_vein_px": 69229,
+        "shift": {
+          "best_shift_dx_px": 0,
+          "best_shift_dy_px": 0,
+          "iou_gain_2x": 0.0
+        }
+      }
+    },
+    {
+      "arm": "two_shot",
+      "stem": "C_1_14_18_bot",
+      "split": "VAL",
+      "exemplars": [
+        "C_1_21_27_bot",
+        "C_1_4_19_bot"
+      ],
+      "roi": [
+        833,
+        96,
+        1958,
+        3258
+      ],
+      "telemetry": {
+        "generation_id": "gen-1797368198-7WP1iVqxAhZ2Cs89iWX2",
+        "latency_s": 14.941,
+        "mime_type": "image/jpeg",
+        "native_width": 1752,
+        "native_height": 2336,
+        "file_bytes": 1430525,
+        "prompt_tokens": 5783,
+        "completion_tokens": 2293,
+        "cost_usd": 0.063672
+      },
+      "qc": {
+        "palette_qc_pct_60": 88.199,
+        "mean_rgb_residual": 18.602,
+        "palette_qc_pct_90": 91.501
+      },
+      "metrics": {
+        "vein_iou": 0.4287428001062242,
+        "vein_dice": 0.600167923959929,
+        "vein_precision": 0.7682651679862165,
+        "vein_recall": 0.4924248400039966,
+        "vein_bf3": 0.784383645916646,
+        "vein_bf5": 0.8294773051759227,
+        "vein_cc_pred": 2089,
+        "vein_cc_gt": 30,
+        "vein_density_pred_pct": 8.392752011513052,
+        "vein_density_gt_pct": 12.236573365644855,
+        "leaf_iou_vs_tracer": 0.9178333555070092,
+        "leaf_iou_with_petiole": 0.932118522174706,
+        "pred_vein_px": 121885,
+        "gt_vein_px": 190161,
+        "shift": {
+          "best_shift_dx_px": 0,
+          "best_shift_dy_px": 0,
+          "iou_gain_2x": 0.0
+        }
+      }
+    },
+    {
+      "arm": "two_shot",
+      "stem": "C_1_8_1_bot",
+      "split": "VAL",
+      "exemplars": [
+        "C_1_21_27_bot",
+        "C_1_4_19_bot"
+      ],
+      "roi": [
+        919,
+        912,
+        1598,
+        2726
+      ],
+      "telemetry": {
+        "generation_id": "gen-1797368214-L9svjXTeWH2MIrKATk9g",
+        "latency_s": 16.332,
+        "mime_type": "image/jpeg",
+        "native_width": 1752,
+        "native_height": 2336,
+        "file_bytes": 1294518,
+        "prompt_tokens": 5783,
+        "completion_tokens": 2304,
+        "cost_usd": 0.0637545
+      },
+      "qc": {
+        "palette_qc_pct_60": 91.38,
+        "mean_rgb_residual": 14.24,
+        "palette_qc_pct_90": 93.57
+      },
+      "metrics": {
+        "vein_iou": 0.5053185722374143,
+        "vein_dice": 0.6713775828678435,
+        "vein_precision": 0.7670659230136235,
+        "vein_recall": 0.5969148890754629,
+        "vein_bf3": 0.9338127570710095,
+        "vein_bf5": 0.9601284402218838,
+        "vein_cc_pred": 1781,
+        "vein_cc_gt": 26,
+        "vein_density_pred_pct": 11.277234154439437,
+        "vein_density_gt_pct": 13.762208126151778,
+        "leaf_iou_vs_tracer": 0.9352821757318905,
+        "leaf_iou_with_petiole": 0.9450711765326497,
+        "pred_vein_px": 54685,
+        "gt_vein_px": 70273,
+        "shift": {
+          "best_shift_dx_px": 0,
+          "best_shift_dy_px": 0,
+          "iou_gain_2x": 0.0
+        }
+      }
+    },
+    {
+      "arm": "tiled_2x2",
+      "stem": "C_1_14_18_bot",
+      "split": "VAL",
+      "roi": [
+        833,
+        96,
+        1958,
+        3258
+      ],
+      "palette_qc_pct_60_mean": 91.58500000000001,
+      "total_cost_usd": 0.225996,
+      "total_latency_s": 47.675,
+      "tiles": [
+        {
+          "generation_id": "gen-1797368232-YJrHDtTHELTIQiSQl4GK",
+          "latency_s": 8.842,
+          "mime_type": "image/jpeg",
+          "native_width": 2048,
+          "native_height": 2048,
+          "file_bytes": 1317835,
+          "prompt_tokens": 1280,
+          "completion_tokens": 2040,
+          "cost_usd": 0.05502,
+          "tile": "tl"
+        },
+        {
+          "generation_id": "gen-1797368241-kQI2bG7eNKxBBP4f8XOT",
+          "latency_s": 10.897,
+          "mime_type": "image/jpeg",
+          "native_width": 2048,
+          "native_height": 2048,
+          "file_bytes": 1251940,
+          "prompt_tokens": 1279,
+          "completion_tokens": 2134,
+          "cost_usd": 0.0557235,
+          "tile": "tr"
+        },
+        {
+          "generation_id": "gen-1797368253-xEIbUcu6qT5CExe44Nor",
+          "latency_s": 9.556,
+          "mime_type": "image/jpeg",
+          "native_width": 2048,
+          "native_height": 2048,
+          "file_bytes": 1278277,
+          "prompt_tokens": 1280,
+          "completion_tokens": 2137,
+          "cost_usd": 0.0557475,
+          "tile": "bl"
+        },
+        {
+          "generation_id": "gen-1797368263-yS1o6rznMkfRG2Ic9ICX",
+          "latency_s": 18.38,
+          "mime_type": "image/jpeg",
+          "native_width": 2048,
+          "native_height": 2048,
+          "file_bytes": 1193616,
+          "prompt_tokens": 1280,
+          "completion_tokens": 2638,
+          "cost_usd": 0.059505,
+          "tile": "br"
+        }
+      ],
+      "metrics": {
+        "vein_iou": 0.5164496659920841,
+        "vein_dice": 0.6811299808677989,
+        "vein_precision": 0.7765711785101155,
+        "vein_recall": 0.6065807394786523,
+        "vein_bf3": 0.9117023319587544,
+        "vein_bf5": 0.9376795513654749,
+        "vein_cc_pred": 3908,
+        "vein_cc_gt": 30,
+        "vein_density_pred_pct": 9.885646362273816,
+        "vein_density_gt_pct": 12.236573365644855,
+        "leaf_iou_vs_tracer": 0.9508754829413758,
+        "leaf_iou_with_petiole": 0.965121736391048,
+        "pred_vein_px": 148535,
+        "gt_vein_px": 190161,
+        "shift": {
+          "best_shift_dx_px": 0,
+          "best_shift_dy_px": 0,
+          "iou_gain_2x": 0.0
+        }
+      }
+    }
+  ],
+  "aggregate_zero_shot_subset_val": {
+    "n_images": 2,
+    "vein_iou_mean": 0.4479
+  },
+  "aggregate_two_shot_subset_val": {
+    "n_images": 2,
+    "vein_iou_mean": 0.467,
+    "total_cost_usd": 0.1274
+  }
+}

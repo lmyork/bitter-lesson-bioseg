@@ -1,0 +1,550 @@
+{
+  "model_id": "google/gemini-nano-banana-3",
+  "dataset": "PlantSeg Large-Scale In-the-Wild Plant Disease Segmentation",
+  "published_baselines_115cls": {
+    "segnext_mscan_l_115cls": {
+      "label": "SegNeXt MSCAN-L (115-class dataset mIoU*)",
+      "miou": 0.4452
+    },
+    "san_vit_l14_115cls": {
+      "label": "SAN ViT-L/14 (115-class dataset mIoU*)",
+      "miou": 0.3691
+    },
+    "deeplabv3p_r101_115cls": {
+      "label": "DeepLabV3+ R101 (115-class dataset mIoU*)",
+      "miou": 0.2718
+    }
+  },
+  "key_snapshot_before": null,
+  "key_snapshot_after": null,
+  "aggregate_zero_shot_all10": {
+    "n_images": 10,
+    "pooled": {
+      "lesion_iou": 0.6561,
+      "lesion_f1": 0.7923,
+      "lesion_precision": 0.8897,
+      "lesion_recall": 0.7141
+    },
+    "macro_mean": {
+      "lesion_iou": 0.6799,
+      "lesion_f1": 0.7955,
+      "lesion_precision": 0.9042,
+      "lesion_recall": 0.7374,
+      "lesion_bf5": 0.9025
+    },
+    "severity_correlation": {
+      "pearson_r": 0.7899,
+      "r2": 0.624,
+      "mae_pp": 4.41
+    },
+    "mean_palette_qc_60": 98.56,
+    "total_cost_usd": 0.3891
+  },
+  "aggregate_zero_shot_subset3": {
+    "n_images": 3,
+    "pooled": {
+      "lesion_iou": 0.4771,
+      "lesion_f1": 0.646,
+      "lesion_precision": 0.8603,
+      "lesion_recall": 0.5171
+    },
+    "macro_mean": {
+      "lesion_iou": 0.5403,
+      "lesion_f1": 0.684,
+      "lesion_precision": 0.8848,
+      "lesion_recall": 0.5822,
+      "lesion_bf5": 0.8139
+    },
+    "severity_correlation": {
+      "pearson_r": -0.0771,
+      "r2": 0.0059,
+      "mae_pp": 5.55
+    },
+    "mean_palette_qc_60": 98.3,
+    "total_cost_usd": 0.1166
+  },
+  "aggregate_two_shot_subset3": {
+    "n_images": 3,
+    "pooled": {
+      "lesion_iou": 0.5185,
+      "lesion_f1": 0.6829,
+      "lesion_precision": 0.8831,
+      "lesion_recall": 0.5567
+    },
+    "macro_mean": {
+      "lesion_iou": 0.5585,
+      "lesion_f1": 0.7009,
+      "lesion_precision": 0.9065,
+      "lesion_recall": 0.6002,
+      "lesion_bf5": 0.8065
+    },
+    "severity_correlation": {
+      "pearson_r": 0.3499,
+      "r2": 0.1224,
+      "mae_pp": 5.33
+    },
+    "mean_palette_qc_60": 98.32,
+    "total_cost_usd": 0.1459
+  },
+  "two_shot_targets": [
+    "pseg_03_basil",
+    "pseg_09_carrot",
+    "pseg_08_cabbage"
+  ],
+  "runs": [
+    {
+      "arm": "zero_shot",
+      "stem": "pseg_01_apple",
+      "plant": "Apple",
+      "disease": "apple rust",
+      "aspect_ratio": "1:1",
+      "telemetry": {
+        "generation_id": "gen-1797373313-uaj22OOfvLNBFjmGfJzd",
+        "latency_s": 6.315,
+        "mime_type": "image/jpeg",
+        "native_width": 1024,
+        "native_height": 1024,
+        "file_bytes": 265611,
+        "cost_usd": 0.0391005
+      },
+      "qc": {
+        "palette_qc_pct_60": 98.918,
+        "mean_rgb_residual": 2.344
+      },
+      "metrics": {
+        "lesion_iou": 0.6284,
+        "lesion_f1": 0.7718,
+        "lesion_precision": 0.9511,
+        "lesion_recall": 0.6494,
+        "lesion_bf5": 0.8968,
+        "gt_lesion_pct": 16.75,
+        "pred_lesion_pct": 11.44,
+        "shift": {
+          "best_shift_dx_px": 0,
+          "best_shift_dy_px": 0,
+          "iou_gain": 0.0
+        }
+      }
+    },
+    {
+      "arm": "zero_shot",
+      "stem": "pseg_02_banana",
+      "plant": "Banana",
+      "disease": "banana cordana leaf spot",
+      "aspect_ratio": "4:3",
+      "telemetry": {
+        "generation_id": "gen-1797373320-jQimZpwb1kbboWB7lR6k",
+        "latency_s": 6.526,
+        "mime_type": "image/jpeg",
+        "native_width": 1152,
+        "native_height": 864,
+        "file_bytes": 181977,
+        "cost_usd": 0.0395055
+      },
+      "qc": {
+        "palette_qc_pct_60": 99.593,
+        "mean_rgb_residual": 1.103
+      },
+      "metrics": {
+        "lesion_iou": 0.8539,
+        "lesion_f1": 0.9212,
+        "lesion_precision": 0.9662,
+        "lesion_recall": 0.8802,
+        "lesion_bf5": 0.956,
+        "gt_lesion_pct": 16.99,
+        "pred_lesion_pct": 15.48,
+        "shift": {
+          "best_shift_dx_px": 4,
+          "best_shift_dy_px": 0,
+          "iou_gain": 0.0035
+        }
+      }
+    },
+    {
+      "arm": "zero_shot",
+      "stem": "pseg_03_basil",
+      "plant": "Basil",
+      "disease": "basil downy mildew",
+      "aspect_ratio": "4:3",
+      "telemetry": {
+        "generation_id": "gen-1797373327-E34IGqp0dRVhnfD4alm3",
+        "latency_s": 5.971,
+        "mime_type": "image/jpeg",
+        "native_width": 1152,
+        "native_height": 864,
+        "file_bytes": 180635,
+        "cost_usd": 0.038583
+      },
+      "qc": {
+        "palette_qc_pct_60": 99.485,
+        "mean_rgb_residual": 1.149
+      },
+      "metrics": {
+        "lesion_iou": 0.3934,
+        "lesion_f1": 0.5646,
+        "lesion_precision": 0.9662,
+        "lesion_recall": 0.3989,
+        "lesion_bf5": 0.6602,
+        "gt_lesion_pct": 15.81,
+        "pred_lesion_pct": 6.53,
+        "shift": {
+          "best_shift_dx_px": 0,
+          "best_shift_dy_px": 2,
+          "iou_gain": 0.0007
+        }
+      }
+    },
+    {
+      "arm": "zero_shot",
+      "stem": "pseg_04_bean",
+      "plant": "Bean",
+      "disease": "bean mosaic virus",
+      "aspect_ratio": "3:2",
+      "telemetry": {
+        "generation_id": "gen-1797373333-oh7yAUO8iOxfKBJtZI3a",
+        "latency_s": 9.018,
+        "mime_type": "image/jpeg",
+        "native_width": 1248,
+        "native_height": 832,
+        "file_bytes": 340337,
+        "cost_usd": 0.0387015
+      },
+      "qc": {
+        "palette_qc_pct_60": 96.258,
+        "mean_rgb_residual": 5.802
+      },
+      "metrics": {
+        "lesion_iou": 0.512,
+        "lesion_f1": 0.6773,
+        "lesion_precision": 0.9265,
+        "lesion_recall": 0.5337,
+        "lesion_bf5": 0.9391,
+        "gt_lesion_pct": 16.81,
+        "pred_lesion_pct": 9.68,
+        "shift": {
+          "best_shift_dx_px": 0,
+          "best_shift_dy_px": 0,
+          "iou_gain": 0.0
+        }
+      }
+    },
+    {
+      "arm": "zero_shot",
+      "stem": "pseg_05_bellpepp",
+      "plant": "Bell pepper",
+      "disease": "bell pepper blossom end rot",
+      "aspect_ratio": "4:3",
+      "telemetry": {
+        "generation_id": "gen-1797373342-ZZGyS8eqstyfElhY4VRq",
+        "latency_s": 5.923,
+        "mime_type": "image/jpeg",
+        "native_width": 1152,
+        "native_height": 864,
+        "file_bytes": 152469,
+        "cost_usd": 0.0387405
+      },
+      "qc": {
+        "palette_qc_pct_60": 99.797,
+        "mean_rgb_residual": 0.715
+      },
+      "metrics": {
+        "lesion_iou": 0.8856,
+        "lesion_f1": 0.9393,
+        "lesion_precision": 1.0,
+        "lesion_recall": 0.8856,
+        "lesion_bf5": 0.9772,
+        "gt_lesion_pct": 17.97,
+        "pred_lesion_pct": 15.92,
+        "shift": {
+          "best_shift_dx_px": 0,
+          "best_shift_dy_px": 0,
+          "iou_gain": 0.0
+        }
+      }
+    },
+    {
+      "arm": "zero_shot",
+      "stem": "pseg_06_blueberr",
+      "plant": "Blueberry",
+      "disease": "blueberry scorch",
+      "aspect_ratio": "4:3",
+      "telemetry": {
+        "generation_id": "gen-1797373348-2NzhVahFNxc3ualKbAee",
+        "latency_s": 6.43,
+        "mime_type": "image/jpeg",
+        "native_width": 1152,
+        "native_height": 864,
+        "file_bytes": 186067,
+        "cost_usd": 0.039183
+      },
+      "qc": {
+        "palette_qc_pct_60": 99.535,
+        "mean_rgb_residual": 1.269
+      },
+      "metrics": {
+        "lesion_iou": 0.8016,
+        "lesion_f1": 0.8898,
+        "lesion_precision": 0.8066,
+        "lesion_recall": 0.9922,
+        "lesion_bf5": 0.9067,
+        "gt_lesion_pct": 18.8,
+        "pred_lesion_pct": 23.13,
+        "shift": {
+          "best_shift_dx_px": 2,
+          "best_shift_dy_px": 0,
+          "iou_gain": 0.0027
+        }
+      }
+    },
+    {
+      "arm": "zero_shot",
+      "stem": "pseg_07_broccoli",
+      "plant": "Broccoli",
+      "disease": "broccoli alternaria leaf spot",
+      "aspect_ratio": "3:2",
+      "telemetry": {
+        "generation_id": "gen-1797373355-x0LSRvjJ7pk6MVrfuEHv",
+        "latency_s": 6.433,
+        "mime_type": "image/jpeg",
+        "native_width": 1248,
+        "native_height": 832,
+        "file_bytes": 411257,
+        "cost_usd": 0.038688
+      },
+      "qc": {
+        "palette_qc_pct_60": 97.671,
+        "mean_rgb_residual": 4.4
+      },
+      "metrics": {
+        "lesion_iou": 0.6429,
+        "lesion_f1": 0.7827,
+        "lesion_precision": 0.7396,
+        "lesion_recall": 0.831,
+        "lesion_bf5": 0.9193,
+        "gt_lesion_pct": 16.99,
+        "pred_lesion_pct": 19.09,
+        "shift": {
+          "best_shift_dx_px": 0,
+          "best_shift_dy_px": 0,
+          "iou_gain": 0.0
+        }
+      }
+    },
+    {
+      "arm": "zero_shot",
+      "stem": "pseg_08_cabbage",
+      "plant": "Cabbage",
+      "disease": "cabbage black rot",
+      "aspect_ratio": "3:4",
+      "telemetry": {
+        "generation_id": "gen-1797373361-hkChCicvyG3hjNeAonzO",
+        "latency_s": 7.933,
+        "mime_type": "image/jpeg",
+        "native_width": 864,
+        "native_height": 1152,
+        "file_bytes": 233740,
+        "cost_usd": 0.0394065
+      },
+      "qc": {
+        "palette_qc_pct_60": 98.967,
+        "mean_rgb_residual": 2.179
+      },
+      "metrics": {
+        "lesion_iou": 0.8014,
+        "lesion_f1": 0.8898,
+        "lesion_precision": 0.9258,
+        "lesion_recall": 0.8564,
+        "lesion_bf5": 0.9722,
+        "gt_lesion_pct": 15.32,
+        "pred_lesion_pct": 14.18,
+        "shift": {
+          "best_shift_dx_px": 0,
+          "best_shift_dy_px": 0,
+          "iou_gain": 0.0
+        }
+      }
+    },
+    {
+      "arm": "zero_shot",
+      "stem": "pseg_09_carrot",
+      "plant": "Carrot",
+      "disease": "carrot alternaria leaf blight",
+      "aspect_ratio": "4:3",
+      "telemetry": {
+        "generation_id": "gen-1797373370-WQ8oK1RN0TQqSsjbU9RA",
+        "latency_s": 9.172,
+        "mime_type": "image/jpeg",
+        "native_width": 1152,
+        "native_height": 864,
+        "file_bytes": 442736,
+        "cost_usd": 0.038589
+      },
+      "qc": {
+        "palette_qc_pct_60": 96.446,
+        "mean_rgb_residual": 5.998
+      },
+      "metrics": {
+        "lesion_iou": 0.4261,
+        "lesion_f1": 0.5976,
+        "lesion_precision": 0.7623,
+        "lesion_recall": 0.4914,
+        "lesion_bf5": 0.8093,
+        "gt_lesion_pct": 17.5,
+        "pred_lesion_pct": 11.28,
+        "shift": {
+          "best_shift_dx_px": 0,
+          "best_shift_dy_px": 0,
+          "iou_gain": 0.0
+        }
+      }
+    },
+    {
+      "arm": "zero_shot",
+      "stem": "pseg_10_cauliflo",
+      "plant": "Cauliflower",
+      "disease": "cauliflower bacterial soft rot",
+      "aspect_ratio": "3:2",
+      "telemetry": {
+        "generation_id": "gen-1797373379-qdfe7WA89mwHy4pkaoZL",
+        "latency_s": 6.134,
+        "mime_type": "image/jpeg",
+        "native_width": 1248,
+        "native_height": 832,
+        "file_bytes": 268281,
+        "cost_usd": 0.0386505
+      },
+      "qc": {
+        "palette_qc_pct_60": 98.977,
+        "mean_rgb_residual": 2.362
+      },
+      "metrics": {
+        "lesion_iou": 0.8535,
+        "lesion_f1": 0.9209,
+        "lesion_precision": 0.9978,
+        "lesion_recall": 0.8551,
+        "lesion_bf5": 0.9884,
+        "gt_lesion_pct": 34.92,
+        "pred_lesion_pct": 29.93,
+        "shift": {
+          "best_shift_dx_px": 0,
+          "best_shift_dy_px": 0,
+          "iou_gain": 0.0
+        }
+      }
+    },
+    {
+      "arm": "two_shot",
+      "stem": "pseg_03_basil",
+      "plant": "Basil",
+      "disease": "basil downy mildew",
+      "aspect_ratio": "4:3",
+      "exemplars": [
+        "ex_01_apple",
+        "ex_02_basil"
+      ],
+      "telemetry": {
+        "generation_id": "gen-1797373386-ZEhJgTdy3uqaDp1bUiIu",
+        "latency_s": 12.055,
+        "mime_type": "image/jpeg",
+        "native_width": 1152,
+        "native_height": 864,
+        "file_bytes": 163349,
+        "cost_usd": 0.048909
+      },
+      "qc": {
+        "palette_qc_pct_60": 99.689,
+        "mean_rgb_residual": 0.816
+      },
+      "metrics": {
+        "lesion_iou": 0.3431,
+        "lesion_f1": 0.5109,
+        "lesion_precision": 0.9559,
+        "lesion_recall": 0.3486,
+        "lesion_bf5": 0.5784,
+        "gt_lesion_pct": 15.81,
+        "pred_lesion_pct": 5.77,
+        "shift": {
+          "best_shift_dx_px": -6,
+          "best_shift_dy_px": 8,
+          "iou_gain": 0.0047
+        }
+      }
+    },
+    {
+      "arm": "two_shot",
+      "stem": "pseg_09_carrot",
+      "plant": "Carrot",
+      "disease": "carrot alternaria leaf blight",
+      "aspect_ratio": "4:3",
+      "exemplars": [
+        "ex_01_apple",
+        "ex_02_basil"
+      ],
+      "telemetry": {
+        "generation_id": "gen-1797373398-pyDNlMUqvP1IDWQ1ceyu",
+        "latency_s": 11.454,
+        "mime_type": "image/jpeg",
+        "native_width": 1152,
+        "native_height": 864,
+        "file_bytes": 426053,
+        "cost_usd": 0.0458085
+      },
+      "qc": {
+        "palette_qc_pct_60": 96.687,
+        "mean_rgb_residual": 5.677
+      },
+      "metrics": {
+        "lesion_iou": 0.5726,
+        "lesion_f1": 0.7282,
+        "lesion_precision": 0.831,
+        "lesion_recall": 0.648,
+        "lesion_bf5": 0.8763,
+        "gt_lesion_pct": 17.5,
+        "pred_lesion_pct": 13.65,
+        "shift": {
+          "best_shift_dx_px": 0,
+          "best_shift_dy_px": 0,
+          "iou_gain": 0.0
+        }
+      }
+    },
+    {
+      "arm": "two_shot",
+      "stem": "pseg_08_cabbage",
+      "plant": "Cabbage",
+      "disease": "cabbage black rot",
+      "aspect_ratio": "3:4",
+      "exemplars": [
+        "ex_01_apple",
+        "ex_02_basil"
+      ],
+      "telemetry": {
+        "generation_id": "gen-1797373410-JvZnSWpVbppQWq06rpOC",
+        "latency_s": 12.274,
+        "mime_type": "image/jpeg",
+        "native_width": 864,
+        "native_height": 1152,
+        "file_bytes": 245173,
+        "cost_usd": 0.0511665
+      },
+      "qc": {
+        "palette_qc_pct_60": 98.575,
+        "mean_rgb_residual": 2.628
+      },
+      "metrics": {
+        "lesion_iou": 0.7598,
+        "lesion_f1": 0.8635,
+        "lesion_precision": 0.9326,
+        "lesion_recall": 0.8039,
+        "lesion_bf5": 0.9649,
+        "gt_lesion_pct": 15.32,
+        "pred_lesion_pct": 13.21,
+        "shift": {
+          "best_shift_dx_px": 0,
+          "best_shift_dy_px": 0,
+          "iou_gain": 0.0
+        }
+      }
+    }
+  ]
+}
