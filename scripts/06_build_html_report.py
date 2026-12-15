@@ -186,6 +186,81 @@ def build_html_report(root: Path, out_html: Path) -> Path:
         paper_fig_dir / "fig3_resolution_quadrants.png", keep_png=True
     )
 
+    hc_json_path = root / "output" / "hard_cases" / "results.json"
+    fig4_path = paper_fig_dir / "fig4_hard_case_rescue.png"
+    hc_section_html = ""
+    hc_nav_link = ""
+    if hc_json_path.is_file() and fig4_path.is_file():
+        hc_data = json.loads(hc_json_path.read_text(encoding="utf-8"))
+        fig4_uri, f4_w, f4_h, f4_b = _encode_image_data_uri(
+            fig4_path, max_width=1650, jpeg_quality=89, keep_png=False
+        )
+        t4_rows = []
+        for r in hc_data.get("results", []):
+            did = r["dataset_id"]
+            bm, rm = r["baseline_metrics"], r["strategy_metrics"]
+            if did == "populus_veins":
+                sec_shift = f"Recall {bm['vein_recall']:.3f} &rarr; {rm['vein_recall']:.3f}; BF5 {bm['vein_bf5']:.3f} &rarr; {rm['vein_bf5']:.3f}"
+            elif did == "wheat_gwfss":
+                sec_shift = f"Prec {bm['head_precision']:.3f} &rarr; {rm['head_precision']:.3f}; BF5 {bm['head_boundary_f1_5px']:.3f} &rarr; {rm['head_boundary_f1_5px']:.3f}"
+            elif did == "arabidopsis_aled":
+                sec_shift = f"Leaf Cnt {bm['pred_leaf_count']} &rarr; {rm['pred_leaf_count']} (GT {rm['gt_leaf_count']}); FBD {bm['fbd']:.3f} &rarr; {rm['fbd']:.3f}"
+            elif did == "plant_cells":
+                sec_shift = f"Cells {bm['pred_cell_count']} &rarr; {rm['pred_cell_count']} (GT {rm['gt_cell_count']}); F1@0.5 {bm['f1_050']:.3f} &rarr; {rm['f1_050']:.3f}"
+            elif did == "plantseg_disease":
+                sec_shift = f"Recall {bm['lesion_recall']:.3f} &rarr; {rm['lesion_recall']:.3f}; BF5 {bm['lesion_bf5']:.3f} &rarr; {rm['lesion_bf5']:.3f}"
+            elif did == "root_anatomy":
+                sec_shift = f"Root IoU {bm['root_iou']:.3f} &rarr; {rm['root_iou']:.3f}; Shift ({bm['shift']['best_shift_dx_px']},{bm['shift']['best_shift_dy_px']}) &rarr; ({rm['shift']['best_shift_dx_px']},{rm['shift']['best_shift_dy_px']})"
+            else:
+                sec_shift = f"Recall {bm['root_recall']:.3f} &rarr; {rm['root_recall']:.3f}; BF5 {bm['root_bf5']:.3f} &rarr; {rm['root_bf5']:.3f}"
+            d_val = float(r["delta"])
+            d_cls = "pos" if d_val >= 0 else "neg"
+            t4_rows.append(
+                f"""
+                <tr>
+                  <td><strong>{html.escape(r['dataset_short'])}</strong><br><span class="muted"><code>{html.escape(r['stem'])}</code></span></td>
+                  <td>{html.escape(r['strategy_name'])}</td>
+                  <td class="num">{float(r['baseline_score']):.4f}<br><span class="muted">{html.escape(r['primary_metric'])}</span></td>
+                  <td class="num"><strong>{float(r['strategy_score']):.4f}</strong></td>
+                  <td class="num"><span class="{d_cls}">{d_val:+.4f}</span></td>
+                  <td>{sec_shift}</td>
+                  <td class="num">${float(r['cost_usd']):.4f}<br><span class="muted">({int(r['n_calls'])} calls)</span></td>
+                </tr>"""
+            )
+        hc_nav_link = '<a href="#rescue">Hard-Case Rescues</a>'
+        hc_section_html = f"""
+    <section id="rescue">
+      <h2 class="sec-title">5. Targeted Failure-Mode Rescue Strategies (Hardest Case Per Study)</h2>
+      <p>
+        To test whether our 4-Quadrant error diagnoses lead to actionable fixes, Stage 7 (<code>scripts/07_run_hard_case_strategies.py</code>) evaluates a tailored prompt or tiling intervention on the lowest-scoring zero-shot image in each of the seven studies ({int(hc_data['total_calls'])} live OpenRouter calls, total spend <strong>${float(hc_data['total_cost_usd']):.4f}</strong>). Five of seven hard cases improved substantially (+3.37 pp to +18.73 pp), while two regressions exposed subtle tokenization and schema pitfalls.
+      </p>
+      <figure class="paper-fig" id="fig4">
+        <img src="{fig4_uri}" alt="Figure 4: Hard-case rescue Before vs After comparison">
+        <figcaption>
+          <strong>Figure 4. Hardest Zero-Shot Failure Per Study vs. Targeted Prompt &amp; Tiling Rescue Strategies (Before &rarr; After).</strong>
+          Aspect-matched <code>4&times;1</code> vertical stripping with CLAHE raises <em>Populus</em> vein IoU by <strong>+10.08 pp</strong> (0.4208 &rarr; 0.5216; BF5 0.780 &rarr; 0.955) for the same 4-call budget as <code>2&times;2</code>. Adding a 5th magenta awn-decoy class on Wheat <code>gwfss_0200</code> cuts over-predicted head area from 16.2% to 10.5% and lifts head IoU by <strong>+18.73 pp</strong> (0.4626 &rarr; 0.6499). Adaptive zoom on Arabidopsis <code>aled_04_d31</code> boosts SBD by <strong>+8.17 pp</strong> (0.7091 &rarr; 0.7908); 4-class chlorosis decomposition on Basil downy mildew boosts IoU by <strong>+8.93 pp</strong> (0.3934 &rarr; 0.4827); and <code>2&times;2</code> hollow-lumen tiling on Sorghum <code>root_10_sorghum_123</code> eliminates alignment shift (6.3 px &rarr; 0.0 px) and lifts 9-class mIoU by <strong>+3.37 pp</strong> (0.2926 &rarr; 0.3263; Root IoU 0.591 &rarr; 0.680). Conversely, explicit cell-wall prompts at 2K on <code>cell_03</code> triggered anti-aliased boundary ribbons (&minus;14.22 pp SBD), and adding a soil-crack decoy class on Cotton <code>prmi_04_cotton</code> absorbed faint thin roots (&minus;3.86 pp) while preserving the magenta anchor frame (&lt;1.5 px border accuracy), confirming Cotton's residual offset (&minus;2, &minus;8 px) stems from human-edge vs. root-core parallax rather than frame translation. Embedded panel ({f4_w}&times;{f4_h}px, {f4_b/1024:.0f} KB).
+        </figcaption>
+      </figure>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Study / Hardest Case</th>
+              <th>Rescue Strategy</th>
+              <th class="num">0-Shot Baseline</th>
+              <th class="num">Strategy Score</th>
+              <th class="num">Delta</th>
+              <th>Secondary / Diagnostic Shift</th>
+              <th class="num">Spend</th>
+            </tr>
+          </thead>
+          <tbody>
+            {''.join(t4_rows)}
+          </tbody>
+        </table>
+      </div>
+    </section>"""
+
     supp_entries: list[dict[str, Any]] = []
     for ds in sorted(reg.datasets, key=lambda d: d.order):
         sname = f"S{ds.order}_{ds.id}.png"
@@ -644,6 +719,7 @@ def build_html_report(root: Path, out_html: Path) -> Path:
         <a href="#datasets">Datasets</a>
         <a href="#results">Main Results</a>
         <a href="#quadrants">4-Quadrants</a>
+        {hc_nav_link}
         <a href="#lessons">Lessons Learned</a>
         <a href="#references">References</a>
         <a href="#supplemental">Supplemental (S1–S7)</a>
@@ -827,9 +903,9 @@ def build_html_report(root: Path, out_html: Path) -> Path:
         </table>
       </div>
     </section>
-
+    {hc_section_html}
     <section id="lessons">
-      <h2 class="sec-title">5. Seven Practical Lessons &amp; The Hybrid Distillation Playbook</h2>
+      <h2 class="sec-title">{'6' if hc_section_html else '5'}. Seven Practical Lessons &amp; The Hybrid Distillation Playbook</h2>
       <ol class="lessons">
         <li><strong>Check effective pixel width first (15 px rule):</strong> Before prompting, estimate target feature width in the resized model canvas (typically ~1024 px or ~2048 px). Above ~15 px (Q1/Q2), zero-shot generalization already rivals or beats supervised specialists. Below ~5–15 px (Q3/Q4), spatial aliasing limits raw recall regardless of prompt phrasing.</li>
         <li><strong>Tile spatially rather than downsizing or upscaling blindly:</strong> As causally validated on Populus leaf venation (<code>C_1_14_18_bot</code>: <code>0.4208 &rarr; 0.5164</code>, +9.6 pp), cropping large scans or dense micrographs into overlapping <code>2&times;2</code> tiles pushes sub-resolution structures into the resolved regime for $0.226/scan.</li>
@@ -842,14 +918,14 @@ def build_html_report(root: Path, out_html: Path) -> Path:
     </section>
 
     <section id="references">
-      <h2 class="sec-title">6. References &amp; Dataset Citations</h2>
+      <h2 class="sec-title">{'7' if hc_section_html else '6'}. References &amp; Dataset Citations</h2>
       <ol class="refs">
         {''.join(ref_items)}
       </ol>
     </section>
 
     <section id="supplemental">
-      <h2 class="sec-title">7. Supplementary Multi-Panel Figures (S1&ndash;S7: Complete n = {n_zero} Held-Out Suite)</h2>
+      <h2 class="sec-title">{'8' if hc_section_html else '7'}. Supplementary Multi-Panel Figures (S1&ndash;S7: Complete n = {n_zero} Held-Out Suite)</h2>
       <p>
         Every single held-out image across all seven biological domains is shown below alongside its human ground truth, raw NB3 prediction, and agreement/diff visualization (no cherry-picking; 100% of evaluated test images included).
       </p>

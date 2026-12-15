@@ -1,0 +1,8 @@
+dataset_id,dataset_short,stem,strategy_name,primary_metric,baseline_score,strategy_score,delta,n_calls,cost_usd,qc_pct
+populus_veins,Populus Leaf Veins,C_1_14_18_bot,4x1 Vertical Strips (2K) + CLAHE + Closed-Areole Prompt,vein_iou,0.4208,0.5216,0.1008,4,0.2232,92.83
+wheat_gwfss,Wheat Canopy Organs,gwfss_0200,5-Class Awn/Bristle Decoy Prompt (#FF00FF -> Non-Head),head_iou,0.4626,0.6499,0.1873,1,0.0404,92.9
+arabidopsis_aled,Arabidopsis Rosettes,aled_04_d31,Adaptive Rosette Crop Zoom (1.27x) + Meristem 16-Color Prompt,sbd,0.7091,0.7908,0.0817,1,0.0404,94.12
+plant_cells,Epidermal Plant Cells,cell_03,2K Resolution + Stomata-Unification & Lobe-Continuity Prompt,sbd,0.602,0.4598,-0.1422,1,0.0561,94.38
+plantseg_disease,PlantSeg Wild Lesions,pseg_03_basil,4-Class Pathology Decomposition (Chlorosis Yellow U Necrosis Red),lesion_iou,0.3934,0.4827,0.0893,1,0.0391,97.6
+root_anatomy,Root Cross-Section Anatomy,root_10_sorghum_123,2x2 Overlapping Quadrants (2K) + Hollow-Lumen Wall Schema,miou_9cls,0.2926,0.3263,0.0337,4,0.2307,91.26
+roots_prmi,PRMI Soil Roots,prmi_04_cotton,Magenta Anchor Frame + 2x2 CLAHE Tiles + Crack Decoy,root_iou,0.1912,0.1526,-0.0386,4,0.1548,97.97

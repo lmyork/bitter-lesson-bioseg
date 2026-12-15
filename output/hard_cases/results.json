@@ -1,0 +1,735 @@
+{
+  "model_id": "google/gemini-nano-banana-3",
+  "n_studies": 7,
+  "total_calls": 16,
+  "total_cost_usd": 0.7847,
+  "key_snapshot_before": null,
+  "key_snapshot_after": null,
+  "results": [
+    {
+      "dataset_id": "populus_veins",
+      "dataset_short": "Populus Leaf Veins",
+      "stem": "C_1_14_18_bot",
+      "strategy_name": "4x1 Vertical Strips (2K) + CLAHE + Closed-Areole Prompt",
+      "primary_metric": "vein_iou",
+      "baseline_score": 0.4208,
+      "strategy_score": 0.5216,
+      "delta": 0.1008,
+      "cost_usd": 0.2232,
+      "n_calls": 4,
+      "qc_pct": 92.83,
+      "baseline_metrics": {
+        "vein_iou": 0.4207862891012707,
+        "vein_dice": 0.5923287581377806,
+        "vein_precision": 0.7869866833995678,
+        "vein_recall": 0.47487129327254274,
+        "vein_bf3": 0.7418731573272364,
+        "vein_bf5": 0.7797482066240129,
+        "vein_cc_pred": 1324,
+        "vein_cc_gt": 30,
+        "vein_density_pred_pct": 7.798812071765057,
+        "vein_density_gt_pct": 12.236573365644855,
+        "leaf_iou_vs_tracer": 0.9299874547226028,
+        "leaf_iou_with_petiole": 0.9442278006917462,
+        "pred_vein_px": 114744,
+        "gt_vein_px": 190161,
+        "shift": {
+          "best_shift_dx_px": 0,
+          "best_shift_dy_px": 0,
+          "iou_gain_2x": 0.0
+        }
+      },
+      "strategy_metrics": {
+        "vein_iou": 0.5215719373677656,
+        "vein_dice": 0.6855698696310816,
+        "vein_precision": 0.6504729716972226,
+        "vein_recall": 0.7246701479272827,
+        "vein_bf3": 0.9393443484189922,
+        "vein_bf5": 0.954608477750158,
+        "vein_cc_pred": 3166,
+        "vein_cc_gt": 30,
+        "vein_density_pred_pct": 13.923534000771587,
+        "vein_density_gt_pct": 12.236573365644855,
+        "leaf_iou_vs_tracer": 0.9601533851036949,
+        "leaf_iou_with_petiole": 0.9742636415281465,
+        "pred_vein_px": 211852,
+        "gt_vein_px": 190161,
+        "shift": {
+          "best_shift_dx_px": 0,
+          "best_shift_dy_px": 0,
+          "iou_gain_2x": 0.0
+        }
+      },
+      "tiles": [
+        {
+          "generation_id": "gen-1797377364-uTIn3qKRIo4kGvVQYjx0",
+          "model_id": "google/gemini-nano-banana-3",
+          "latency_s": 8.815,
+          "mime_type": "image/jpeg",
+          "native_width": 2048,
+          "native_height": 2048,
+          "file_bytes": 1093333,
+          "prompt_tokens": 1344,
+          "completion_tokens": 2102,
+          "cost_usd": 0.055581,
+          "strip": 1,
+          "y_band": [
+            96,
+            886
+          ],
+          "qc_60": 96.044
+        },
+        {
+          "generation_id": "gen-1797377373-GZfeiBXzUerNGCtHkz53",
+          "model_id": "google/gemini-nano-banana-3",
+          "latency_s": 10.647,
+          "mime_type": "image/jpeg",
+          "native_width": 2048,
+          "native_height": 2048,
+          "file_bytes": 2357929,
+          "prompt_tokens": 1344,
+          "completion_tokens": 2151,
+          "cost_usd": 0.0559485,
+          "strip": 2,
+          "y_band": [
+            886,
+            1677
+          ],
+          "qc_60": 90.387
+        },
+        {
+          "generation_id": "gen-1797377386-Ce1cAHr249cJoeL0nhqp",
+          "model_id": "google/gemini-nano-banana-3",
+          "latency_s": 10.933,
+          "mime_type": "image/jpeg",
+          "native_width": 2048,
+          "native_height": 2048,
+          "file_bytes": 2848466,
+          "prompt_tokens": 1344,
+          "completion_tokens": 2130,
+          "cost_usd": 0.055791,
+          "strip": 3,
+          "y_band": [
+            1677,
+            2467
+          ],
+          "qc_60": 88.114
+        },
+        {
+          "generation_id": "gen-1797377399-a8hRrnEh6r1sjx2loZxU",
+          "model_id": "google/gemini-nano-banana-3",
+          "latency_s": 9.685,
+          "mime_type": "image/jpeg",
+          "native_width": 2048,
+          "native_height": 2048,
+          "file_bytes": 1062373,
+          "prompt_tokens": 1344,
+          "completion_tokens": 2144,
+          "cost_usd": 0.055896,
+          "strip": 4,
+          "y_band": [
+            2467,
+            3258
+          ],
+          "qc_60": 96.778
+        }
+      ]
+    },
+    {
+      "dataset_id": "wheat_gwfss",
+      "dataset_short": "Wheat Canopy Organs",
+      "stem": "gwfss_0200",
+      "strategy_name": "5-Class Awn/Bristle Decoy Prompt (#FF00FF -> Non-Head)",
+      "primary_metric": "head_iou",
+      "baseline_score": 0.4626,
+      "strategy_score": 0.6499,
+      "delta": 0.1873,
+      "cost_usd": 0.0404,
+      "n_calls": 1,
+      "qc_pct": 92.9,
+      "baseline_metrics": {
+        "bg_iou": 0.3245,
+        "head_iou": 0.4626,
+        "stem_iou": 0.7615,
+        "leaf_iou": 0.7584,
+        "miou": 0.5768,
+        "bg_acc": 0.6405,
+        "head_acc": 0.9371,
+        "stem_acc": 0.8752,
+        "leaf_acc": 0.7784,
+        "macc": 0.8078,
+        "head_dice": 0.6326,
+        "head_precision": 0.4775,
+        "head_recall": 0.9371,
+        "head_boundary_f1_5px": 0.7628,
+        "head_area_gt_pct": 8.241,
+        "head_area_pred_pct": 16.174,
+        "pixel_acc": 0.7809,
+        "shift": {
+          "best_shift_dx_px": 0,
+          "best_shift_dy_px": 0,
+          "head_iou_gain": 0.0
+        }
+      },
+      "strategy_metrics": {
+        "bg_iou": 0.3716,
+        "head_iou": 0.6499,
+        "stem_iou": 0.7393,
+        "leaf_iou": 0.7882,
+        "miou": 0.6373,
+        "bg_acc": 0.7584,
+        "head_acc": 0.8981,
+        "stem_acc": 0.8856,
+        "leaf_acc": 0.8147,
+        "macc": 0.8392,
+        "head_dice": 0.7878,
+        "head_precision": 0.7016,
+        "head_recall": 0.8981,
+        "head_boundary_f1_5px": 0.9091,
+        "head_area_gt_pct": 8.241,
+        "head_area_pred_pct": 10.548,
+        "pixel_acc": 0.8188,
+        "shift": {
+          "best_shift_dx_px": 0,
+          "best_shift_dy_px": 0,
+          "head_iou_gain": 0.0
+        },
+        "decoy_awn_pct": 5.55
+      },
+      "telemetry": {
+        "generation_id": "gen-1797377410-VbNmyz5qVNSY194rm0x7",
+        "model_id": "google/gemini-nano-banana-3",
+        "latency_s": 6.909,
+        "mime_type": "image/jpeg",
+        "native_width": 1024,
+        "native_height": 1024,
+        "file_bytes": 685977,
+        "prompt_tokens": 1386,
+        "completion_tokens": 1748,
+        "cost_usd": 0.040389
+      }
+    },
+    {
+      "dataset_id": "arabidopsis_aled",
+      "dataset_short": "Arabidopsis Rosettes",
+      "stem": "aled_04_d31",
+      "strategy_name": "Adaptive Rosette Crop Zoom (1.27x) + Meristem 16-Color Prompt",
+      "primary_metric": "sbd",
+      "baseline_score": 0.7091,
+      "strategy_score": 0.7908,
+      "delta": 0.0817,
+      "cost_usd": 0.0404,
+      "n_calls": 1,
+      "qc_pct": 94.12,
+      "baseline_metrics": {
+        "fbd": 0.9652,
+        "fg_iou": 0.9328,
+        "fg_precision": 0.955,
+        "fg_recall": 0.9757,
+        "bd_pred_gt": 0.9049,
+        "bd_gt_pred": 0.7091,
+        "sbd": 0.7091,
+        "gt_leaf_count": 10,
+        "pred_leaf_count": 7,
+        "text_leaf_count": null,
+        "dic": -3,
+        "abs_dic": 3,
+        "gt_fg_pct": 13.99,
+        "pred_fg_pct": 14.29,
+        "shift": {
+          "best_shift_dx_px": 2,
+          "best_shift_dy_px": 0,
+          "fg_iou_gain": 0.0104
+        }
+      },
+      "strategy_metrics": {
+        "fbd": 0.969,
+        "fg_iou": 0.9399,
+        "fg_precision": 0.9649,
+        "fg_recall": 0.9732,
+        "bd_pred_gt": 0.7908,
+        "bd_gt_pred": 0.8958,
+        "sbd": 0.7908,
+        "gt_leaf_count": 10,
+        "pred_leaf_count": 12,
+        "text_leaf_count": null,
+        "dic": 2,
+        "abs_dic": 2,
+        "gt_fg_pct": 13.99,
+        "pred_fg_pct": 14.11,
+        "shift": {
+          "best_shift_dx_px": 2,
+          "best_shift_dy_px": 0,
+          "fg_iou_gain": 0.0013
+        },
+        "crop_box_xyxy": [
+          53,
+          54,
+          457,
+          458
+        ],
+        "zoom_factor_linear": 1.27
+      },
+      "telemetry": {
+        "generation_id": "gen-1797377417-CpEVCzIpGor4KSKwkHog",
+        "model_id": "google/gemini-nano-banana-3",
+        "latency_s": 7.373,
+        "mime_type": "image/jpeg",
+        "native_width": 1024,
+        "native_height": 1024,
+        "file_bytes": 254348,
+        "prompt_tokens": 1332,
+        "completion_tokens": 1756,
+        "cost_usd": 0.040368
+      }
+    },
+    {
+      "dataset_id": "plant_cells",
+      "dataset_short": "Epidermal Plant Cells",
+      "stem": "cell_03",
+      "strategy_name": "2K Resolution + Stomata-Unification & Lobe-Continuity Prompt",
+      "primary_metric": "sbd",
+      "baseline_score": 0.602,
+      "strategy_score": 0.4598,
+      "delta": -0.1422,
+      "cost_usd": 0.0561,
+      "n_calls": 1,
+      "qc_pct": 94.38,
+      "baseline_metrics": {
+        "fbd": 0.958,
+        "sbd": 0.602,
+        "f1_050": 0.562,
+        "f1_070": 0.4298,
+        "f1_050_090": 0.3765,
+        "gt_cell_count": 45,
+        "pred_cell_count": 76,
+        "dic": 31,
+        "abs_dic": 31,
+        "count_mape_pct": 68.89,
+        "gt_mean_cell_area_px": 5358.0,
+        "pred_mean_cell_area_px": 3448.2
+      },
+      "strategy_metrics": {
+        "fbd": 0.9581,
+        "sbd": 0.4598,
+        "f1_050": 0.4748,
+        "f1_070": 0.3741,
+        "f1_050_090": 0.3437,
+        "gt_cell_count": 45,
+        "pred_cell_count": 94,
+        "dic": 49,
+        "abs_dic": 49,
+        "count_mape_pct": 108.89,
+        "gt_mean_cell_area_px": 5358.0,
+        "pred_mean_cell_area_px": 2786.7
+      },
+      "telemetry": {
+        "generation_id": "gen-1797377425-qUbMVrLuJ3cRLh25YdNa",
+        "model_id": "google/gemini-nano-banana-3",
+        "latency_s": 12.076,
+        "mime_type": "image/jpeg",
+        "native_width": 2048,
+        "native_height": 2048,
+        "file_bytes": 2437901,
+        "prompt_tokens": 1396,
+        "completion_tokens": 2163,
+        "cost_usd": 0.0561165
+      }
+    },
+    {
+      "dataset_id": "plantseg_disease",
+      "dataset_short": "PlantSeg Wild Lesions",
+      "stem": "pseg_03_basil",
+      "strategy_name": "4-Class Pathology Decomposition (Chlorosis Yellow U Necrosis Red)",
+      "primary_metric": "lesion_iou",
+      "baseline_score": 0.3934,
+      "strategy_score": 0.4827,
+      "delta": 0.0893,
+      "cost_usd": 0.0391,
+      "n_calls": 1,
+      "qc_pct": 97.6,
+      "baseline_metrics": {
+        "lesion_iou": 0.3934,
+        "lesion_f1": 0.5646,
+        "lesion_precision": 0.9662,
+        "lesion_recall": 0.3989,
+        "lesion_bf5": 0.6602,
+        "gt_lesion_pct": 15.81,
+        "pred_lesion_pct": 6.53,
+        "shift": {
+          "best_shift_dx_px": 0,
+          "best_shift_dy_px": 2,
+          "iou_gain": 0.0007
+        }
+      },
+      "strategy_metrics": {
+        "lesion_iou": 0.4827,
+        "lesion_f1": 0.6511,
+        "lesion_precision": 0.9124,
+        "lesion_recall": 0.5062,
+        "lesion_bf5": 0.8,
+        "gt_lesion_pct": 15.81,
+        "pred_lesion_pct": 8.77,
+        "shift": {
+          "best_shift_dx_px": 0,
+          "best_shift_dy_px": 4,
+          "iou_gain": 0.0018
+        },
+        "chlorosis_yellow_pct": 6.53,
+        "necrosis_red_pct": 2.24
+      },
+      "telemetry": {
+        "generation_id": "gen-1797377439-veOficIIOV2M2BXF0h4p",
+        "model_id": "google/gemini-nano-banana-3",
+        "latency_s": 6.085,
+        "mime_type": "image/jpeg",
+        "native_width": 1152,
+        "native_height": 864,
+        "file_bytes": 317857,
+        "prompt_tokens": 1337,
+        "completion_tokens": 1582,
+        "cost_usd": 0.0390705
+      }
+    },
+    {
+      "dataset_id": "root_anatomy",
+      "dataset_short": "Root Cross-Section Anatomy",
+      "stem": "root_10_sorghum_123",
+      "strategy_name": "2x2 Overlapping Quadrants (2K) + Hollow-Lumen Wall Schema",
+      "primary_metric": "miou_9cls",
+      "baseline_score": 0.2926,
+      "strategy_score": 0.3263,
+      "delta": 0.0337,
+      "cost_usd": 0.2307,
+      "n_calls": 4,
+      "qc_pct": 91.26,
+      "baseline_metrics": {
+        "miou_9cls": 0.2926,
+        "mdice_9cls": 0.3733,
+        "root_iou": 0.5912,
+        "root_dice": 0.7431,
+        "closed_root_iou": 0.934,
+        "closed_root_dice": 0.9659,
+        "lumen_8cls_acc": 0.7697,
+        "lumen_8cls_miou": 0.3382,
+        "full_stele_iou": 0.5924,
+        "full_stele_dice": 0.744,
+        "per_class": {
+          "background": {
+            "iou": 0.651,
+            "dice": 0.7886
+          },
+          "cortex": {
+            "iou": 0.605,
+            "dice": 0.7539
+          },
+          "metaxylem": {
+            "iou": 0.6881,
+            "dice": 0.8152
+          },
+          "stele tissue": {
+            "iou": 0.5214,
+            "dice": 0.6854
+          },
+          "aerenchyma": {
+            "iou": 0.0,
+            "dice": 0.0
+          },
+          "vascular bundle": {
+            "iou": 0.0278,
+            "dice": 0.0541
+          },
+          "sclerenchyma": {
+            "iou": 0.0946,
+            "dice": 0.1729
+          },
+          "epidermis": {
+            "iou": 0.0196,
+            "dice": 0.0385
+          },
+          "endodermis": {
+            "iou": 0.026,
+            "dice": 0.0507
+          }
+        },
+        "traits": {
+          "gt_stele_frac_of_root_pct": 44.83,
+          "pred_stele_frac_of_root_pct": 39.97,
+          "gt_aer_frac_of_cortex_pct": 0.55,
+          "pred_aer_frac_of_cortex_pct": 5.68,
+          "gt_mx_pct": 2.297,
+          "pred_mx_pct": 2.759
+        },
+        "shift": {
+          "best_shift_dx_px": 2,
+          "best_shift_dy_px": 6,
+          "iou_gain": 0.0019
+        }
+      },
+      "strategy_metrics": {
+        "miou_9cls": 0.3263,
+        "mdice_9cls": 0.3971,
+        "root_iou": 0.6798,
+        "root_dice": 0.8094,
+        "closed_root_iou": 0.9376,
+        "closed_root_dice": 0.9678,
+        "lumen_8cls_acc": 0.7361,
+        "lumen_8cls_miou": 0.3216,
+        "full_stele_iou": 0.6537,
+        "full_stele_dice": 0.7906,
+        "per_class": {
+          "background": {
+            "iou": 0.8089,
+            "dice": 0.8943
+          },
+          "cortex": {
+            "iou": 0.754,
+            "dice": 0.8598
+          },
+          "metaxylem": {
+            "iou": 0.6242,
+            "dice": 0.7687
+          },
+          "stele tissue": {
+            "iou": 0.5767,
+            "dice": 0.7315
+          },
+          "aerenchyma": {
+            "iou": 0.0,
+            "dice": 0.0
+          },
+          "vascular bundle": {
+            "iou": 0.0108,
+            "dice": 0.0214
+          },
+          "sclerenchyma": {
+            "iou": 0.1153,
+            "dice": 0.2067
+          },
+          "epidermis": {
+            "iou": 0.0384,
+            "dice": 0.0739
+          },
+          "endodermis": {
+            "iou": 0.0087,
+            "dice": 0.0173
+          }
+        },
+        "traits": {
+          "gt_stele_frac_of_root_pct": 44.83,
+          "pred_stele_frac_of_root_pct": 39.9,
+          "gt_aer_frac_of_cortex_pct": 0.55,
+          "pred_aer_frac_of_cortex_pct": 7.06,
+          "gt_mx_pct": 2.297,
+          "pred_mx_pct": 2.644
+        },
+        "shift": {
+          "best_shift_dx_px": 0,
+          "best_shift_dy_px": 0,
+          "iou_gain": 0.0
+        }
+      },
+      "tiles": [
+        {
+          "generation_id": "gen-1797377446-vyjp8Np2D29IGHJhOnj1",
+          "model_id": "google/gemini-nano-banana-3",
+          "latency_s": 12.73,
+          "mime_type": "image/jpeg",
+          "native_width": 2048,
+          "native_height": 2048,
+          "file_bytes": 3244592,
+          "prompt_tokens": 1514,
+          "completion_tokens": 2326,
+          "cost_usd": 0.057516,
+          "tile": "tl",
+          "qc_60": 91.477
+        },
+        {
+          "generation_id": "gen-1797377463-UDZhypbW1l4Xa68A816m",
+          "model_id": "google/gemini-nano-banana-3",
+          "latency_s": 10.899,
+          "mime_type": "image/jpeg",
+          "native_width": 2048,
+          "native_height": 2048,
+          "file_bytes": 3318091,
+          "prompt_tokens": 1514,
+          "completion_tokens": 2279,
+          "cost_usd": 0.0571635,
+          "tile": "tr",
+          "qc_60": 91.913
+        },
+        {
+          "generation_id": "gen-1797377479-lgqhr1JGSfPjtezjMACx",
+          "model_id": "google/gemini-nano-banana-3",
+          "latency_s": 12.443,
+          "mime_type": "image/jpeg",
+          "native_width": 2048,
+          "native_height": 2048,
+          "file_bytes": 3346465,
+          "prompt_tokens": 1514,
+          "completion_tokens": 2382,
+          "cost_usd": 0.057936,
+          "tile": "bl",
+          "qc_60": 90.839
+        },
+        {
+          "generation_id": "gen-1797377496-PWIEvNlcVc4PebBRb6PR",
+          "model_id": "google/gemini-nano-banana-3",
+          "latency_s": 11.894,
+          "mime_type": "image/jpeg",
+          "native_width": 2048,
+          "native_height": 2048,
+          "file_bytes": 3363437,
+          "prompt_tokens": 1514,
+          "completion_tokens": 2400,
+          "cost_usd": 0.058071,
+          "tile": "br",
+          "qc_60": 90.822
+        }
+      ]
+    },
+    {
+      "dataset_id": "roots_prmi",
+      "dataset_short": "PRMI Soil Roots",
+      "stem": "prmi_04_cotton",
+      "strategy_name": "Magenta Anchor Frame + 2x2 CLAHE Tiles + Crack Decoy",
+      "primary_metric": "root_iou",
+      "baseline_score": 0.1912,
+      "strategy_score": 0.1526,
+      "delta": -0.0386,
+      "cost_usd": 0.1548,
+      "n_calls": 4,
+      "qc_pct": 97.97,
+      "baseline_metrics": {
+        "root_iou": 0.1912,
+        "root_f1": 0.321,
+        "root_precision": 0.2708,
+        "root_recall": 0.394,
+        "root_bf5": 0.7699,
+        "gt_root_pct": 1.672,
+        "pred_root_pct": 2.434,
+        "shift": {
+          "best_shift_dx_px": -2,
+          "best_shift_dy_px": -8,
+          "iou_gain": 0.1135
+        }
+      },
+      "strategy_metrics": {
+        "root_iou": 0.1526,
+        "root_f1": 0.2648,
+        "root_precision": 0.2605,
+        "root_recall": 0.2692,
+        "root_bf5": 0.619,
+        "gt_root_pct": 1.672,
+        "pred_root_pct": 1.728,
+        "shift": {
+          "best_shift_dx_px": -2,
+          "best_shift_dy_px": -8,
+          "iou_gain": 0.07
+        }
+      },
+      "tiles": [
+        {
+          "generation_id": "gen-1797377512-v4ehUwzeLlaJCuLhLIgU",
+          "model_id": "google/gemini-nano-banana-3",
+          "latency_s": 6.305,
+          "mime_type": "image/jpeg",
+          "native_width": 1152,
+          "native_height": 864,
+          "file_bytes": 239809,
+          "prompt_tokens": 1332,
+          "completion_tokens": 1529,
+          "cost_usd": 0.0386655,
+          "tile": "tl",
+          "qc_60": 97.919,
+          "anchor_mode": "magenta_bbox",
+          "detected_xyxy": [
+            92,
+            55,
+            1060,
+            809
+          ],
+          "expected_wh": [
+            966.5,
+            752.5
+          ]
+        },
+        {
+          "generation_id": "gen-1797377519-iboH97EjabMFoTpk0XFp",
+          "model_id": "google/gemini-nano-banana-3",
+          "latency_s": 11.733,
+          "mime_type": "image/jpeg",
+          "native_width": 1152,
+          "native_height": 864,
+          "file_bytes": 235231,
+          "prompt_tokens": 1331,
+          "completion_tokens": 1509,
+          "cost_usd": 0.038514,
+          "tile": "tr",
+          "qc_60": 98.204,
+          "anchor_mode": "magenta_bbox",
+          "detected_xyxy": [
+            92,
+            55,
+            1060,
+            809
+          ],
+          "expected_wh": [
+            966.5,
+            752.5
+          ]
+        },
+        {
+          "generation_id": "gen-1797377531-d4HoBZPdgDsugXvcgLwP",
+          "model_id": "google/gemini-nano-banana-3",
+          "latency_s": 6.287,
+          "mime_type": "image/jpeg",
+          "native_width": 1152,
+          "native_height": 864,
+          "file_bytes": 299404,
+          "prompt_tokens": 1332,
+          "completion_tokens": 1587,
+          "cost_usd": 0.0391005,
+          "tile": "bl",
+          "qc_60": 97.403,
+          "anchor_mode": "magenta_bbox",
+          "detected_xyxy": [
+            92,
+            55,
+            1060,
+            809
+          ],
+          "expected_wh": [
+            966.5,
+            752.5
+          ]
+        },
+        {
+          "generation_id": "gen-1797377537-o9Mrg5z2FTD0J4CAu5K7",
+          "model_id": "google/gemini-nano-banana-3",
+          "latency_s": 5.863,
+          "mime_type": "image/jpeg",
+          "native_width": 1152,
+          "native_height": 864,
+          "file_bytes": 239460,
+          "prompt_tokens": 1332,
+          "completion_tokens": 1508,
+          "cost_usd": 0.038508,
+          "tile": "br",
+          "qc_60": 98.366,
+          "anchor_mode": "magenta_bbox",
+          "detected_xyxy": [
+            92,
+            55,
+            1060,
+            809
+          ],
+          "expected_wh": [
+            966.5,
+            752.5
+          ]
+        }
+      ]
+    }
+  ]
+}

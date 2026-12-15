@@ -31,6 +31,7 @@ data/prepared/*/preview_rois/
 output/*/zero_shot/
 output/*/two_shot/
 output/*/tiled_2x2/
+output/hard_cases/*/
 output/figures/**/*.png
 output/figures/*.png
 output/report/*.html

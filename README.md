@@ -2,7 +2,7 @@
 
 A reproducible, **7-domain multi-scale benchmark** (`n = 68` held-out test images spanning micrometer plant-cell microscopy to meter-scale field canopies) evaluating general-purpose frontier image generation (`google/gemini-nano-banana-3`)—both **zero-shot** and **2-shot**—against published specialist supervised baselines (**U-Net**, **SegFormer**, **DeepLabV3+**, **SAN**, **SegNeXt**, **Edge-CNN**).
 
-Everything is driven from a single machine-readable registry ([`datasets.xml`](datasets.xml)), a standalone OpenRouter client with **zero embedded secrets** ([`src/bitter_lesson/openrouter_client.py`](src/bitter_lesson/openrouter_client.py)), and six reproducible CLI stages (`download -> prepare -> run -> analyze -> figures -> report`).
+Everything is driven from a single machine-readable registry ([`datasets.xml`](datasets.xml)), a standalone OpenRouter client with **zero embedded secrets** ([`src/bitter_lesson/openrouter_client.py`](src/bitter_lesson/openrouter_client.py)), and seven reproducible CLI stages (`download -> prepare -> run -> analyze -> figures -> report -> hard-cases`).
 
 ---
 
@@ -25,13 +25,15 @@ bitter-lesson-plant-seg/
 │   ├── 03_run_nanobanana.py       # Stage 3: Query OpenRouter (or run --cache-only offline) -> output/<id>/
 │   ├── 04_analyze_results.py      # Stage 4: Aggregate all 7 datasets -> master_summary.json, quadrant_summary & CSVs
 │   ├── 05_generate_paper_figures.py # Stage 5: Render main Figs 1–3 + Supplemental Figs S1–S7 from cached runs
-│   └── 06_build_html_report.py    # Stage 6: Build standalone publication HTML report -> output/report/
+│   ├── 06_build_html_report.py      # Stage 6: Build standalone publication HTML report -> output/report/
+│   └── 07_run_hard_case_strategies.py # Stage 7: Targeted rescue strategies on the hardest case per study -> fig4
 ├── data/
 │   ├── raw/<dataset_id>/          # Downloaded raw source files (gitignored)
 │   └── prepared/<dataset_id>/     # Portable manifests (tracked) + prepared images & GT masks
 └── output/
     ├── <dataset_id>/              # results.json, metrics_table.csv (tracked) + raw/decoded masks & .telem.json
-    ├── figures/                   # Sanity sheets, paper/fig{1..3}.png & supplemental/S{1..7}.png (gitignored)
+    ├── hard_cases/                # results.json, summary.csv (tracked) + cached rescue tiles/masks (gitignored)
+    ├── figures/                   # Sanity sheets, paper/fig{1..4}.png & supplemental/S{1..7}.png (gitignored)
     ├── report/                    # Standalone self-contained HTML preprint report (gitignored)
     └── analysis/                  # master_summary.json, quadrant_summary.{json,csv}, domain_summary.csv, all_68_images.csv
 ```
@@ -84,7 +86,7 @@ cp .env.example .env
 
 > **Security note:** API keys are never stored in the repository or written into telemetry artifacts. Running with `--cache-only` requires no API key at all.
 
-### 2. Six-Stage Pipeline
+### 2. Seven-Stage Pipeline
 
 ```bash
 # Stage 1: Download selective raw test + exemplar slices from Zenodo / Hugging Face
@@ -109,6 +111,9 @@ python scripts/05_generate_paper_figures.py
 
 # Stage 6: Build standalone publication HTML report -> output/report/bitter_lesson_report.html
 python scripts/06_build_html_report.py
+
+# Stage 7: Evaluate targeted prompt/tiling rescues on the hardest case per study (--cache-only for offline)
+python scripts/07_run_hard_case_strategies.py --cache-only
 ```
 
 Every CLI stage also accepts a single dataset ID or comma-separated subset (e.g. `--dataset wheat_gwfss,roots_prmi`) and `--dry-run`.
@@ -146,3 +151,19 @@ Stratifying every zero-shot test image by ground-truth target width on the model
 | `Q4_Fine_LowContrast` (`w < 15 px, ΔE < 38`) | `20` | `2.83 px` | `17.68` | `0.417 ± 0.127` | `0.858 ± 0.110` | Populus (`8`), Root Anatomy (`6`), PRMI (`6`) |
 
 Causal intervention check: splitting a 2K `Populus` scan (`C_1_14_18_bot`) into `2×2` overlapping zoomed quadrants increases effective vein width and raises Vein IoU by **`+9.6 pp`** (`0.4208 -> 0.5164`).
+
+---
+
+## Targeted Hard-Case Rescue Strategies (`16` API Calls, `$0.7847`)
+
+Evaluated by [`scripts/07_run_hard_case_strategies.py`](scripts/07_run_hard_case_strategies.py) on the lowest-scoring zero-shot sample in each study ([`output/hard_cases/summary.csv`](output/hard_cases/summary.csv)):
+
+| Study | Hardest Image | Strategy | Baseline | Strategy | Delta | Spend |
+|---|---|---|---:|---:|---:|---:|
+| `populus_veins` | `C_1_14_18_bot` | `4×1` vertical strips (`2K`) + CLAHE + closed-areole | `0.4208` | **`0.5216`** | **`+0.1008`** | `$0.2232` |
+| `wheat_gwfss` | `gwfss_0200` | 5-class awn decoy prompt (`#FF00FF -> non-head`) | `0.4626` | **`0.6499`** | **`+0.1873`** | `$0.0404` |
+| `arabidopsis_aled` | `aled_04_d31` | Adaptive rosette zoom (`1.27×`) + meristem prompt | `0.7091` | **`0.7908`** | **`+0.0817`** | `$0.0404` |
+| `plant_cells` | `cell_03` | `2K` + stomata unification & lobe continuity prompt | `0.6020` | `0.4598` | `-0.1422` | `$0.0561` |
+| `plantseg_disease` | `pseg_03_basil` | 4-class pathology decomposition (`Yellow ∪ Red`) | `0.3934` | **`0.4827`** | **`+0.0893`** | `$0.0391` |
+| `root_anatomy` | `root_10_sorghum_123` | `2×2` quadrants (`2K`) + hollow-lumen wall schema | `0.2926` | **`0.3263`** | **`+0.0337`** | `$0.2307` |
+| `roots_prmi` | `prmi_04_cotton` | Magenta anchor frame + `2×2` CLAHE + crack decoy | `0.1912` | `0.1526` | `-0.0386` | `$0.1548` |
