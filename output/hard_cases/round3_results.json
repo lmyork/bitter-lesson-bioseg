@@ -1,0 +1,163 @@
+{
+  "model_id": "google/gemini-nano-banana-3",
+  "round": 3,
+  "n_studies": 2,
+  "total_calls": 2,
+  "total_cost_usd": 0.1123,
+  "key_snapshot_before": null,
+  "key_snapshot_after": null,
+  "results": [
+    {
+      "dataset_id": "plant_cells",
+      "dataset_short": "Epidermal Plant Cells",
+      "stem": "cell_03",
+      "strategy_name": "3-Class Wall/Pavement/Unified-Stoma Map (2K) + CC Extraction",
+      "primary_metric": "sbd",
+      "r1_score": 0.602,
+      "r2_score": 0.4598,
+      "r3_score": 0.7553,
+      "delta_vs_r1": 0.1533,
+      "delta_vs_r2": 0.2955,
+      "cost_usd": 0.057,
+      "n_calls": 1,
+      "qc": {
+        "palette_qc_pct_60": 98.39,
+        "mean_rgb_residual": 5.184,
+        "palette_qc_pct_90": 99.227,
+        "n_stomata_seeds": 10,
+        "n_pavement_seeds": 36,
+        "n_decoded_cells": 46
+      },
+      "r1_metrics": {
+        "fbd": 0.958,
+        "sbd": 0.602,
+        "f1_050": 0.562,
+        "f1_070": 0.4298,
+        "f1_050_090": 0.3765,
+        "gt_cell_count": 45,
+        "pred_cell_count": 76,
+        "dic": 31,
+        "abs_dic": 31,
+        "count_mape_pct": 68.89,
+        "gt_mean_cell_area_px": 5358.0,
+        "pred_mean_cell_area_px": 3448.2
+      },
+      "r2_metrics": {
+        "fbd": 0.9581,
+        "sbd": 0.4598,
+        "f1_050": 0.4748,
+        "f1_070": 0.3741,
+        "f1_050_090": 0.3437,
+        "gt_cell_count": 45,
+        "pred_cell_count": 94,
+        "dic": 49,
+        "abs_dic": 49,
+        "count_mape_pct": 108.89,
+        "gt_mean_cell_area_px": 5358.0,
+        "pred_mean_cell_area_px": 2786.7
+      },
+      "r3_metrics": {
+        "fbd": 0.8958,
+        "sbd": 0.7553,
+        "f1_050": 0.8352,
+        "f1_070": 0.5495,
+        "f1_050_090": 0.4713,
+        "gt_cell_count": 45,
+        "pred_cell_count": 46,
+        "dic": 1,
+        "abs_dic": 1,
+        "count_mape_pct": 2.22,
+        "gt_mean_cell_area_px": 5358.0,
+        "pred_mean_cell_area_px": 4310.3
+      },
+      "telemetry": {
+        "generation_id": "gen-1797378197-13YgpUdW0Anixg0OrBf5",
+        "model_id": "google/gemini-nano-banana-3",
+        "latency_s": 10.739,
+        "mime_type": "image/jpeg",
+        "native_width": 2048,
+        "native_height": 2048,
+        "file_bytes": 1994681,
+        "prompt_tokens": 1333,
+        "completion_tokens": 2289,
+        "cost_usd": 0.056967
+      }
+    },
+    {
+      "dataset_id": "roots_prmi",
+      "dataset_short": "PRMI Soil Roots",
+      "stem": "prmi_04_cotton",
+      "strategy_name": "In-Place Neon Magenta Root Overlay (2K) + Soil Phase Reg.",
+      "primary_metric": "root_iou",
+      "r1_score": 0.1912,
+      "r2_score": 0.1526,
+      "r3_score": 0.2568,
+      "delta_vs_r1": 0.0656,
+      "delta_vs_r2": 0.1042,
+      "cost_usd": 0.0553,
+      "n_calls": 1,
+      "qc": {
+        "magenta_fg_pct": 2.91,
+        "raw_iou_before_phase": 0.2568,
+        "phase_dx_px": 0.0,
+        "phase_dy_px": 0.0,
+        "phase_response": 0.9713,
+        "phase_applied": true
+      },
+      "r1_metrics": {
+        "root_iou": 0.1912,
+        "root_f1": 0.321,
+        "root_precision": 0.2708,
+        "root_recall": 0.394,
+        "root_bf5": 0.7699,
+        "gt_root_pct": 1.672,
+        "pred_root_pct": 2.434,
+        "shift": {
+          "best_shift_dx_px": -2,
+          "best_shift_dy_px": -8,
+          "iou_gain": 0.1135
+        }
+      },
+      "r2_metrics": {
+        "root_iou": 0.1526,
+        "root_f1": 0.2648,
+        "root_precision": 0.2605,
+        "root_recall": 0.2692,
+        "root_bf5": 0.619,
+        "gt_root_pct": 1.672,
+        "pred_root_pct": 1.728,
+        "shift": {
+          "best_shift_dx_px": -2,
+          "best_shift_dy_px": -8,
+          "iou_gain": 0.07
+        }
+      },
+      "r3_metrics": {
+        "root_iou": 0.2568,
+        "root_f1": 0.4087,
+        "root_precision": 0.3218,
+        "root_recall": 0.5598,
+        "root_bf5": 0.8342,
+        "gt_root_pct": 1.672,
+        "pred_root_pct": 2.909,
+        "shift": {
+          "best_shift_dx_px": -4,
+          "best_shift_dy_px": -8,
+          "iou_gain": 0.0604
+        }
+      },
+      "telemetry": {
+        "generation_id": "gen-1797378209-6PIWRU6LMmSzfhwnRFX0",
+        "model_id": "google/gemini-nano-banana-3",
+        "latency_s": 10.125,
+        "mime_type": "image/jpeg",
+        "native_width": 2336,
+        "native_height": 1752,
+        "file_bytes": 2269984,
+        "prompt_tokens": 1282,
+        "completion_tokens": 2077,
+        "cost_usd": 0.0553005
+      }
+    }
+  ]
+}

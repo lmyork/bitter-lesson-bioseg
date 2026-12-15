@@ -2,7 +2,7 @@
 
 A reproducible, **7-domain multi-scale benchmark** (`n = 68` held-out test images spanning micrometer plant-cell microscopy to meter-scale field canopies) evaluating general-purpose frontier image generation (`google/gemini-nano-banana-3`)—both **zero-shot** and **2-shot**—against published specialist supervised baselines (**U-Net**, **SegFormer**, **DeepLabV3+**, **SAN**, **SegNeXt**, **Edge-CNN**).
 
-Everything is driven from a single machine-readable registry ([`datasets.xml`](datasets.xml)), a standalone OpenRouter client with **zero embedded secrets** ([`src/bitter_lesson/openrouter_client.py`](src/bitter_lesson/openrouter_client.py)), and seven reproducible CLI stages (`download -> prepare -> run -> analyze -> figures -> report -> hard-cases`).
+Everything is driven from a single machine-readable registry ([`datasets.xml`](datasets.xml)), a standalone OpenRouter client with **zero embedded secrets** ([`src/bitter_lesson/openrouter_client.py`](src/bitter_lesson/openrouter_client.py)), and eight reproducible CLI stages (`download -> prepare -> run -> analyze -> figures -> report -> hard-cases -> round3`).
 
 ---
 
@@ -26,7 +26,8 @@ bitter-lesson-plant-seg/
 │   ├── 04_analyze_results.py      # Stage 4: Aggregate all 7 datasets -> master_summary.json, quadrant_summary & CSVs
 │   ├── 05_generate_paper_figures.py # Stage 5: Render main Figs 1–3 + Supplemental Figs S1–S7 from cached runs
 │   ├── 06_build_html_report.py      # Stage 6: Build standalone publication HTML report -> output/report/
-│   └── 07_run_hard_case_strategies.py # Stage 7: Targeted rescue strategies on the hardest case per study -> fig4
+│   ├── 07_run_hard_case_strategies.py # Stage 7: Targeted rescue strategies on the hardest case per study -> fig4
+│   └── 08_run_round3_rescues.py     # Stage 8: Round 3 semantic/overlay rescues for cell_03 & prmi_04_cotton -> fig5
 ├── data/
 │   ├── raw/<dataset_id>/          # Downloaded raw source files (gitignored)
 │   └── prepared/<dataset_id>/     # Portable manifests (tracked) + prepared images & GT masks
@@ -86,7 +87,7 @@ cp .env.example .env
 
 > **Security note:** API keys are never stored in the repository or written into telemetry artifacts. Running with `--cache-only` requires no API key at all.
 
-### 2. Seven-Stage Pipeline
+### 2. Eight-Stage Pipeline
 
 ```bash
 # Stage 1: Download selective raw test + exemplar slices from Zenodo / Hugging Face
@@ -114,6 +115,9 @@ python scripts/06_build_html_report.py
 
 # Stage 7: Evaluate targeted prompt/tiling rescues on the hardest case per study (--cache-only for offline)
 python scripts/07_run_hard_case_strategies.py --cache-only
+
+# Stage 8: Round 3 rescues for Round 2 regressions (cell_03 & prmi_04_cotton, --cache-only for offline)
+python scripts/08_run_round3_rescues.py --cache-only
 ```
 
 Every CLI stage also accepts a single dataset ID or comma-separated subset (e.g. `--dataset wheat_gwfss,roots_prmi`) and `--dry-run`.
@@ -167,3 +171,12 @@ Evaluated by [`scripts/07_run_hard_case_strategies.py`](scripts/07_run_hard_case
 | `plantseg_disease` | `pseg_03_basil` | 4-class pathology decomposition (`Yellow ∪ Red`) | `0.3934` | **`0.4827`** | **`+0.0893`** | `$0.0391` |
 | `root_anatomy` | `root_10_sorghum_123` | `2×2` quadrants (`2K`) + hollow-lumen wall schema | `0.2926` | **`0.3263`** | **`+0.0337`** | `$0.2307` |
 | `roots_prmi` | `prmi_04_cotton` | Magenta anchor frame + `2×2` CLAHE + crack decoy | `0.1912` | `0.1526` | `-0.0386` | `$0.1548` |
+
+### Round 3 Rescues for Round 2 Regressions (`2` API Calls, `$0.1123`)
+
+Evaluated by [`scripts/08_run_round3_rescues.py`](scripts/08_run_round3_rescues.py) ([`round3_summary.csv`](output/hard_cases/round3_summary.csv)):
+
+| Study | Image | Round 3 Strategy | R1 (0-Shot) | R2 (Regr.) | R3 (Fixed) | Δ vs R1 | Key Diagnostics | Spend |
+|---|---|---|---:|---:|---:|---:|---|---:|
+| `plant_cells` | `cell_03` | 3-class wall/pavement/unified-stoma (`2K`) + CC | `0.6020` | `0.4598` | **`0.7553`** | **`+0.1533`** | `46` vs `45` GT cells (`F1@0.5 0.8352`) | `$0.0570` |
+| `roots_prmi` | `prmi_04_cotton` | In-place `#FF00FF` root overlay (`2K`) + phase reg. | `0.1912` | `0.1526` | **`0.2568`** | **`+0.0656`** | `0.971` soil corr (`BF5 0.8342`) | `$0.0553` |

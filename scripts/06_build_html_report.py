@@ -227,6 +227,68 @@ def build_html_report(root: Path, out_html: Path) -> Path:
                   <td class="num">${float(r['cost_usd']):.4f}<br><span class="muted">({int(r['n_calls'])} calls)</span></td>
                 </tr>"""
             )
+        r3_json_path = root / "output" / "hard_cases" / "round3_results.json"
+        fig5_path = paper_fig_dir / "fig5_round3_rescues.png"
+        r3_html = ""
+        if r3_json_path.is_file() and fig5_path.is_file():
+            r3_data = json.loads(r3_json_path.read_text(encoding="utf-8"))
+            fig5_uri, f5_w, f5_h, f5_b = _encode_image_data_uri(
+                fig5_path, max_width=1650, jpeg_quality=89, keep_png=False
+            )
+            t5_rows = []
+            for rr in r3_data.get("results", []):
+                did_r = rr["dataset_id"]
+                rm1, rm2, rm3 = rr["r1_metrics"], rr["r2_metrics"], rr["r3_metrics"]
+                qc3 = rr["qc"]
+                if did_r == "plant_cells":
+                    r3_diag = f"Cells {rm1['pred_cell_count']} &rarr; {rm2['pred_cell_count']} &rarr; <strong>{rm3['pred_cell_count']}</strong> (GT {rm3['gt_cell_count']}, MAPE 2.2%); F1@0.5 {rm1['f1_050']:.3f} &rarr; <strong>{rm3['f1_050']:.3f}</strong>"
+                else:
+                    r3_diag = f"Rec {rm1['root_recall']:.3f} &rarr; <strong>{rm3['root_recall']:.3f}</strong>; BF5 {rm1['root_bf5']:.3f} &rarr; <strong>{rm3['root_bf5']:.3f}</strong>; Phase resp {qc3['phase_response']:.3f} ({qc3['phase_dx_px']:+.1f},{qc3['phase_dy_px']:+.1f} px)"
+                t5_rows.append(
+                    f"""
+                <tr>
+                  <td><strong>{html.escape(rr['dataset_short'])}</strong><br><span class="muted"><code>{html.escape(rr['stem'])}</code></span></td>
+                  <td>{html.escape(rr['strategy_name'])}</td>
+                  <td class="num">{float(rr['r1_score']):.4f}</td>
+                  <td class="num"><span class="neg">{float(rr['r2_score']):.4f}</span></td>
+                  <td class="num"><strong>{float(rr['r3_score']):.4f}</strong></td>
+                  <td class="num"><span class="pos">{float(rr['delta_vs_r1']):+.4f}</span><br><span class="muted">({float(rr['delta_vs_r2']):+.4f} vs R2)</span></td>
+                  <td>{r3_diag}</td>
+                  <td class="num">${float(rr['cost_usd']):.4f}</td>
+                </tr>"""
+                )
+            r3_html = f"""
+      <h3>5.1 Round 3 Regression Rescues: 3-Class Semantic Reformulation &amp; In-Place Soil Overlay</h3>
+      <p>
+        Stage 8 (<code>scripts/08_run_round3_rescues.py</code>, {int(r3_data['total_calls'])} calls, total spend <strong>${float(r3_data['total_cost_usd']):.4f}</strong>) directly fixes both Round 2 regressions by removing generative multi-color boundary noise on <code>cell_03</code> and eliminating domain-shift redrawing on <code>prmi_04_cotton</code>.
+      </p>
+      <figure class="paper-fig" id="fig5">
+        <img src="{fig5_uri}" alt="Figure 5: Round 3 Regression Rescues across Round 1, 2, 3">
+        <figcaption>
+          <strong>Figure 5. Round 3 Rescues for Round 2 Regressions (Raw | Human GT | Round 1 | Round 2 | Round 3 | Trajectory).</strong>
+          Reformulating dense plant cells into a 3-class semantic map (<code>#000000</code> walls / <code>#00FF00</code> pavement / unified solid <code>#FF0000</code> stomata) decoded by OpenCV connected components lifts <code>cell_03</code> from <strong>0.6020 &rarr; 0.4598 &rarr; 0.7553 SBD</strong> (+15.33 pp vs. R1; F1@0.50 0.562 &rarr; 0.835; cell count 76 &rarr; 94 &rarr; <strong>46 vs. 45 GT</strong>). Using pixel-locked in-place Neon Magenta (<code>#FF00FF</code>) root painting over untouched soil grains on <code>prmi_04_cotton</code> achieves <strong>0.9713</strong> soil phase correlation (0.0 px image drift) and lifts Cotton root IoU from <strong>0.1912 &rarr; 0.1526 &rarr; 0.2568</strong> (+6.56 pp vs. R1; BF5 0.770 &rarr; 0.834). Embedded panel ({f5_w}&times;{f5_h}px, {f5_b/1024:.0f} KB).
+        </figcaption>
+      </figure>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Study / Image</th>
+              <th>Round 3 Strategy</th>
+              <th class="num">R1 (0-Shot)</th>
+              <th class="num">R2 (Regr.)</th>
+              <th class="num">R3 (Fixed)</th>
+              <th class="num">&Delta; vs R1</th>
+              <th>Diagnostics &amp; Secondary Shift</th>
+              <th class="num">Spend</th>
+            </tr>
+          </thead>
+          <tbody>
+            {''.join(t5_rows)}
+          </tbody>
+        </table>
+      </div>"""
+
         hc_nav_link = '<a href="#rescue">Hard-Case Rescues</a>'
         hc_section_html = f"""
     <section id="rescue">
@@ -259,6 +321,7 @@ def build_html_report(root: Path, out_html: Path) -> Path:
           </tbody>
         </table>
       </div>
+      {r3_html}
     </section>"""
 
     supp_entries: list[dict[str, Any]] = []
