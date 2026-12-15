@@ -2,7 +2,7 @@
 
 A reproducible, **7-domain multi-scale benchmark** (`n = 68` held-out test images spanning micrometer plant-cell microscopy to meter-scale field canopies) evaluating general-purpose frontier image generation (`google/gemini-nano-banana-3`)—both **zero-shot** and **2-shot**—against published specialist supervised baselines (**U-Net**, **SegFormer**, **DeepLabV3+**, **SAN**, **SegNeXt**, **Edge-CNN**).
 
-Everything is driven from a single machine-readable registry ([`datasets.xml`](datasets.xml)), a standalone OpenRouter client with **zero embedded secrets** ([`src/bitter_lesson/openrouter_client.py`](src/bitter_lesson/openrouter_client.py)), and four reproducible CLI stages (`download -> prepare -> run -> analyze`).
+Everything is driven from a single machine-readable registry ([`datasets.xml`](datasets.xml)), a standalone OpenRouter client with **zero embedded secrets** ([`src/bitter_lesson/openrouter_client.py`](src/bitter_lesson/openrouter_client.py)), and six reproducible CLI stages (`download -> prepare -> run -> analyze -> figures -> report`).
 
 ---
 
@@ -23,14 +23,17 @@ bitter-lesson-plant-seg/
 │   ├── 01_download_datasets.py    # Stage 1: Fetch raw image/mask slices from Zenodo / Hugging Face / local ORNL
 │   ├── 02_prepare_nanobanana.py   # Stage 2: Extract crops, palettes, relative manifests, sanity sheets
 │   ├── 03_run_nanobanana.py       # Stage 3: Query OpenRouter (or run --cache-only offline) -> output/<id>/
-│   └── 04_analyze_results.py      # Stage 4: Aggregate all 7 datasets -> master_summary.json & tidy CSVs
+│   ├── 04_analyze_results.py      # Stage 4: Aggregate all 7 datasets -> master_summary.json, quadrant_summary & CSVs
+│   ├── 05_generate_paper_figures.py # Stage 5: Render main Figs 1–3 + Supplemental Figs S1–S7 from cached runs
+│   └── 06_build_html_report.py    # Stage 6: Build standalone publication HTML report -> output/report/
 ├── data/
 │   ├── raw/<dataset_id>/          # Downloaded raw source files (gitignored)
 │   └── prepared/<dataset_id>/     # Portable manifests (tracked) + prepared images & GT masks
 └── output/
     ├── <dataset_id>/              # results.json, metrics_table.csv (tracked) + raw/decoded masks & .telem.json
-    ├── figures/                   # Sanity sheets, 10-image visual proof panels, master HTML chart
-    └── analysis/                  # Cross-domain master_summary.json, domain_summary.csv, all_68_images.csv
+    ├── figures/                   # Sanity sheets, paper/fig{1..3}.png & supplemental/S{1..7}.png (gitignored)
+    ├── report/                    # Standalone self-contained HTML preprint report (gitignored)
+    └── analysis/                  # master_summary.json, quadrant_summary.{json,csv}, domain_summary.csv, all_68_images.csv
 ```
 
 ---
@@ -81,7 +84,7 @@ cp .env.example .env
 
 > **Security note:** API keys are never stored in the repository or written into telemetry artifacts. Running with `--cache-only` requires no API key at all.
 
-### 2. Four-Stage Pipeline
+### 2. Six-Stage Pipeline
 
 ```bash
 # Stage 1: Download selective raw test + exemplar slices from Zenodo / Hugging Face
@@ -98,8 +101,14 @@ python scripts/03_run_nanobanana.py --dataset all --model google/gemini-nano-ban
 # Stage 3b (Offline verification at $0.00 cost): Re-decode & verify existing cached predictions
 python scripts/03_run_nanobanana.py --dataset all --cache-only
 
-# Stage 4: Aggregate all 7 benchmarks -> output/analysis/{master_summary.json,domain_summary.csv,all_68_images.csv}
+# Stage 4: Aggregate all 7 benchmarks + 4-quadrant driver stats -> output/analysis/
 python scripts/04_analyze_results.py
+
+# Stage 5: Render main headline/synthesis/quadrant figures + Supplemental S1–S7 -> output/figures/
+python scripts/05_generate_paper_figures.py
+
+# Stage 6: Build standalone publication HTML report -> output/report/bitter_lesson_report.html
+python scripts/06_build_html_report.py
 ```
 
 Every CLI stage also accepts a single dataset ID or comma-separated subset (e.g. `--dataset wheat_gwfss,roots_prmi`) and `--dry-run`.
@@ -119,3 +128,21 @@ Sourced from `output/analysis/domain_summary.csv` and per-domain `output/<id>/re
 | 5 | `plantseg_disease` (`10`) | Macro Lesion IoU `0.6799` *(Pooled `0.6561`)* | Lesion `BF5` `0.9025` *(F1 `0.7955`)* | Severity `r = 0.7899` | `+0.0414` pooled IoU *(Carrot `+0.1465`)* | SegNeXt-L `0.4452` *(115-class dataset mIoU)* |
 | 6 | `root_anatomy` (`10`) | Pooled 9-Cls mIoU `0.3708` *(Macro `0.3586`)* | ClosedRoot `0.9352` · LumAcc `0.7752` | Stele `r = 0.9197` · Aer `r = 0.8442` | `-0.0685` mIoU | Two-Stage U-Net In-Domain `0.592–0.613` / OOD `0.288` |
 | 7 | `roots_prmi` (`10`) | Pooled Root IoU `0.5244` *(Macro `0.4800`)* | Root `BF5` `0.8481` *(Pooled F1 `0.6880`)* | Root area `r = 0.9465` | `+0.0670` pooled IoU | PRMI U-Net 8-subcollection mean `0.3449` IoU |
+
+---
+
+## Quantitative Resolution × Contrast 4-Quadrant Drivers (`n = 68`)
+
+Stratifying every zero-shot test image by ground-truth target width on the model's output grid (`width_out_px >= 15.0 px`) and local foreground-vs-ring CIELAB perceptual contrast (`local_lab_de >= 38.0`), generated offline by [`scripts/04_analyze_results.py`](scripts/04_analyze_results.py) and saved to [`output/analysis/quadrant_summary.json`](output/analysis/quadrant_summary.json):
+
+- **Resolution scaling:** `width_out_px` Spearman `ρ = +0.6571` (`p = 1.16e-09`), `log10(width)` Pearson `r = +0.6951` (`R² = 0.4832`); well-resolved macro targets (`n = 42`, mean `0.735`) significantly exceed fine sub-resolution targets (`n = 26`, mean `0.425`; Mann-Whitney `U = 1029.0`, `p = 5.68e-10`).
+- **Contrast & 4-quadrant split:** Local CIELAB `ΔE` Spearman `ρ = +0.4781` (`p = 3.74e-05`); Kruskal-Wallis across `Q1–Q4`: `H = 39.658` (`p = 1.26e-08`).
+
+| Quadrant | `n` | Median Width | Median `ΔE` | Primary Mean ± SD | Secondary / Boundary Mean ± SD | Domain Breakdown |
+|---|---:|---:|---:|---:|---:|---|
+| `Q1_Macro_HighContrast` (`w >= 15 px, ΔE >= 38`) | `28` | `33.22 px` | `61.61` | `0.768 ± 0.134` | `0.942 ± 0.063` | Wheat (`9`), Arabidopsis (`10`), Plant Cells (`3`), PlantSeg (`5`), PRMI (`1`) |
+| `Q2_Macro_SubtleContrast` (`w >= 15 px, ΔE < 38`) | `14` | `32.25 px` | `25.34` | `0.668 ± 0.142` | `0.908 ± 0.083` | Wheat (`1`), Plant Cells (`7`), PlantSeg (`5`), PRMI (`1`) |
+| `Q3_Fine_HighContrast` (`w < 15 px, ΔE >= 38`) | `6` | `5.06 px` | `55.46` | `0.450 ± 0.087` | `0.969 ± 0.028` | Root Anatomy (`4`), PRMI (`2`) |
+| `Q4_Fine_LowContrast` (`w < 15 px, ΔE < 38`) | `20` | `2.83 px` | `17.68` | `0.417 ± 0.127` | `0.858 ± 0.110` | Populus (`8`), Root Anatomy (`6`), PRMI (`6`) |
+
+Causal intervention check: splitting a 2K `Populus` scan (`C_1_14_18_bot`) into `2×2` overlapping zoomed quadrants increases effective vein width and raises Vein IoU by **`+9.6 pp`** (`0.4208 -> 0.5164`).

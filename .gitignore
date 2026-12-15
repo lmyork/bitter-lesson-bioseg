@@ -27,9 +27,10 @@ data/prepared/*/leaf_preds/
 data/prepared/*/vein_*_preds/
 data/prepared/*/preview_rois/
 
-# Cached raw model outputs & heavy PNG visualizations (metrics/JSON/CSVs remain tracked)
+# Cached raw model outputs, heavy PNG visualizations & generated HTML report (metrics/JSON/CSVs remain tracked)
 output/*/zero_shot/
 output/*/two_shot/
 output/*/tiled_2x2/
 output/figures/**/*.png
 output/figures/*.png
+output/report/*.html

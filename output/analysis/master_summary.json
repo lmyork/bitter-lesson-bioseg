@@ -6,6 +6,84 @@
   "n_total_evaluated_runs": 89,
   "logged_zero_shot_cost_usd": 2.7617,
   "logged_total_cost_usd": 3.9825,
+  "quadrant_analysis": {
+    "thresholds": {
+      "width_out_px": 15.0,
+      "local_lab_de": 38.0
+    },
+    "n_zero_shot": 68,
+    "correlations": {
+      "width_out_px_spearman_rho": 0.6571,
+      "width_out_px_spearman_p": 1.1583e-09,
+      "log10_width_pearson_r": 0.6951,
+      "log10_width_r2": 0.4832,
+      "log10_width_p": 4.8002e-11,
+      "log10_width_slope": 0.275,
+      "log10_width_intercept": 0.2861,
+      "local_lab_de_spearman_rho": 0.4781,
+      "local_lab_de_spearman_p": 3.7374e-05,
+      "boundary_density_gt_spearman_rho": -0.5523,
+      "boundary_density_gt_spearman_p": 1.045e-06,
+      "boundary_density_out_spearman_rho": -0.5936,
+      "boundary_density_out_spearman_p": 9.5672e-08
+    },
+    "tests": {
+      "macro_vs_fine_mann_whitney_u": 1029.0,
+      "macro_vs_fine_p": 5.6779e-10,
+      "macro_n": 42,
+      "macro_mean_primary": 0.7348,
+      "fine_n": 26,
+      "fine_mean_primary": 0.4246,
+      "quadrants_kruskal_h": 39.658,
+      "quadrants_kruskal_p": 1.2592e-08
+    },
+    "quadrants": [
+      {
+        "quadrant": "Q1_Macro_HighContrast",
+        "n_images": 28,
+        "mean_primary": 0.7684,
+        "sd_primary": 0.1335,
+        "mean_secondary": 0.9424,
+        "sd_secondary": 0.0633,
+        "median_width_out_px": 33.22,
+        "median_lab_de": 61.61,
+        "domains_json": "{\"wheat_gwfss\": 9, \"arabidopsis_aled\": 10, \"plant_cells\": 3, \"plantseg_disease\": 5, \"roots_prmi\": 1}"
+      },
+      {
+        "quadrant": "Q2_Macro_SubtleContrast",
+        "n_images": 14,
+        "mean_primary": 0.6676,
+        "sd_primary": 0.1421,
+        "mean_secondary": 0.9081,
+        "sd_secondary": 0.0827,
+        "median_width_out_px": 32.25,
+        "median_lab_de": 25.34,
+        "domains_json": "{\"wheat_gwfss\": 1, \"plant_cells\": 7, \"plantseg_disease\": 5, \"roots_prmi\": 1}"
+      },
+      {
+        "quadrant": "Q3_Fine_HighContrast",
+        "n_images": 6,
+        "mean_primary": 0.4504,
+        "sd_primary": 0.0875,
+        "mean_secondary": 0.9693,
+        "sd_secondary": 0.028,
+        "median_width_out_px": 5.06,
+        "median_lab_de": 55.46,
+        "domains_json": "{\"root_anatomy\": 4, \"roots_prmi\": 2}"
+      },
+      {
+        "quadrant": "Q4_Fine_LowContrast",
+        "n_images": 20,
+        "mean_primary": 0.4168,
+        "sd_primary": 0.1272,
+        "mean_secondary": 0.8578,
+        "sd_secondary": 0.1101,
+        "median_width_out_px": 2.83,
+        "median_lab_de": 17.68,
+        "domains_json": "{\"populus_veins\": 8, \"root_anatomy\": 6, \"roots_prmi\": 6}"
+      }
+    ]
+  },
   "domains": {
     "populus_veins": {
       "meta": {
@@ -19,6 +97,8 @@
         "n_two_shot": 2,
         "primary_metric": "vein_iou",
         "zero_shot_macro_mean": 0.4861,
+        "mean_width_out_px": 2.11,
+        "mean_local_lab_de": 13.88,
         "zero_shot_cost_usd": 0.3945,
         "two_shot_cost_usd": 0.1274,
         "tiled_cost_usd": 0.226,
@@ -76,6 +156,8 @@
         "n_two_shot": 3,
         "primary_metric": "head_iou",
         "zero_shot_macro_mean": 0.7257,
+        "mean_width_out_px": 33.35,
+        "mean_local_lab_de": 67.35,
         "zero_shot_cost_usd": 0.4007,
         "two_shot_cost_usd": 0.1511,
         "tiled_cost_usd": 0,
@@ -317,6 +399,8 @@
         "n_two_shot": 3,
         "primary_metric": "sbd",
         "zero_shot_macro_mean": 0.8428,
+        "mean_width_out_px": 33.0,
+        "mean_local_lab_de": 61.74,
         "zero_shot_cost_usd": 0.3986,
         "two_shot_cost_usd": 0.1423,
         "tiled_cost_usd": 0,
@@ -448,6 +532,8 @@
         "n_two_shot": 3,
         "primary_metric": "sbd",
         "zero_shot_macro_mean": 0.7141,
+        "mean_width_out_px": 37.33,
+        "mean_local_lab_de": 34.61,
         "zero_shot_cost_usd": 0.3879,
         "two_shot_cost_usd": 0.1397,
         "tiled_cost_usd": 0,
@@ -549,6 +635,8 @@
         "n_two_shot": 3,
         "primary_metric": "lesion_iou",
         "zero_shot_macro_mean": 0.6799,
+        "mean_width_out_px": 62.65,
+        "mean_local_lab_de": 35.19,
         "zero_shot_cost_usd": 0.3891,
         "two_shot_cost_usd": 0.1459,
         "tiled_cost_usd": 0,
@@ -652,6 +740,8 @@
         "n_two_shot": 3,
         "primary_metric": "miou_9cls",
         "zero_shot_macro_mean": 0.3586,
+        "mean_width_out_px": 4.09,
+        "mean_local_lab_de": 42.31,
         "zero_shot_cost_usd": 0.4027,
         "two_shot_cost_usd": 0.149,
         "tiled_cost_usd": 0,
@@ -992,6 +1082,8 @@
         "n_two_shot": 3,
         "primary_metric": "root_iou",
         "zero_shot_macro_mean": 0.48,
+        "mean_width_out_px": 11.2,
+        "mean_local_lab_de": 33.6,
         "zero_shot_cost_usd": 0.3882,
         "two_shot_cost_usd": 0.1394,
         "tiled_cost_usd": 0,

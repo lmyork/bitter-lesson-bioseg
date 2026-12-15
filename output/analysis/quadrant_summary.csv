@@ -1,0 +1,5 @@
+quadrant,n_images,mean_primary,sd_primary,mean_secondary,sd_secondary,median_width_out_px,median_lab_de,domains_json
+Q1_Macro_HighContrast,28,0.7684,0.1335,0.9424,0.0633,33.22,61.61,"{""wheat_gwfss"": 9, ""arabidopsis_aled"": 10, ""plant_cells"": 3, ""plantseg_disease"": 5, ""roots_prmi"": 1}"
+Q2_Macro_SubtleContrast,14,0.6676,0.1421,0.9081,0.0827,32.25,25.34,"{""wheat_gwfss"": 1, ""plant_cells"": 7, ""plantseg_disease"": 5, ""roots_prmi"": 1}"
+Q3_Fine_HighContrast,6,0.4504,0.0875,0.9693,0.028,5.06,55.46,"{""root_anatomy"": 4, ""roots_prmi"": 2}"
+Q4_Fine_LowContrast,20,0.4168,0.1272,0.8578,0.1101,2.83,17.68,"{""populus_veins"": 8, ""root_anatomy"": 6, ""roots_prmi"": 6}"
