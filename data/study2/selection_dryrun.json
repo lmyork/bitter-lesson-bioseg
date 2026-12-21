@@ -1,0 +1,6023 @@
+{
+ "wheat": {
+  "study": "wheat",
+  "seed": 20261219,
+  "pool_n": 494,
+  "cuts": {
+   "thick_p10": [
+    36.82332666666667,
+    47.175293333333336
+   ],
+   "bhatt": [
+    0.7247966666666666,
+    1.6048933333333328
+   ]
+  },
+  "dev": [
+   {
+    "image_id": "UQ_new/2346b905d4073f707de79e00193ebb29054e4381.png",
+    "unit": "UQ_new:2346b905d4073f707de79e00193ebb29054e4381",
+    "cluster": "UQ_new",
+    "stratum": "UQ_new",
+    "meta": {
+     "unit_confidence": "none",
+     "no_unit_id_institution": "UQ_new"
+    },
+    "thick_p10": 33.94974,
+    "bhatt": 2.09738,
+    "fg_pct": 2.93655,
+    "perim_per_area": 0.06122,
+    "n_ref": null,
+    "input_sha256": "734a5a59c39f7d9cbad412b0a07356855c662276899dbf78b05b636db4397c47",
+    "aspect": "1:1",
+    "used": true
+   }
+  ],
+  "reserves": [
+   {
+    "image_id": "NJAU/2022-0530-48-45.png",
+    "unit": "NJAU:2022-0530-48",
+    "cluster": "NJAU",
+    "stratum": "NJAU",
+    "meta": {
+     "unit_confidence": "filename",
+     "no_unit_id_institution": ""
+    },
+    "thick_p10": 103.74944,
+    "bhatt": 1.10848,
+    "fg_pct": 22.63489,
+    "perim_per_area": 0.02025,
+    "n_ref": null,
+    "input_sha256": "a3a35cd5e576db7030d21fd37dc7326b6f3a23ef1598157d2bdd0d9e3b38f5d1",
+    "aspect": "1:1",
+    "cell": "t2b1"
+   },
+   {
+    "image_id": "ETHZ/FPWW0330029_RGB1_20220626_110258.png",
+    "unit": "ETHZ:FPWW0330029",
+    "cluster": "ETHZ",
+    "stratum": "ETHZ",
+    "meta": {
+     "unit_confidence": "filename",
+     "no_unit_id_institution": ""
+    },
+    "thick_p10": 23.6124,
+    "bhatt": 1.00258,
+    "fg_pct": 15.85121,
+    "perim_per_area": 0.07956,
+    "n_ref": null,
+    "input_sha256": "afd04a78b47ec8961c50282e305538a3f9ecee98ebf44a515cb1dab837ee5a3a",
+    "aspect": "1:1",
+    "cell": "t0b1"
+   },
+   {
+    "image_id": "USASK/218-compressed_002.png",
+    "unit": "USASK:218",
+    "cluster": "USASK",
+    "stratum": "USASK",
+    "meta": {
+     "unit_confidence": "filename",
+     "no_unit_id_institution": ""
+    },
+    "thick_p10": 44.83405,
+    "bhatt": 0.8463,
+    "fg_pct": 6.76956,
+    "perim_per_area": 0.04774,
+    "n_ref": null,
+    "input_sha256": "bf444d8e95452b7ee3a48a4876f62b1480ab493b7fd760bd0d1fc36c6b73992b",
+    "aspect": "1:1",
+    "cell": "t1b1"
+   }
+  ],
+  "sequence": [
+   {
+    "image_id": "UQ_new/1c95521cd8139d535f8c2968721f40d6aba0dea6.png",
+    "unit": "UQ_new:1c95521cd8139d535f8c2968721f40d6aba0dea6",
+    "cluster": "UQ_new",
+    "stratum": "UQ_new",
+    "meta": {
+     "unit_confidence": "none",
+     "no_unit_id_institution": "UQ_new"
+    },
+    "thick_p10": 38.24351,
+    "bhatt": 0.79382,
+    "fg_pct": 15.32097,
+    "perim_per_area": 0.04385,
+    "n_ref": null,
+    "input_sha256": "2447bcf01d80f065ac1e05bf9553a1bec0d915e309dd82e900a4c3c33eba0be3",
+    "aspect": "1:1",
+    "cell": "t1b1",
+    "pos": 1
+   },
+   {
+    "image_id": "ULiege_CRA-W/4727_01_im1_2021_07_08_12_57_22_L776.png",
+    "unit": "ULiege_CRA-W:4727",
+    "cluster": "ULiege_CRA-W",
+    "stratum": "ULiege_CRA-W",
+    "meta": {
+     "unit_confidence": "filename",
+     "no_unit_id_institution": ""
+    },
+    "thick_p10": 31.26339,
+    "bhatt": 1.09127,
+    "fg_pct": 7.97157,
+    "perim_per_area": 0.07127,
+    "n_ref": null,
+    "input_sha256": "eb7ce5bd33fe22f6fea8ee0c0d07d87dfd8c9d982b28de01a3571a4eacf9d745",
+    "aspect": "1:1",
+    "cell": "t0b1",
+    "pos": 2
+   },
+   {
+    "image_id": "Arvalis/ARVALIS_ (10).png",
+    "unit": "Arvalis:ARVALIS_ (10)",
+    "cluster": "Arvalis",
+    "stratum": "Arvalis",
+    "meta": {
+     "unit_confidence": "none",
+     "no_unit_id_institution": "Arvalis"
+    },
+    "thick_p10": 30.0,
+    "bhatt": 0.46155,
+    "fg_pct": 5.4039,
+    "perim_per_area": 0.06899,
+    "n_ref": null,
+    "input_sha256": "3fb70cf8467536a22e990fbd8930f765f17d678a79a0bdf8958cc46613c0d32c",
+    "aspect": "1:1",
+    "cell": "t0b0",
+    "pos": 3
+   },
+   {
+    "image_id": "USASK/4707-compressed_001.png",
+    "unit": "USASK:4707",
+    "cluster": "USASK",
+    "stratum": "USASK",
+    "meta": {
+     "unit_confidence": "filename",
+     "no_unit_id_institution": ""
+    },
+    "thick_p10": 49.18887,
+    "bhatt": 0.52303,
+    "fg_pct": 12.23907,
+    "perim_per_area": 0.0438,
+    "n_ref": null,
+    "input_sha256": "cfa9d9086a9ce873872b0dfe52542ab631de8dff440f2796d2a510efc1d37193",
+    "aspect": "1:1",
+    "cell": "t2b0",
+    "pos": 4
+   },
+   {
+    "image_id": "ETHZ/Plot9657WW0010070_Camera2_2.png",
+    "unit": "ETHZ:Plot9657WW0010070",
+    "cluster": "ETHZ",
+    "stratum": "ETHZ",
+    "meta": {
+     "unit_confidence": "filename",
+     "no_unit_id_institution": ""
+    },
+    "thick_p10": 48.96779,
+    "bhatt": 1.45263,
+    "fg_pct": 7.78542,
+    "perim_per_area": 0.0564,
+    "n_ref": null,
+    "input_sha256": "6107ba9940ddafc7ec9b47b8ab41b74ee5e63b6b9ee17092c8e9d64722085a49",
+    "aspect": "1:1",
+    "cell": "t2b1",
+    "pos": 5
+   },
+   {
+    "image_id": "NJAU/2022-0510-41-45.png",
+    "unit": "NJAU:2022-0510-41",
+    "cluster": "NJAU",
+    "stratum": "NJAU",
+    "meta": {
+     "unit_confidence": "filename",
+     "no_unit_id_institution": ""
+    },
+    "thick_p10": 83.06838,
+    "bhatt": 2.24339,
+    "fg_pct": 41.36505,
+    "perim_per_area": 0.02012,
+    "n_ref": null,
+    "input_sha256": "721aa00b10d0135508ea1e381fe88c245f8cde9910e179d7f46070dc1391b92f",
+    "aspect": "1:1",
+    "cell": "t2b2",
+    "pos": 6
+   },
+   {
+    "image_id": "INRAE/phenomobile_45_2023_FFAST_Toulouse_2023-05-22_uplot_23ZM8_Y02X033_camera_2_2_RGB_WB.png",
+    "unit": "INRAE:phenomobile_45_2023_FFAST_Toulouse_23ZM8_Y02X033",
+    "cluster": "INRAE",
+    "stratum": "INRAE",
+    "meta": {
+     "unit_confidence": "filename",
+     "no_unit_id_institution": ""
+    },
+    "thick_p10": 32.53284,
+    "bhatt": 3.40541,
+    "fg_pct": 20.69702,
+    "perim_per_area": 0.05342,
+    "n_ref": null,
+    "input_sha256": "5094e60e9d680aaba5c98785384d9fa4c0141a824c0a0b3911f3c250f5043abe",
+    "aspect": "1:1",
+    "cell": "t0b2",
+    "pos": 7
+   },
+   {
+    "image_id": "UTokyo/20150530_EOS15_IMG_1621.png",
+    "unit": "UTokyo:EOS15",
+    "cluster": "UTokyo",
+    "stratum": "UTokyo",
+    "meta": {
+     "unit_confidence": "filename",
+     "no_unit_id_institution": ""
+    },
+    "thick_p10": 56.9896,
+    "bhatt": 5.03955,
+    "fg_pct": 10.18686,
+    "perim_per_area": 0.03162,
+    "n_ref": null,
+    "input_sha256": "f4ce0568fb157fb033d438081e9671eb33fcfa8942bd66004f712e4f6e5ae919",
+    "aspect": "1:1",
+    "cell": "t2b2",
+    "pos": 8
+   },
+   {
+    "image_id": "RRES/24-1-NIT-N2-Her_06-17-2021_16-17-44_flowering_top.png",
+    "unit": "RRES:24-1",
+    "cluster": "RRES",
+    "stratum": "RRES",
+    "meta": {
+     "unit_confidence": "filename",
+     "no_unit_id_institution": ""
+    },
+    "thick_p10": 38.30468,
+    "bhatt": 2.77848,
+    "fg_pct": 1.44768,
+    "perim_per_area": 0.05665,
+    "n_ref": null,
+    "input_sha256": "43d0ebd4893ef15baaa58a92e244a084ed3d113ccb132dfe7cbcf471f1b117e9",
+    "aspect": "1:1",
+    "cell": "t1b2",
+    "pos": 9
+   },
+   {
+    "image_id": "CIMMYT/IMG_0560.png",
+    "unit": "CIMMYT:IMG_0560",
+    "cluster": "CIMMYT",
+    "stratum": "CIMMYT",
+    "meta": {
+     "unit_confidence": "none",
+     "no_unit_id_institution": "CIMMYT"
+    },
+    "thick_p10": 46.74929,
+    "bhatt": 0.21035,
+    "fg_pct": 16.28189,
+    "perim_per_area": 0.03882,
+    "n_ref": null,
+    "input_sha256": "6a6cd2134e51da89d402ad4217335de3d7eee2076c4fb55217c1895b1b5c5730",
+    "aspect": "1:1",
+    "cell": "t1b0",
+    "pos": 10
+   },
+   {
+    "image_id": "UTokyo/20150523_EOS12_IMG_1111.png",
+    "unit": "UTokyo:EOS12",
+    "cluster": "UTokyo",
+    "stratum": "UTokyo",
+    "meta": {
+     "unit_confidence": "filename",
+     "no_unit_id_institution": ""
+    },
+    "thick_p10": 64.32415,
+    "bhatt": 5.87313,
+    "fg_pct": 8.29353,
+    "perim_per_area": 0.02514,
+    "n_ref": null,
+    "input_sha256": "0599d9a3c6a91c508f990ad1bc71895fb50786f7911bedc75dce8d65a12224af",
+    "aspect": "1:1",
+    "cell": "t2b2",
+    "pos": 11
+   },
+   {
+    "image_id": "UQ_new/1d3932aceec079a07679b332dd7d3cd1c545d333.png",
+    "unit": "UQ_new:1d3932aceec079a07679b332dd7d3cd1c545d333",
+    "cluster": "UQ_new",
+    "stratum": "UQ_new",
+    "meta": {
+     "unit_confidence": "none",
+     "no_unit_id_institution": "UQ_new"
+    },
+    "thick_p10": 31.26096,
+    "bhatt": 0.72388,
+    "fg_pct": 8.98514,
+    "perim_per_area": 0.05929,
+    "n_ref": null,
+    "input_sha256": "8a663abe3dd455e0ece8de9bcb730f4b2a43630473372ea0db7a41d6d1f9091c",
+    "aspect": "1:1",
+    "cell": "t0b0",
+    "pos": 12
+   },
+   {
+    "image_id": "NJAU/2022-0425-29-0.png",
+    "unit": "NJAU:2022-0425-29",
+    "cluster": "NJAU",
+    "stratum": "NJAU",
+    "meta": {
+     "unit_confidence": "filename",
+     "no_unit_id_institution": ""
+    },
+    "thick_p10": 64.34375,
+    "bhatt": 0.77146,
+    "fg_pct": 13.11073,
+    "perim_per_area": 0.02955,
+    "n_ref": null,
+    "input_sha256": "dd68d5d2eb0acc88a4a745067d5c1ca546f48b1a1abb7dbb21df008d33cd99ca",
+    "aspect": "1:1",
+    "cell": "t2b1",
+    "pos": 13
+   },
+   {
+    "image_id": "CIMMYT/IMG_1869.png",
+    "unit": "CIMMYT:IMG_1869",
+    "cluster": "CIMMYT",
+    "stratum": "CIMMYT",
+    "meta": {
+     "unit_confidence": "none",
+     "no_unit_id_institution": "CIMMYT"
+    },
+    "thick_p10": 44.98672,
+    "bhatt": 0.38181,
+    "fg_pct": 15.19279,
+    "perim_per_area": 0.04519,
+    "n_ref": null,
+    "input_sha256": "fa00d12dbceb7ad88dc84324cabf69d7c6f98c72f7a3f24db9ca06ef7da2fc3a",
+    "aspect": "1:1",
+    "cell": "t1b0",
+    "pos": 14
+   },
+   {
+    "image_id": "USASK/3382-compressed_002.png",
+    "unit": "USASK:3382",
+    "cluster": "USASK",
+    "stratum": "USASK",
+    "meta": {
+     "unit_confidence": "filename",
+     "no_unit_id_institution": ""
+    },
+    "thick_p10": 33.87865,
+    "bhatt": 1.9214,
+    "fg_pct": 13.731,
+    "perim_per_area": 0.04709,
+    "n_ref": null,
+    "input_sha256": "3831909eeb8a04a43ec8cc593d6678fa8f2adcaaef3feb7cd2842a0b24870be1",
+    "aspect": "1:1",
+    "cell": "t0b2",
+    "pos": 15
+   },
+   {
+    "image_id": "RRES/4-1-NIT-N6-Ista-B2_06-10-2019_08-03-21_flowering_top.png",
+    "unit": "RRES:4-1",
+    "cluster": "RRES",
+    "stratum": "RRES",
+    "meta": {
+     "unit_confidence": "filename",
+     "no_unit_id_institution": ""
+    },
+    "thick_p10": 39.75793,
+    "bhatt": 1.68462,
+    "fg_pct": 6.4888,
+    "perim_per_area": 0.05291,
+    "n_ref": null,
+    "input_sha256": "645465a30b4da14d92749c49c782d73cc9a94d0585776e063fdca1353418fe38",
+    "aspect": "1:1",
+    "cell": "t1b2",
+    "pos": 16
+   },
+   {
+    "image_id": "ULiege_CRA-W/0368_26_im1_2021_07_02_13_18_37_L776.png",
+    "unit": "ULiege_CRA-W:0368",
+    "cluster": "ULiege_CRA-W",
+    "stratum": "ULiege_CRA-W",
+    "meta": {
+     "unit_confidence": "filename",
+     "no_unit_id_institution": ""
+    },
+    "thick_p10": 31.27337,
+    "bhatt": 1.14891,
+    "fg_pct": 14.50462,
+    "perim_per_area": 0.06294,
+    "n_ref": null,
+    "input_sha256": "8a7206bc445062d03264e8b21a1111bb1e365fa6e46548a3c8f63b0dd8cac6e8",
+    "aspect": "1:1",
+    "cell": "t0b1",
+    "pos": 17
+   },
+   {
+    "image_id": "ETHZ/FPWW0320806_RGB1_20210723_104210.png",
+    "unit": "ETHZ:FPWW0320806",
+    "cluster": "ETHZ",
+    "stratum": "ETHZ",
+    "meta": {
+     "unit_confidence": "filename",
+     "no_unit_id_institution": ""
+    },
+    "thick_p10": 43.17372,
+    "bhatt": 1.48787,
+    "fg_pct": 24.403,
+    "perim_per_area": 0.04873,
+    "n_ref": null,
+    "input_sha256": "076b79b7f822f1db84070f8e0cf70072789087e6e265ea00ccfe614d55217b4c",
+    "aspect": "1:1",
+    "cell": "t1b1",
+    "pos": 18
+   },
+   {
+    "image_id": "INRAE/phenomobile_45_2023_FFAST_Toulouse_2023-06-16_uplot_23ZM8_Y01X010_camera_2_2_RGB_WB.png",
+    "unit": "INRAE:phenomobile_45_2023_FFAST_Toulouse_23ZM8_Y01X010",
+    "cluster": "INRAE",
+    "stratum": "INRAE",
+    "meta": {
+     "unit_confidence": "filename",
+     "no_unit_id_institution": ""
+    },
+    "thick_p10": 49.18326,
+    "bhatt": 0.06439,
+    "fg_pct": 29.73709,
+    "perim_per_area": 0.0379,
+    "n_ref": null,
+    "input_sha256": "1320aa0dd3210dcf71ef1cae031c355765cc800c147ef42a8ad0f6ae4dff443b",
+    "aspect": "1:1",
+    "cell": "t2b0",
+    "pos": 19
+   },
+   {
+    "image_id": "Arvalis/ARVALIS_ (81).png",
+    "unit": "Arvalis:ARVALIS_ (81)",
+    "cluster": "Arvalis",
+    "stratum": "Arvalis",
+    "meta": {
+     "unit_confidence": "none",
+     "no_unit_id_institution": "Arvalis"
+    },
+    "thick_p10": 44.92756,
+    "bhatt": 1.08557,
+    "fg_pct": 44.39011,
+    "perim_per_area": 0.0372,
+    "n_ref": null,
+    "input_sha256": "53ff92cb46092acfaf18427cd6ccef4603c5596b59c3c6a5952a240b2c802ad1",
+    "aspect": "1:1",
+    "cell": "t1b1",
+    "pos": 20
+   }
+  ],
+  "shortfall": 0,
+  "zoom_parents": [
+   "UQ_new/1c95521cd8139d535f8c2968721f40d6aba0dea6.png",
+   "ULiege_CRA-W/4727_01_im1_2021_07_08_12_57_22_L776.png",
+   "Arvalis/ARVALIS_ (10).png"
+  ],
+  "separation_parents": [
+   "ETHZ/Plot9657WW0010070_Camera2_2.png",
+   "NJAU/2022-0510-41-45.png",
+   "INRAE/phenomobile_45_2023_FFAST_Toulouse_2023-05-22_uplot_23ZM8_Y02X033_camera_2_2_RGB_WB.png"
+  ],
+  "balance": {
+   "5": {
+    "n": 5,
+    "strata": {
+     "UQ_new": 1,
+     "ULiege_CRA-W": 1,
+     "Arvalis": 1,
+     "USASK": 1,
+     "ETHZ": 1
+    },
+    "cells": {
+     "t1b1": 1,
+     "t0b1": 1,
+     "t0b0": 1,
+     "t2b0": 1,
+     "t2b1": 1
+    },
+    "clusters": {
+     "UQ_new": 1,
+     "ULiege_CRA-W": 1,
+     "Arvalis": 1,
+     "USASK": 1,
+     "ETHZ": 1
+    }
+   },
+   "10": {
+    "n": 10,
+    "strata": {
+     "UQ_new": 1,
+     "ULiege_CRA-W": 1,
+     "Arvalis": 1,
+     "USASK": 1,
+     "ETHZ": 1,
+     "NJAU": 1,
+     "INRAE": 1,
+     "UTokyo": 1,
+     "RRES": 1,
+     "CIMMYT": 1
+    },
+    "cells": {
+     "t1b1": 1,
+     "t0b1": 1,
+     "t0b0": 1,
+     "t2b0": 1,
+     "t2b1": 1,
+     "t2b2": 2,
+     "t0b2": 1,
+     "t1b2": 1,
+     "t1b0": 1
+    },
+    "clusters": {
+     "UQ_new": 1,
+     "ULiege_CRA-W": 1,
+     "Arvalis": 1,
+     "USASK": 1,
+     "ETHZ": 1,
+     "NJAU": 1,
+     "INRAE": 1,
+     "UTokyo": 1,
+     "RRES": 1,
+     "CIMMYT": 1
+    }
+   },
+   "20": {
+    "n": 20,
+    "strata": {
+     "UQ_new": 2,
+     "ULiege_CRA-W": 2,
+     "Arvalis": 2,
+     "USASK": 2,
+     "ETHZ": 2,
+     "NJAU": 2,
+     "INRAE": 2,
+     "UTokyo": 2,
+     "RRES": 2,
+     "CIMMYT": 2
+    },
+    "cells": {
+     "t1b1": 3,
+     "t0b1": 2,
+     "t0b0": 2,
+     "t2b0": 2,
+     "t2b1": 2,
+     "t2b2": 3,
+     "t0b2": 2,
+     "t1b2": 2,
+     "t1b0": 2
+    },
+    "clusters": {
+     "UQ_new": 2,
+     "ULiege_CRA-W": 2,
+     "Arvalis": 2,
+     "USASK": 2,
+     "ETHZ": 2,
+     "NJAU": 2,
+     "INRAE": 2,
+     "UTokyo": 2,
+     "RRES": 2,
+     "CIMMYT": 2
+    }
+   },
+   "pool": {
+    "strata": {
+     "Arvalis": 70,
+     "CIMMYT": 99,
+     "ETHZ": 33,
+     "INRAE": 72,
+     "NJAU": 34,
+     "RRES": 15,
+     "ULiege_CRA-W": 50,
+     "UQ_new": 49,
+     "USASK": 68,
+     "UTokyo": 4
+    },
+    "cells": {
+     "t0b0": 61,
+     "t1b0": 58,
+     "t2b2": 67,
+     "t1b1": 57,
+     "t2b0": 46,
+     "t1b2": 49,
+     "t0b1": 55,
+     "t0b2": 49,
+     "t2b1": 52
+    }
+   }
+  },
+  "near_duplicates": []
+ },
+ "rosettes": {
+  "study": "rosettes",
+  "seed": 20261220,
+  "pool_n": 29,
+  "cuts": {
+   "thick_p10": [
+    21.58314,
+    31.53181333333333
+   ],
+   "bhatt": [
+    1.9202133333333333,
+    2.4993766666666666
+   ]
+  },
+  "dev": [
+   {
+    "image_id": "PSI_Tray031_2015-12-19--20-26-54#pot10",
+    "unit": "PSI_Tray031_pot10",
+    "cluster": "PSI_Tray031",
+    "stratum": "early",
+    "meta": {
+     "das": 26,
+     "tray": "PSI_Tray031"
+    },
+    "thick_p10": 21.58314,
+    "bhatt": 1.89516,
+    "fg_pct": 1.74818,
+    "perim_per_area": 0.0857,
+    "n_ref": null,
+    "input_sha256": "88f422d74c9aafae323852d9e8265a61fcb85ca71c8a8ce413b44733f377e298",
+    "aspect": "1:1",
+    "used": true
+   }
+  ],
+  "reserves": [
+   {
+    "image_id": "PSI_Tray032_2015-12-14--12-54-51#pot07",
+    "unit": "PSI_Tray032_pot07",
+    "cluster": "PSI_Tray032",
+    "stratum": "early",
+    "meta": {
+     "das": 21,
+     "tray": "PSI_Tray032"
+    },
+    "thick_p10": 29.91622,
+    "bhatt": 1.96912,
+    "fg_pct": 1.19152,
+    "perim_per_area": 0.09573,
+    "n_ref": null,
+    "input_sha256": "f177a4748ea7c29b88f5b32d446446676ec40ecfff420c8a3b6fa4c925d20eff",
+    "aspect": "1:1",
+    "cell": "t1b1"
+   },
+   {
+    "image_id": "PSI_Tray031_2015-12-14--16-24-55#pot05",
+    "unit": "PSI_Tray031_pot05",
+    "cluster": "PSI_Tray031",
+    "stratum": "early",
+    "meta": {
+     "das": 21,
+     "tray": "PSI_Tray031"
+    },
+    "thick_p10": 19.0512,
+    "bhatt": 1.57007,
+    "fg_pct": 1.08871,
+    "perim_per_area": 0.10152,
+    "n_ref": null,
+    "input_sha256": "49ac48a5a80dd8de96664619777580418237c8dd95d8e4d105b4bd4cc05b4411",
+    "aspect": "1:1",
+    "cell": "t0b0"
+   },
+   {
+    "image_id": "PSI_Tray031_2016-01-04--20-56-55#pot04",
+    "unit": "PSI_Tray031_pot04",
+    "cluster": "PSI_Tray031",
+    "stratum": "late",
+    "meta": {
+     "das": 42,
+     "tray": "PSI_Tray031"
+    },
+    "thick_p10": 54.20746,
+    "bhatt": 2.84108,
+    "fg_pct": 36.30981,
+    "perim_per_area": 0.03138,
+    "n_ref": null,
+    "input_sha256": "78e9b0ff9d768aab3e6d45e2a517784f394b01a789482f134f931c5bd3cf0b5a",
+    "aspect": "1:1",
+    "cell": "t2b2"
+   }
+  ],
+  "sequence": [
+   {
+    "image_id": "PSI_Tray031_2015-12-18--20-24-39#pot07",
+    "unit": "PSI_Tray031_pot07",
+    "cluster": "PSI_Tray031",
+    "stratum": "early",
+    "meta": {
+     "das": 25,
+     "tray": "PSI_Tray031"
+    },
+    "thick_p10": 17.95045,
+    "bhatt": 1.92278,
+    "fg_pct": 2.25363,
+    "perim_per_area": 0.08692,
+    "n_ref": null,
+    "input_sha256": "f04ba1378846176cbb48ea6a53739019f5edf8c20723dcb5b18758bb4053cc84",
+    "aspect": "1:1",
+    "cell": "t0b1",
+    "pos": 1
+   },
+   {
+    "image_id": "PSI_Tray032_2015-12-30--14-03-50#pot02",
+    "unit": "PSI_Tray032_pot02",
+    "cluster": "PSI_Tray032",
+    "stratum": "late",
+    "meta": {
+     "das": 37,
+     "tray": "PSI_Tray032"
+    },
+    "thick_p10": 44.32965,
+    "bhatt": 2.51746,
+    "fg_pct": 18.50805,
+    "perim_per_area": 0.04085,
+    "n_ref": null,
+    "input_sha256": "981e8f9b21afcc024b7b91dccb593bbbc2cb822fb2296aa44c298af24c85de4a",
+    "aspect": "1:1",
+    "cell": "t2b2",
+    "pos": 2
+   },
+   {
+    "image_id": "PSI_Tray032_2015-12-24--14-11-42#pot17",
+    "unit": "PSI_Tray032_pot17",
+    "cluster": "PSI_Tray032",
+    "stratum": "mid",
+    "meta": {
+     "das": 31,
+     "tray": "PSI_Tray032"
+    },
+    "thick_p10": 26.90253,
+    "bhatt": 2.46357,
+    "fg_pct": 5.08575,
+    "perim_per_area": 0.06558,
+    "n_ref": null,
+    "input_sha256": "7cd3a449d8f17b266aeec0fae4217dac439364b0129e240f3e3e849e5135dd3d",
+    "aspect": "1:1",
+    "cell": "t1b1",
+    "pos": 3
+   },
+   {
+    "image_id": "PSI_Tray032_2015-12-21--14-11-41#pot19",
+    "unit": "PSI_Tray032_pot19",
+    "cluster": "PSI_Tray032",
+    "stratum": "mid",
+    "meta": {
+     "das": 28,
+     "tray": "PSI_Tray032"
+    },
+    "thick_p10": 26.50353,
+    "bhatt": 2.60409,
+    "fg_pct": 5.04665,
+    "perim_per_area": 0.06478,
+    "n_ref": null,
+    "input_sha256": "360bf39f6bbaae9f5f295a2f525a90d2e5ed4fbbff19a2a56fb6134774ded4de",
+    "aspect": "1:1",
+    "cell": "t1b2",
+    "pos": 4
+   },
+   {
+    "image_id": "PSI_Tray032_2015-12-18--14-08-19#pot04",
+    "unit": "PSI_Tray032_pot04",
+    "cluster": "PSI_Tray032",
+    "stratum": "early",
+    "meta": {
+     "das": 25,
+     "tray": "PSI_Tray032"
+    },
+    "thick_p10": 21.68471,
+    "bhatt": 1.89855,
+    "fg_pct": 1.97124,
+    "perim_per_area": 0.08481,
+    "n_ref": null,
+    "input_sha256": "aa4c76961715bbc29210a98427600fbb318786c8bd0cc905bffe063dbc43bd14",
+    "aspect": "1:1",
+    "cell": "t1b0",
+    "pos": 5
+   },
+   {
+    "image_id": "PSI_Tray031_2016-01-03--14-06-26#pot11",
+    "unit": "PSI_Tray031_pot11",
+    "cluster": "PSI_Tray031",
+    "stratum": "late",
+    "meta": {
+     "das": 41,
+     "tray": "PSI_Tray031"
+    },
+    "thick_p10": 49.82108,
+    "bhatt": 2.4588,
+    "fg_pct": 18.34116,
+    "perim_per_area": 0.04013,
+    "n_ref": null,
+    "input_sha256": "182c754db615ddcbe379875ef0a8bae62c555e13920b7e2ebdc525405fa9aeee",
+    "aspect": "1:1",
+    "cell": "t2b1",
+    "pos": 6
+   },
+   {
+    "image_id": "PSI_Tray032_2016-01-05--14-08-11#pot14",
+    "unit": "PSI_Tray032_pot14",
+    "cluster": "PSI_Tray032",
+    "stratum": "late",
+    "meta": {
+     "das": 43,
+     "tray": "PSI_Tray032"
+    },
+    "thick_p10": 50.22976,
+    "bhatt": 2.76765,
+    "fg_pct": 37.98094,
+    "perim_per_area": 0.03076,
+    "n_ref": null,
+    "input_sha256": "f5c38f4e49090536ac394f59d18650525057281a7cd93d4c1c5da82fe20f9d7a",
+    "aspect": "1:1",
+    "cell": "t2b2",
+    "pos": 7
+   },
+   {
+    "image_id": "PSI_Tray031_2015-12-14--12-54-06#pot16",
+    "unit": "PSI_Tray031_pot16",
+    "cluster": "PSI_Tray031",
+    "stratum": "early",
+    "meta": {
+     "das": 21,
+     "tray": "PSI_Tray031"
+    },
+    "thick_p10": 21.58314,
+    "bhatt": 1.79769,
+    "fg_pct": 1.21298,
+    "perim_per_area": 0.09678,
+    "n_ref": null,
+    "input_sha256": "6e3fa765533f30058df344fd76353c96751330dcf6a7c31ba81fc9fa21e52f17",
+    "aspect": "1:1",
+    "cell": "t0b0",
+    "pos": 8
+   },
+   {
+    "image_id": "PSI_Tray031_2015-12-27--20-49-37#pot13",
+    "unit": "PSI_Tray031_pot13",
+    "cluster": "PSI_Tray031",
+    "stratum": "mid",
+    "meta": {
+     "das": 34,
+     "tray": "PSI_Tray031"
+    },
+    "thick_p10": 35.9719,
+    "bhatt": 2.86804,
+    "fg_pct": 15.78016,
+    "perim_per_area": 0.04339,
+    "n_ref": null,
+    "input_sha256": "a811b4dc27efc1c765bcca53c3d43240e0107b46e44cc172458652167f584ac9",
+    "aspect": "1:1",
+    "cell": "t2b2",
+    "pos": 9
+   },
+   {
+    "image_id": "PSI_Tray031_2015-12-20--14-09-27#pot00",
+    "unit": "PSI_Tray031_pot00",
+    "cluster": "PSI_Tray031",
+    "stratum": "early",
+    "meta": {
+     "das": 27,
+     "tray": "PSI_Tray031"
+    },
+    "thick_p10": 21.58314,
+    "bhatt": 2.01032,
+    "fg_pct": 2.11525,
+    "perim_per_area": 0.08882,
+    "n_ref": null,
+    "input_sha256": "27652fb123171a57fd51381a6644b1835686f051a5188c7e7944f55cb0951e92",
+    "aspect": "1:1",
+    "cell": "t0b1",
+    "pos": 10
+   },
+   {
+    "image_id": "PSI_Tray032_2015-12-21--14-11-41#pot16",
+    "unit": "PSI_Tray032_pot16",
+    "cluster": "PSI_Tray032",
+    "stratum": "mid",
+    "meta": {
+     "das": 28,
+     "tray": "PSI_Tray032"
+    },
+    "thick_p10": 32.33961,
+    "bhatt": 2.51728,
+    "fg_pct": 4.61445,
+    "perim_per_area": 0.06388,
+    "n_ref": null,
+    "input_sha256": "dbe0635ac22af2e6ab3490873790067ed55b30de6766a92a5beae4e6de98a1a6",
+    "aspect": "1:1",
+    "cell": "t2b2",
+    "pos": 11
+   },
+   {
+    "image_id": "PSI_Tray031_2015-12-30--20-44-06#pot01",
+    "unit": "PSI_Tray031_pot01",
+    "cluster": "PSI_Tray031",
+    "stratum": "late",
+    "meta": {
+     "das": 37,
+     "tray": "PSI_Tray031"
+    },
+    "thick_p10": 56.35056,
+    "bhatt": 2.95429,
+    "fg_pct": 21.13819,
+    "perim_per_area": 0.03631,
+    "n_ref": null,
+    "input_sha256": "cc60c1c52bd4f96a28d349c36009ce5f436abc6b2cc5cfe404e1e754c7669592",
+    "aspect": "1:1",
+    "cell": "t2b2",
+    "pos": 12
+   },
+   {
+    "image_id": "PSI_Tray032_2015-12-24--14-11-42#pot11",
+    "unit": "PSI_Tray032_pot11",
+    "cluster": "PSI_Tray032",
+    "stratum": "mid",
+    "meta": {
+     "das": 31,
+     "tray": "PSI_Tray032"
+    },
+    "thick_p10": 32.6721,
+    "bhatt": 2.69579,
+    "fg_pct": 8.15277,
+    "perim_per_area": 0.05455,
+    "n_ref": null,
+    "input_sha256": "f5e87a3361f03edbee27603253e65b8c3fa5e65159cd9fa1f1abc18663efc731",
+    "aspect": "1:1",
+    "cell": "t2b2",
+    "pos": 13
+   },
+   {
+    "image_id": "PSI_Tray031_2015-12-20--20-30-06#pot15",
+    "unit": "PSI_Tray031_pot15",
+    "cluster": "PSI_Tray031",
+    "stratum": "early",
+    "meta": {
+     "das": 27,
+     "tray": "PSI_Tray031"
+    },
+    "thick_p10": 26.37939,
+    "bhatt": 2.11469,
+    "fg_pct": 2.0956,
+    "perim_per_area": 0.08187,
+    "n_ref": null,
+    "input_sha256": "09c75b7ca20aa09fedbceaf2e72204a6d7ffea65adb89df8796468636c0fc58d",
+    "aspect": "1:1",
+    "cell": "t1b1",
+    "pos": 14
+   },
+   {
+    "image_id": "PSI_Tray031_2016-01-01--10-01-36#pot06",
+    "unit": "PSI_Tray031_pot06",
+    "cluster": "PSI_Tray031",
+    "stratum": "late",
+    "meta": {
+     "das": 39,
+     "tray": "PSI_Tray031"
+    },
+    "thick_p10": 52.15922,
+    "bhatt": 3.04134,
+    "fg_pct": 25.96273,
+    "perim_per_area": 0.03681,
+    "n_ref": null,
+    "input_sha256": "a52719208c670ce1dd9c344135646efe42d859f1d33ff8223e7a518aca035cbc",
+    "aspect": "1:1",
+    "cell": "t2b2",
+    "pos": 15
+   },
+   {
+    "image_id": "PSI_Tray031_2015-12-14--16-24-55#pot18",
+    "unit": "PSI_Tray031_pot18",
+    "cluster": "PSI_Tray031",
+    "stratum": "early",
+    "meta": {
+     "das": 21,
+     "tray": "PSI_Tray031"
+    },
+    "thick_p10": 7.19438,
+    "bhatt": 1.19162,
+    "fg_pct": 0.40922,
+    "perim_per_area": 0.1643,
+    "n_ref": null,
+    "input_sha256": "586b9cbff545f3dc76c744d2eb61296591ac74e26c6600f1c4628a06e2db08dd",
+    "aspect": "1:1",
+    "cell": "t0b0",
+    "pos": 16
+   },
+   {
+    "image_id": "PSI_Tray031_2016-01-03--20-51-47#pot03",
+    "unit": "PSI_Tray031_pot03",
+    "cluster": "PSI_Tray031",
+    "stratum": "late",
+    "meta": {
+     "das": 41,
+     "tray": "PSI_Tray031"
+    },
+    "thick_p10": 51.91288,
+    "bhatt": 2.73756,
+    "fg_pct": 29.27666,
+    "perim_per_area": 0.03484,
+    "n_ref": null,
+    "input_sha256": "dd6303763a11083b3077aeb3fad0c9820419b6fccc025f02c2606130d820aa99",
+    "aspect": "1:1",
+    "cell": "t2b2",
+    "pos": 17
+   },
+   {
+    "image_id": "PSI_Tray031_2015-12-17--20-23-02#pot08",
+    "unit": "PSI_Tray031_pot08",
+    "cluster": "PSI_Tray031",
+    "stratum": "early",
+    "meta": {
+     "das": 24,
+     "tray": "PSI_Tray031"
+    },
+    "thick_p10": 21.58314,
+    "bhatt": 1.84202,
+    "fg_pct": 1.48163,
+    "perim_per_area": 0.09565,
+    "n_ref": null,
+    "input_sha256": "6a81c38a775747f2139f25982da8ee79f4cdb6cd7caf1d1ab90ebb1a11edff49",
+    "aspect": "1:1",
+    "cell": "t0b0",
+    "pos": 18
+   },
+   {
+    "image_id": "PSI_Tray031_2015-12-20--09-03-55#pot09",
+    "unit": "PSI_Tray031_pot09",
+    "cluster": "PSI_Tray031",
+    "stratum": "early",
+    "meta": {
+     "das": 27,
+     "tray": "PSI_Tray031"
+    },
+    "thick_p10": 21.58314,
+    "bhatt": 2.18527,
+    "fg_pct": 2.99158,
+    "perim_per_area": 0.07724,
+    "n_ref": null,
+    "input_sha256": "9e28d6ddcc411d6ea8f285afb4fc2acd13f9b4f576ea09d2c9fd0805e27a9895",
+    "aspect": "1:1",
+    "cell": "t0b1",
+    "pos": 19
+   },
+   {
+    "image_id": "PSI_Tray032_2015-12-15--14-00-48#pot12",
+    "unit": "PSI_Tray032_pot12",
+    "cluster": "PSI_Tray032",
+    "stratum": "early",
+    "meta": {
+     "das": 22,
+     "tray": "PSI_Tray032"
+    },
+    "thick_p10": 21.68471,
+    "bhatt": 2.00977,
+    "fg_pct": 0.90294,
+    "perim_per_area": 0.1147,
+    "n_ref": null,
+    "input_sha256": "0ee2dba6f453883220b784a7edb4dbec76c32726a2522b8b6ff9ec5eee85f25f",
+    "aspect": "1:1",
+    "cell": "t1b1",
+    "pos": 20
+   }
+  ],
+  "shortfall": 0,
+  "zoom_parents": [],
+  "separation_parents": [],
+  "balance": {
+   "5": {
+    "n": 5,
+    "strata": {
+     "early": 2,
+     "late": 1,
+     "mid": 2
+    },
+    "cells": {
+     "t0b1": 1,
+     "t2b2": 1,
+     "t1b1": 1,
+     "t1b2": 1,
+     "t1b0": 1
+    },
+    "clusters": {
+     "PSI_Tray031": 1,
+     "PSI_Tray032": 4
+    }
+   },
+   "10": {
+    "n": 10,
+    "strata": {
+     "early": 4,
+     "late": 3,
+     "mid": 3
+    },
+    "cells": {
+     "t0b1": 2,
+     "t2b2": 3,
+     "t1b1": 1,
+     "t1b2": 1,
+     "t1b0": 1,
+     "t2b1": 1,
+     "t0b0": 1
+    },
+    "clusters": {
+     "PSI_Tray031": 5,
+     "PSI_Tray032": 5
+    }
+   },
+   "20": {
+    "n": 20,
+    "strata": {
+     "early": 9,
+     "late": 6,
+     "mid": 5
+    },
+    "cells": {
+     "t0b1": 3,
+     "t2b2": 8,
+     "t1b1": 3,
+     "t1b2": 1,
+     "t1b0": 1,
+     "t2b1": 1,
+     "t0b0": 3
+    },
+    "clusters": {
+     "PSI_Tray031": 12,
+     "PSI_Tray032": 8
+    }
+   },
+   "pool": {
+    "strata": {
+     "early": 17,
+     "mid": 5,
+     "late": 7
+    },
+    "cells": {
+     "t0b0": 9,
+     "t0b1": 3,
+     "t1b1": 5,
+     "t2b2": 9,
+     "t2b1": 1,
+     "t1b0": 1,
+     "t1b2": 1
+    }
+   }
+  },
+  "near_duplicates": []
+ },
+ "cells": {
+  "study": "cells",
+  "seed": 20261221,
+  "pool_n": 27,
+  "cuts": {
+   "thick_p10": [
+    58.72388333333333,
+    82.46740666666666
+   ],
+   "bhatt": [
+    0.3927133333333333,
+    0.5605066666666666
+   ]
+  },
+  "dev": [
+   {
+    "image_id": "wt 0.01 DCB- d7 PI 1-3-260",
+    "unit": "wt:wt 0.01 DCB- d7_1",
+    "cluster": "wt",
+    "stratum": "wt",
+    "meta": {
+     "unit_confidence": "filename"
+    },
+    "thick_p10": 76.22295,
+    "bhatt": 1.14567,
+    "fg_pct": 94.45229,
+    "perim_per_area": 0.02597,
+    "n_ref": null,
+    "input_sha256": "0667de3d2ac84bad254385df86c8ca26f4e24132aca447b96f1c8283b4855ca8",
+    "aspect": "1:1",
+    "used": true
+   }
+  ],
+  "reserves": [
+   {
+    "image_id": "9.03.1",
+    "unit": "set9:9.03",
+    "cluster": "set9",
+    "stratum": "set9",
+    "meta": {
+     "unit_confidence": "filename"
+    },
+    "thick_p10": 103.75873,
+    "bhatt": 1.04411,
+    "fg_pct": 88.78365,
+    "perim_per_area": 0.0285,
+    "n_ref": null,
+    "input_sha256": "2d915c5ec20012cb5058123040b6668c5bfdf1c170d167f44ab0f313ca627aa4",
+    "aspect": "1:1",
+    "cell": "t2b2"
+   },
+   {
+    "image_id": "wt 0.05 DCB- d5 PI 1-1-269",
+    "unit": "wt:wt 0.05 DCB- d5_1",
+    "cluster": "wt",
+    "stratum": "wt",
+    "meta": {
+     "unit_confidence": "filename"
+    },
+    "thick_p10": 76.86084,
+    "bhatt": 0.6209,
+    "fg_pct": 94.33098,
+    "perim_per_area": 0.02689,
+    "n_ref": null,
+    "input_sha256": "75168b0372345fdcefe6c8a9ed32536fbeee49ea0184f2e8f4ddb37f6a9ed137",
+    "aspect": "1:1",
+    "cell": "t1b2"
+   },
+   {
+    "image_id": "9.04.2.1",
+    "unit": "set9:9.04",
+    "cluster": "set9",
+    "stratum": "set9",
+    "meta": {
+     "unit_confidence": "filename"
+    },
+    "thick_p10": 88.27361,
+    "bhatt": 0.94988,
+    "fg_pct": 87.94842,
+    "perim_per_area": 0.03016,
+    "n_ref": null,
+    "input_sha256": "90f3de09070d595ecbe5d5c6857437aa4fdac39edbaae202f9d8c70b3c0ed8de",
+    "aspect": "1:1",
+    "cell": "t2b2"
+   }
+  ],
+  "sequence": [
+   {
+    "image_id": "wzy_AT_top_1-4",
+    "unit": "wzy:1",
+    "cluster": "wzy",
+    "stratum": "wzy",
+    "meta": {
+     "unit_confidence": "filename"
+    },
+    "thick_p10": 40.08714,
+    "bhatt": 0.43918,
+    "fg_pct": 89.42108,
+    "perim_per_area": 0.03949,
+    "n_ref": null,
+    "input_sha256": "d3274c2ec5c004288482b3d8bfbc75fd9136e59e7e5f2cfc6cc40177b693fe11",
+    "aspect": "1:1",
+    "cell": "t0b1",
+    "pos": 1
+   },
+   {
+    "image_id": "czq_0059",
+    "unit": "czq:czq_0059",
+    "cluster": "czq",
+    "stratum": "czq",
+    "meta": {
+     "unit_confidence": "none"
+    },
+    "thick_p10": 45.60912,
+    "bhatt": 0.36666,
+    "fg_pct": 89.47563,
+    "perim_per_area": 0.03402,
+    "n_ref": null,
+    "input_sha256": "b915efaa4de4d4c2ee90931286071e4fb918dff4a99ca05698e1d5b0653ee040",
+    "aspect": "1:1",
+    "cell": "t0b0",
+    "pos": 2
+   },
+   {
+    "image_id": "fsq_0054",
+    "unit": "fsq:fsq_0054",
+    "cluster": "fsq",
+    "stratum": "fsq",
+    "meta": {
+     "unit_confidence": "none"
+    },
+    "thick_p10": 43.56071,
+    "bhatt": 0.24447,
+    "fg_pct": 91.01095,
+    "perim_per_area": 0.0347,
+    "n_ref": null,
+    "input_sha256": "8a0f9bf4c4d1631144dd229a2574d8bade677569fe979848dfe19c4b3742abd3",
+    "aspect": "1:1",
+    "cell": "t0b0",
+    "pos": 3
+   },
+   {
+    "image_id": "wt- d5 PI 2-2-21",
+    "unit": "wt:wt- d5_2",
+    "cluster": "wt",
+    "stratum": "wt",
+    "meta": {
+     "unit_confidence": "filename"
+    },
+    "thick_p10": 57.29449,
+    "bhatt": 1.02974,
+    "fg_pct": 92.65366,
+    "perim_per_area": 0.0332,
+    "n_ref": null,
+    "input_sha256": "c3b828150acfa2aab91266dbf5c48a982790aa0e638c8e0d348643344da57153",
+    "aspect": "1:1",
+    "cell": "t0b2",
+    "pos": 4
+   },
+   {
+    "image_id": "cby_Arabidopsis_OldLeaf_2-4",
+    "unit": "cby:OldLeaf",
+    "cluster": "cby",
+    "stratum": "cby",
+    "meta": {
+     "unit_confidence": "filename"
+    },
+    "thick_p10": 42.09241,
+    "bhatt": 0.40651,
+    "fg_pct": 88.57937,
+    "perim_per_area": 0.03703,
+    "n_ref": null,
+    "input_sha256": "3aa840d4c33e7ef662d4459f67299cecf9304c3349dc062b190cc8b1d594b49e",
+    "aspect": "1:1",
+    "cell": "t0b1",
+    "pos": 5
+   },
+   {
+    "image_id": "hlz_Arabidopsis_adaxial_2-2",
+    "unit": "hlz:2",
+    "cluster": "hlz",
+    "stratum": "hlz",
+    "meta": {
+     "unit_confidence": "filename"
+    },
+    "thick_p10": 52.82771,
+    "bhatt": 0.33063,
+    "fg_pct": 90.08512,
+    "perim_per_area": 0.03313,
+    "n_ref": null,
+    "input_sha256": "3e137d820d069cb4e7d415bf2fb1a2c21f9e23f55b7ec75b6c840acedfdaa1fc",
+    "aspect": "1:1",
+    "cell": "t0b0",
+    "pos": 6
+   },
+   {
+    "image_id": "9.05.2.1",
+    "unit": "set9:9.05",
+    "cluster": "set9",
+    "stratum": "set9",
+    "meta": {
+     "unit_confidence": "filename"
+    },
+    "thick_p10": 148.63092,
+    "bhatt": 0.57336,
+    "fg_pct": 91.17823,
+    "perim_per_area": 0.02065,
+    "n_ref": null,
+    "input_sha256": "7338fc6850a00ad896d4a47a8f68d822615ab954d89f63590dd96c789d60fc89",
+    "aspect": "1:1",
+    "cell": "t2b2",
+    "pos": 7
+   },
+   {
+    "image_id": "wyy_Arabidopsis_adaxial_-5_1 pixel_0.3059um",
+    "unit": "wyy:-5",
+    "cluster": "wyy",
+    "stratum": "wyy",
+    "meta": {
+     "unit_confidence": "filename"
+    },
+    "thick_p10": 57.23347,
+    "bhatt": 0.90183,
+    "fg_pct": 88.87424,
+    "perim_per_area": 0.0315,
+    "n_ref": null,
+    "input_sha256": "4a5e1503992f861aa70ab1fc48cc71023b67e2442226280511b2c370abefc5d7",
+    "aspect": "1:1",
+    "cell": "t0b2",
+    "pos": 8
+   },
+   {
+    "image_id": "gp15-012_003",
+    "unit": "gp:gp15-012",
+    "cluster": "gp",
+    "stratum": "gp",
+    "meta": {
+     "unit_confidence": "filename"
+    },
+    "thick_p10": 109.35423,
+    "bhatt": 0.17363,
+    "fg_pct": 85.23312,
+    "perim_per_area": 0.02491,
+    "n_ref": null,
+    "input_sha256": "2f1f75dc94a6f289a81c103aae59f96f2628afd8ea9f36b68d370f12b05d7c29",
+    "aspect": "1:1",
+    "cell": "t2b0",
+    "pos": 9
+   },
+   {
+    "image_id": "9.08.1.1",
+    "unit": "set9:9.08",
+    "cluster": "set9",
+    "stratum": "set9",
+    "meta": {
+     "unit_confidence": "filename"
+    },
+    "thick_p10": 82.10289,
+    "bhatt": 0.77308,
+    "fg_pct": 87.78296,
+    "perim_per_area": 0.03001,
+    "n_ref": null,
+    "input_sha256": "a9945d31e1005ba75843643b8d4d96bfcd141b731788e3bba69291200d73c870",
+    "aspect": "1:1",
+    "cell": "t1b2",
+    "pos": 10
+   },
+   {
+    "image_id": "wt- d5 PI 3-1-24",
+    "unit": "wt:wt- d5_3",
+    "cluster": "wt",
+    "stratum": "wt",
+    "meta": {
+     "unit_confidence": "filename"
+    },
+    "thick_p10": 67.13217,
+    "bhatt": 0.90758,
+    "fg_pct": 93.59894,
+    "perim_per_area": 0.02962,
+    "n_ref": null,
+    "input_sha256": "08c03594395d47f9c5d99a3a9ff9b168212f5e3cdef2f872c739c32b50cdea95",
+    "aspect": "1:1",
+    "cell": "t1b2",
+    "pos": 11
+   },
+   {
+    "image_id": "wzy_AT_top_4-1",
+    "unit": "wzy:4",
+    "cluster": "wzy",
+    "stratum": "wzy",
+    "meta": {
+     "unit_confidence": "filename"
+    },
+    "thick_p10": 38.57846,
+    "bhatt": 0.51151,
+    "fg_pct": 90.40232,
+    "perim_per_area": 0.03741,
+    "n_ref": null,
+    "input_sha256": "75b8fc9ac45a3efe6f1660cfd3f84e6f2283795a3e296d8122e015f7d710c5ab",
+    "aspect": "1:1",
+    "cell": "t0b1",
+    "pos": 12
+   },
+   {
+    "image_id": "gp15-010-001 4x",
+    "unit": "gp:gp15-010",
+    "cluster": "gp",
+    "stratum": "gp",
+    "meta": {
+     "unit_confidence": "filename"
+    },
+    "thick_p10": 72.44083,
+    "bhatt": 0.48385,
+    "fg_pct": 91.24746,
+    "perim_per_area": 0.03123,
+    "n_ref": null,
+    "input_sha256": "85ac83856fcbe86640e50af19cfb65b9f1e14c08a41447cd8a0389f43425541f",
+    "aspect": "1:1",
+    "cell": "t1b1",
+    "pos": 13
+   },
+   {
+    "image_id": "czq_0058",
+    "unit": "czq:czq_0058",
+    "cluster": "czq",
+    "stratum": "czq",
+    "meta": {
+     "unit_confidence": "none"
+    },
+    "thick_p10": 46.7947,
+    "bhatt": 0.29623,
+    "fg_pct": 91.8334,
+    "perim_per_area": 0.03266,
+    "n_ref": null,
+    "input_sha256": "a428e38b01d969715423897e0725eab4016d2241d32bf63fef999a4f60f0e5d3",
+    "aspect": "1:1",
+    "cell": "t0b0",
+    "pos": 14
+   },
+   {
+    "image_id": "9.15.1.3",
+    "unit": "set9:9.15",
+    "cluster": "set9",
+    "stratum": "set9",
+    "meta": {
+     "unit_confidence": "filename"
+    },
+    "thick_p10": 79.6859,
+    "bhatt": 0.34877,
+    "fg_pct": 87.85105,
+    "perim_per_area": 0.02894,
+    "n_ref": null,
+    "input_sha256": "cd075bbcfe21066f1f1c554be4536463d7d4910f766cf885f391b91df360de03",
+    "aspect": "1:1",
+    "cell": "t1b0",
+    "pos": 15
+   }
+  ],
+  "shortfall": 5,
+  "zoom_parents": [],
+  "separation_parents": [],
+  "balance": {
+   "5": {
+    "n": 5,
+    "strata": {
+     "wzy": 1,
+     "czq": 1,
+     "fsq": 1,
+     "wt": 1,
+     "cby": 1
+    },
+    "cells": {
+     "t0b1": 2,
+     "t0b0": 2,
+     "t0b2": 1
+    },
+    "clusters": {
+     "wzy": 1,
+     "czq": 1,
+     "fsq": 1,
+     "wt": 1,
+     "cby": 1
+    }
+   },
+   "10": {
+    "n": 10,
+    "strata": {
+     "wzy": 1,
+     "czq": 1,
+     "fsq": 1,
+     "wt": 1,
+     "cby": 1,
+     "hlz": 1,
+     "set9": 2,
+     "wyy": 1,
+     "gp": 1
+    },
+    "cells": {
+     "t0b1": 2,
+     "t0b0": 3,
+     "t0b2": 2,
+     "t2b2": 1,
+     "t2b0": 1,
+     "t1b2": 1
+    },
+    "clusters": {
+     "wzy": 1,
+     "czq": 1,
+     "fsq": 1,
+     "wt": 1,
+     "cby": 1,
+     "hlz": 1,
+     "set9": 2,
+     "wyy": 1,
+     "gp": 1
+    }
+   },
+   "20": {
+    "n": 15,
+    "strata": {
+     "wzy": 2,
+     "czq": 2,
+     "fsq": 1,
+     "wt": 2,
+     "cby": 1,
+     "hlz": 1,
+     "set9": 3,
+     "wyy": 1,
+     "gp": 2
+    },
+    "cells": {
+     "t0b1": 3,
+     "t0b0": 4,
+     "t0b2": 2,
+     "t2b2": 1,
+     "t2b0": 1,
+     "t1b2": 2,
+     "t1b1": 1,
+     "t1b0": 1
+    },
+    "clusters": {
+     "wzy": 2,
+     "czq": 2,
+     "fsq": 1,
+     "wt": 2,
+     "cby": 1,
+     "hlz": 1,
+     "set9": 3,
+     "wyy": 1,
+     "gp": 2
+    }
+   },
+   "pool": {
+    "strata": {
+     "set9": 14,
+     "cby": 1,
+     "czq": 2,
+     "fsq": 1,
+     "gp": 2,
+     "hlz": 1,
+     "wt": 3,
+     "wyy": 1,
+     "wzy": 2
+    },
+    "cells": {
+     "t1b2": 4,
+     "t2b2": 3,
+     "t2b1": 4,
+     "t1b0": 3,
+     "t1b1": 2,
+     "t2b0": 2,
+     "t0b1": 3,
+     "t0b0": 4,
+     "t0b2": 2
+    }
+   }
+  },
+  "near_duplicates": []
+ },
+ "lesions": {
+  "study": "lesions",
+  "seed": 20261222,
+  "pool_n": 1277,
+  "cuts": {
+   "thick_p10": [
+    31.59274333333333,
+    85.14119666666664
+   ],
+   "bhatt": [
+    0.3999733333333333,
+    0.6626066666666666
+   ]
+  },
+  "dev": [
+   {
+    "image_id": "basil_downy_mildew_google_0073.jpg",
+    "unit": "https://i0.wp.com/onspecialtycrops.ca/wp-content/uploads/2014/08/basil-dm-fuzzy-whole-leaf.jpg?fit=3648%2C2736&ssl=1",
+    "cluster": "basil downy mildew",
+    "stratum": "basil downy mildew",
+    "meta": {
+     "plant": "Basil",
+     "cross_split_unit": false
+    },
+    "thick_p10": 58.00839,
+    "bhatt": 0.14495,
+    "fg_pct": 15.80594,
+    "perim_per_area": 0.0159,
+    "n_ref": null,
+    "input_sha256": "b5d9f5e4dcf1abc1e4f23a7b33b5dc7df8bb7eece125cd3d1445bb9d6515ca76",
+    "aspect": "4:3",
+    "used": true
+   }
+  ],
+  "reserves": [
+   {
+    "image_id": "tomato_late_blight_google_0221.jpg",
+    "unit": "https://intergarden.mx/wp-content/uploads/2020/12/fungal2.jpg",
+    "cluster": "tomato late blight",
+    "stratum": "tomato late blight",
+    "meta": {
+     "plant": "Tomato",
+     "cross_split_unit": false
+    },
+    "thick_p10": 241.81551,
+    "bhatt": 1.04973,
+    "fg_pct": 6.01072,
+    "perim_per_area": 0.01338,
+    "n_ref": null,
+    "input_sha256": "0fe4e4b45d0e7621135b408cf7adb319b4f10daf5903302a002ed09bb1a0e0b2",
+    "aspect": "1:1",
+    "cell": "t2b2"
+   },
+   {
+    "image_id": "coffee_leaf_rust_171.jpg",
+    "unit": "http://zhidao.baidu.com/question/563472148929624804.html",
+    "cluster": "coffee leaf rust",
+    "stratum": "coffee leaf rust",
+    "meta": {
+     "plant": "Coffee",
+     "cross_split_unit": false
+    },
+    "thick_p10": 21.45136,
+    "bhatt": 0.59385,
+    "fg_pct": 9.45222,
+    "perim_per_area": 0.06193,
+    "n_ref": null,
+    "input_sha256": "da32b318a6861ec9e98b7caf567819961f5d5783de5cca77708db9adfcd59b40",
+    "aspect": "16:9",
+    "cell": "t0b1"
+   },
+   {
+    "image_id": "bell_pepper_blossom_end_rot_Bing_0053.jpg",
+    "unit": "https://veggiescout.ca.uky.edu/sites/veggiescout.ca.uky.edu/files/inline-images/7b%20Blossom%20end%20rot%20pepper.jpg",
+    "cluster": "bell pepper blossom end rot",
+    "stratum": "bell pepper blossom end rot",
+    "meta": {
+     "plant": "Bell pepper",
+     "cross_split_unit": false
+    },
+    "thick_p10": 202.1078,
+    "bhatt": 1.24047,
+    "fg_pct": 11.05855,
+    "perim_per_area": 0.01234,
+    "n_ref": null,
+    "input_sha256": "c1b31fecb8f92b167aa7b049e6756b3a26cabae22536a847e0fa3e2804142c60",
+    "aspect": "1:1",
+    "cell": "t2b2"
+   }
+  ],
+  "sequence": [
+   {
+    "image_id": "tobacco_frogeye_leaf_spot_Google_0052.jpg",
+    "unit": "https://kentuckypestnews.wordpress.com/wp-content/uploads/2020/06/soy-foliar-disease-fig-2.jpg",
+    "cluster": "tobacco frogeye leaf spot",
+    "stratum": "tobacco frogeye leaf spot",
+    "meta": {
+     "plant": "Tobacco",
+     "cross_split_unit": false
+    },
+    "thick_p10": 439.40903,
+    "bhatt": 0.66723,
+    "fg_pct": 23.86932,
+    "perim_per_area": 0.00776,
+    "n_ref": null,
+    "input_sha256": "cbb29d1fda178c3cf4943905125264ecb59f62191bb05c6644c3b301099a2885",
+    "aspect": "4:3",
+    "cell": "t2b2",
+    "pos": 1
+   },
+   {
+    "image_id": "tomato_yellow_leaf_curl_virus_google_0146.jpg",
+    "unit": "https://m.media-amazon.com/images/I/71LR7G3WF7L.jpg",
+    "cluster": "tomato yellow leaf curl virus",
+    "stratum": "tomato yellow leaf curl virus",
+    "meta": {
+     "plant": "Tomato",
+     "cross_split_unit": false
+    },
+    "thick_p10": 16.61303,
+    "bhatt": 0.37114,
+    "fg_pct": 0.5715,
+    "perim_per_area": 0.10479,
+    "n_ref": null,
+    "input_sha256": "f0d51eb603f4d4f0556af6d50ae32339ffad00c25a157b9bfd01dfa6c48a11f1",
+    "aspect": "3:4",
+    "cell": "t0b0",
+    "pos": 2
+   },
+   {
+    "image_id": "cucumber_angular_leaf_spot_48.jpg",
+    "unit": "http://www.sohu.com/a/445153633_651437",
+    "cluster": "cucumber angular leaf spot",
+    "stratum": "cucumber angular leaf spot",
+    "meta": {
+     "plant": "Cucumber",
+     "cross_split_unit": false
+    },
+    "thick_p10": 9.51035,
+    "bhatt": 0.49188,
+    "fg_pct": 4.93029,
+    "perim_per_area": 0.10976,
+    "n_ref": null,
+    "input_sha256": "a8df4bb83818e024e8663410afa7d6ec4279e1f29addba31ea66b9b25fe635f0",
+    "aspect": "4:3",
+    "cell": "t0b1",
+    "pos": 3
+   },
+   {
+    "image_id": "banana_anthracnose_Google_0227.jpg",
+    "unit": "https://cherigamble.com/wp-content/uploads/2014/07/july2014-055.jpg",
+    "cluster": "banana anthracnose",
+    "stratum": "banana anthracnose",
+    "meta": {
+     "plant": "Banana",
+     "cross_split_unit": false
+    },
+    "thick_p10": 38.11192,
+    "bhatt": 0.06705,
+    "fg_pct": 22.6368,
+    "perim_per_area": 0.0365,
+    "n_ref": null,
+    "input_sha256": "88b28d1deb07cb464534d0387d93ad64ed14542ac4eb0af2bc0f694752b2cb6e",
+    "aspect": "4:3",
+    "cell": "t1b0",
+    "pos": 4
+   },
+   {
+    "image_id": "blueberry_rust_google_0075.jpg",
+    "unit": "https://specialtycropgrower.com/wp-content/uploads/2020/12/2-2.jpg",
+    "cluster": "blueberry rust",
+    "stratum": "blueberry rust",
+    "meta": {
+     "plant": "Blueberry",
+     "cross_split_unit": false
+    },
+    "thick_p10": 39.18848,
+    "bhatt": 0.84863,
+    "fg_pct": 6.8286,
+    "perim_per_area": 0.03535,
+    "n_ref": null,
+    "input_sha256": "042211e4eedee267d54f56039b5c22d93d71d531ec4f1274b7bc252b8c8d2d92",
+    "aspect": "1:1",
+    "cell": "t1b2",
+    "pos": 5
+   },
+   {
+    "image_id": "wheat_leaf_rust_Google_0058.jpg",
+    "unit": "https://groundcover.grdc.com.au/__data/assets/image/0026/573263/211101_rp_rust_leaf-rust-in-wheat_bob-freebairn-pic_grdc_22663377651_hero.jpg",
+    "cluster": "wheat leaf rust",
+    "stratum": "wheat leaf rust",
+    "meta": {
+     "plant": "Wheat",
+     "cross_split_unit": false
+    },
+    "thick_p10": 273.5437,
+    "bhatt": 0.60019,
+    "fg_pct": 42.16393,
+    "perim_per_area": 0.00934,
+    "n_ref": null,
+    "input_sha256": "79f10e1ae92543408a672175baea79890112eeeded49b95ea72897b83e11c538",
+    "aspect": "16:9",
+    "cell": "t2b1",
+    "pos": 6
+   },
+   {
+    "image_id": "wheat_head_scab_Baidu_0185.jpg",
+    "unit": "http://www.meipian.cn/21ndlhnk",
+    "cluster": "wheat head scab",
+    "stratum": "wheat head scab",
+    "meta": {
+     "plant": "Wheat",
+     "cross_split_unit": false
+    },
+    "thick_p10": 36.08181,
+    "bhatt": 0.654,
+    "fg_pct": 7.44586,
+    "perim_per_area": 0.04922,
+    "n_ref": null,
+    "input_sha256": "4d96803a53589f20aa082794dd74241e50bd4b776a4eec8e544309d6818866d0",
+    "aspect": "16:9",
+    "cell": "t1b1",
+    "pos": 7
+   },
+   {
+    "image_id": "tomato_mosaic_virus_194.jpg",
+    "unit": "http://baike.baidu.com/view/1476619.htm",
+    "cluster": "tomato mosaic virus",
+    "stratum": "tomato mosaic virus",
+    "meta": {
+     "plant": "Tomato",
+     "cross_split_unit": false
+    },
+    "thick_p10": 101.17918,
+    "bhatt": 0.11506,
+    "fg_pct": 22.18959,
+    "perim_per_area": 0.0235,
+    "n_ref": null,
+    "input_sha256": "69ac34cbe8f73f0f8f5301c91067f38be7377eb702c77c935c3ee72d9b686d59",
+    "aspect": "4:3",
+    "cell": "t2b0",
+    "pos": 8
+   },
+   {
+    "image_id": "wheat_septoria_blotch_Baidu_0123.jpg",
+    "unit": "http://mbd.baidu.com/newspage/data/dtlandingsuper?nid=dt_4372025332424723817",
+    "cluster": "wheat septoria blotch",
+    "stratum": "wheat septoria blotch",
+    "meta": {
+     "plant": "Wheat",
+     "cross_split_unit": false
+    },
+    "thick_p10": 19.50237,
+    "bhatt": 0.70841,
+    "fg_pct": 9.32821,
+    "perim_per_area": 0.06157,
+    "n_ref": null,
+    "input_sha256": "43a43ad2fd51c7800e8bf9f28f804c6a218a1b3437b106dcd54a13f6495235c7",
+    "aspect": "4:3",
+    "cell": "t0b2",
+    "pos": 9
+   },
+   {
+    "image_id": "bean_rust_8.jpg",
+    "unit": "http://zhuanlan.zhihu.com/p/137635147",
+    "cluster": "bean rust",
+    "stratum": "bean rust",
+    "meta": {
+     "plant": "Bean",
+     "cross_split_unit": false
+    },
+    "thick_p10": 156.34502,
+    "bhatt": 0.59036,
+    "fg_pct": 39.41391,
+    "perim_per_area": 0.01155,
+    "n_ref": null,
+    "input_sha256": "733a225a52735b45a4a65b24b547d64423b279a5bf5362e47230083cbfbfbdd7",
+    "aspect": "4:3",
+    "cell": "t2b1",
+    "pos": 10
+   },
+   {
+    "image_id": "zucchini_downy_mildew_Bing_0025.jpg",
+    "unit": "https://apps.lucidcentral.org/ppp_v9/images/entities/cucumber_downy_mildew_143/zucchinimildews.jpg",
+    "cluster": "zucchini downy mildew",
+    "stratum": "zucchini downy mildew",
+    "meta": {
+     "plant": "Zucchini",
+     "cross_split_unit": false
+    },
+    "thick_p10": 72.76039,
+    "bhatt": 0.16531,
+    "fg_pct": 47.60172,
+    "perim_per_area": 0.01691,
+    "n_ref": null,
+    "input_sha256": "fe79f1e19413f25f0c05826dab8c394e643467c8a51073973ade022f83d67763",
+    "aspect": "4:3",
+    "cell": "t1b0",
+    "pos": 11
+   },
+   {
+    "image_id": "coffee_berry_blotch_Bing_0058.jpg",
+    "unit": "https://www.hawaiicoffeeed.com/uploads/2/6/7/7/26772370/1037-0.jpeg",
+    "cluster": "coffee berry blotch",
+    "stratum": "coffee berry blotch",
+    "meta": {
+     "plant": "Coffee",
+     "cross_split_unit": false
+    },
+    "thick_p10": 29.37479,
+    "bhatt": 0.40911,
+    "fg_pct": 5.69102,
+    "perim_per_area": 0.06051,
+    "n_ref": null,
+    "input_sha256": "a13934f805efaa74099865861e45f55badc53a97e92826690cfdf3d57d36efc1",
+    "aspect": "4:3",
+    "cell": "t0b1",
+    "pos": 12
+   },
+   {
+    "image_id": "plum_rust_Bing_0024.jpg",
+    "unit": "https://s3.dela.media/delamedia/files/https%3A/test.dela.media/_handbook/_to412/328816/rzavchina_slivy_2.webp-optimized.jpeg",
+    "cluster": "plum rust",
+    "stratum": "plum rust",
+    "meta": {
+     "plant": "Plum",
+     "cross_split_unit": false
+    },
+    "thick_p10": 679.82977,
+    "bhatt": 0.3506,
+    "fg_pct": 98.20643,
+    "perim_per_area": 0.0047,
+    "n_ref": null,
+    "input_sha256": "9f5fcc606712375ca81b7c8d91f64bedbfe3ede7f23b3386d7f886f95f3b2ab6",
+    "aspect": "4:3",
+    "cell": "t2b0",
+    "pos": 13
+   },
+   {
+    "image_id": "blueberry_botrytis_blight_Bing_0021.jpg",
+    "unit": "https://golubika.org/wp-content/uploads/2021/03/bakterialnyy-ozhog-golubiki-min.jpg",
+    "cluster": "blueberry botrytis blight",
+    "stratum": "blueberry botrytis blight",
+    "meta": {
+     "plant": "Blueberry",
+     "cross_split_unit": false
+    },
+    "thick_p10": 33.74179,
+    "bhatt": 1.06282,
+    "fg_pct": 3.11572,
+    "perim_per_area": 0.04706,
+    "n_ref": null,
+    "input_sha256": "82b73cb45b506c299ac7ac80328a18fe3610f85182cc63866cb2926fdc290a74",
+    "aspect": "4:3",
+    "cell": "t1b2",
+    "pos": 14
+   },
+   {
+    "image_id": "blueberry_scorch_Bing_0039.jpg",
+    "unit": "https://deltafarmland.ca/wp-content/uploads/brizy/imgs/Scorch6-scaled-541x406x13x0x515x406x1728012624.jpg",
+    "cluster": "blueberry scorch",
+    "stratum": "blueberry scorch",
+    "meta": {
+     "plant": "Blueberry",
+     "cross_split_unit": false
+    },
+    "thick_p10": 13.5602,
+    "bhatt": 0.94131,
+    "fg_pct": 3.24605,
+    "perim_per_area": 0.10298,
+    "n_ref": null,
+    "input_sha256": "23a13b8bce0780496f437537cf3476d9b76312c6cb096d84014c25f11b7b94a5",
+    "aspect": "4:3",
+    "cell": "t0b2",
+    "pos": 15
+   },
+   {
+    "image_id": "garlic_rust_89.jpg",
+    "unit": "http://www.360doc.com/content/20/0822/08/64492473_931581261.shtml",
+    "cluster": "garlic rust",
+    "stratum": "garlic rust",
+    "meta": {
+     "plant": "Garlic",
+     "cross_split_unit": false
+    },
+    "thick_p10": 24.0,
+    "bhatt": 0.15974,
+    "fg_pct": 6.64894,
+    "perim_per_area": 0.05549,
+    "n_ref": null,
+    "input_sha256": "4fc4ad9f1df71c23f26b13041630a8b1d1f133ecc398315f707bcb32c7774264",
+    "aspect": "4:3",
+    "cell": "t0b0",
+    "pos": 16
+   },
+   {
+    "image_id": "cherry_powdery_mildew_67.jpg",
+    "unit": "http://baijiahao.baidu.com/s?id=1761622918061146679&wfr=spider&for=pc",
+    "cluster": "cherry powdery mildew",
+    "stratum": "cherry powdery mildew",
+    "meta": {
+     "plant": "Cherry",
+     "cross_split_unit": false
+    },
+    "thick_p10": 111.30289,
+    "bhatt": 0.57344,
+    "fg_pct": 27.01919,
+    "perim_per_area": 0.0135,
+    "n_ref": null,
+    "input_sha256": "59f84dc20d29f7e998edb63addef02b1227423cd0e8e6e94f66d5895fc262066",
+    "aspect": "4:3",
+    "cell": "t2b1",
+    "pos": 17
+   },
+   {
+    "image_id": "grapevine_leafroll_disease_google_0050.jpg",
+    "unit": "https://thegrapevinemagazine.net/wp-content/uploads/2022/09/red-vineyard-DSCN2161-1024x768.jpg",
+    "cluster": "grapevine leafroll disease",
+    "stratum": "grapevine leafroll disease",
+    "meta": {
+     "plant": "Grape",
+     "cross_split_unit": false
+    },
+    "thick_p10": 103.77905,
+    "bhatt": 0.32054,
+    "fg_pct": 66.99638,
+    "perim_per_area": 0.01008,
+    "n_ref": null,
+    "input_sha256": "0f5d3c220c81e0283b46abd112f8b20419170180cff3987bc3105f9f6806404e",
+    "aspect": "4:3",
+    "cell": "t2b0",
+    "pos": 18
+   },
+   {
+    "image_id": "eggplant_phytophthora_blight_Google_0028.jpg",
+    "unit": "https://bugwoodcloud.org/images/384x256/5603755.jpg",
+    "cluster": "eggplant phytophthora blight",
+    "stratum": "eggplant phytophthora blight",
+    "meta": {
+     "plant": "Eggplant",
+     "cross_split_unit": false
+    },
+    "thick_p10": 204.66205,
+    "bhatt": 0.74417,
+    "fg_pct": 18.27699,
+    "perim_per_area": 0.0138,
+    "n_ref": null,
+    "input_sha256": "0368ebb631135bf00805d05831d69a8e1682a6875108a38e885d8b509ba004cd",
+    "aspect": "3:4",
+    "cell": "t2b2",
+    "pos": 19
+   },
+   {
+    "image_id": "plum_brown_rot_Bing_0084.jpg",
+    "unit": "https://www.thearches.co.uk/wp-content/uploads/Pest-and-Diseases-Damage.jpeg",
+    "cluster": "plum brown rot",
+    "stratum": "plum brown rot",
+    "meta": {
+     "plant": "Plum",
+     "cross_split_unit": false
+    },
+    "thick_p10": 162.78578,
+    "bhatt": 0.81649,
+    "fg_pct": 19.03763,
+    "perim_per_area": 0.01245,
+    "n_ref": null,
+    "input_sha256": "7633ff27c10aa71010079cbe9be2f3fcc02435bcf3df520a0fa56a5e953d014d",
+    "aspect": "3:4",
+    "cell": "t2b2",
+    "pos": 20
+   }
+  ],
+  "shortfall": 0,
+  "zoom_parents": [
+   "tomato_yellow_leaf_curl_virus_google_0146.jpg",
+   "cucumber_angular_leaf_spot_48.jpg",
+   "banana_anthracnose_Google_0227.jpg"
+  ],
+  "separation_parents": [
+   "tobacco_frogeye_leaf_spot_Google_0052.jpg",
+   "blueberry_rust_google_0075.jpg",
+   "wheat_leaf_rust_Google_0058.jpg"
+  ],
+  "balance": {
+   "5": {
+    "n": 5,
+    "strata": {
+     "tobacco frogeye leaf spot": 1,
+     "tomato yellow leaf curl virus": 1,
+     "cucumber angular leaf spot": 1,
+     "banana anthracnose": 1,
+     "blueberry rust": 1
+    },
+    "cells": {
+     "t2b2": 1,
+     "t0b0": 1,
+     "t0b1": 1,
+     "t1b0": 1,
+     "t1b2": 1
+    },
+    "clusters": {
+     "tobacco frogeye leaf spot": 1,
+     "tomato yellow leaf curl virus": 1,
+     "cucumber angular leaf spot": 1,
+     "banana anthracnose": 1,
+     "blueberry rust": 1
+    }
+   },
+   "10": {
+    "n": 10,
+    "strata": {
+     "tobacco frogeye leaf spot": 1,
+     "tomato yellow leaf curl virus": 1,
+     "cucumber angular leaf spot": 1,
+     "banana anthracnose": 1,
+     "blueberry rust": 1,
+     "wheat leaf rust": 1,
+     "wheat head scab": 1,
+     "tomato mosaic virus": 1,
+     "wheat septoria blotch": 1,
+     "bean rust": 1
+    },
+    "cells": {
+     "t2b2": 1,
+     "t0b0": 1,
+     "t0b1": 1,
+     "t1b0": 1,
+     "t1b2": 1,
+     "t2b1": 2,
+     "t1b1": 1,
+     "t2b0": 1,
+     "t0b2": 1
+    },
+    "clusters": {
+     "tobacco frogeye leaf spot": 1,
+     "tomato yellow leaf curl virus": 1,
+     "cucumber angular leaf spot": 1,
+     "banana anthracnose": 1,
+     "blueberry rust": 1,
+     "wheat leaf rust": 1,
+     "wheat head scab": 1,
+     "tomato mosaic virus": 1,
+     "wheat septoria blotch": 1,
+     "bean rust": 1
+    }
+   },
+   "20": {
+    "n": 20,
+    "strata": {
+     "tobacco frogeye leaf spot": 1,
+     "tomato yellow leaf curl virus": 1,
+     "cucumber angular leaf spot": 1,
+     "banana anthracnose": 1,
+     "blueberry rust": 1,
+     "wheat leaf rust": 1,
+     "wheat head scab": 1,
+     "tomato mosaic virus": 1,
+     "wheat septoria blotch": 1,
+     "bean rust": 1,
+     "zucchini downy mildew": 1,
+     "coffee berry blotch": 1,
+     "plum rust": 1,
+     "blueberry botrytis blight": 1,
+     "blueberry scorch": 1,
+     "garlic rust": 1,
+     "cherry powdery mildew": 1,
+     "grapevine leafroll disease": 1,
+     "eggplant phytophthora blight": 1,
+     "plum brown rot": 1
+    },
+    "cells": {
+     "t2b2": 3,
+     "t0b0": 2,
+     "t0b1": 2,
+     "t1b0": 2,
+     "t1b2": 2,
+     "t2b1": 3,
+     "t1b1": 1,
+     "t2b0": 3,
+     "t0b2": 2
+    },
+    "clusters": {
+     "tobacco frogeye leaf spot": 1,
+     "tomato yellow leaf curl virus": 1,
+     "cucumber angular leaf spot": 1,
+     "banana anthracnose": 1,
+     "blueberry rust": 1,
+     "wheat leaf rust": 1,
+     "wheat head scab": 1,
+     "tomato mosaic virus": 1,
+     "wheat septoria blotch": 1,
+     "bean rust": 1,
+     "zucchini downy mildew": 1,
+     "coffee berry blotch": 1,
+     "plum rust": 1,
+     "blueberry botrytis blight": 1,
+     "blueberry scorch": 1,
+     "garlic rust": 1,
+     "cherry powdery mildew": 1,
+     "grapevine leafroll disease": 1,
+     "eggplant phytophthora blight": 1,
+     "plum brown rot": 1
+    }
+   },
+   "pool": {
+    "strata": {
+     "apple black rot": 10,
+     "apple mosaic virus": 11,
+     "apple rust": 19,
+     "apple scab": 33,
+     "banana anthracnose": 9,
+     "banana black leaf streak": 22,
+     "banana bunchy top": 12,
+     "banana cigar end rot": 7,
+     "banana cordana leaf spot": 7,
+     "banana panama disease": 9,
+     "basil downy mildew": 9,
+     "bean halo blight": 6,
+     "bean mosaic virus": 9,
+     "bean rust": 11,
+     "bell pepper bacterial spot": 8,
+     "bell pepper blossom end rot": 10,
+     "bell pepper frogeye leaf spot": 5,
+     "bell pepper powdery mildew": 3,
+     "blueberry anthracnose": 4,
+     "blueberry botrytis blight": 3,
+     "blueberry mummy berry": 5,
+     "blueberry rust": 9,
+     "blueberry scorch": 5,
+     "broccoli alternaria leaf spot": 3,
+     "broccoli downy mildew": 2,
+     "broccoli ring spot": 2,
+     "cabbage alternaria leaf spot": 5,
+     "cabbage black rot": 15,
+     "cabbage downy mildew": 9,
+     "carrot alternaria leaf blight": 6,
+     "carrot cavity spot": 9,
+     "carrot cercospora leaf blight": 3,
+     "cauliflower alternaria leaf spot": 2,
+     "cauliflower bacterial soft rot": 3,
+     "celery anthracnose": 2,
+     "celery early blight": 5,
+     "cherry leaf spot": 12,
+     "cherry powdery mildew": 6,
+     "citrus canker": 50,
+     "citrus greening disease": 18,
+     "coffee berry blotch": 8,
+     "coffee brown eye spot": 1,
+     "coffee leaf rust": 21,
+     "corn gray leaf spot": 16,
+     "corn northern leaf blight": 17,
+     "corn rust": 23,
+     "corn smut": 26,
+     "cucumber angular leaf spot": 26,
+     "cucumber bacterial wilt": 17,
+     "cucumber powdery mildew": 18,
+     "eggplant cercospora leaf spot": 4,
+     "eggplant phomopsis fruit rot": 6,
+     "eggplant phytophthora blight": 7,
+     "garlic leaf blight": 11,
+     "garlic rust": 16,
+     "ginger leaf spot": 4,
+     "ginger sheath blight": 10,
+     "grape black rot": 18,
+     "grape downy mildew": 35,
+     "grape leaf spot": 11,
+     "grapevine leafroll disease": 5,
+     "lettuce downy mildew": 13,
+     "lettuce mosaic virus": 5,
+     "maple tar spot": 10,
+     "peach anthracnose": 2,
+     "peach brown rot": 15,
+     "peach leaf curl": 25,
+     "peach rust": 1,
+     "peach scab": 8,
+     "plum bacterial spot": 2,
+     "plum brown rot": 7,
+     "plum pocket disease": 4,
+     "plum pox virus": 3,
+     "plum rust": 4,
+     "potato early blight": 9,
+     "potato late blight": 16,
+     "raspberry fire blight": 3,
+     "raspberry gray mold": 2,
+     "raspberry leaf spot": 1,
+     "raspberry yellow rust": 3,
+     "rice blast": 11,
+     "rice sheath blight": 6,
+     "soybean bacterial blight": 12,
+     "soybean brown spot": 8,
+     "soybean downy mildew": 11,
+     "soybean frog eye leaf spot": 17,
+     "soybean mosaic": 15,
+     "soybean rust": 11,
+     "squash powdery mildew": 30,
+     "strawberry anthracnose": 7,
+     "strawberry leaf scorch": 3,
+     "tobacco blue mold": 3,
+     "tobacco brown spot": 7,
+     "tobacco frogeye leaf spot": 2,
+     "tobacco mosaic virus": 4,
+     "tomato bacterial leaf spot": 12,
+     "tomato early blight": 24,
+     "tomato late blight": 18,
+     "tomato leaf mold": 15,
+     "tomato mosaic virus": 7,
+     "tomato septoria leaf spot": 17,
+     "tomato yellow leaf curl virus": 15,
+     "wheat bacterial leaf streak (black chaff)": 14,
+     "wheat head scab": 29,
+     "wheat leaf rust": 13,
+     "wheat loose smut": 19,
+     "wheat powdery mildew": 27,
+     "wheat septoria blotch": 17,
+     "wheat stem rust": 14,
+     "wheat stripe rust": 34,
+     "zucchini bacterial wilt": 11,
+     "zucchini downy mildew": 5,
+     "zucchini powdery mildew": 17,
+     "zucchini yellow mosaic virus": 11
+    },
+    "cells": {
+     "t2b2": 173,
+     "t2b1": 129,
+     "t0b2": 122,
+     "t0b0": 142,
+     "t0b1": 162,
+     "t1b0": 160,
+     "t1b1": 134,
+     "t2b0": 124,
+     "t1b2": 131
+    }
+   }
+  },
+  "near_duplicates": []
+ },
+ "anatomy": {
+  "study": "anatomy",
+  "seed": 20261223,
+  "pool_n": 35,
+  "cuts": {
+   "thick_p10": [
+    3.5142933333333333,
+    4.48747
+   ],
+   "bhatt": [
+    0.37110999999999994,
+    0.49958333333333327
+   ]
+  },
+  "dev": [
+   {
+    "image_id": "108.png",
+    "unit": "Sorghum:108",
+    "cluster": "Sorghum",
+    "stratum": "Sorghum",
+    "meta": {
+     "unit_confidence": "none",
+     "cross_split_unit": false
+    },
+    "thick_p10": 2.91152,
+    "bhatt": 0.33919,
+    "fg_pct": 39.85197,
+    "perim_per_area": 0.33512,
+    "n_ref": null,
+    "input_sha256": "9229ac2204a33f80e2482ec5d07d131417e42858313d9a00ada170c916d98638",
+    "aspect": "1:1",
+    "used": true
+   }
+  ],
+  "reserves": [
+   {
+    "image_id": "90.png",
+    "unit": "Sorghum:90",
+    "cluster": "Sorghum",
+    "stratum": "Sorghum",
+    "meta": {
+     "unit_confidence": "none",
+     "cross_split_unit": false
+    },
+    "thick_p10": 3.48515,
+    "bhatt": 0.45581,
+    "fg_pct": 40.3344,
+    "perim_per_area": 0.31993,
+    "n_ref": null,
+    "input_sha256": "48548a8dbe64564638df695e368f8b4ca42f075956603e1636fecb4f79d7c924",
+    "aspect": "1:1",
+    "cell": "t0b1"
+   },
+   {
+    "image_id": "112.png",
+    "unit": "Sorghum:112",
+    "cluster": "Sorghum",
+    "stratum": "Sorghum",
+    "meta": {
+     "unit_confidence": "none",
+     "cross_split_unit": false
+    },
+    "thick_p10": 3.12831,
+    "bhatt": 0.39947,
+    "fg_pct": 36.13912,
+    "perim_per_area": 0.32834,
+    "n_ref": null,
+    "input_sha256": "46623b5582b70011a2672e1022a70dceafb66557487efb2ed21a5161dee8163c",
+    "aspect": "1:1",
+    "cell": "t0b1"
+   },
+   {
+    "image_id": "115.png",
+    "unit": "Sorghum:115",
+    "cluster": "Sorghum",
+    "stratum": "Sorghum",
+    "meta": {
+     "unit_confidence": "none",
+     "cross_split_unit": false
+    },
+    "thick_p10": 2.64033,
+    "bhatt": 0.1471,
+    "fg_pct": 41.62817,
+    "perim_per_area": 0.37864,
+    "n_ref": null,
+    "input_sha256": "03a3c42f2d58c73bc72442294ef05164ddf27899f4a38495de5e1c0537258bf7",
+    "aspect": "4:3",
+    "cell": "t0b0"
+   }
+  ],
+  "sequence": [
+   {
+    "image_id": "110.png",
+    "unit": "Sorghum:110",
+    "cluster": "Sorghum",
+    "stratum": "Sorghum",
+    "meta": {
+     "unit_confidence": "none",
+     "cross_split_unit": false
+    },
+    "thick_p10": 3.51122,
+    "bhatt": 0.22359,
+    "fg_pct": 42.32797,
+    "perim_per_area": 0.30773,
+    "n_ref": null,
+    "input_sha256": "0ba554ddc70d35fa3983286dab41dc2e5e9923550a125fd6b48db8ea5628cfaa",
+    "aspect": "1:1",
+    "cell": "t0b0",
+    "pos": 1
+   },
+   {
+    "image_id": "60.png",
+    "unit": "PearlMillet:60",
+    "cluster": "PearlMillet",
+    "stratum": "PearlMillet",
+    "meta": {
+     "unit_confidence": "none",
+     "cross_split_unit": false
+    },
+    "thick_p10": 2.83678,
+    "bhatt": 0.58931,
+    "fg_pct": 36.27137,
+    "perim_per_area": 0.32922,
+    "n_ref": null,
+    "input_sha256": "c8fbb1b8e0ba6ad8bc38183a08911fb06865cc5bde6e99d1ba0d648eca82ec78",
+    "aspect": "4:3",
+    "cell": "t0b2",
+    "pos": 2
+   },
+   {
+    "image_id": "21.png",
+    "unit": "PearlMillet:21",
+    "cluster": "PearlMillet",
+    "stratum": "PearlMillet",
+    "meta": {
+     "unit_confidence": "none",
+     "cross_split_unit": false
+    },
+    "thick_p10": 2.88631,
+    "bhatt": 0.48137,
+    "fg_pct": 32.34338,
+    "perim_per_area": 0.34232,
+    "n_ref": null,
+    "input_sha256": "34ab6dd7a8430a88f581b46c907cfbe52169e1858415356fe6444cce691e936e",
+    "aspect": "4:3",
+    "cell": "t0b1",
+    "pos": 3
+   },
+   {
+    "image_id": "96.png",
+    "unit": "Sorghum:96",
+    "cluster": "Sorghum",
+    "stratum": "Sorghum",
+    "meta": {
+     "unit_confidence": "none",
+     "cross_split_unit": false
+    },
+    "thick_p10": 4.19672,
+    "bhatt": 0.39633,
+    "fg_pct": 54.94809,
+    "perim_per_area": 0.26002,
+    "n_ref": null,
+    "input_sha256": "f2c08cdfeb82b170636b4a001705b96d9a1a28f37ae10c45b2439a47e43f5930",
+    "aspect": "1:1",
+    "cell": "t1b1",
+    "pos": 4
+   },
+   {
+    "image_id": "106.png",
+    "unit": "Sorghum:106",
+    "cluster": "Sorghum",
+    "stratum": "Sorghum",
+    "meta": {
+     "unit_confidence": "none",
+     "cross_split_unit": false
+    },
+    "thick_p10": 4.39323,
+    "bhatt": 0.33988,
+    "fg_pct": 37.99901,
+    "perim_per_area": 0.28047,
+    "n_ref": null,
+    "input_sha256": "de119fc027a80375296c46582d638197cba1cc8ec7779131780a22e06113bf57",
+    "aspect": "1:1",
+    "cell": "t1b0",
+    "pos": 5
+   },
+   {
+    "image_id": "7.png",
+    "unit": "PearlMillet:7",
+    "cluster": "PearlMillet",
+    "stratum": "PearlMillet",
+    "meta": {
+     "unit_confidence": "none",
+     "cross_split_unit": false
+    },
+    "thick_p10": 3.52044,
+    "bhatt": 0.64516,
+    "fg_pct": 38.55909,
+    "perim_per_area": 0.2706,
+    "n_ref": null,
+    "input_sha256": "5e509a89c7a91956238903763128cca6c0ec3a2de15dcbdb09336a253eddb1e6",
+    "aspect": "1:1",
+    "cell": "t1b2",
+    "pos": 6
+   },
+   {
+    "image_id": "70.png",
+    "unit": "PearlMillet:70",
+    "cluster": "PearlMillet",
+    "stratum": "PearlMillet",
+    "meta": {
+     "unit_confidence": "none",
+     "cross_split_unit": false
+    },
+    "thick_p10": 4.88394,
+    "bhatt": 0.57078,
+    "fg_pct": 40.5852,
+    "perim_per_area": 0.23414,
+    "n_ref": null,
+    "input_sha256": "bfb7f2084ce5d42f952a793d2c0f6767e8167c844ded3a9e29cfabd2c76af008",
+    "aspect": "1:1",
+    "cell": "t2b2",
+    "pos": 7
+   },
+   {
+    "image_id": "107.png",
+    "unit": "Sorghum:107",
+    "cluster": "Sorghum",
+    "stratum": "Sorghum",
+    "meta": {
+     "unit_confidence": "none",
+     "cross_split_unit": false
+    },
+    "thick_p10": 3.86014,
+    "bhatt": 0.34544,
+    "fg_pct": 64.14679,
+    "perim_per_area": 0.26947,
+    "n_ref": null,
+    "input_sha256": "f9fb8e02890571eb701c249df81e736c3225e13e44bcef0ee2017a1c609cf078",
+    "aspect": "4:3",
+    "cell": "t1b0",
+    "pos": 8
+   },
+   {
+    "image_id": "109.png",
+    "unit": "Sorghum:109",
+    "cluster": "Sorghum",
+    "stratum": "Sorghum",
+    "meta": {
+     "unit_confidence": "none",
+     "cross_split_unit": false
+    },
+    "thick_p10": 2.816,
+    "bhatt": 0.41906,
+    "fg_pct": 46.52865,
+    "perim_per_area": 0.36047,
+    "n_ref": null,
+    "input_sha256": "7f0035e190df68a5b197f401ae73b5327c635534bf3b4920e6f14dd21b67643a",
+    "aspect": "4:3",
+    "cell": "t0b1",
+    "pos": 9
+   },
+   {
+    "image_id": "79.png",
+    "unit": "PearlMillet:79",
+    "cluster": "PearlMillet",
+    "stratum": "PearlMillet",
+    "meta": {
+     "unit_confidence": "none",
+     "cross_split_unit": false
+    },
+    "thick_p10": 6.55115,
+    "bhatt": 0.4641,
+    "fg_pct": 62.9571,
+    "perim_per_area": 0.19088,
+    "n_ref": null,
+    "input_sha256": "2418ec01effceaf6cf8cb9f004d5fc48ee666dab37f0ea0877cbfdb38a130183",
+    "aspect": "1:1",
+    "cell": "t2b1",
+    "pos": 10
+   },
+   {
+    "image_id": "92.png",
+    "unit": "Sorghum:92",
+    "cluster": "Sorghum",
+    "stratum": "Sorghum",
+    "meta": {
+     "unit_confidence": "none",
+     "cross_split_unit": false
+    },
+    "thick_p10": 3.5053,
+    "bhatt": 0.17891,
+    "fg_pct": 31.59421,
+    "perim_per_area": 0.29293,
+    "n_ref": null,
+    "input_sha256": "871bd916b35989a79b3a715520796bb4468354d085dddcc436598b9214bcbb2b",
+    "aspect": "1:1",
+    "cell": "t0b0",
+    "pos": 11
+   },
+   {
+    "image_id": "67.png",
+    "unit": "PearlMillet:67",
+    "cluster": "PearlMillet",
+    "stratum": "PearlMillet",
+    "meta": {
+     "unit_confidence": "none",
+     "cross_split_unit": false
+    },
+    "thick_p10": 5.66777,
+    "bhatt": 0.19977,
+    "fg_pct": 59.33276,
+    "perim_per_area": 0.1861,
+    "n_ref": null,
+    "input_sha256": "9212484c96a0824c1fa2894d3b9aca240f38400a97017c0bfca6bf567b7fb870",
+    "aspect": "1:1",
+    "cell": "t2b0",
+    "pos": 12
+   },
+   {
+    "image_id": "113.png",
+    "unit": "Sorghum:113",
+    "cluster": "Sorghum",
+    "stratum": "Sorghum",
+    "meta": {
+     "unit_confidence": "none",
+     "cross_split_unit": false
+    },
+    "thick_p10": 3.34855,
+    "bhatt": 0.29095,
+    "fg_pct": 45.12327,
+    "perim_per_area": 0.30955,
+    "n_ref": null,
+    "input_sha256": "da78f9ce88118f31afa5f83da944782a121f42cb88d17e7a91ab134a913b5d6b",
+    "aspect": "4:3",
+    "cell": "t0b0",
+    "pos": 13
+   },
+   {
+    "image_id": "63.png",
+    "unit": "PearlMillet:63",
+    "cluster": "PearlMillet",
+    "stratum": "PearlMillet",
+    "meta": {
+     "unit_confidence": "none",
+     "cross_split_unit": false
+    },
+    "thick_p10": 8.04142,
+    "bhatt": 0.2931,
+    "fg_pct": 56.55464,
+    "perim_per_area": 0.16783,
+    "n_ref": null,
+    "input_sha256": "4116ee565f5a11fc707b883da652210458a112f695a9ce4c93eb6cfd8888715a",
+    "aspect": "1:1",
+    "cell": "t2b0",
+    "pos": 14
+   },
+   {
+    "image_id": "33.png",
+    "unit": "PearlMillet:33",
+    "cluster": "PearlMillet",
+    "stratum": "PearlMillet",
+    "meta": {
+     "unit_confidence": "none",
+     "cross_split_unit": false
+    },
+    "thick_p10": 4.48887,
+    "bhatt": 0.44425,
+    "fg_pct": 33.42689,
+    "perim_per_area": 0.1611,
+    "n_ref": null,
+    "input_sha256": "b4f1642ca0758d38cb70f356fd63bbf0e1bf26ea5892c80e5ea672633d69e3a7",
+    "aspect": "1:1",
+    "cell": "t2b1",
+    "pos": 15
+   },
+   {
+    "image_id": "46.png",
+    "unit": "PearlMillet:46",
+    "cluster": "PearlMillet",
+    "stratum": "PearlMillet",
+    "meta": {
+     "unit_confidence": "none",
+     "cross_split_unit": false
+    },
+    "thick_p10": 3.27622,
+    "bhatt": 0.54435,
+    "fg_pct": 29.5575,
+    "perim_per_area": 0.33336,
+    "n_ref": null,
+    "input_sha256": "054ac8855b6f90addcad76b1a7c407cf6aa272735410c62c69f44f6872ea5fa5",
+    "aspect": "1:1",
+    "cell": "t0b2",
+    "pos": 16
+   },
+   {
+    "image_id": "14.png",
+    "unit": "PearlMillet:14",
+    "cluster": "PearlMillet",
+    "stratum": "PearlMillet",
+    "meta": {
+     "unit_confidence": "none",
+     "cross_split_unit": false
+    },
+    "thick_p10": 4.39695,
+    "bhatt": 0.43738,
+    "fg_pct": 42.71861,
+    "perim_per_area": 0.23707,
+    "n_ref": null,
+    "input_sha256": "86ab0b3841a8328360611abec7f27d064fa1271389d1177011f0d27bac881b8b",
+    "aspect": "1:1",
+    "cell": "t1b1",
+    "pos": 17
+   },
+   {
+    "image_id": "6.png",
+    "unit": "PearlMillet:6",
+    "cluster": "PearlMillet",
+    "stratum": "PearlMillet",
+    "meta": {
+     "unit_confidence": "none",
+     "cross_split_unit": false
+    },
+    "thick_p10": 6.42057,
+    "bhatt": 0.63699,
+    "fg_pct": 25.67494,
+    "perim_per_area": 0.19065,
+    "n_ref": null,
+    "input_sha256": "2f6e6af5c4b53dabe49f5887c16d75deee04f4beea24afa54554720977a877c0",
+    "aspect": "1:1",
+    "cell": "t2b2",
+    "pos": 18
+   },
+   {
+    "image_id": "28.png",
+    "unit": "PearlMillet:28",
+    "cluster": "PearlMillet",
+    "stratum": "PearlMillet",
+    "meta": {
+     "unit_confidence": "none",
+     "cross_split_unit": false
+    },
+    "thick_p10": 4.31956,
+    "bhatt": 0.62508,
+    "fg_pct": 47.00183,
+    "perim_per_area": 0.24365,
+    "n_ref": null,
+    "input_sha256": "3c59f4fe96513cccc5c5151bcfd8b402a3abeb1d19ebdc941526e977cc365aea",
+    "aspect": "1:1",
+    "cell": "t1b2",
+    "pos": 19
+   },
+   {
+    "image_id": "27.png",
+    "unit": "PearlMillet:27",
+    "cluster": "PearlMillet",
+    "stratum": "PearlMillet",
+    "meta": {
+     "unit_confidence": "none",
+     "cross_split_unit": false
+    },
+    "thick_p10": 3.56381,
+    "bhatt": 0.51983,
+    "fg_pct": 34.6149,
+    "perim_per_area": 0.28965,
+    "n_ref": null,
+    "input_sha256": "1a9af4a2c0b19d9bb020df8da3e321594abf5b591d23b9d4bb59cb347f03d99f",
+    "aspect": "1:1",
+    "cell": "t1b2",
+    "pos": 20
+   }
+  ],
+  "shortfall": 0,
+  "zoom_parents": [
+   "110.png",
+   "60.png",
+   "21.png"
+  ],
+  "separation_parents": [],
+  "balance": {
+   "5": {
+    "n": 5,
+    "strata": {
+     "Sorghum": 3,
+     "PearlMillet": 2
+    },
+    "cells": {
+     "t0b0": 1,
+     "t0b2": 1,
+     "t0b1": 1,
+     "t1b1": 1,
+     "t1b0": 1
+    },
+    "clusters": {
+     "Sorghum": 3,
+     "PearlMillet": 2
+    }
+   },
+   "10": {
+    "n": 10,
+    "strata": {
+     "Sorghum": 5,
+     "PearlMillet": 5
+    },
+    "cells": {
+     "t0b0": 1,
+     "t0b2": 1,
+     "t0b1": 2,
+     "t1b1": 1,
+     "t1b0": 2,
+     "t1b2": 1,
+     "t2b2": 1,
+     "t2b1": 1
+    },
+    "clusters": {
+     "Sorghum": 5,
+     "PearlMillet": 5
+    }
+   },
+   "20": {
+    "n": 20,
+    "strata": {
+     "Sorghum": 7,
+     "PearlMillet": 13
+    },
+    "cells": {
+     "t0b0": 3,
+     "t0b2": 2,
+     "t0b1": 2,
+     "t1b1": 2,
+     "t1b0": 2,
+     "t1b2": 3,
+     "t2b2": 2,
+     "t2b1": 2,
+     "t2b0": 2
+    },
+    "clusters": {
+     "Sorghum": 7,
+     "PearlMillet": 13
+    }
+   },
+   "pool": {
+    "strata": {
+     "Sorghum": 10,
+     "PearlMillet": 25
+    },
+    "cells": {
+     "t1b0": 3,
+     "t0b1": 5,
+     "t0b0": 5,
+     "t1b1": 4,
+     "t2b2": 6,
+     "t1b2": 4,
+     "t2b1": 2,
+     "t0b2": 2,
+     "t2b0": 4
+    }
+   }
+  },
+  "near_duplicates": []
+ },
+ "prmi": {
+  "study": "prmi",
+  "seed": 20261224,
+  "pool_n": 47,
+  "cuts": {
+   "thick_p10": [
+    6.95652,
+    12.705393333333332
+   ],
+   "bhatt": [
+    0.16759999999999997,
+    0.3537466666666666
+   ]
+  },
+  "dev": [
+   {
+    "image_id": "Peanut_T015_L041_2015.06.11_132650_BAZ_DPI150.jpg",
+    "unit": "Peanut_736x552_DPI150_2015_T15",
+    "cluster": "Peanut_736x552_DPI150_2015",
+    "stratum": "Peanut",
+    "meta": {
+     "cross_split_unit": false,
+     "date": "2015.06.11",
+     "depth": "L041"
+    },
+    "thick_p10": 20.86957,
+    "bhatt": 0.02791,
+    "fg_pct": 6.3502,
+    "perim_per_area": 0.08658,
+    "n_ref": null,
+    "input_sha256": "8f7f3d7f893481c85f272408939a45e30378333ceec8561d625fb017923fa004",
+    "aspect": "4:3",
+    "used": true
+   }
+  ],
+  "reserves": [
+   {
+    "image_id": "Peanut_T018_L068_2015.07.22_124456_BAZ_DPI150.jpg",
+    "unit": "Peanut_736x552_DPI150_2015_T18",
+    "cluster": "Peanut_736x552_DPI150_2015",
+    "stratum": "Peanut",
+    "meta": {
+     "cross_split_unit": false,
+     "date": "2015.07.22",
+     "depth": "L068"
+    },
+    "thick_p10": 9.73913,
+    "bhatt": 0.14198,
+    "fg_pct": 3.80033,
+    "perim_per_area": 0.14053,
+    "n_ref": null,
+    "input_sha256": "a9725dbcfa98fad3e3b4cd51851e2cb40194c37ed7bc2db044e997388ffb025e",
+    "aspect": "4:3",
+    "cell": "t1b0"
+   },
+   {
+    "image_id": "Sesame_T012_L069_2014.08.01_162216_AMC_DPI150.jpg",
+    "unit": "Sesame_736x552_DPI150_2014_T12",
+    "cluster": "Sesame_736x552_DPI150_2014",
+    "stratum": "Sesame",
+    "meta": {
+     "cross_split_unit": false,
+     "date": "2014.08.01",
+     "depth": "L069"
+    },
+    "thick_p10": 12.52174,
+    "bhatt": 0.10595,
+    "fg_pct": 3.39228,
+    "perim_per_area": 0.15368,
+    "n_ref": null,
+    "input_sha256": "bbe803c16186c5eccfa07fb8f51c1dcd086b96a84a8fa706ef0b6bdb53d9bc5c",
+    "aspect": "4:3",
+    "cell": "t1b0"
+   },
+   {
+    "image_id": "Sunflower_T009_L030_2017.07.05_081050_EED_DPI120.jpg",
+    "unit": "Sunflower_640x480_DPI120_2017_T9",
+    "cluster": "Sunflower_640x480_DPI120_2017",
+    "stratum": "Sunflower",
+    "meta": {
+     "cross_split_unit": false,
+     "date": "2017.07.05",
+     "depth": "L030"
+    },
+    "thick_p10": 8.0,
+    "bhatt": 0.20248,
+    "fg_pct": 0.3933,
+    "perim_per_area": 0.2053,
+    "n_ref": null,
+    "input_sha256": "040bcf24694cb3bf47f1a645cafea9f661f6fe1ecdba7b90f8ec41a5933d3335",
+    "aspect": "4:3",
+    "cell": "t1b1"
+   }
+  ],
+  "sequence": [
+   {
+    "image_id": "Peanut_T017_L036_2015.05.21_152539_BAZ_DPI150.jpg",
+    "unit": "Peanut_736x552_DPI150_2015_T17",
+    "cluster": "Peanut_736x552_DPI150_2015",
+    "stratum": "Peanut",
+    "meta": {
+     "cross_split_unit": false,
+     "date": "2015.05.21",
+     "depth": "L036"
+    },
+    "thick_p10": 4.17391,
+    "bhatt": 0.03744,
+    "fg_pct": 1.52092,
+    "perim_per_area": 0.36042,
+    "n_ref": null,
+    "input_sha256": "2b06c07bfecb7098a2192920f2838d73bf161a99ad469659b39ac826ef19028b",
+    "aspect": "4:3",
+    "cell": "t0b0",
+    "pos": 1
+   },
+   {
+    "image_id": "Cotton_T002_L026_2012.08.06_131837_AMC_DPI150.jpg",
+    "unit": "Cotton_736x552_DPI150_2012_T2",
+    "cluster": "Cotton_736x552_DPI150_2012",
+    "stratum": "Cotton",
+    "meta": {
+     "cross_split_unit": false,
+     "date": "2012.08.06",
+     "depth": "L026"
+    },
+    "thick_p10": 9.73913,
+    "bhatt": 0.01171,
+    "fg_pct": 2.20248,
+    "perim_per_area": 0.18405,
+    "n_ref": null,
+    "input_sha256": "fbdcb13d402793ca5b844badd6c7ce1dd3f3871ba3b157f2240f74db23af849a",
+    "aspect": "4:3",
+    "cell": "t1b0",
+    "pos": 2
+   },
+   {
+    "image_id": "Switchgrass_T523_L7_2018.05.09_121216_TMPL_DPI300_1_5.png",
+    "unit": "Switchgrass_720x510_DPI300_2018_T523",
+    "cluster": "Switchgrass_720x510_DPI300_2018",
+    "stratum": "Switchgrass",
+    "meta": {
+     "cross_split_unit": false,
+     "date": "2018.05.09",
+     "depth": "L7"
+    },
+    "thick_p10": 4.26667,
+    "bhatt": 1.15235,
+    "fg_pct": 0.23257,
+    "perim_per_area": 0.40023,
+    "n_ref": null,
+    "input_sha256": "44e51157b81f4bb9e787132f861052d54b867376f3039997389958e271f5609a",
+    "aspect": "3:4",
+    "cell": "t0b2",
+    "pos": 3
+   },
+   {
+    "image_id": "Sunflower_T010_L090_2017.07.18_104940_EED_DPI120.jpg",
+    "unit": "Sunflower_640x480_DPI120_2017_T10",
+    "cluster": "Sunflower_640x480_DPI120_2017",
+    "stratum": "Sunflower",
+    "meta": {
+     "cross_split_unit": false,
+     "date": "2017.07.18",
+     "depth": "L090"
+    },
+    "thick_p10": 21.69632,
+    "bhatt": 0.4105,
+    "fg_pct": 1.32128,
+    "perim_per_area": 0.10913,
+    "n_ref": null,
+    "input_sha256": "9f8f49811b11586c916d20e27e757603109beb8e90169ea1e0e2de1ab79e317e",
+    "aspect": "4:3",
+    "cell": "t2b2",
+    "pos": 4
+   },
+   {
+    "image_id": "Sesame_T012_L044_2012.08.01_135606_BCC_DPI150.jpg",
+    "unit": "Sesame_736x552_DPI150_2012_T12",
+    "cluster": "Sesame_736x552_DPI150_2012",
+    "stratum": "Sesame",
+    "meta": {
+     "cross_split_unit": false,
+     "date": "2012.08.01",
+     "depth": "L044"
+    },
+    "thick_p10": 9.73913,
+    "bhatt": 0.17484,
+    "fg_pct": 2.30865,
+    "perim_per_area": 0.18154,
+    "n_ref": null,
+    "input_sha256": "aebebe505d09b83eccd7213c878d8767ac63e0c547b116a0072b042bfe0ddf52",
+    "aspect": "4:3",
+    "cell": "t1b1",
+    "pos": 5
+   },
+   {
+    "image_id": "Peanut_T009_L044_2017.07.13_091437_EED_DPI120.jpg",
+    "unit": "Peanut_640x480_DPI120_2017_T9",
+    "cluster": "Peanut_640x480_DPI120_2017",
+    "stratum": "Peanut",
+    "meta": {
+     "cross_split_unit": false,
+     "date": "2017.07.13",
+     "depth": "L044"
+    },
+    "thick_p10": 14.4,
+    "bhatt": 0.06661,
+    "fg_pct": 3.69492,
+    "perim_per_area": 0.10431,
+    "n_ref": null,
+    "input_sha256": "b520405a8da65ec261860fd496f6108c2b5a986c0ce215e08bf6d676dc4e090d",
+    "aspect": "4:3",
+    "cell": "t2b0",
+    "pos": 6
+   },
+   {
+    "image_id": "Switchgrass_T112_L4_2017.05.22_123606_FRMI_DPI300_3_4.png",
+    "unit": "Switchgrass_720x510_DPI300_2017_T112",
+    "cluster": "Switchgrass_720x510_DPI300_2017",
+    "stratum": "Switchgrass",
+    "meta": {
+     "cross_split_unit": false,
+     "date": "2017.05.22",
+     "depth": "L4"
+    },
+    "thick_p10": 9.95556,
+    "bhatt": 1.11538,
+    "fg_pct": 1.39274,
+    "perim_per_area": 0.16438,
+    "n_ref": null,
+    "input_sha256": "6489464de0454f08cd55ddfd9fa6049a7877d6a05990cfdd6c555c7ffc991ed4",
+    "aspect": "3:4",
+    "cell": "t1b2",
+    "pos": 7
+   },
+   {
+    "image_id": "Cotton_T013_L045_2012.08.06_150445_AMC_DPI150.jpg",
+    "unit": "Cotton_736x552_DPI150_2012_T13",
+    "cluster": "Cotton_736x552_DPI150_2012",
+    "stratum": "Cotton",
+    "meta": {
+     "cross_split_unit": false,
+     "date": "2012.08.06",
+     "depth": "L045"
+    },
+    "thick_p10": 9.73913,
+    "bhatt": 0.01867,
+    "fg_pct": 1.33018,
+    "perim_per_area": 0.15591,
+    "n_ref": null,
+    "input_sha256": "58ddb3d29c024f7b6f83119930ac40a6fab8e7a802f2951b4284a403ae203d5d",
+    "aspect": "4:3",
+    "cell": "t1b0",
+    "pos": 8
+   },
+   {
+    "image_id": "Sesame_T012_L080_2018.07.17_103045_RS_DPI120.jpg",
+    "unit": "Sesame_640x480_DPI120_2018_T12",
+    "cluster": "Sesame_640x480_DPI120_2018",
+    "stratum": "Sesame",
+    "meta": {
+     "cross_split_unit": false,
+     "date": "2018.07.17",
+     "depth": "L080"
+    },
+    "thick_p10": 17.86496,
+    "bhatt": 0.17707,
+    "fg_pct": 4.03875,
+    "perim_per_area": 0.09716,
+    "n_ref": null,
+    "input_sha256": "9f3aed3586c958b855cb24482880e9692ff0e40183cf718e24d79d48c3923ea2",
+    "aspect": "4:3",
+    "cell": "t2b1",
+    "pos": 9
+   },
+   {
+    "image_id": "Sunflower_T003_L047_2017.07.18_063937_EED_DPI120.jpg",
+    "unit": "Sunflower_640x480_DPI120_2017_T3",
+    "cluster": "Sunflower_640x480_DPI120_2017",
+    "stratum": "Sunflower",
+    "meta": {
+     "cross_split_unit": false,
+     "date": "2017.07.18",
+     "depth": "L047"
+    },
+    "thick_p10": 17.86496,
+    "bhatt": 0.61791,
+    "fg_pct": 1.60968,
+    "perim_per_area": 0.09677,
+    "n_ref": null,
+    "input_sha256": "814828d0a95b49ec744d1117a06473ea284a14df8af22d06505679fb179a2076",
+    "aspect": "4:3",
+    "cell": "t2b2",
+    "pos": 10
+   },
+   {
+    "image_id": "Sesame_T017_L023_2014.09.11_111353_AMC_DPI150.jpg",
+    "unit": "Sesame_736x552_DPI150_2014_T17",
+    "cluster": "Sesame_736x552_DPI150_2014",
+    "stratum": "Sesame",
+    "meta": {
+     "cross_split_unit": false,
+     "date": "2014.09.11",
+     "depth": "L023"
+    },
+    "thick_p10": 6.95652,
+    "bhatt": 0.17902,
+    "fg_pct": 0.25355,
+    "perim_per_area": 0.25176,
+    "n_ref": null,
+    "input_sha256": "dc521f818f5c30847f1d4f2145f832b2564cf1c45942edd823c1dc8bdf87340e",
+    "aspect": "4:3",
+    "cell": "t0b1",
+    "pos": 11
+   },
+   {
+    "image_id": "Peanut_T024_L076_2016.07.12_171535_BAZ_DPI150.jpg",
+    "unit": "Peanut_736x552_DPI150_2016_T24",
+    "cluster": "Peanut_736x552_DPI150_2016",
+    "stratum": "Peanut",
+    "meta": {
+     "cross_split_unit": false,
+     "date": "2016.07.12",
+     "depth": "L076"
+    },
+    "thick_p10": 6.95652,
+    "bhatt": 0.19082,
+    "fg_pct": 0.57767,
+    "perim_per_area": 0.21924,
+    "n_ref": null,
+    "input_sha256": "fbe48337cc837ce488afcf6a355621693491f9d028f91b05ce175a3250538d5d",
+    "aspect": "4:3",
+    "cell": "t0b1",
+    "pos": 12
+   },
+   {
+    "image_id": "Switchgrass_T351_L5_2017.10.20_133537_FRMI_DPI300_1_5.png",
+    "unit": "Switchgrass_720x510_DPI300_2017_T351",
+    "cluster": "Switchgrass_720x510_DPI300_2017",
+    "stratum": "Switchgrass",
+    "meta": {
+     "cross_split_unit": false,
+     "date": "2017.10.20",
+     "depth": "L5"
+    },
+    "thick_p10": 4.26667,
+    "bhatt": 0.79143,
+    "fg_pct": 4.73848,
+    "perim_per_area": 0.22293,
+    "n_ref": null,
+    "input_sha256": "8f61df02d1a2a592424b88bc6a3dba0ca656fd9ac152aab88376e4190e0707ab",
+    "aspect": "3:4",
+    "cell": "t0b2",
+    "pos": 13
+   },
+   {
+    "image_id": "Peanut_T018_L030_2016.07.25_165616_BAZ_DPI150.jpg",
+    "unit": "Peanut_736x552_DPI150_2016_T18",
+    "cluster": "Peanut_736x552_DPI150_2016",
+    "stratum": "Peanut",
+    "meta": {
+     "cross_split_unit": false,
+     "date": "2016.07.25",
+     "depth": "L030"
+    },
+    "thick_p10": 15.53475,
+    "bhatt": 0.16398,
+    "fg_pct": 2.84704,
+    "perim_per_area": 0.11773,
+    "n_ref": null,
+    "input_sha256": "cc3f25a0f7146919cdd8b024901114b24a6edf3cc76a6b378de6b6dd4c989a11",
+    "aspect": "4:3",
+    "cell": "t2b0",
+    "pos": 14
+   },
+   {
+    "image_id": "Sesame_T001_L041_2012.08.01_123754_BCC_DPI150.jpg",
+    "unit": "Sesame_736x552_DPI150_2012_T1",
+    "cluster": "Sesame_736x552_DPI150_2012",
+    "stratum": "Sesame",
+    "meta": {
+     "cross_split_unit": false,
+     "date": "2012.08.01",
+     "depth": "L041"
+    },
+    "thick_p10": 6.95652,
+    "bhatt": 0.09498,
+    "fg_pct": 0.7932,
+    "perim_per_area": 0.25633,
+    "n_ref": null,
+    "input_sha256": "e1e91727bdb85824a7569079fa24d397f8b77a77fbb4b665aab92fca77bbeef7",
+    "aspect": "4:3",
+    "cell": "t0b0",
+    "pos": 15
+   },
+   {
+    "image_id": "Switchgrass_T362_L3_2018.05.09_110407_TMPL_DPI300_3_2.png",
+    "unit": "Switchgrass_720x510_DPI300_2018_T362",
+    "cluster": "Switchgrass_720x510_DPI300_2018",
+    "stratum": "Switchgrass",
+    "meta": {
+     "cross_split_unit": false,
+     "date": "2018.05.09",
+     "depth": "L3"
+    },
+    "thick_p10": 20.79346,
+    "bhatt": 1.40594,
+    "fg_pct": 2.36944,
+    "perim_per_area": 0.07113,
+    "n_ref": null,
+    "input_sha256": "32d6fb9955037cff8c53c7aa4ffc10ee3ef7c4629567458ec9d1e01ec20dd7ef",
+    "aspect": "3:4",
+    "cell": "t2b2",
+    "pos": 16
+   },
+   {
+    "image_id": "Peanut_T028_L020_2017.06.29_125705_EED_DPI120.jpg",
+    "unit": "Peanut_640x480_DPI120_2017_T28",
+    "cluster": "Peanut_640x480_DPI120_2017",
+    "stratum": "Peanut",
+    "meta": {
+     "cross_split_unit": false,
+     "date": "2017.06.29",
+     "depth": "L020"
+    },
+    "thick_p10": 11.97632,
+    "bhatt": 0.27483,
+    "fg_pct": 0.11215,
+    "perim_per_area": 0.15873,
+    "n_ref": null,
+    "input_sha256": "169eebc898c767c153e00a9aa4de568e857a25cf6d94bd97774df8bff9df230c",
+    "aspect": "4:3",
+    "cell": "t1b1",
+    "pos": 17
+   },
+   {
+    "image_id": "Switchgrass_T332_L6_2017.08.09_125252_FRMI_DPI300_3_5.png",
+    "unit": "Switchgrass_720x510_DPI300_2017_T332",
+    "cluster": "Switchgrass_720x510_DPI300_2017",
+    "stratum": "Switchgrass",
+    "meta": {
+     "cross_split_unit": false,
+     "date": "2017.08.09",
+     "depth": "L6"
+    },
+    "thick_p10": 1.42222,
+    "bhatt": 0.33876,
+    "fg_pct": 0.03726,
+    "perim_per_area": 0.63177,
+    "n_ref": null,
+    "input_sha256": "4e3157280f2133e1097f54cfcd239d8848d656fb5539c029411638755ee7e30f",
+    "aspect": "3:4",
+    "cell": "t0b1",
+    "pos": 18
+   },
+   {
+    "image_id": "Sesame_T003_L030_2019.07.17_051145_RMG_DPI120.jpg",
+    "unit": "Sesame_640x480_DPI120_2019_T3",
+    "cluster": "Sesame_640x480_DPI120_2019",
+    "stratum": "Sesame",
+    "meta": {
+     "cross_split_unit": false,
+     "date": "2019.07.17",
+     "depth": "L030"
+    },
+    "thick_p10": 8.0,
+    "bhatt": 0.22266,
+    "fg_pct": 2.33103,
+    "perim_per_area": 0.17925,
+    "n_ref": null,
+    "input_sha256": "10332e7d90ba6694a33ba152d0ebe8f70eb2c36e2b7380bc71aa094c8734291d",
+    "aspect": "4:3",
+    "cell": "t1b1",
+    "pos": 19
+   },
+   {
+    "image_id": "Sesame_T021_L078_2014.09.11_100534_AMC_DPI150.jpg",
+    "unit": "Sesame_736x552_DPI150_2014_T21",
+    "cluster": "Sesame_736x552_DPI150_2014",
+    "stratum": "Sesame",
+    "meta": {
+     "cross_split_unit": false,
+     "date": "2014.09.11",
+     "depth": "L078"
+    },
+    "thick_p10": 15.53475,
+    "bhatt": 0.00438,
+    "fg_pct": 7.35855,
+    "perim_per_area": 0.11096,
+    "n_ref": null,
+    "input_sha256": "9d4ae084a8662273c1a3df157a05fe175bb78a1a940963e477d226e12c342542",
+    "aspect": "4:3",
+    "cell": "t2b0",
+    "pos": 20
+   }
+  ],
+  "shortfall": 0,
+  "zoom_parents": [
+   "Peanut_T017_L036_2015.05.21_152539_BAZ_DPI150.jpg",
+   "Cotton_T002_L026_2012.08.06_131837_AMC_DPI150.jpg",
+   "Switchgrass_T523_L7_2018.05.09_121216_TMPL_DPI300_1_5.png"
+  ],
+  "separation_parents": [
+   "Switchgrass_T523_L7_2018.05.09_121216_TMPL_DPI300_1_5.png",
+   "Sunflower_T010_L090_2017.07.18_104940_EED_DPI120.jpg",
+   "Switchgrass_T112_L4_2017.05.22_123606_FRMI_DPI300_3_4.png"
+  ],
+  "balance": {
+   "5": {
+    "n": 5,
+    "strata": {
+     "Peanut": 1,
+     "Cotton": 1,
+     "Switchgrass": 1,
+     "Sunflower": 1,
+     "Sesame": 1
+    },
+    "cells": {
+     "t0b0": 1,
+     "t1b0": 1,
+     "t0b2": 1,
+     "t2b2": 1,
+     "t1b1": 1
+    },
+    "clusters": {
+     "Peanut_736x552_DPI150_2015": 1,
+     "Cotton_736x552_DPI150_2012": 1,
+     "Switchgrass_720x510_DPI300_2018": 1,
+     "Sunflower_640x480_DPI120_2017": 1,
+     "Sesame_736x552_DPI150_2012": 1
+    }
+   },
+   "10": {
+    "n": 10,
+    "strata": {
+     "Peanut": 2,
+     "Cotton": 2,
+     "Switchgrass": 2,
+     "Sunflower": 2,
+     "Sesame": 2
+    },
+    "cells": {
+     "t0b0": 1,
+     "t1b0": 2,
+     "t0b2": 1,
+     "t2b2": 2,
+     "t1b1": 1,
+     "t2b0": 1,
+     "t1b2": 1,
+     "t2b1": 1
+    },
+    "clusters": {
+     "Peanut_736x552_DPI150_2015": 1,
+     "Cotton_736x552_DPI150_2012": 2,
+     "Switchgrass_720x510_DPI300_2018": 1,
+     "Sunflower_640x480_DPI120_2017": 2,
+     "Sesame_736x552_DPI150_2012": 1,
+     "Peanut_640x480_DPI120_2017": 1,
+     "Switchgrass_720x510_DPI300_2017": 1,
+     "Sesame_640x480_DPI120_2018": 1
+    }
+   },
+   "20": {
+    "n": 20,
+    "strata": {
+     "Peanut": 5,
+     "Cotton": 2,
+     "Switchgrass": 5,
+     "Sunflower": 2,
+     "Sesame": 6
+    },
+    "cells": {
+     "t0b0": 2,
+     "t1b0": 2,
+     "t0b2": 2,
+     "t2b2": 3,
+     "t1b1": 3,
+     "t2b0": 3,
+     "t1b2": 1,
+     "t2b1": 1,
+     "t0b1": 3
+    },
+    "clusters": {
+     "Peanut_736x552_DPI150_2015": 1,
+     "Cotton_736x552_DPI150_2012": 2,
+     "Switchgrass_720x510_DPI300_2018": 2,
+     "Sunflower_640x480_DPI120_2017": 2,
+     "Sesame_736x552_DPI150_2012": 2,
+     "Peanut_640x480_DPI120_2017": 2,
+     "Switchgrass_720x510_DPI300_2017": 3,
+     "Sesame_640x480_DPI120_2018": 1,
+     "Sesame_736x552_DPI150_2014": 2,
+     "Peanut_736x552_DPI150_2016": 2,
+     "Sesame_640x480_DPI120_2019": 1
+    }
+   },
+   "pool": {
+    "strata": {
+     "Cotton": 2,
+     "Peanut": 17,
+     "Sesame": 11,
+     "Sunflower": 3,
+     "Switchgrass": 14
+    },
+    "cells": {
+     "t1b0": 8,
+     "t2b0": 6,
+     "t0b0": 2,
+     "t2b1": 4,
+     "t1b1": 5,
+     "t0b1": 6,
+     "t2b2": 6,
+     "t1b2": 1,
+     "t0b2": 9
+    }
+   }
+  },
+  "near_duplicates": []
+ },
+ "veins": {
+  "study": "veins",
+  "seed": 20261225,
+  "pool_n": 668,
+  "cuts": {
+   "thick_p10": [
+    7.713423333333333,
+    11.343303333333333
+   ],
+   "bhatt": [
+    0.5783966666666667,
+    0.7676166666666666
+   ]
+  },
+  "dev": [
+   {
+    "image_id": "SLF-T111-B2SH",
+    "unit": "SLF-T111",
+    "cluster": "SLF",
+    "stratum": "SLF",
+    "meta": {
+     "tree": "SLF-T111"
+    },
+    "thick_p10": 7.6665,
+    "bhatt": 0.52534,
+    "fg_pct": 11.49699,
+    "perim_per_area": 0.20654,
+    "n_ref": null,
+    "input_sha256": "a4b0a3cf2747784ae8a7773ff7231abdd08975adbfedc86c9104457ec06a8d58",
+    "aspect": "1:1",
+    "used": true
+   }
+  ],
+  "reserves": [
+   {
+    "image_id": "DAS1-T040875-B2S (R2)",
+    "unit": "DAS1-T040875",
+    "cluster": "DAS1",
+    "stratum": "DAS1",
+    "meta": {
+     "tree": "DAS1-T040875"
+    },
+    "thick_p10": 7.33835,
+    "bhatt": 0.42851,
+    "fg_pct": 26.13126,
+    "perim_per_area": 0.1311,
+    "n_ref": null,
+    "input_sha256": "29fc2674d8a71b3aa452cd598d03fe3e69cb7d83451a3abcb4299f3f4632307d",
+    "aspect": "1:1",
+    "cell": "t0b0"
+   },
+   {
+    "image_id": "BNT-T166-B2S",
+    "unit": "BNT-T166",
+    "cluster": "BNTa",
+    "stratum": "BNTa",
+    "meta": {
+     "tree": "BNT-T166"
+    },
+    "thick_p10": 9.16847,
+    "bhatt": 0.96716,
+    "fg_pct": 14.30986,
+    "perim_per_area": 0.11396,
+    "n_ref": null,
+    "input_sha256": "1208f42841ba7f3fe8a42ec0bafc3a3c60ffe6a6567963a05de2f59bcb663f74",
+    "aspect": "4:3",
+    "cell": "t1b2"
+   },
+   {
+    "image_id": "BSO-T568-B2SH (R2)",
+    "unit": "BSO-T568",
+    "cluster": "BSO",
+    "stratum": "BSO",
+    "meta": {
+     "tree": "BSO-T568"
+    },
+    "thick_p10": 3.38028,
+    "bhatt": 0.134,
+    "fg_pct": 9.2721,
+    "perim_per_area": 0.38032,
+    "n_ref": null,
+    "input_sha256": "c5b81a1dbfc1cc26868a68f095e0800b1cbcb9faa624effc800f300167d5adec",
+    "aspect": "3:4",
+    "cell": "t0b0"
+   }
+  ],
+  "sequence": [
+   {
+    "image_id": "SLF-T61-B2S (R)",
+    "unit": "SLF-T61",
+    "cluster": "SLF",
+    "stratum": "SLF",
+    "meta": {
+     "tree": "SLF-T61"
+    },
+    "thick_p10": 4.72761,
+    "bhatt": 0.7401,
+    "fg_pct": 19.58436,
+    "perim_per_area": 0.18566,
+    "n_ref": null,
+    "input_sha256": "9bc806b4f78ba98941603c420ebefa60a90966f7e1e7bee0fe346da67d2a6b0c",
+    "aspect": "16:9",
+    "cell": "t0b1",
+    "pos": 1
+   },
+   {
+    "image_id": "DAS1-T020093-B2S (R)",
+    "unit": "DAS1-T020093",
+    "cluster": "DAS1",
+    "stratum": "DAS1",
+    "meta": {
+     "tree": "DAS1-T020093"
+    },
+    "thick_p10": 6.28269,
+    "bhatt": 0.48955,
+    "fg_pct": 21.44357,
+    "perim_per_area": 0.15455,
+    "n_ref": null,
+    "input_sha256": "a41d7b430fdf347696d055bae096ca5b5f6be9bf95403e1aa59f7653bc0451d3",
+    "aspect": "4:3",
+    "cell": "t0b0",
+    "pos": 2
+   },
+   {
+    "image_id": "ESA-T509-B2S (R)",
+    "unit": "ESA-T509",
+    "cluster": "ESAb",
+    "stratum": "ESAb",
+    "meta": {
+     "tree": "ESA-T509"
+    },
+    "thick_p10": 10.70383,
+    "bhatt": 0.83468,
+    "fg_pct": 30.67562,
+    "perim_per_area": 0.08379,
+    "n_ref": null,
+    "input_sha256": "f35f9a5b263c9c7339abe2a1ba5eef5cb7cab4e7693354e7adda104ff0f22ca9",
+    "aspect": "1:1",
+    "cell": "t1b2",
+    "pos": 3
+   },
+   {
+    "image_id": "BNT-T3495-B2SH",
+    "unit": "BNT-T3495",
+    "cluster": "BNTb",
+    "stratum": "BNTb",
+    "meta": {
+     "tree": "BNT-T3495"
+    },
+    "thick_p10": 9.21758,
+    "bhatt": 0.53504,
+    "fg_pct": 14.60263,
+    "perim_per_area": 0.1589,
+    "n_ref": null,
+    "input_sha256": "5d552e623c2b6e8adc464691e0a90a0b7452042645baadd71d3d9c32f157d7b9",
+    "aspect": "3:4",
+    "cell": "t1b0",
+    "pos": 4
+   },
+   {
+    "image_id": "DAF2-T110043-B2SH",
+    "unit": "DAF2-T110043",
+    "cluster": "DAF2",
+    "stratum": "DAF2",
+    "meta": {
+     "tree": "DAF2-T110043"
+    },
+    "thick_p10": 7.39884,
+    "bhatt": 0.84127,
+    "fg_pct": 25.0561,
+    "perim_per_area": 0.15923,
+    "n_ref": null,
+    "input_sha256": "30f045b86ff6fd0fd15ffcc43cf3320134e201465bc4a363cda3f06e1c0507ef",
+    "aspect": "4:3",
+    "cell": "t0b2",
+    "pos": 5
+   },
+   {
+    "image_id": "BNT-T208-B2SH",
+    "unit": "BNT-T208",
+    "cluster": "BNTa",
+    "stratum": "BNTa",
+    "meta": {
+     "tree": "BNT-T208"
+    },
+    "thick_p10": 21.0176,
+    "bhatt": 0.91608,
+    "fg_pct": 31.04237,
+    "perim_per_area": 0.05659,
+    "n_ref": null,
+    "input_sha256": "5b15cfe4874ad3dedf5058095842b3fc045bd33d63f570f0ce7160420d9b320c",
+    "aspect": "3:4",
+    "cell": "t2b2",
+    "pos": 6
+   },
+   {
+    "image_id": "BSO-T5075-B2SH",
+    "unit": "BSO-T5075",
+    "cluster": "BSO",
+    "stratum": "BSO",
+    "meta": {
+     "tree": "BSO-T5075"
+    },
+    "thick_p10": 8.05658,
+    "bhatt": 0.6142,
+    "fg_pct": 16.62936,
+    "perim_per_area": 0.11023,
+    "n_ref": null,
+    "input_sha256": "3b687782c23c724d76757cff5e5f198f40e239070dd854f4bf9741bdebb249e2",
+    "aspect": "4:3",
+    "cell": "t1b1",
+    "pos": 7
+   },
+   {
+    "image_id": "ESA-T46-B1S",
+    "unit": "ESA-T46",
+    "cluster": "ESAa",
+    "stratum": "ESAa",
+    "meta": {
+     "tree": "ESA-T46"
+    },
+    "thick_p10": 13.40314,
+    "bhatt": 0.49939,
+    "fg_pct": 27.62251,
+    "perim_per_area": 0.08978,
+    "n_ref": null,
+    "input_sha256": "b9949db283324b261911ea95e1c94897c61303f4628d2ed692f436a3ee6dcd9e",
+    "aspect": "1:1",
+    "cell": "t2b0",
+    "pos": 8
+   },
+   {
+    "image_id": "BEL-T135-B1S",
+    "unit": "BEL-T135",
+    "cluster": "BEL",
+    "stratum": "BEL",
+    "meta": {
+     "tree": "BEL-T135"
+    },
+    "thick_p10": 16.89769,
+    "bhatt": 0.7439,
+    "fg_pct": 42.4036,
+    "perim_per_area": 0.0536,
+    "n_ref": null,
+    "input_sha256": "00a190f6096473bbe2b2c34a0ca181831b7c6d4cf7113cfab20436ecfad73222",
+    "aspect": "4:3",
+    "cell": "t2b1",
+    "pos": 9
+   },
+   {
+    "image_id": "SER-T484-B2SH",
+    "unit": "SER-T484",
+    "cluster": "SER",
+    "stratum": "SER",
+    "meta": {
+     "tree": "SER-T484"
+    },
+    "thick_p10": 13.33333,
+    "bhatt": 0.49988,
+    "fg_pct": 27.80035,
+    "perim_per_area": 0.06538,
+    "n_ref": null,
+    "input_sha256": "a4ef94276536122931f4f758ff53ae40c61c0ef46b7d9d2bccff55dcfbdb3c27",
+    "aspect": "1:1",
+    "cell": "t2b0",
+    "pos": 10
+   },
+   {
+    "image_id": "BEL-T195-B2S",
+    "unit": "BEL-T195",
+    "cluster": "BEL",
+    "stratum": "BEL",
+    "meta": {
+     "tree": "BEL-T195"
+    },
+    "thick_p10": 18.46154,
+    "bhatt": 0.62054,
+    "fg_pct": 36.50422,
+    "perim_per_area": 0.05679,
+    "n_ref": null,
+    "input_sha256": "dfd31ad11ee65bcc75710475486dcaf346786e569f7d26ba18ffeb363420ecfa",
+    "aspect": "3:4",
+    "cell": "t2b1",
+    "pos": 11
+   },
+   {
+    "image_id": "BSO-T499-B2SH",
+    "unit": "BSO-T499",
+    "cluster": "BSO",
+    "stratum": "BSO",
+    "meta": {
+     "tree": "BSO-T499"
+    },
+    "thick_p10": 5.18288,
+    "bhatt": 0.88464,
+    "fg_pct": 42.44523,
+    "perim_per_area": 0.13505,
+    "n_ref": null,
+    "input_sha256": "c63f20420f3672be1d9a5aab61502c2ce2bdba2053895747789c3a9105f11ee9",
+    "aspect": "16:9",
+    "cell": "t0b2",
+    "pos": 12
+   },
+   {
+    "image_id": "BNT-T34-B1S",
+    "unit": "BNT-T34",
+    "cluster": "BNTa",
+    "stratum": "BNTa",
+    "meta": {
+     "tree": "BNT-T34"
+    },
+    "thick_p10": 10.79681,
+    "bhatt": 0.66127,
+    "fg_pct": 29.12359,
+    "perim_per_area": 0.09179,
+    "n_ref": null,
+    "input_sha256": "2e1fa98685d1141e711e16b91a608e4852dcb0e77abbec81128a31e55fbe9d00",
+    "aspect": "1:1",
+    "cell": "t1b1",
+    "pos": 13
+   },
+   {
+    "image_id": "BNT-T3491-B2S (R)",
+    "unit": "BNT-T3491",
+    "cluster": "BNTb",
+    "stratum": "BNTb",
+    "meta": {
+     "tree": "BNT-T3491"
+    },
+    "thick_p10": 7.94761,
+    "bhatt": 0.46757,
+    "fg_pct": 16.34517,
+    "perim_per_area": 0.1618,
+    "n_ref": null,
+    "input_sha256": "e75affb03488e0189881859dcec5b58834fcfdf6b7886a3f096bc41676259b1e",
+    "aspect": "4:3",
+    "cell": "t1b0",
+    "pos": 14
+   },
+   {
+    "image_id": "DAS1-T020318-B1S",
+    "unit": "DAS1-T020318",
+    "cluster": "DAS1",
+    "stratum": "DAS1",
+    "meta": {
+     "tree": "DAS1-T020318"
+    },
+    "thick_p10": 18.14853,
+    "bhatt": 0.87491,
+    "fg_pct": 29.65512,
+    "perim_per_area": 0.06094,
+    "n_ref": null,
+    "input_sha256": "35f4f7a6dff56b6e812d08c9fc945d72197b2e34f7ea006e801a25a0693552de",
+    "aspect": "1:1",
+    "cell": "t2b2",
+    "pos": 15
+   },
+   {
+    "image_id": "SLF-T55-B2SH",
+    "unit": "SLF-T55",
+    "cluster": "SLF",
+    "stratum": "SLF",
+    "meta": {
+     "tree": "SLF-T55"
+    },
+    "thick_p10": 7.72293,
+    "bhatt": 0.76878,
+    "fg_pct": 30.87069,
+    "perim_per_area": 0.09638,
+    "n_ref": null,
+    "input_sha256": "bde48b94b59bebbb1d407f9021c311c82ea1fa533926850f54a07c2539d6512c",
+    "aspect": "4:3",
+    "cell": "t1b2",
+    "pos": 16
+   },
+   {
+    "image_id": "DAF2-T112861-B2S",
+    "unit": "DAF2-T112861",
+    "cluster": "DAF2",
+    "stratum": "DAF2",
+    "meta": {
+     "tree": "DAF2-T112861"
+    },
+    "thick_p10": 7.35815,
+    "bhatt": 0.67048,
+    "fg_pct": 19.94206,
+    "perim_per_area": 0.12712,
+    "n_ref": null,
+    "input_sha256": "6c5823f93e68165e1a5421de733b2dc51e862963ade0fac2efa5817677631cbc",
+    "aspect": "1:1",
+    "cell": "t0b1",
+    "pos": 17
+   },
+   {
+    "image_id": "ESA-T458-B2S",
+    "unit": "ESA-T458",
+    "cluster": "ESAb",
+    "stratum": "ESAb",
+    "meta": {
+     "tree": "ESA-T458"
+    },
+    "thick_p10": 5.16303,
+    "bhatt": 0.3615,
+    "fg_pct": 37.29379,
+    "perim_per_area": 0.14119,
+    "n_ref": null,
+    "input_sha256": "3f3e08f40e41d36da9b75e8bc177665373453f6ba6736af40089a35e70233ddf",
+    "aspect": "1:1",
+    "cell": "t0b0",
+    "pos": 18
+   },
+   {
+    "image_id": "ESA-T151-B2SH (R)",
+    "unit": "ESA-T151",
+    "cluster": "ESAa",
+    "stratum": "ESAa",
+    "meta": {
+     "tree": "ESA-T151"
+    },
+    "thick_p10": 3.65279,
+    "bhatt": 0.56431,
+    "fg_pct": 10.55149,
+    "perim_per_area": 0.19901,
+    "n_ref": null,
+    "input_sha256": "6e88e59fbc0bf27897c3b909c512966f98492156cd9304b5228b0d354257b90a",
+    "aspect": "1:1",
+    "cell": "t0b0",
+    "pos": 19
+   },
+   {
+    "image_id": "SER-T475-B1SH",
+    "unit": "SER-T475",
+    "cluster": "SER",
+    "stratum": "SER",
+    "meta": {
+     "tree": "SER-T475"
+    },
+    "thick_p10": 5.20678,
+    "bhatt": 1.15391,
+    "fg_pct": 20.77742,
+    "perim_per_area": 0.0959,
+    "n_ref": null,
+    "input_sha256": "cbe6b69353f93678cf34cd293871e09bc63f0be83929bc9307ff4ae0d69eca6e",
+    "aspect": "1:1",
+    "cell": "t0b2",
+    "pos": 20
+   }
+  ],
+  "shortfall": 0,
+  "zoom_parents": [
+   "SLF-T61-B2S (R)",
+   "DAS1-T020093-B2S (R)",
+   "BNT-T3495-B2SH"
+  ],
+  "separation_parents": [
+   "SLF-T61-B2S (R)",
+   "ESA-T509-B2S (R)",
+   "DAF2-T110043-B2SH"
+  ],
+  "balance": {
+   "5": {
+    "n": 5,
+    "strata": {
+     "SLF": 1,
+     "DAS1": 1,
+     "ESAb": 1,
+     "BNTb": 1,
+     "DAF2": 1
+    },
+    "cells": {
+     "t0b1": 1,
+     "t0b0": 1,
+     "t1b2": 1,
+     "t1b0": 1,
+     "t0b2": 1
+    },
+    "clusters": {
+     "SLF": 1,
+     "DAS1": 1,
+     "ESAb": 1,
+     "BNTb": 1,
+     "DAF2": 1
+    }
+   },
+   "10": {
+    "n": 10,
+    "strata": {
+     "SLF": 1,
+     "DAS1": 1,
+     "ESAb": 1,
+     "BNTb": 1,
+     "DAF2": 1,
+     "BNTa": 1,
+     "BSO": 1,
+     "ESAa": 1,
+     "BEL": 1,
+     "SER": 1
+    },
+    "cells": {
+     "t0b1": 1,
+     "t0b0": 1,
+     "t1b2": 1,
+     "t1b0": 1,
+     "t0b2": 1,
+     "t2b2": 1,
+     "t1b1": 1,
+     "t2b0": 2,
+     "t2b1": 1
+    },
+    "clusters": {
+     "SLF": 1,
+     "DAS1": 1,
+     "ESAb": 1,
+     "BNTb": 1,
+     "DAF2": 1,
+     "BNTa": 1,
+     "BSO": 1,
+     "ESAa": 1,
+     "BEL": 1,
+     "SER": 1
+    }
+   },
+   "20": {
+    "n": 20,
+    "strata": {
+     "SLF": 2,
+     "DAS1": 2,
+     "ESAb": 2,
+     "BNTb": 2,
+     "DAF2": 2,
+     "BNTa": 2,
+     "BSO": 2,
+     "ESAa": 2,
+     "BEL": 2,
+     "SER": 2
+    },
+    "cells": {
+     "t0b1": 2,
+     "t0b0": 3,
+     "t1b2": 2,
+     "t1b0": 2,
+     "t0b2": 3,
+     "t2b2": 2,
+     "t1b1": 2,
+     "t2b0": 2,
+     "t2b1": 2
+    },
+    "clusters": {
+     "SLF": 2,
+     "DAS1": 2,
+     "ESAb": 2,
+     "BNTb": 2,
+     "DAF2": 2,
+     "BNTa": 2,
+     "BSO": 2,
+     "ESAa": 2,
+     "BEL": 2,
+     "SER": 2
+    }
+   },
+   "pool": {
+    "strata": {
+     "BEL": 76,
+     "BNTa": 53,
+     "BNTb": 59,
+     "BSO": 93,
+     "DAF2": 51,
+     "DAS1": 83,
+     "ESAa": 62,
+     "ESAb": 63,
+     "SER": 88,
+     "SLF": 40
+    },
+    "cells": {
+     "t2b1": 74,
+     "t0b1": 72,
+     "t1b1": 76,
+     "t2b2": 93,
+     "t2b0": 56,
+     "t0b0": 94,
+     "t1b0": 73,
+     "t0b2": 57,
+     "t1b2": 73
+    }
+   }
+  },
+  "near_duplicates": []
+ },
+ "colonies": {
+  "study": "colonies",
+  "seed": 20261226,
+  "pool_n": 27,
+  "cuts": {
+   "n_ref": [
+    23.333333333333332,
+    40.33333333333333
+   ]
+  },
+  "dev": [
+   {
+    "image_id": "11884",
+    "unit": "sample:11884",
+    "cluster": "other_mixed",
+    "stratum": "3_other_mixed",
+    "meta": {
+     "background": "vague",
+     "species": [
+      "E.coli",
+      "S.aureus"
+     ],
+     "colonies_number": 31,
+     "n_boxes": 31,
+     "n_contamination": 0
+    },
+    "thick_p10": null,
+    "bhatt": null,
+    "fg_pct": null,
+    "perim_per_area": null,
+    "n_ref": 31,
+    "input_sha256": null,
+    "aspect": "3:4",
+    "used": true
+   }
+  ],
+  "reserves": [
+   {
+    "image_id": "13895",
+    "unit": "sample:13895",
+    "cluster": "bsubtilis_single",
+    "stratum": "1_bsubtilis_single",
+    "meta": {
+     "background": "lower-resolution",
+     "species": [
+      "B.subtilis"
+     ],
+     "colonies_number": 19,
+     "n_boxes": 19,
+     "n_contamination": 0
+    },
+    "thick_p10": null,
+    "bhatt": null,
+    "fg_pct": null,
+    "perim_per_area": null,
+    "n_ref": 19,
+    "input_sha256": null,
+    "aspect": "1:1",
+    "cell": "n0"
+   },
+   {
+    "image_id": "5271",
+    "unit": "sample:5271",
+    "cluster": "other_single",
+    "stratum": "4_other_single",
+    "meta": {
+     "background": "dark",
+     "species": [
+      "E.coli"
+     ],
+     "colonies_number": 43,
+     "n_boxes": 43,
+     "n_contamination": 0
+    },
+    "thick_p10": null,
+    "bhatt": null,
+    "fg_pct": null,
+    "perim_per_area": null,
+    "n_ref": 43,
+    "input_sha256": null,
+    "aspect": "3:4",
+    "cell": "n2"
+   },
+   {
+    "image_id": "5312",
+    "unit": "sample:5312",
+    "cluster": "other_single",
+    "stratum": "4_other_single",
+    "meta": {
+     "background": "dark",
+     "species": [
+      "E.coli"
+     ],
+     "colonies_number": 25,
+     "n_boxes": 25,
+     "n_contamination": 0
+    },
+    "thick_p10": null,
+    "bhatt": null,
+    "fg_pct": null,
+    "perim_per_area": null,
+    "n_ref": 25,
+    "input_sha256": null,
+    "aspect": "3:4",
+    "cell": "n1"
+   }
+  ],
+  "sequence": [
+   {
+    "image_id": "14380",
+    "unit": "sample:14380",
+    "cluster": "bsubtilis_single",
+    "stratum": "1_bsubtilis_single",
+    "meta": {
+     "background": "lower-resolution",
+     "species": [
+      "B.subtilis"
+     ],
+     "colonies_number": 34,
+     "n_boxes": 34,
+     "n_contamination": 0
+    },
+    "thick_p10": null,
+    "bhatt": null,
+    "fg_pct": null,
+    "perim_per_area": null,
+    "n_ref": 34,
+    "input_sha256": null,
+    "aspect": "1:1",
+    "cell": "n1",
+    "pos": 1
+   },
+   {
+    "image_id": "5308",
+    "unit": "sample:5308",
+    "cluster": "other_single",
+    "stratum": "4_other_single",
+    "meta": {
+     "background": "dark",
+     "species": [
+      "S.aureus"
+     ],
+     "colonies_number": 10,
+     "n_boxes": 10,
+     "n_contamination": 0
+    },
+    "thick_p10": null,
+    "bhatt": null,
+    "fg_pct": null,
+    "perim_per_area": null,
+    "n_ref": 10,
+    "input_sha256": null,
+    "aspect": "3:4",
+    "cell": "n0",
+    "pos": 2
+   },
+   {
+    "image_id": "12028",
+    "unit": "sample:12028",
+    "cluster": "mixed_with_paeruginosa",
+    "stratum": "2_mixed_with_paeruginosa",
+    "meta": {
+     "background": "vague",
+     "species": [
+      "P.aeruginosa",
+      "S.aureus"
+     ],
+     "colonies_number": 41,
+     "n_boxes": 41,
+     "n_contamination": 0
+    },
+    "thick_p10": null,
+    "bhatt": null,
+    "fg_pct": null,
+    "perim_per_area": null,
+    "n_ref": 41,
+    "input_sha256": null,
+    "aspect": "3:4",
+    "cell": "n2",
+    "pos": 3
+   },
+   {
+    "image_id": "12031",
+    "unit": "sample:12031",
+    "cluster": "other_mixed",
+    "stratum": "3_other_mixed",
+    "meta": {
+     "background": "vague",
+     "species": [
+      "E.coli",
+      "S.aureus"
+     ],
+     "colonies_number": 56,
+     "n_boxes": 56,
+     "n_contamination": 0
+    },
+    "thick_p10": null,
+    "bhatt": null,
+    "fg_pct": null,
+    "perim_per_area": null,
+    "n_ref": 56,
+    "input_sha256": null,
+    "aspect": "3:4",
+    "cell": "n2",
+    "pos": 4
+   },
+   {
+    "image_id": "14130",
+    "unit": "sample:14130",
+    "cluster": "mixed_with_paeruginosa",
+    "stratum": "2_mixed_with_paeruginosa",
+    "meta": {
+     "background": "lower-resolution",
+     "species": [
+      "P.aeruginosa",
+      "S.aureus"
+     ],
+     "colonies_number": 18,
+     "n_boxes": 18,
+     "n_contamination": 0
+    },
+    "thick_p10": null,
+    "bhatt": null,
+    "fg_pct": null,
+    "perim_per_area": null,
+    "n_ref": 18,
+    "input_sha256": null,
+    "aspect": "1:1",
+    "cell": "n0",
+    "pos": 5
+   },
+   {
+    "image_id": "5270",
+    "unit": "sample:5270",
+    "cluster": "bsubtilis_single",
+    "stratum": "1_bsubtilis_single",
+    "meta": {
+     "background": "dark",
+     "species": [
+      "B.subtilis"
+     ],
+     "colonies_number": 35,
+     "n_boxes": 35,
+     "n_contamination": 0
+    },
+    "thick_p10": null,
+    "bhatt": null,
+    "fg_pct": null,
+    "perim_per_area": null,
+    "n_ref": 35,
+    "input_sha256": null,
+    "aspect": "3:4",
+    "cell": "n1",
+    "pos": 6
+   },
+   {
+    "image_id": "14512",
+    "unit": "sample:14512",
+    "cluster": "other_single",
+    "stratum": "4_other_single",
+    "meta": {
+     "background": "lower-resolution",
+     "species": [
+      "P.aeruginosa"
+     ],
+     "colonies_number": 15,
+     "n_boxes": 15,
+     "n_contamination": 0
+    },
+    "thick_p10": null,
+    "bhatt": null,
+    "fg_pct": null,
+    "perim_per_area": null,
+    "n_ref": 15,
+    "input_sha256": null,
+    "aspect": "1:1",
+    "cell": "n0",
+    "pos": 7
+   },
+   {
+    "image_id": "11924",
+    "unit": "sample:11924",
+    "cluster": "other_mixed",
+    "stratum": "3_other_mixed",
+    "meta": {
+     "background": "vague",
+     "species": [
+      "E.coli",
+      "S.aureus"
+     ],
+     "colonies_number": 58,
+     "n_boxes": 58,
+     "n_contamination": 0
+    },
+    "thick_p10": null,
+    "bhatt": null,
+    "fg_pct": null,
+    "perim_per_area": null,
+    "n_ref": 58,
+    "input_sha256": null,
+    "aspect": "3:4",
+    "cell": "n2",
+    "pos": 8
+   },
+   {
+    "image_id": "14627",
+    "unit": "sample:14627",
+    "cluster": "mixed_with_paeruginosa",
+    "stratum": "2_mixed_with_paeruginosa",
+    "meta": {
+     "background": "lower-resolution",
+     "species": [
+      "P.aeruginosa",
+      "S.aureus"
+     ],
+     "colonies_number": 12,
+     "n_boxes": 12,
+     "n_contamination": 0
+    },
+    "thick_p10": null,
+    "bhatt": null,
+    "fg_pct": null,
+    "perim_per_area": null,
+    "n_ref": 12,
+    "input_sha256": null,
+    "aspect": "1:1",
+    "cell": "n0",
+    "pos": 9
+   },
+   {
+    "image_id": "510",
+    "unit": "sample:510",
+    "cluster": "bsubtilis_single",
+    "stratum": "1_bsubtilis_single",
+    "meta": {
+     "background": "bright",
+     "species": [
+      "B.subtilis"
+     ],
+     "colonies_number": 69,
+     "n_boxes": 69,
+     "n_contamination": 0
+    },
+    "thick_p10": null,
+    "bhatt": null,
+    "fg_pct": null,
+    "perim_per_area": null,
+    "n_ref": 69,
+    "input_sha256": null,
+    "aspect": "1:1",
+    "cell": "n2",
+    "pos": 10
+   },
+   {
+    "image_id": "14618",
+    "unit": "sample:14618",
+    "cluster": "other_single",
+    "stratum": "4_other_single",
+    "meta": {
+     "background": "lower-resolution",
+     "species": [
+      "S.aureus"
+     ],
+     "colonies_number": 40,
+     "n_boxes": 40,
+     "n_contamination": 0
+    },
+    "thick_p10": null,
+    "bhatt": null,
+    "fg_pct": null,
+    "perim_per_area": null,
+    "n_ref": 40,
+    "input_sha256": null,
+    "aspect": "1:1",
+    "cell": "n1",
+    "pos": 11
+   },
+   {
+    "image_id": "8386",
+    "unit": "sample:8386",
+    "cluster": "other_mixed",
+    "stratum": "3_other_mixed",
+    "meta": {
+     "background": "dark",
+     "species": [
+      "E.coli",
+      "S.aureus"
+     ],
+     "colonies_number": 24,
+     "n_boxes": 24,
+     "n_contamination": 0
+    },
+    "thick_p10": null,
+    "bhatt": null,
+    "fg_pct": null,
+    "perim_per_area": null,
+    "n_ref": 24,
+    "input_sha256": null,
+    "aspect": "3:4",
+    "cell": "n1",
+    "pos": 12
+   },
+   {
+    "image_id": "11773",
+    "unit": "sample:11773",
+    "cluster": "other_mixed",
+    "stratum": "3_other_mixed",
+    "meta": {
+     "background": "vague",
+     "species": [
+      "E.coli",
+      "S.aureus"
+     ],
+     "colonies_number": 5,
+     "n_boxes": 5,
+     "n_contamination": 0
+    },
+    "thick_p10": null,
+    "bhatt": null,
+    "fg_pct": null,
+    "perim_per_area": null,
+    "n_ref": 5,
+    "input_sha256": null,
+    "aspect": "3:4",
+    "cell": "n0",
+    "pos": 13
+   },
+   {
+    "image_id": "4904",
+    "unit": "sample:4904",
+    "cluster": "bsubtilis_single",
+    "stratum": "1_bsubtilis_single",
+    "meta": {
+     "background": "dark",
+     "species": [
+      "B.subtilis"
+     ],
+     "colonies_number": 22,
+     "n_boxes": 22,
+     "n_contamination": 0
+    },
+    "thick_p10": null,
+    "bhatt": null,
+    "fg_pct": null,
+    "perim_per_area": null,
+    "n_ref": 22,
+    "input_sha256": null,
+    "aspect": "3:4",
+    "cell": "n0",
+    "pos": 14
+   },
+   {
+    "image_id": "14684",
+    "unit": "sample:14684",
+    "cluster": "other_single",
+    "stratum": "4_other_single",
+    "meta": {
+     "background": "lower-resolution",
+     "species": [
+      "E.coli"
+     ],
+     "colonies_number": 55,
+     "n_boxes": 55,
+     "n_contamination": 0
+    },
+    "thick_p10": null,
+    "bhatt": null,
+    "fg_pct": null,
+    "perim_per_area": null,
+    "n_ref": 55,
+    "input_sha256": null,
+    "aspect": "1:1",
+    "cell": "n2",
+    "pos": 15
+   },
+   {
+    "image_id": "4826",
+    "unit": "sample:4826",
+    "cluster": "bsubtilis_single",
+    "stratum": "1_bsubtilis_single",
+    "meta": {
+     "background": "dark",
+     "species": [
+      "B.subtilis"
+     ],
+     "colonies_number": 11,
+     "n_boxes": 11,
+     "n_contamination": 0
+    },
+    "thick_p10": null,
+    "bhatt": null,
+    "fg_pct": null,
+    "perim_per_area": null,
+    "n_ref": 11,
+    "input_sha256": null,
+    "aspect": "3:4",
+    "cell": "n0",
+    "pos": 16
+   },
+   {
+    "image_id": "13938",
+    "unit": "sample:13938",
+    "cluster": "other_single",
+    "stratum": "4_other_single",
+    "meta": {
+     "background": "lower-resolution",
+     "species": [
+      "C.albicans"
+     ],
+     "colonies_number": 32,
+     "n_boxes": 32,
+     "n_contamination": 0
+    },
+    "thick_p10": null,
+    "bhatt": null,
+    "fg_pct": null,
+    "perim_per_area": null,
+    "n_ref": 32,
+    "input_sha256": null,
+    "aspect": "1:1",
+    "cell": "n1",
+    "pos": 17
+   },
+   {
+    "image_id": "14410",
+    "unit": "sample:14410",
+    "cluster": "other_mixed",
+    "stratum": "3_other_mixed",
+    "meta": {
+     "background": "lower-resolution",
+     "species": [
+      "E.coli",
+      "S.aureus"
+     ],
+     "colonies_number": 37,
+     "n_boxes": 37,
+     "n_contamination": 0
+    },
+    "thick_p10": null,
+    "bhatt": null,
+    "fg_pct": null,
+    "perim_per_area": null,
+    "n_ref": 37,
+    "input_sha256": null,
+    "aspect": "1:1",
+    "cell": "n1",
+    "pos": 18
+   },
+   {
+    "image_id": "5212",
+    "unit": "sample:5212",
+    "cluster": "other_single",
+    "stratum": "4_other_single",
+    "meta": {
+     "background": "dark",
+     "species": [
+      "C.albicans"
+     ],
+     "colonies_number": 42,
+     "n_boxes": 42,
+     "n_contamination": 0
+    },
+    "thick_p10": null,
+    "bhatt": null,
+    "fg_pct": null,
+    "perim_per_area": null,
+    "n_ref": 42,
+    "input_sha256": null,
+    "aspect": "1:1",
+    "cell": "n2",
+    "pos": 19
+   },
+   {
+    "image_id": "12033",
+    "unit": "sample:12033",
+    "cluster": "other_mixed",
+    "stratum": "3_other_mixed",
+    "meta": {
+     "background": "vague",
+     "species": [
+      "E.coli",
+      "S.aureus"
+     ],
+     "colonies_number": 24,
+     "n_boxes": 24,
+     "n_contamination": 0
+    },
+    "thick_p10": null,
+    "bhatt": null,
+    "fg_pct": null,
+    "perim_per_area": null,
+    "n_ref": 24,
+    "input_sha256": null,
+    "aspect": "3:4",
+    "cell": "n1",
+    "pos": 20
+   }
+  ],
+  "shortfall": 0,
+  "zoom_parents": [],
+  "separation_parents": [],
+  "balance": {
+   "5": {
+    "n": 5,
+    "strata": {
+     "1_bsubtilis_single": 1,
+     "4_other_single": 1,
+     "2_mixed_with_paeruginosa": 2,
+     "3_other_mixed": 1
+    },
+    "cells": {
+     "n1": 1,
+     "n0": 2,
+     "n2": 2
+    },
+    "clusters": {
+     "bsubtilis_single": 1,
+     "other_single": 1,
+     "mixed_with_paeruginosa": 2,
+     "other_mixed": 1
+    }
+   },
+   "10": {
+    "n": 10,
+    "strata": {
+     "1_bsubtilis_single": 3,
+     "4_other_single": 2,
+     "2_mixed_with_paeruginosa": 3,
+     "3_other_mixed": 2
+    },
+    "cells": {
+     "n1": 2,
+     "n0": 4,
+     "n2": 4
+    },
+    "clusters": {
+     "bsubtilis_single": 3,
+     "other_single": 2,
+     "mixed_with_paeruginosa": 3,
+     "other_mixed": 2
+    }
+   },
+   "20": {
+    "n": 20,
+    "strata": {
+     "1_bsubtilis_single": 5,
+     "4_other_single": 6,
+     "2_mixed_with_paeruginosa": 3,
+     "3_other_mixed": 6
+    },
+    "cells": {
+     "n1": 7,
+     "n0": 7,
+     "n2": 6
+    },
+    "clusters": {
+     "bsubtilis_single": 5,
+     "other_single": 6,
+     "mixed_with_paeruginosa": 3,
+     "other_mixed": 6
+    }
+   },
+   "pool": {
+    "strata": {
+     "3_other_mixed": 6,
+     "2_mixed_with_paeruginosa": 3,
+     "1_bsubtilis_single": 6,
+     "4_other_single": 12
+    },
+    "cells": {
+     "n0": 9,
+     "n2": 9,
+     "n1": 9
+    }
+   }
+  },
+  "near_duplicates": []
+ },
+ "scs": {
+  "study": "scs",
+  "seed": 20261227,
+  "pool_n": 172,
+  "cuts": {
+   "thick_p10": [
+    28.60722,
+    56.15588
+   ],
+   "bhatt": [
+    1.48654,
+    1.90995
+   ]
+  },
+  "dev": [
+   {
+    "image_id": "SCS_VS_288",
+    "unit": "SCS_VS_288",
+    "cluster": "VS",
+    "stratum": "VS",
+    "meta": {},
+    "thick_p10": 27.76773,
+    "bhatt": 1.77254,
+    "fg_pct": 26.55029,
+    "perim_per_area": 0.05109,
+    "n_ref": null,
+    "input_sha256": "bd92d986b5b98a295a3fef68cc2864c0dd049b761628eb21c0de0f82c4dfab81",
+    "aspect": "16:9",
+    "used": true
+   },
+   {
+    "image_id": "SCS_SHD_007",
+    "unit": "SCS_SHD_007",
+    "cluster": "SHD",
+    "stratum": "SHD",
+    "meta": {},
+    "thick_p10": 13.05793,
+    "bhatt": 1.55917,
+    "fg_pct": 13.34035,
+    "perim_per_area": 0.10729,
+    "n_ref": null,
+    "input_sha256": "378e2e235db655772710012f70c228d659d27bea7598601f9d30f84db8fed674",
+    "aspect": "9:16",
+    "used": true
+   }
+  ],
+  "reserves": [
+   {
+    "image_id": "SCS_RS_202",
+    "unit": "SCS_RS_202",
+    "cluster": "RS",
+    "stratum": "RS",
+    "meta": {},
+    "thick_p10": 51.21136,
+    "bhatt": 1.43577,
+    "fg_pct": 42.99033,
+    "perim_per_area": 0.04084,
+    "n_ref": null,
+    "input_sha256": "2577bfd8dca056a98e9773440a2a48db0f9001c0690f8ae64fc42db9dd565651",
+    "aspect": "16:9",
+    "cell": "t1b0"
+   },
+   {
+    "image_id": "SCS_RS_102",
+    "unit": "SCS_RS_102",
+    "cluster": "RS",
+    "stratum": "RS",
+    "meta": {},
+    "thick_p10": 133.04793,
+    "bhatt": 1.65871,
+    "fg_pct": 85.26908,
+    "perim_per_area": 0.01041,
+    "n_ref": null,
+    "input_sha256": "cce2569978a9a71e605d4658baab5e0f82d29cd2311d9e08419bcde6b9b73d97",
+    "aspect": "16:9",
+    "cell": "t2b1"
+   },
+   {
+    "image_id": "SCS_VS_422",
+    "unit": "SCS_VS_422",
+    "cluster": "VS",
+    "stratum": "VS",
+    "meta": {},
+    "thick_p10": 64.49984,
+    "bhatt": 1.96822,
+    "fg_pct": 48.25805,
+    "perim_per_area": 0.03511,
+    "n_ref": null,
+    "input_sha256": "470d66b77313ef7d0b5a707526745c20f07546db00e1b5bf72895d4d19cd798b",
+    "aspect": "16:9",
+    "cell": "t2b2"
+   }
+  ],
+  "sequence": [
+   {
+    "image_id": "SCS_WI_135",
+    "unit": "SCS_WI_135",
+    "cluster": "WI",
+    "stratum": "WI",
+    "meta": {},
+    "thick_p10": 18.11167,
+    "bhatt": 1.0955,
+    "fg_pct": 14.07361,
+    "perim_per_area": 0.0891,
+    "n_ref": null,
+    "input_sha256": "7ef9c6a42869e48a425ed4eee97e364f361768b65c69265aa76566bc31821287",
+    "aspect": "16:9",
+    "cell": "t0b0",
+    "pos": 1
+   },
+   {
+    "image_id": "SCS_SHD_019",
+    "unit": "SCS_SHD_019",
+    "cluster": "SHD",
+    "stratum": "SHD",
+    "meta": {},
+    "thick_p10": 48.77653,
+    "bhatt": 2.32329,
+    "fg_pct": 40.80011,
+    "perim_per_area": 0.03876,
+    "n_ref": null,
+    "input_sha256": "9af317b119439492b9d1a08696cd1403785794872b197809ca013dd2af5be249",
+    "aspect": "16:9",
+    "cell": "t1b2",
+    "pos": 2
+   },
+   {
+    "image_id": "SCS_RS_097",
+    "unit": "SCS_RS_097",
+    "cluster": "RS",
+    "stratum": "RS",
+    "meta": {},
+    "thick_p10": 47.22393,
+    "bhatt": 1.21342,
+    "fg_pct": 51.77621,
+    "perim_per_area": 0.03421,
+    "n_ref": null,
+    "input_sha256": "88d555fd114ff36bfde79a42539c984b2666f667c329f3dcc07fa8baf0337497",
+    "aspect": "16:9",
+    "cell": "t1b0",
+    "pos": 3
+   },
+   {
+    "image_id": "SCS_VS_311",
+    "unit": "SCS_VS_311",
+    "cluster": "VS",
+    "stratum": "VS",
+    "meta": {},
+    "thick_p10": 43.21379,
+    "bhatt": 1.70264,
+    "fg_pct": 55.10206,
+    "perim_per_area": 0.03826,
+    "n_ref": null,
+    "input_sha256": "2f413023b7bf4fa468286de7cfb63f73dba9f93121d3790c124e09db20564045",
+    "aspect": "16:9",
+    "cell": "t1b1",
+    "pos": 4
+   },
+   {
+    "image_id": "SCS_SHD_089",
+    "unit": "SCS_SHD_089",
+    "cluster": "SHD",
+    "stratum": "SHD",
+    "meta": {},
+    "thick_p10": 22.09119,
+    "bhatt": 1.83093,
+    "fg_pct": 16.69701,
+    "perim_per_area": 0.07399,
+    "n_ref": null,
+    "input_sha256": "dc9cb7547bb004da7e7bcc6725715f63436c9e56e2ae66d5208ec9c53d43eb4a",
+    "aspect": "9:16",
+    "cell": "t0b1",
+    "pos": 5
+   },
+   {
+    "image_id": "SCS_RS_060",
+    "unit": "SCS_RS_060",
+    "cluster": "RS",
+    "stratum": "RS",
+    "meta": {},
+    "thick_p10": 132.60127,
+    "bhatt": 1.98139,
+    "fg_pct": 85.49587,
+    "perim_per_area": 0.01094,
+    "n_ref": null,
+    "input_sha256": "cfc38d61c30b3ddd9cf770cb6365f029ffa944a3018eea5e8d30f7ed9832db0e",
+    "aspect": "16:9",
+    "cell": "t2b2",
+    "pos": 6
+   },
+   {
+    "image_id": "SCS_WI_009",
+    "unit": "SCS_WI_009",
+    "cluster": "WI",
+    "stratum": "WI",
+    "meta": {},
+    "thick_p10": 99.11071,
+    "bhatt": 0.95194,
+    "fg_pct": 62.47471,
+    "perim_per_area": 0.02281,
+    "n_ref": null,
+    "input_sha256": "1d42bd9faa560078943c3bc9a72d154378e8f5cc10f5c816bde76db8726481c7",
+    "aspect": "9:16",
+    "cell": "t2b0",
+    "pos": 7
+   },
+   {
+    "image_id": "SCS_VS_142",
+    "unit": "SCS_VS_142",
+    "cluster": "VS",
+    "stratum": "VS",
+    "meta": {},
+    "thick_p10": 19.66805,
+    "bhatt": 2.04096,
+    "fg_pct": 17.19809,
+    "perim_per_area": 0.07987,
+    "n_ref": null,
+    "input_sha256": "9ded789e4e6eefa2d19e8a03f02f932096c8d346037ae1ea8c543cefc58f9905",
+    "aspect": "16:9",
+    "cell": "t0b2",
+    "pos": 8
+   },
+   {
+    "image_id": "SCS_WI_121",
+    "unit": "SCS_WI_121",
+    "cluster": "WI",
+    "stratum": "WI",
+    "meta": {},
+    "thick_p10": 34.66977,
+    "bhatt": 0.87642,
+    "fg_pct": 25.86844,
+    "perim_per_area": 0.05231,
+    "n_ref": null,
+    "input_sha256": "a40d2918c9be0f41e31e958fb5fad471c053b6b055df29a5072bf097e062276f",
+    "aspect": "16:9",
+    "cell": "t1b0",
+    "pos": 9
+   },
+   {
+    "image_id": "SCS_SHD_158",
+    "unit": "SCS_SHD_158",
+    "cluster": "SHD",
+    "stratum": "SHD",
+    "meta": {},
+    "thick_p10": 23.98715,
+    "bhatt": 1.7753,
+    "fg_pct": 16.69977,
+    "perim_per_area": 0.07384,
+    "n_ref": null,
+    "input_sha256": "a8e671d54d0ffc296161105083bdfe7be7713069caef02eef0179203e2904b49",
+    "aspect": "9:16",
+    "cell": "t0b1",
+    "pos": 10
+   },
+   {
+    "image_id": "SCS_VS_028",
+    "unit": "SCS_VS_028",
+    "cluster": "VS",
+    "stratum": "VS",
+    "meta": {},
+    "thick_p10": 59.05498,
+    "bhatt": 1.86258,
+    "fg_pct": 40.80252,
+    "perim_per_area": 0.03674,
+    "n_ref": null,
+    "input_sha256": "9c6f1f5f625d1eaaeef9d6487822742929e0b5f4a812d4d6b2633287e78877fd",
+    "aspect": "16:9",
+    "cell": "t2b1",
+    "pos": 11
+   },
+   {
+    "image_id": "SCS_RS_313",
+    "unit": "SCS_RS_313",
+    "cluster": "RS",
+    "stratum": "RS",
+    "meta": {},
+    "thick_p10": 53.98936,
+    "bhatt": 1.72802,
+    "fg_pct": 56.78005,
+    "perim_per_area": 0.03705,
+    "n_ref": null,
+    "input_sha256": "fa01c9a6473789b1db0acde1a86c4b9d3ab983347680ca6ed84ad7ad8e278b0f",
+    "aspect": "16:9",
+    "cell": "t1b1",
+    "pos": 12
+   },
+   {
+    "image_id": "SCS_VS_093",
+    "unit": "SCS_VS_093",
+    "cluster": "VS",
+    "stratum": "VS",
+    "meta": {},
+    "thick_p10": 21.2285,
+    "bhatt": 1.2185,
+    "fg_pct": 14.07612,
+    "perim_per_area": 0.08461,
+    "n_ref": null,
+    "input_sha256": "8b497f609266d01e33ff294a650c98127571decf8448208518ec182d1ed60734",
+    "aspect": "9:16",
+    "cell": "t0b0",
+    "pos": 13
+   },
+   {
+    "image_id": "SCS_RS_047",
+    "unit": "SCS_RS_047",
+    "cluster": "RS",
+    "stratum": "RS",
+    "meta": {},
+    "thick_p10": 101.59756,
+    "bhatt": 1.34084,
+    "fg_pct": 77.16968,
+    "perim_per_area": 0.01298,
+    "n_ref": null,
+    "input_sha256": "3e73a9087a49ab1e5cd12fe3e7e30e6858dbbb52b17de9883487d041705f0e28",
+    "aspect": "16:9",
+    "cell": "t2b0",
+    "pos": 14
+   },
+   {
+    "image_id": "SCS_SHD_037",
+    "unit": "SCS_SHD_037",
+    "cluster": "SHD",
+    "stratum": "SHD",
+    "meta": {},
+    "thick_p10": 38.78051,
+    "bhatt": 1.95264,
+    "fg_pct": 32.72216,
+    "perim_per_area": 0.04626,
+    "n_ref": null,
+    "input_sha256": "cc12a95673e967cace50ba4b6216b251f28fd0ab1d82b5819305618a7c75050d",
+    "aspect": "16:9",
+    "cell": "t1b2",
+    "pos": 15
+   },
+   {
+    "image_id": "SCS_WI_096",
+    "unit": "SCS_WI_096",
+    "cluster": "WI",
+    "stratum": "WI",
+    "meta": {},
+    "thick_p10": 21.20579,
+    "bhatt": 1.98162,
+    "fg_pct": 16.35447,
+    "perim_per_area": 0.07751,
+    "n_ref": null,
+    "input_sha256": "46097ea0fec4a8fa0b1b19205817e450528a85f7b79827736303c063ca9912cb",
+    "aspect": "16:9",
+    "cell": "t0b2",
+    "pos": 16
+   },
+   {
+    "image_id": "SCS_SHD_096",
+    "unit": "SCS_SHD_096",
+    "cluster": "SHD",
+    "stratum": "SHD",
+    "meta": {},
+    "thick_p10": 46.00212,
+    "bhatt": 1.19455,
+    "fg_pct": 49.90896,
+    "perim_per_area": 0.03984,
+    "n_ref": null,
+    "input_sha256": "01562f916534606e2a843c6bf9c18bf0f14b86f3919d6dd48c9aa0df0bcc8ee2",
+    "aspect": "16:9",
+    "cell": "t1b0",
+    "pos": 17
+   },
+   {
+    "image_id": "SCS_VS_003",
+    "unit": "SCS_VS_003",
+    "cluster": "VS",
+    "stratum": "VS",
+    "meta": {},
+    "thick_p10": 65.12504,
+    "bhatt": 2.22014,
+    "fg_pct": 43.7747,
+    "perim_per_area": 0.0322,
+    "n_ref": null,
+    "input_sha256": "5a9952cf3bbb71a683a086d2009767910f0e4d3a483510b8b3898596ea8eaaa9",
+    "aspect": "16:9",
+    "cell": "t2b2",
+    "pos": 18
+   },
+   {
+    "image_id": "SCS_WI_114",
+    "unit": "SCS_WI_114",
+    "cluster": "WI",
+    "stratum": "WI",
+    "meta": {},
+    "thick_p10": 15.95467,
+    "bhatt": 1.45263,
+    "fg_pct": 11.39918,
+    "perim_per_area": 0.09529,
+    "n_ref": null,
+    "input_sha256": "fa00ec5359be16e8be19dc349de22a4588bc0e28421ffb88597a2cdc0bed4ff9",
+    "aspect": "16:9",
+    "cell": "t0b0",
+    "pos": 19
+   },
+   {
+    "image_id": "SCS_RS_368",
+    "unit": "SCS_RS_368",
+    "cluster": "RS",
+    "stratum": "RS",
+    "meta": {},
+    "thick_p10": 96.76098,
+    "bhatt": 1.56079,
+    "fg_pct": 44.49969,
+    "perim_per_area": 0.02329,
+    "n_ref": null,
+    "input_sha256": "0971cb9a9c28ce98feacefbfb1b46ac88c0eee1b8cb1f1aa4a19a0f857bde3b5",
+    "aspect": "3:4",
+    "cell": "t2b1",
+    "pos": 20
+   }
+  ],
+  "shortfall": 0,
+  "zoom_parents": [
+   "SCS_WI_135",
+   "SCS_SHD_089",
+   "SCS_VS_142"
+  ],
+  "separation_parents": [
+   "SCS_SHD_019",
+   "SCS_SHD_089",
+   "SCS_RS_060"
+  ],
+  "balance": {
+   "5": {
+    "n": 5,
+    "strata": {
+     "WI": 1,
+     "SHD": 2,
+     "RS": 1,
+     "VS": 1
+    },
+    "cells": {
+     "t0b0": 1,
+     "t1b2": 1,
+     "t1b0": 1,
+     "t1b1": 1,
+     "t0b1": 1
+    },
+    "clusters": {
+     "WI": 1,
+     "SHD": 2,
+     "RS": 1,
+     "VS": 1
+    }
+   },
+   "10": {
+    "n": 10,
+    "strata": {
+     "WI": 3,
+     "SHD": 3,
+     "RS": 2,
+     "VS": 2
+    },
+    "cells": {
+     "t0b0": 1,
+     "t1b2": 1,
+     "t1b0": 2,
+     "t1b1": 1,
+     "t0b1": 2,
+     "t2b2": 1,
+     "t2b0": 1,
+     "t0b2": 1
+    },
+    "clusters": {
+     "WI": 3,
+     "SHD": 3,
+     "RS": 2,
+     "VS": 2
+    }
+   },
+   "20": {
+    "n": 20,
+    "strata": {
+     "WI": 5,
+     "SHD": 5,
+     "RS": 5,
+     "VS": 5
+    },
+    "cells": {
+     "t0b0": 3,
+     "t1b2": 2,
+     "t1b0": 3,
+     "t1b1": 2,
+     "t0b1": 2,
+     "t2b2": 2,
+     "t2b0": 2,
+     "t0b2": 2,
+     "t2b1": 2
+    },
+    "clusters": {
+     "WI": 5,
+     "SHD": 5,
+     "RS": 5,
+     "VS": 5
+    }
+   },
+   "pool": {
+    "strata": {
+     "RS": 61,
+     "SHD": 20,
+     "VS": 72,
+     "WI": 19
+    },
+    "cells": {
+     "t1b0": 12,
+     "t1b1": 17,
+     "t2b0": 27,
+     "t2b2": 13,
+     "t2b1": 17,
+     "t0b0": 19,
+     "t0b1": 23,
+     "t1b2": 28,
+     "t0b2": 16
+    }
+   }
+  },
+  "near_duplicates": [
+   [
+    "SCS_SHD_089",
+    "SCS_SHD_158",
+    17
+   ]
+  ]
+ },
+ "fungal": {
+  "study": "fungal",
+  "seed": 20261228,
+  "pool_n": 23,
+  "cuts": {
+   "thick_p10": [
+    356.94565666666665,
+    808.26211
+   ],
+   "bhatt": [
+    0.9535100000000001,
+    1.5555266666666665
+   ]
+  },
+  "dev": [
+   {
+    "image_id": "2024-12-30__1_FG_N-10_3_MV.003",
+    "unit": "plate1",
+    "cluster": "FG_N-10",
+    "stratum": "FG_N-10",
+    "meta": {
+     "date": "2024-12-30",
+     "plate": "1",
+     "strain": "FG",
+     "nitrogen": "N-10",
+     "rep": "3"
+    },
+    "thick_p10": 811.84009,
+    "bhatt": 1.27474,
+    "fg_pct": 50.70543,
+    "perim_per_area": 0.00445,
+    "n_ref": null,
+    "input_sha256": "b21ba4fefaddd61a4dde498751567cf796940bfe651af52db13b1895cb74f0fc",
+    "aspect": "1:1",
+    "used": true
+   }
+  ],
+  "reserves": [
+   {
+    "image_id": "2024-12-28__12_FG_N-1_5_MV.003",
+    "unit": "plate12",
+    "cluster": "FG_N-1",
+    "stratum": "FG_N-1",
+    "meta": {
+     "date": "2024-12-28",
+     "plate": "12",
+     "strain": "FG",
+     "nitrogen": "N-1",
+     "rep": "5"
+    },
+    "thick_p10": 822.33942,
+    "bhatt": 1.29702,
+    "fg_pct": 51.40572,
+    "perim_per_area": 0.00446,
+    "n_ref": null,
+    "input_sha256": "f6108afe5afc5e1bbae18ad9dab4feed40449c85ba2683d0e44c39be072fc88d",
+    "aspect": "1:1",
+    "cell": "t2b1"
+   },
+   {
+    "image_id": "2024-12-27__22_FG_N-100_1_MV.003",
+    "unit": "plate22",
+    "cluster": "FG_N-100",
+    "stratum": "FG_N-100",
+    "meta": {
+     "date": "2024-12-27",
+     "plate": "22",
+     "strain": "FG",
+     "nitrogen": "N-100",
+     "rep": "1"
+    },
+    "thick_p10": 814.47388,
+    "bhatt": 1.03228,
+    "fg_pct": 50.63,
+    "perim_per_area": 0.0045,
+    "n_ref": null,
+    "input_sha256": "50764f93a3e1139802e754c260db9cd14ebddde2edc1927051538ac8783467a5",
+    "aspect": "1:1",
+    "cell": "t2b1"
+   },
+   {
+    "image_id": "2024-12-28__9_LE_N-1_5_MV.003",
+    "unit": "plate9",
+    "cluster": "LE_N-1",
+    "stratum": "LE_N-1",
+    "meta": {
+     "date": "2024-12-28",
+     "plate": "9",
+     "strain": "LE",
+     "nitrogen": "N-1",
+     "rep": "5"
+    },
+    "thick_p10": 652.71625,
+    "bhatt": 0.37987,
+    "fg_pct": 34.7765,
+    "perim_per_area": 0.00547,
+    "n_ref": null,
+    "input_sha256": "cc063965a66456a1127cbed0df24651bf46249274febd7224ca7b56f17768c77",
+    "aspect": "1:1",
+    "cell": "t1b0"
+   }
+  ],
+  "sequence": [
+   {
+    "image_id": "2024-12-20__20_FG_N-10_5_MV.003",
+    "unit": "plate20",
+    "cluster": "FG_N-10",
+    "stratum": "FG_N-10",
+    "meta": {
+     "date": "2024-12-20",
+     "plate": "20",
+     "strain": "FG",
+     "nitrogen": "N-10",
+     "rep": "5"
+    },
+    "thick_p10": 95.63509,
+    "bhatt": 2.81192,
+    "fg_pct": 0.84019,
+    "perim_per_area": 0.03575,
+    "n_ref": null,
+    "input_sha256": "a8e97dc876e32839aa528fd5559c37495933bec9fb042fe45a221d1a2d219601",
+    "aspect": "1:1",
+    "cell": "t0b2",
+    "pos": 1
+   },
+   {
+    "image_id": "2024-12-27__21_FG_N-100_5_MV.003",
+    "unit": "plate21",
+    "cluster": "FG_N-100",
+    "stratum": "FG_N-100",
+    "meta": {
+     "date": "2024-12-27",
+     "plate": "21",
+     "strain": "FG",
+     "nitrogen": "N-100",
+     "rep": "5"
+    },
+    "thick_p10": 815.19806,
+    "bhatt": 0.89628,
+    "fg_pct": 50.6156,
+    "perim_per_area": 0.00449,
+    "n_ref": null,
+    "input_sha256": "428bd9b8ac956a2722f3ea5aeefb388299919a061135ba035a332f471b2b8a51",
+    "aspect": "1:1",
+    "cell": "t2b0",
+    "pos": 2
+   },
+   {
+    "image_id": "2024-12-29__6_LE_N-1_4_MV.003",
+    "unit": "plate6",
+    "cluster": "LE_N-1",
+    "stratum": "LE_N-1",
+    "meta": {
+     "date": "2024-12-29",
+     "plate": "6",
+     "strain": "LE",
+     "nitrogen": "N-1",
+     "rep": "4"
+    },
+    "thick_p10": 620.02985,
+    "bhatt": 0.46511,
+    "fg_pct": 31.32925,
+    "perim_per_area": 0.00575,
+    "n_ref": null,
+    "input_sha256": "9a6fdf3e4681332bb7dbb2f8c7293378e9a11dd4f47e7a225946c53ea93ef2c2",
+    "aspect": "1:1",
+    "cell": "t1b0",
+    "pos": 3
+   },
+   {
+    "image_id": "2024-12-25__27_LE_N-10_5_MV.003",
+    "unit": "plate27",
+    "cluster": "LE_N-10",
+    "stratum": "LE_N-10",
+    "meta": {
+     "date": "2024-12-25",
+     "plate": "27",
+     "strain": "LE",
+     "nitrogen": "N-10",
+     "rep": "5"
+    },
+    "thick_p10": 372.95715,
+    "bhatt": 1.41017,
+    "fg_pct": 14.25619,
+    "perim_per_area": 0.00884,
+    "n_ref": null,
+    "input_sha256": "e9215b0a3419624d3a2b5747b1a92289cc3fc1dd1286f3cec0fbd8f4a3942df9",
+    "aspect": "1:1",
+    "cell": "t1b1",
+    "pos": 4
+   },
+   {
+    "image_id": "2024-12-27__11_FG_N-1_4_MV.003",
+    "unit": "plate11",
+    "cluster": "FG_N-1",
+    "stratum": "FG_N-1",
+    "meta": {
+     "date": "2024-12-27",
+     "plate": "11",
+     "strain": "FG",
+     "nitrogen": "N-1",
+     "rep": "4"
+    },
+    "thick_p10": 538.80499,
+    "bhatt": 2.15814,
+    "fg_pct": 26.78366,
+    "perim_per_area": 0.00627,
+    "n_ref": null,
+    "input_sha256": "fad0540f5c01f5aa031d36aa982ca224dc3ffcda181146e88b90beb25492950e",
+    "aspect": "1:1",
+    "cell": "t1b2",
+    "pos": 5
+   },
+   {
+    "image_id": "2024-12-23__2_LE_N-100_1_MV.003",
+    "unit": "plate2",
+    "cluster": "LE_N-100",
+    "stratum": "LE_N-100",
+    "meta": {
+     "date": "2024-12-23",
+     "plate": "2",
+     "strain": "LE",
+     "nitrogen": "N-100",
+     "rep": "1"
+    },
+    "thick_p10": 301.91016,
+    "bhatt": 1.88747,
+    "fg_pct": 9.58223,
+    "perim_per_area": 0.01061,
+    "n_ref": null,
+    "input_sha256": "5f58508e4f4fdb6289b3e498273966c82177db7fc83126134c76ce9e07026047",
+    "aspect": "1:1",
+    "cell": "t0b2",
+    "pos": 6
+   },
+   {
+    "image_id": "2024-12-25__28_LE_N-10_4_MV.003",
+    "unit": "plate28",
+    "cluster": "LE_N-10",
+    "stratum": "LE_N-10",
+    "meta": {
+     "date": "2024-12-25",
+     "plate": "28",
+     "strain": "LE",
+     "nitrogen": "N-10",
+     "rep": "4"
+    },
+    "thick_p10": 492.86584,
+    "bhatt": 1.61626,
+    "fg_pct": 22.02721,
+    "perim_per_area": 0.00687,
+    "n_ref": null,
+    "input_sha256": "905f3ad198eedf18954c9a7732d4c741aecbeb2daf91ad550629a1c4050a49dd",
+    "aspect": "1:1",
+    "cell": "t1b2",
+    "pos": 7
+   },
+   {
+    "image_id": "2024-12-28__29_LE_N-100_4_MV.003",
+    "unit": "plate29",
+    "cluster": "LE_N-100",
+    "stratum": "LE_N-100",
+    "meta": {
+     "date": "2024-12-28",
+     "plate": "29",
+     "strain": "LE",
+     "nitrogen": "N-100",
+     "rep": "4"
+    },
+    "thick_p10": 694.98541,
+    "bhatt": 0.98731,
+    "fg_pct": 44.93914,
+    "perim_per_area": 0.00485,
+    "n_ref": null,
+    "input_sha256": "41021f4184bd3a7b84dfa42a7132cdc6d587021a8970f14c7a42645e556cafc4",
+    "aspect": "1:1",
+    "cell": "t1b1",
+    "pos": 8
+   },
+   {
+    "image_id": "2024-12-24__17_LE_N-1_3_MV.003",
+    "unit": "plate17",
+    "cluster": "LE_N-1",
+    "stratum": "LE_N-1",
+    "meta": {
+     "date": "2024-12-24",
+     "plate": "17",
+     "strain": "LE",
+     "nitrogen": "N-1",
+     "rep": "3"
+    },
+    "thick_p10": 334.01642,
+    "bhatt": 0.73719,
+    "fg_pct": 10.82935,
+    "perim_per_area": 0.00983,
+    "n_ref": null,
+    "input_sha256": "8da17c634f42bd1bfd864ed6750cbefcd26d2131710b3f871d38bf6b3602b09b",
+    "aspect": "1:1",
+    "cell": "t0b0",
+    "pos": 9
+   },
+   {
+    "image_id": "2024-12-29__24_FG_N-100_3_MV.003",
+    "unit": "plate24",
+    "cluster": "FG_N-100",
+    "stratum": "FG_N-100",
+    "meta": {
+     "date": "2024-12-29",
+     "plate": "24",
+     "strain": "FG",
+     "nitrogen": "N-100",
+     "rep": "3"
+    },
+    "thick_p10": 811.84583,
+    "bhatt": 1.05918,
+    "fg_pct": 50.66967,
+    "perim_per_area": 0.00451,
+    "n_ref": null,
+    "input_sha256": "a2b660aae45e00f225bb26a5f56a988538d02634df28369aa4e59a7c6924bff5",
+    "aspect": "1:1",
+    "cell": "t2b1",
+    "pos": 10
+   },
+   {
+    "image_id": "2024-12-29__4_FG_N-10_1_MV.003",
+    "unit": "plate4",
+    "cluster": "FG_N-10",
+    "stratum": "FG_N-10",
+    "meta": {
+     "date": "2024-12-29",
+     "plate": "4",
+     "strain": "FG",
+     "nitrogen": "N-10",
+     "rep": "1"
+    },
+    "thick_p10": 815.31964,
+    "bhatt": 0.93661,
+    "fg_pct": 50.87099,
+    "perim_per_area": 0.0045,
+    "n_ref": null,
+    "input_sha256": "c59be32f0a027f2ad3756ec8f8d9dd4f6b0ed8f43d8c712963240be8daca3a18",
+    "aspect": "1:1",
+    "cell": "t2b0",
+    "pos": 11
+   },
+   {
+    "image_id": "2024-12-31__5_FG_N-1_3_MV.003",
+    "unit": "plate5",
+    "cluster": "FG_N-1",
+    "stratum": "FG_N-1",
+    "meta": {
+     "date": "2024-12-31",
+     "plate": "5",
+     "strain": "FG",
+     "nitrogen": "N-1",
+     "rep": "3"
+    },
+    "thick_p10": 828.69855,
+    "bhatt": 1.43406,
+    "fg_pct": 52.41594,
+    "perim_per_area": 0.00441,
+    "n_ref": null,
+    "input_sha256": "395d48e424a93f82d41099781e5a31edb8d2de022ab3e28db39c6e4ef011511d",
+    "aspect": "1:1",
+    "cell": "t2b1",
+    "pos": 12
+   },
+   {
+    "image_id": "2024-12-28__23_FG_N-100_4_MV.003",
+    "unit": "plate23",
+    "cluster": "FG_N-100",
+    "stratum": "FG_N-100",
+    "meta": {
+     "date": "2024-12-28",
+     "plate": "23",
+     "strain": "FG",
+     "nitrogen": "N-100",
+     "rep": "4"
+    },
+    "thick_p10": 815.73309,
+    "bhatt": 1.03238,
+    "fg_pct": 50.8091,
+    "perim_per_area": 0.0045,
+    "n_ref": null,
+    "input_sha256": "9758acfacc14f62236fbe2bd3d84acb8799d70e068fea5cc7e6921386842c133",
+    "aspect": "1:1",
+    "cell": "t2b1",
+    "pos": 13
+   },
+   {
+    "image_id": "2024-12-30__30_LE_N-100_3_MV.003",
+    "unit": "plate30",
+    "cluster": "LE_N-100",
+    "stratum": "LE_N-100",
+    "meta": {
+     "date": "2024-12-30",
+     "plate": "30",
+     "strain": "LE",
+     "nitrogen": "N-100",
+     "rep": "3"
+    },
+    "thick_p10": 830.7439,
+    "bhatt": 0.37217,
+    "fg_pct": 52.68612,
+    "perim_per_area": 0.00439,
+    "n_ref": null,
+    "input_sha256": "3c3ffebef4e5d12843e46223ed49fc87dbe19b5dfe568d167a03f28bfed70eac",
+    "aspect": "1:1",
+    "cell": "t2b0",
+    "pos": 14
+   },
+   {
+    "image_id": "2024-12-20__8_FG_N-10_2_MV.003",
+    "unit": "plate8",
+    "cluster": "FG_N-10",
+    "stratum": "FG_N-10",
+    "meta": {
+     "date": "2024-12-20",
+     "plate": "8",
+     "strain": "FG",
+     "nitrogen": "N-10",
+     "rep": "2"
+    },
+    "thick_p10": 98.94469,
+    "bhatt": 2.64664,
+    "fg_pct": 0.89188,
+    "perim_per_area": 0.03443,
+    "n_ref": null,
+    "input_sha256": "4f7157e73ca8b72a254b256e9dfbe413ee0a0879b10241c5fd59788d6642cba6",
+    "aspect": "1:1",
+    "cell": "t0b2",
+    "pos": 15
+   },
+   {
+    "image_id": "2024-12-25__19_LE_N-1_2_MV.003",
+    "unit": "plate19",
+    "cluster": "LE_N-1",
+    "stratum": "LE_N-1",
+    "meta": {
+     "date": "2024-12-25",
+     "plate": "19",
+     "strain": "LE",
+     "nitrogen": "N-1",
+     "rep": "2"
+    },
+    "thick_p10": 348.93991,
+    "bhatt": 0.77637,
+    "fg_pct": 11.18603,
+    "perim_per_area": 0.0098,
+    "n_ref": null,
+    "input_sha256": "792e03d3691c44485ce6acdfdbe9e739bbdad88bbd36a87beebd339138e4f70a",
+    "aspect": "1:1",
+    "cell": "t0b0",
+    "pos": 16
+   },
+   {
+    "image_id": "2024-12-20__3_FG_N-1_2_MV.003",
+    "unit": "plate3",
+    "cluster": "FG_N-1",
+    "stratum": "FG_N-1",
+    "meta": {
+     "date": "2024-12-20",
+     "plate": "3",
+     "strain": "FG",
+     "nitrogen": "N-1",
+     "rep": "2"
+    },
+    "thick_p10": 99.14756,
+    "bhatt": 3.13766,
+    "fg_pct": 0.93822,
+    "perim_per_area": 0.03253,
+    "n_ref": null,
+    "input_sha256": "ccf7b13581ac2fe5fe700335d75c0ab330cd09fe2baad75d50698f5b14f7c465",
+    "aspect": "1:1",
+    "cell": "t0b2",
+    "pos": 17
+   },
+   {
+    "image_id": "2024-12-21__7_LE_N-10_2_MV.003",
+    "unit": "plate7",
+    "cluster": "LE_N-10",
+    "stratum": "LE_N-10",
+    "meta": {
+     "date": "2024-12-21",
+     "plate": "7",
+     "strain": "LE",
+     "nitrogen": "N-10",
+     "rep": "2"
+    },
+    "thick_p10": 112.16803,
+    "bhatt": 2.43581,
+    "fg_pct": 1.05896,
+    "perim_per_area": 0.03179,
+    "n_ref": null,
+    "input_sha256": "22ef71547a13011d4c05db7faccd9af0d407047596f4a8fd6962ed6b9260f63a",
+    "aspect": "1:1",
+    "cell": "t0b2",
+    "pos": 18
+   },
+   {
+    "image_id": "2024-12-31__10_LE_N-1_1_MV.003",
+    "unit": "plate10",
+    "cluster": "LE_N-1",
+    "stratum": "LE_N-1",
+    "meta": {
+     "date": "2024-12-31",
+     "plate": "10",
+     "strain": "LE",
+     "nitrogen": "N-1",
+     "rep": "1"
+    },
+    "thick_p10": 801.09467,
+    "bhatt": 0.76795,
+    "fg_pct": 49.62149,
+    "perim_per_area": 0.00455,
+    "n_ref": null,
+    "input_sha256": "6c25d4ff81ba10d271b8eca87655b53140d998d7474cc9cc2a1d588cb9f72c7a",
+    "aspect": "1:1",
+    "cell": "t1b0",
+    "pos": 19
+   },
+   {
+    "image_id": "2024-12-21__25_FG_N-100_2_MV.003",
+    "unit": "plate25",
+    "cluster": "FG_N-100",
+    "stratum": "FG_N-100",
+    "meta": {
+     "date": "2024-12-21",
+     "plate": "25",
+     "strain": "FG",
+     "nitrogen": "N-100",
+     "rep": "2"
+    },
+    "thick_p10": 135.48936,
+    "bhatt": 2.61926,
+    "fg_pct": 1.51196,
+    "perim_per_area": 0.02674,
+    "n_ref": null,
+    "input_sha256": "a9334894e52b32e90b8af3cfa492c82f420746a8438546ca81358965c65d4918",
+    "aspect": "1:1",
+    "cell": "t0b2",
+    "pos": 20
+   }
+  ],
+  "shortfall": 0,
+  "zoom_parents": [
+   "2024-12-20__20_FG_N-10_5_MV.003",
+   "2024-12-25__27_LE_N-10_5_MV.003",
+   "2024-12-23__2_LE_N-100_1_MV.003"
+  ],
+  "separation_parents": [
+   "2024-12-20__20_FG_N-10_5_MV.003",
+   "2024-12-25__27_LE_N-10_5_MV.003",
+   "2024-12-27__11_FG_N-1_4_MV.003"
+  ],
+  "balance": {
+   "5": {
+    "n": 5,
+    "strata": {
+     "FG_N-10": 1,
+     "FG_N-100": 1,
+     "LE_N-1": 1,
+     "LE_N-10": 1,
+     "FG_N-1": 1
+    },
+    "cells": {
+     "t0b2": 1,
+     "t2b0": 1,
+     "t1b0": 1,
+     "t1b1": 1,
+     "t1b2": 1
+    },
+    "clusters": {
+     "FG_N-10": 1,
+     "FG_N-100": 1,
+     "LE_N-1": 1,
+     "LE_N-10": 1,
+     "FG_N-1": 1
+    }
+   },
+   "10": {
+    "n": 10,
+    "strata": {
+     "FG_N-10": 1,
+     "FG_N-100": 2,
+     "LE_N-1": 2,
+     "LE_N-10": 2,
+     "FG_N-1": 1,
+     "LE_N-100": 2
+    },
+    "cells": {
+     "t0b2": 2,
+     "t2b0": 1,
+     "t1b0": 1,
+     "t1b1": 2,
+     "t1b2": 2,
+     "t0b0": 1,
+     "t2b1": 1
+    },
+    "clusters": {
+     "FG_N-10": 1,
+     "FG_N-100": 2,
+     "LE_N-1": 2,
+     "LE_N-10": 2,
+     "FG_N-1": 1,
+     "LE_N-100": 2
+    }
+   },
+   "20": {
+    "n": 20,
+    "strata": {
+     "FG_N-10": 3,
+     "FG_N-100": 4,
+     "LE_N-1": 4,
+     "LE_N-10": 3,
+     "FG_N-1": 3,
+     "LE_N-100": 3
+    },
+    "cells": {
+     "t0b2": 6,
+     "t2b0": 3,
+     "t1b0": 2,
+     "t1b1": 2,
+     "t1b2": 2,
+     "t0b0": 2,
+     "t2b1": 3
+    },
+    "clusters": {
+     "FG_N-10": 3,
+     "FG_N-100": 4,
+     "LE_N-1": 4,
+     "LE_N-10": 3,
+     "FG_N-1": 3,
+     "LE_N-100": 3
+    }
+   },
+   "pool": {
+    "strata": {
+     "FG_N-10": 3,
+     "FG_N-1": 4,
+     "FG_N-100": 5,
+     "LE_N-10": 3,
+     "LE_N-100": 3,
+     "LE_N-1": 5
+    },
+    "cells": {
+     "t0b2": 6,
+     "t0b0": 2,
+     "t1b1": 2,
+     "t1b2": 2,
+     "t2b0": 3,
+     "t2b1": 5,
+     "t1b0": 3
+    }
+   }
+  },
+  "near_duplicates": [
+   [
+    "2024-12-20__3_FG_N-1_2_MV.003",
+    "2024-12-20__8_FG_N-10_2_MV.003",
+    19
+   ]
+  ]
+ }
+}

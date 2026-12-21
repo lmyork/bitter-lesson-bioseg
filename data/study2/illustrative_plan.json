@@ -1,0 +1,41 @@
+{
+ "colony": {
+  "queries": [
+   "11884",
+   "11761"
+  ],
+  "example": "11764"
+ },
+ "prompts": {
+  "wheat_awns": {
+   "study": "wheat",
+   "text": "Segment the image into these classes, one flat colour each \u2014 spike body (the grain-bearing head without its awns): RGB 255, 255, 0; awns (the bristles on the head): RGB 255, 128, 0; stem: RGB 0, 0, 255; leaf: RGB 0, 255, 0. Everything else is background.\nStem means the culm and peduncle; leaf means leaf blades and sheaths. Everything else (soil, sky, background, other objects) is background.\nOutput a label map of the input image, not a photo. Keep the exact framing and geometry of the input: same size and aspect ratio, no cropping, zooming, shifting, rotating or added content. Every pixel must be pure black or one of the flat, solid colours described above; no shading, texture, gradients, outlines, anti-aliasing, text or legend. Paint the background opaque pure black (RGB 0, 0, 0). Any uniform grey border around the picture is padding, not image: paint it black.",
+   "sha256": "632aabfd5e8afdffb25a4fd220ae3eb20bb4d97566e40f6f224ef0e9670d7eea"
+  },
+  "prmi_root_orders": {
+   "study": "prmi",
+   "text": "Segment the image into these classes, one flat colour each \u2014 main roots (thicker primary, seminal or nodal axes): RGB 0, 255, 0; lateral roots (thinner branches, fine rootlets and root tips): RGB 255, 0, 0. Everything else is background.\nThis is a minirhizotron image taken through a clear tube in soil. Soil, the tube surface and anything else are background.\nOutput a label map of the input image, not a photo. Keep the exact framing and geometry of the input: same size and aspect ratio, no cropping, zooming, shifting, rotating or added content. Every pixel must be pure black or one of the flat, solid colours described above; no shading, texture, gradients, outlines, anti-aliasing, text or legend. Paint the background opaque pure black (RGB 0, 0, 0). Any uniform grey border around the picture is padding, not image: paint it black.",
+   "sha256": "427a0bcc6fee45cab68f84257536ba2fbd7828eaafc09f28370080749756e3a7"
+  },
+  "lesion_tissue": {
+   "study": "lesions",
+   "text": "Segment the image into these classes, one flat colour each \u2014 disease lesion: RGB 255, 0, 255; healthy plant tissue: RGB 0, 255, 0. Everything else is background.\nA disease lesion is any visibly diseased tissue on the plant (spots, blight, rust pustules, mildew, mosaic or necrotic areas). Healthy plant tissue is any plant tissue without visible disease. Everything that is not plant is background.\nOutput a label map of the input image, not a photo. Keep the exact framing and geometry of the input: same size and aspect ratio, no cropping, zooming, shifting, rotating or added content. Every pixel must be pure black or one of the flat, solid colours described above; no shading, texture, gradients, outlines, anti-aliasing, text or legend. Paint the background opaque pure black (RGB 0, 0, 0). Any uniform grey border around the picture is padding, not image: paint it black.",
+   "sha256": "1f628425d0c9b61724689e99b8adbdb74e6a6de84774b4f1b04a4f2ecadbe2f0"
+  },
+  "fungal_zones": {
+   "study": "fungal",
+   "text": "Segment the image into these classes, one flat colour each \u2014 dish wall, rim and tape: RGB 0, 0, 255; uncolonised agar: RGB 0, 255, 255; sparse, translucent outer margin of the colony: RGB 0, 255, 0; dense, opaque inner body of the colony: RGB 255, 255, 0; central inoculation plug: RGB 255, 0, 0. Everything else is background.\nThis is a petri plate imaged by transmitted light. The colony is everything covered by the fungus: its plug, its dense body and its thin margin.\nOutput a label map of the input image, not a photo. Keep the exact framing and geometry of the input: same size and aspect ratio, no cropping, zooming, shifting, rotating or added content. Every pixel must be pure black or one of the flat, solid colours described above; no shading, texture, gradients, outlines, anti-aliasing, text or legend. Paint the background opaque pure black (RGB 0, 0, 0). Any uniform grey border around the picture is padding, not image: paint it black.",
+   "sha256": "42b6fb90f963f4b55ed29b3828eeaf68536b2029cf30aff7212c69e8a63de708"
+  },
+  "colony_types": {
+   "study": "colonies",
+   "text": "This is a photo of an agar plate with colonies of two different microorganisms. Paint every individual colony as a separate filled blob matching its position and size: colonies of one kind pure RGB 255, 0, 0 and colonies of the other kind pure RGB 0, 0, 255, telling the kinds apart by their appearance (colour, size, texture, edge). Keep touching colonies apart with a thin black gap. The plate, agar, rim, labels and everything else are background.\nOutput a label map of the input image, not a photo. Keep the exact framing and geometry of the input: same size and aspect ratio, no cropping, zooming, shifting, rotating or added content. Every pixel must be pure black or one of the flat, solid colours described above; no shading, texture, gradients, outlines, anti-aliasing, text or legend. Paint the background opaque pure black (RGB 0, 0, 0). Any uniform grey border around the picture is padding, not image: paint it black.",
+   "sha256": "dffdc1106b4b43800663ed693e2973413b3fbbdd903d6456340ce011b3329cfb"
+  },
+  "colony_types_oneshot": {
+   "study": "colonies",
+   "text": "The first image is the plate to label. The second image is another plate of the same kind and the third image is its correct label map, drawn with the rules below; follow it.\nThis is a photo of an agar plate with colonies of two different microorganisms. Paint every individual colony as a separate filled blob matching its position and size: colonies of one kind pure RGB 255, 0, 0 and colonies of the other kind pure RGB 0, 0, 255, telling the kinds apart by their appearance (colour, size, texture, edge). Keep touching colonies apart with a thin black gap. The plate, agar, rim, labels and everything else are background.\nOutput a label map of the input image, not a photo. Keep the exact framing and geometry of the input: same size and aspect ratio, no cropping, zooming, shifting, rotating or added content. Every pixel must be pure black or one of the flat, solid colours described above; no shading, texture, gradients, outlines, anti-aliasing, text or legend. Paint the background opaque pure black (RGB 0, 0, 0). Any uniform grey border around the picture is padding, not image: paint it black. This applies to the first image only; output one label map for it.",
+   "sha256": "523b59c6ad7ec48cdd29d526478ebc7ed7605f794b7af220318529c64a7d7db3"
+  }
+ }
+}

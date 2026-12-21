@@ -1,0 +1,890 @@
+[
+ {
+  "unit": "RRES:42-1",
+  "reason": "paper 1 (gwfss_0600 (test))"
+ },
+ {
+  "unit": "CIMMYT:IMG_1764",
+  "reason": "no eligible image: image metrics undefined (target too small or no ring)"
+ },
+ {
+  "unit": "Arvalis:ARVALIS_ (12)",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:8bf5eead247817905ea4e02647c2fe7fbac814c4",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "ULiege_CRA-W:1213",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:7a8f8b8bd715d91bb955f27a44da965e960f0f08",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:2346b905d4073f707de79e00193ebb29054e4381",
+  "reason": "paper 1 (gwfss_0800 (test))"
+ },
+ {
+  "unit": "USASK:2998",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:9c84dac7433c4fb821961ae83f76234258d4addd",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:4a225e6e8de680f973859e927ffe850d39b9f0d1",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:1b84fe928ca9a49bab3a06ffa509d9ef0d98e7df",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "INRAE:phenomobile_45_2023_FFAST_Clermont_P01_23_D2_B09",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:3c66d8ee3275cda1d27419667f83b46cda0dc40c",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "NJAU:2022-1123-87",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "ETHZ:Plot9657WW0010049",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "ETHZ:Plot9657WW0010014",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "NJAU:2022-1102-124",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "INRAE:phenomobile_45_2021_FFAST_Mauguio_Plot_0029",
+  "reason": "no eligible image: image metrics undefined (target too small or no ring)"
+ },
+ {
+  "unit": "INRAE:phenomobile_nadir_2023_FFAST_Mauguio_Plot_0100",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "INRAE:phenomobile_nadir_2023_FFAST_Mauguio_Plot_0079",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "Arvalis:ARVALIS_ (57)",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:4f51b17e1fc9ff81e46aa9361e12cd1808abbfa8",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "NJAU:2023-0310-5",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "ETHZ:FPWW0320809",
+  "reason": "paper 1 (gwfss_0250 (test))"
+ },
+ {
+  "unit": "INRAE:phenomobile_nadir_2023_FFAST_Toulouse_23ZM8_Y01X015",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:5c8760a261c886cdbd8bf98a1f7d55caade3a7dd",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "NJAU:2023-0321-35",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "NJAU:2022-0226-38-45 ",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "Arvalis:ARVALIS_ (76)",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "NJAU:2022-0410-41",
+  "reason": "no eligible image: image metrics undefined (target too small or no ring)"
+ },
+ {
+  "unit": "NJAU:2022-0410-286",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "INRAE:phenomobile_nadir_2022_FFAST_Mauguio_Plot_0079",
+  "reason": "paper 1 (gwfss_0400 (test))"
+ },
+ {
+  "unit": "ULiege_CRA-W:1015",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "NJAU:2022-0226-5",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "USASK:4253",
+  "reason": "paper 1 (gwfss_0950 (exemplar))"
+ },
+ {
+  "unit": "Arvalis:ARVALIS_ (56)",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:6ab4dbfedce3c9bdaf48629c2c33fbf52e1beeeb",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "NJAU:2022-0401-74",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "ULiege_CRA-W:4633",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:0e552649d6c62e9420d77d86321f1e7e27102a22",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:0d7467d41c01e6d557afc9c830aa3bc42ea5acaf",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "Arvalis:ARVALIS_ (50)",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "NJAU:2022-1102-198",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "INRAE:phenomobile_45_2023_FFAST_Mauguio_Plot_0001",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "INRAE:phenomobile_nadir_2023_FFAST_Toulouse_23ZM8_Y01X027",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "ETHZ:FPWW0320801",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "NJAU:2022-1110-20",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "INRAE:phenomobile_45_2023_FFAST_Toulouse_23ZM8_Y04X009",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "ULiege_CRA-W:0382",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "CIMMYT:IMG_1864",
+  "reason": "no eligible image: image metrics undefined (target too small or no ring)"
+ },
+ {
+  "unit": "Arvalis:ARVALIS_ (90)",
+  "reason": "paper 1 (gwfss_0100 (test))"
+ },
+ {
+  "unit": "Arvalis:ARVALIS_ (142)",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "NJAU:2022-0410-189",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:4c569fcb88bc16bae0dd539e87c3cebc9d5e7a80",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "NJAU:2022-1102-20",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "ULiege_CRA-W:1000",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "NJAU:2023-0310-124",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "ULiege_CRA-W:1101",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "ETHZ:Plot9657WW0020003",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "INRAE:phenomobile_nadir_2022_FFAST_Mauguio_Plot_0157",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "Arvalis:ARVALIS_ (73)",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "CIMMYT:IMG_3432",
+  "reason": "no eligible image: image metrics undefined (target too small or no ring)"
+ },
+ {
+  "unit": "INRAE:phenomobile_45_2023_FFAST_Mauguio_Plot_0030",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "Arvalis:ARVALIS_ (22)",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:0da63d14745c79f37397ad08fb63b512f18ac2ef",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "Arvalis:ARVALIS_ (186)",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:6a504336c83a7d3a6082baa2717f1c5b14bb285b",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "INRAE:phenomobile_nadir_2022_FFAST_Mauguio_Plot_0072",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:6fea8df36ff9455baee6ae91dcb87e059a199f55",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "INRAE:phenomobile_45_2022_FFAST_Mauguio_Plot_0089",
+  "reason": "paper 1 (gwfss_0350 (test))"
+ },
+ {
+  "unit": "NJAU:2022-0226-273",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "ULiege_CRA-W:0278",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "INRAE:phenomobile_45_2023_FFAST_Mauguio_Plot_0142",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "NJAU:2022-0519-9",
+  "reason": "paper 1 (gwfss_0500 (test))"
+ },
+ {
+  "unit": "UQ_new:299c25d0128c8e4c552898d334f9dfdd0b7ca81b",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:8f7e898df5a80f3337956bae8e60417ff051d882",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "Arvalis:ARVALIS_ (136)",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:4e2f76e018cf875297733560aa823fd5f3bb427d",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:1a0c04b9b77de7eeef96048167fbb1f650661428",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "NJAU:2023-0310-83",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "Arvalis:ARVALIS_ (5)",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:187c77b619e8b83cd779dbb6718a9b937d0cde01",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "Arvalis:ARVALIS_ (79)",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:1abed7308f2fb2eebf6bb317f0537eb84ce3a2b0",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "INRAE:phenomobile_nadir_2022_FFAST_Mauguio_Plot_0035",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "ULiege_CRA-W:1008",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "CIMMYT:IMG_4327",
+  "reason": "paper 1 (gwfss_0200 (test))"
+ },
+ {
+  "unit": "Arvalis:ARVALIS_ (53)",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "ETHZ:Plot9657WW0010072",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:35aa168f96c8737d3152b14390577a2bb360abcf",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "NJAU:2022-0226-38",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "INRAE:phenomobile_45_2023_FFAST_Clermont_P01_23_D2_B06",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:6b0e25414062d860cbf6f9953039def0d0964afa",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:2ea386ff1f8208104e2284575e0d196dd1ea829a",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "INRAE:phenomobile_45_2023_FFAST_Mauguio_Plot_0021",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:9d829ed4a8215a30599009896347bb2d3008212f",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "Arvalis:ARVALIS_ (77)",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "INRAE:phenomobile_45_2023_FFAST_Clermont_P01_23_D2_B11",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "CIMMYT:IMG_1760",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "Arvalis:ARVALIS_ (1)",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "NJAU:2022-1123-122",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:5252e4a17bcb4c71758aa81dac60f23ba65c84c6",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "INRAE:phenomobile_nadir_2023_FFAST_Mauguio_Plot_0106",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:72a21805d9deaee2ca629c440bba4de6644ecca7",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "Arvalis:ARVALIS_ (3)",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:01e450c12030987c6575c6ff23a6200edb7893d4",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "Arvalis:ARVALIS_ (52)",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:9c56984c0925c6190370652886d4e85636a3e449",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "Arvalis:ARVALIS_ (15)",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "NJAU:2022-0226-54",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:0bbe480d40d71d51cc3e22acf98df8839ca27cbf",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "NJAU:2022-0425-52",
+  "reason": "no eligible image: image metrics undefined (target too small or no ring)"
+ },
+ {
+  "unit": "UQ_new:0da864f94b71cb8de0c7f75ed22d0f4414917751",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:4f9cd2c81dbc6f0efc56a2d75e07b9923149ce50",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "Arvalis:ARVALIS_ (4)",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "ULiege_CRA-W:0102",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "INRAE:phenomobile_nadir_2023_FFAST_Mauguio_Plot_0081",
+  "reason": "no eligible image: image metrics undefined (target too small or no ring)"
+ },
+ {
+  "unit": "UQ_new:290af1c9fdcf71b10cebfd0a0f2f1d39dbbdeab8",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "NJAU:2023-0321-186",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "NJAU:2022-1129-5",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "Arvalis:ARVALIS_ (75)",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "NJAU:2023-0221-30",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:7a6393189359fe8f0506731119ec7967ce8dd609",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "CIMMYT:IMG_1759",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "ETHZ:Plot9657WW0010025",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "NJAU:2022-1129-195",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "ULiege_CRA-W:3060",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "INRAE:phenomobile_45_2023_FFAST_Clermont_P01_23_D2_C06",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "Arvalis:ARVALIS_ (25)",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "Arvalis:ARVALIS_ (13)",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "ULiege_CRA-W:4241",
+  "reason": "paper 1 (gwfss_0750 (test))"
+ },
+ {
+  "unit": "ETHZ:Plot9657WW0010033",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "NJAU:2022-0410-7",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "Arvalis:ARVALIS_ (11)",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:49fc5f787d1cd7e9f311415fbd8833185ff58411",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "ETHZ:Plot9657WW0010002",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "NJAU:2022-1110-4",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:07fcdb7a459f1bbe8e4525123f27c4f3ee3648e1",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "INRAE:phenomobile_45_2023_FFAST_Mauguio_Plot_0153",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "INRAE:phenomobile_45_2023_FFAST_Toulouse_23ZM8_Y01X026",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "CIMMYT:IMG_2767",
+  "reason": "no eligible image: image metrics undefined (target too small or no ring)"
+ },
+ {
+  "unit": "UQ_new:5a5cdcd19ba288b773e2c85870e85cc91234f2ca",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "ETHZ:Plot9657WW0020009",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "INRAE:phenomobile_nadir_2023_FFAST_Toulouse_23ZM8_Y02X016",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "INRAE:phenomobile_45_2021_FFAST_Mauguio_Plot_0019",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "ULiege_CRA-W:4631",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:9f182e173c73ea0d8b22c7013baa6cbb5b240bc9",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "NJAU:2022-0418-62",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "Arvalis:ARVALIS_ (24)",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:6ae57cedd47582ba156a7179f02356e2372b6fc3",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "CIMMYT:IMG_1783",
+  "reason": "paper 1 (gwfss_0150 (exemplar))"
+ },
+ {
+  "unit": "UQ_new:4f9ae092dd734b59fae30eb3eaad39ff363ae5da",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "Arvalis:ARVALIS_ (78)",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:6315ca6b26f18a28383b03a49213a773879cc50b",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "ULiege_CRA-W:4632",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:1e1ec0541fba5e643012e7b85f00f9bc7a9af863",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "INRAE:phenomobile_nadir_2022_FFAST_Mauguio_Plot_0153",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:4cf53725687c8dcc90a30fcea5cd4923e24e58b8",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "NJAU:2023-0327-5",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "Arvalis:ARVALIS_ (71)",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "Arvalis:ARVALIS_ (74)",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "Arvalis:ARVALIS_ (6)",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "ULiege_CRA-W:1102",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "Arvalis:ARVALIS_ (14)",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "ULiege_CRA-W:4840",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "INRAE:phenomobile_45_2022_FFAST_Mauguio_Plot_0098",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "Arvalis:ARVALIS_ (138)",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "NJAU:2022-1123-5",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:2f4ba69491be5bec0df7acc4db84dd564dff8c66",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "Arvalis:ARVALIS_ (2)",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "INRAE:phenomobile_45_2023_FFAST_Toulouse_23ZM8_Y03X011",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "INRAE:phenomobile_45_2023_FFAST_Mauguio_Plot_0017",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "NJAU:2022-0226-21",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "ETHZ:Plot9657WW0010021",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "ULiege_CRA-W:0178",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "ULiege_CRA-W:0272",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "Arvalis:ARVALIS_ (137)",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:89f6dca2dcbcaf1f3948682912098b5ebfbeae12",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:5be29377860870d65e5ac309798e7b689812608a",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:04ab812fa5645d0ec65a5b893dd55cc689dc525e",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:03aa76b65d01a3b27a0d05ce1048490f784f062d",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:57da8ea021e3aa6b68774a0335a498cbd09fa0e6",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:6fd2d399ad8d1596077c960201a77652736a4e94",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "USASK:1816",
+  "reason": "paper 1 (gwfss_0900 (test))"
+ },
+ {
+  "unit": "INRAE:phenomobile_45_2022_FFAST_Mauguio_Plot_0145",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:6daa2da4087c346ce15356c808444e7d56f5bbef",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "INRAE:phenomobile_nadir_2022_FFAST_Mauguio_Plot_0168",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "NJAU:2022-0410-265",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:5c9ab1120e0d6872c0636367a66f54432454c483",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "NJAU:2022-0401-5",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "INRAE:phenomobile_nadir_2023_FFAST_Mauguio_Plot_0012",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:5ef5544609e6c522e83d5d9b4b56663fe1639f83",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "NJAU:2022-0401-388",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "CIMMYT:IMG_5021",
+  "reason": "no eligible image: image metrics undefined (target too small or no ring)"
+ },
+ {
+  "unit": "INRAE:phenomobile_45_2023_FFAST_Mauguio_Plot_0079",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "NJAU:2022-0410-100",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "Arvalis:ARVALIS_ (23)",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "Arvalis:ARVALIS_ (8)",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "ULiege_CRA-W:1113",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "INRAE:phenomobile_45_2022_FFAST_Mauguio_Plot_0082",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "NJAU:2022-0410-77",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "NJAU:2022-1123-166",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "Arvalis:ARVALIS_ (55)",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "Arvalis:ARVALIS_ (7)",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:0ea570a8da2bb8c2de77c970eee5e11a159111aa",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "ULiege_CRA-W:0276",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "NJAU:2022-0226-188",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:18e6849a827505c911b455082cd0045aa90a8300",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "Arvalis:ARVALIS_ (72)",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "Arvalis:ARVALIS_ (68)",
+  "reason": "no eligible image: image metrics undefined (target too small or no ring)"
+ },
+ {
+  "unit": "UQ_new:2c504c8ad3f78f8ad7eb1df3ee60262e13418380",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "NJAU:2023-0321-154",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "Arvalis:ARVALIS_ (106)",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "ULiege_CRA-W:1106",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "NJAU:2022-0226-195",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UTokyo:EOS11",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:7b4c6cff837e5c48ae5cb49094b8a0a7f013e6e6",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:38a9e59dcd1d26c5db15c569239d2ac53f4fda62",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "NJAU:2022-0410-245",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "ULiege_CRA-W:4627",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:0c4462b40a71cfaad30a22bc31724ed219aac69b",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ },
+ {
+  "unit": "UQ_new:6a8c95b346edee0413f6f7a93526e8663462e390",
+  "reason": "no eligible image: no wheat head in the reference (fewer than 50 px)"
+ }
+]

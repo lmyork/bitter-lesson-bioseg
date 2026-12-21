@@ -1,0 +1,46 @@
+[
+ {
+  "unit": "PSI_Tray031_pot10",
+  "reason": "paper 1 (exemplar_01_d31, exemplar)"
+ },
+ {
+  "unit": "PSI_Tray031_pot02",
+  "reason": "paper 1 (exemplar_02_d39, exemplar)"
+ },
+ {
+  "unit": "PSI_Tray032_pot13",
+  "reason": "paper 1 (aled_06_d34, test)"
+ },
+ {
+  "unit": "PSI_Tray032_pot00",
+  "reason": "paper 1 (aled_01_d21, test)"
+ },
+ {
+  "unit": "PSI_Tray032_pot01",
+  "reason": "paper 1 (aled_07_d37, test)"
+ },
+ {
+  "unit": "PSI_Tray032_pot05",
+  "reason": "paper 1 (aled_03_d28, test)"
+ },
+ {
+  "unit": "PSI_Tray032_pot03",
+  "reason": "paper 1 (aled_02_d25, test)"
+ },
+ {
+  "unit": "PSI_Tray032_pot10",
+  "reason": "paper 1 (aled_09_d40, test)"
+ },
+ {
+  "unit": "PSI_Tray032_pot08",
+  "reason": "paper 1 (aled_08_d37, test)"
+ },
+ {
+  "unit": "PSI_Tray032_pot15",
+  "reason": "paper 1 (aled_05_d31, test)"
+ },
+ {
+  "unit": "PSI_Tray032_pot18",
+  "reason": "paper 1 (aled_10_d43, test)"
+ }
+]

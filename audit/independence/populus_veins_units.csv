@@ -1,0 +1,9 @@
+image,split,unit,cluster,confidence
+C_1_14_18_bot,val,C_1_14_18,block1,metadata
+C_1_8_1_bot,val,C_1_8_1,block1,metadata
+C_1_21_27_bot,train,C_1_21_27,block1,metadata
+C_1_29_24_bot,train,C_1_29_24,block1,metadata
+C_1_4_19_bot,train,C_1_4_19,block1,metadata
+C_1_7_2_bot,train,C_1_7_2,block1,metadata
+C_1_8_12_bot,train,C_1_8_12,block1,metadata
+C_2_26_51_bot,train,C_2_26_51,block2,metadata

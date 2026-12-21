@@ -1,0 +1,42 @@
+[
+ {
+  "unit": "Peanut_736x552_DPI150_2015_T15",
+  "reason": "paper 1 (prmi_05_peanut)"
+ },
+ {
+  "unit": "Papaya_736x552_DPI150_2013_T95",
+  "reason": "paper 1 (prmi_10_papaya)"
+ },
+ {
+  "unit": "Switchgrass_720x510_DPI300_2018_T151",
+  "reason": "unit on both sides of the source split"
+ },
+ {
+  "unit": "Switchgrass_720x510_DPI300_2018_T241",
+  "reason": "paper 1 (prmi_02_switchgrass)"
+ },
+ {
+  "unit": "Switchgrass_720x510_DPI300_2018_T412",
+  "reason": "unit on both sides of the source split"
+ },
+ {
+  "unit": "Sesame_736x552_DPI150_2014_T1",
+  "reason": "paper 1 (prmi_09_sesame)"
+ },
+ {
+  "unit": "Sunflower_640x480_DPI120_2017_T8",
+  "reason": "paper 1 (prmi_08_sunflower)"
+ },
+ {
+  "unit": "Cotton_736x552_DPI150_2012_T1",
+  "reason": "paper 1 (prmi_04_cotton)"
+ },
+ {
+  "unit": "Peanut_736x552_DPI150_2016_T15",
+  "reason": "paper 1 (prmi_06_peanut)"
+ },
+ {
+  "unit": "Switchgrass_720x510_DPI300_2018_T152",
+  "reason": "paper 1 (prmi_01_switchgrass)"
+ }
+]

@@ -1,0 +1,30 @@
+[
+ {
+  "unit": "plate15",
+  "reason": "development (exploratory multi-class and few-shot calls)"
+ },
+ {
+  "unit": "plate18",
+  "reason": "development (exploratory multi-class and few-shot calls)"
+ },
+ {
+  "unit": "plate14",
+  "reason": "development (exploratory multi-class and few-shot calls)"
+ },
+ {
+  "unit": "plate26",
+  "reason": "pilot (new-set NB3 example)"
+ },
+ {
+  "unit": "plate1",
+  "reason": "development (exploratory multi-class and few-shot calls)"
+ },
+ {
+  "unit": "plate16",
+  "reason": "pilot (new-set NB3 example)"
+ },
+ {
+  "unit": "plate13",
+  "reason": "pilot (new-set NB3 example)"
+ }
+]

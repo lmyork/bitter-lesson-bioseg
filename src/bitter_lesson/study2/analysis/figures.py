@@ -1,0 +1,255 @@
+"""Paper figures 2, 3, 5, 6 (design §11) from the analysis outputs. Static print figures: values carry
+direct labels or a legend, colour is never the only identity cue, one y-axis per panel."""
+
+from __future__ import annotations
+
+import json
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from matplotlib.colors import LinearSegmentedColormap
+
+from .. import config as C
+from ..models import BY_TAG, PAIRS_T0_T1, T1
+
+SERIES = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17"]
+SEQ = LinearSegmentedColormap.from_list("seq", ["#cce3fd", "#84b9f3", "#338ced", "#2370cd", "#0e3d7e"])
+INK, INK2, GRID = "#1a1a1a", "#6b6b6b", "#e6e6e6"
+STUDY_LABEL = {s.key: s.title.split(" (")[0] for s in C.STUDIES}
+
+
+def _style(ax):
+    for sp in ("top", "right"):
+        ax.spines[sp].set_visible(False)
+    for sp in ("left", "bottom"):
+        ax.spines[sp].set_color(INK2)
+    ax.tick_params(colors=INK2, labelcolor=INK)
+    ax.grid(axis="y", color=GRID, lw=0.6)
+    ax.set_axisbelow(True)
+
+
+def heatmap(mbs: pd.DataFrame, path):
+    """Figure 2: model x study mean primary score (sequential blue), values printed in each cell."""
+    d = mbs[mbs["model"].isin(T1)].pivot(index="model", columns="study", values="mean")
+    d = d.loc[d.mean(1).sort_values(ascending=False).index, [s.key for s in C.STUDIES if s.key in d.columns]]
+    fig, ax = plt.subplots(figsize=(1.0 * d.shape[1] + 2.5, 0.45 * d.shape[0] + 1.6), dpi=200)
+    ax.imshow(d.to_numpy(float), cmap=SEQ, vmin=0, vmax=1, aspect="auto")
+    for i in range(d.shape[0]):
+        for j in range(d.shape[1]):
+            v = d.iat[i, j]
+            if np.isfinite(v):
+                ax.text(j, i, f"{v:.2f}", ha="center", va="center", fontsize=7, color="white" if v > 0.6 else INK)
+    ax.set_xticks(range(d.shape[1]), [STUDY_LABEL[s] for s in d.columns], rotation=35, ha="right", fontsize=8)
+    ax.set_yticks(range(d.shape[0]), [BY_TAG[m].name for m in d.index], fontsize=8)
+    ax.set_title("Mean primary score per study (first draws; invalid = 0)", fontsize=9, color=INK, loc="left")
+    for sp in ax.spines.values():
+        sp.set_visible(False)
+    fig.tight_layout()
+    fig.savefig(path)
+    plt.close(fig)
+
+
+def _dodge(vals: list[float], gap: float) -> list[float]:
+    """Label y positions: the values, pushed apart to at least gap, keeping their order and mean offset small."""
+    order = np.argsort(vals)
+    pos = np.array(vals, float)[order]
+    for _ in range(50):
+        moved = False
+        for i in range(1, len(pos)):
+            d = pos[i] - pos[i - 1]
+            if d < gap:
+                shift = (gap - d) / 2
+                pos[i - 1] -= shift
+                pos[i] += shift
+                moved = True
+        if not moved:
+            break
+    out = np.empty(len(pos))
+    out[order] = pos
+    return out.tolist()
+
+
+def emergence(levels: dict, path, ylabel: str = "mean primary score over studies (positions 1-5)"):
+    """Figure 3: per lab, equal-weight mean over studies of T0 and T1 on the same positions 1-5 images (from the
+    H2 result, so the figure shows exactly the paired data that H2 tests; slope chart, direct labels)."""
+    fig, ax = plt.subplots(figsize=(4.8, 4.0), dpi=200)
+    labs = [l for l in PAIRS_T0_T1 if l in levels]
+    a = [levels[l]["t0"] for l in labs]
+    b = [levels[l]["t1"] for l in labs]
+    ya, yb = _dodge(a, 0.035), _dodge(b, 0.035)
+    for i, lab in enumerate(labs):
+        c = SERIES[list(PAIRS_T0_T1).index(lab)]  # colour follows the lab, never its rank
+        ax.plot([0, 1], [a[i], b[i]], color=c, lw=2, marker="o", ms=8, mec="white", mew=2, zorder=3)
+        ax.text(1.06, yb[i], f"{lab}  {b[i]:.2f}", va="center", fontsize=7.5, color=INK)
+        ax.text(-0.06, ya[i], f"{a[i]:.2f}", va="center", ha="right", fontsize=7.5, color=INK2)
+    ax.set_xticks([0, 1], ["earliest (T0)", "current (T1)"])
+    ax.set_xlim(-0.3, 1.75)
+    ax.set_ylim(0, 1)
+    ax.set_ylabel(ylabel, color=INK)
+    _style(ax)
+    fig.tight_layout()
+    fig.savefig(path)
+    plt.close(fig)
+
+
+def forest(h3: dict, title: str, path):
+    """Figure 5: per-study Spearman rho with the pooled estimate and its interval."""
+    tab = pd.DataFrame(h3["studies"]).dropna(subset=["z"])
+    fig, ax = plt.subplots(figsize=(4.8, 0.32 * len(tab) + 1.4), dpi=200)
+    for i, r in enumerate(tab.itertuples()):
+        se = np.sqrt(r.v)
+        lo, hi = np.tanh(r.z - 1.96 * se), np.tanh(r.z + 1.96 * se)
+        ax.plot([lo, hi], [i, i], color=INK2, lw=1.2)
+        ax.plot(r.rho, i, "s", color=SERIES[0], ms=6)
+    y = len(tab) + 0.6
+    ax.plot(h3["ci_rho"], [y, y], color=INK, lw=2)
+    ax.plot(h3["rho"], y, "D", color=INK, ms=7)
+    ax.axvline(0, color=INK2, lw=0.8, ls=":")
+    ax.set_yticks(list(range(len(tab))) + [y], [STUDY_LABEL[s] for s in tab["study"]] + ["pooled (REML, HKSJ)"], fontsize=8)
+    ax.set_xlim(-1, 1)
+    ax.set_xlabel("Spearman rho with score", color=INK)
+    ax.set_title(title, fontsize=9, loc="left", color=INK)
+    _style(ax)
+    ax.grid(axis="x", color=GRID, lw=0.6)
+    fig.tight_layout()
+    fig.savefig(path)
+    plt.close(fig)
+
+
+def paired(effects: dict[str, dict], path):
+    """Figure 6: per-study model-averaged paired differences for H4 and H5', with the overall estimate."""
+    keys = [k for k in ("H4", "H5p") if k in effects]
+    fig, axes = plt.subplots(1, len(keys), figsize=(4.2 * len(keys), 3.6), dpi=200, squeeze=False)
+    names = {"H4": "Zoom: 2x minus 1x", "H5p": "Noise challenge minus parent"}
+    for ax, k in zip(axes[0], keys):
+        e = effects[k]
+        ps = e["per_study"]
+        studies = list(ps)
+        ax.plot([ps[s] for s in studies], range(len(studies)), "o", color=SERIES[1 if k == "H5p" else 0], ms=8,
+                mec="white", mew=2)
+        y = len(studies) + 0.6
+        ax.plot(e["ci95"], [y, y], color=INK, lw=2)
+        ax.plot(e["estimate"], y, "D", color=INK, ms=7)
+        ax.axvline(0, color=INK2, lw=0.8, ls=":")
+        ax.set_yticks(list(range(len(studies))) + [y], [STUDY_LABEL[s] for s in studies] + ["all studies"], fontsize=8)
+        ax.set_xlabel("difference in target score", color=INK)
+        ax.set_title(names[k], fontsize=9, loc="left", color=INK)
+        _style(ax)
+        ax.grid(axis="x", color=GRID, lw=0.6)
+    fig.tight_layout()
+    fig.savefig(path)
+    plt.close(fig)
+
+
+def scorecard_fig(card: pd.DataFrame, path):
+    """Benchmark scorecard (§7.4): one panel per headline score, models in the same order (by overall skill),
+    dot = estimate, bar = 95 % cluster-bootstrap interval, value printed beside each dot."""
+    from .scorecard import LABELS, SCORES
+    keys = [k for k in SCORES if k in card]
+    card = card.sort_values(["rank", "overall"] if "rank" in card else "overall",
+                            ascending=[False, True] if "rank" in card else True)
+    n = len(card)
+    fig, axes = plt.subplots(1, len(keys), figsize=(1.75 * len(keys) + 1.6, 0.32 * n + 1.3), dpi=200,
+                             sharey=True, squeeze=False)
+    for j, (ax, k) in enumerate(zip(axes[0], keys)):
+        y = np.arange(n)
+        ax.hlines(y, card[f"{k}_lo"], card[f"{k}_hi"], color=INK2, lw=1.2)
+        ax.plot(card[k], y, "o", color=SERIES[0] if k == "overall" else INK, ms=6 if k == "overall" else 4.5,
+                mec="white", mew=1.2, zorder=3)
+        for yi, v in zip(y, card[k]):
+            if np.isfinite(v):
+                ax.text(1.03, yi, f"{v:.2f}", va="center", fontsize=6.5, color=INK, transform=ax.get_yaxis_transform())
+        ax.set_xlim(0, 1)
+        ax.set_xticks([0, 0.5, 1], ["0", ".5", "1"], fontsize=7)
+        if "tier" in card:  # models in one tier are not separated by the benchmark (rank intervals overlap)
+            tiers = card["tier"].to_numpy()
+            for b in np.where(tiers[1:] != tiers[:-1])[0]:
+                ax.axhline(b + 0.5, color=INK2, lw=0.6, ls="--")
+            if j == 0:
+                for tv in np.unique(tiers):
+                    ax.text(0.01, np.where(tiers == tv)[0].max() + 0.35, f"tier {tv}", fontsize=6, color=INK2,
+                            va="bottom")
+        st = int(card[f"{k}_studies"].max()) if f"{k}_studies" in card else 0
+        ax.set_title(f"{LABELS[k]}\n({st} studies)", fontsize=7.5, color=INK, loc="left")
+        _style(ax)
+        ax.grid(axis="y", visible=False)
+        ax.grid(axis="x", color=GRID, lw=0.6)
+    axes[0][0].set_yticks(np.arange(n), card["name"], fontsize=7.5)
+    fig.tight_layout(w_pad=2.2)
+    fig.savefig(path)
+    plt.close(fig)
+
+
+def value_fig(card: pd.DataFrame, path):
+    """Score per cost (§7.4): overall skill (95 % interval) against cost per image on a log axis; filled dots
+    current generation, open dots earliest generation; the cost-skill frontier as a step line; every model
+    labelled directly."""
+    c = card.dropna(subset=["cost_per_image", "overall"]).sort_values("cost_per_image")
+    fig, ax = plt.subplots(figsize=(6.4, 4.6), dpi=200)
+    f = c[c["on_frontier"]].sort_values("cost_per_image")
+    if len(f) > 1:
+        ax.step(f["cost_per_image"], f["overall"], where="post", color=SERIES[0], lw=1.2, alpha=0.6, zorder=1,
+                label="cost-skill frontier")
+    for r in c.itertuples():
+        t0 = getattr(r, "gen", "") == "T0"
+        mk = "s" if getattr(r, "gen", "") == "R" else "o"
+        if hasattr(r, "overall_lo") and np.isfinite(r.overall_lo):
+            ax.vlines(r.cost_per_image, r.overall_lo, r.overall_hi, color=INK2, lw=1)
+        ax.plot(r.cost_per_image, r.overall, mk, ms=6.5, mew=1.5, zorder=3,
+                mfc="white" if t0 else SERIES[0], mec=SERIES[0])
+    ys = _dodge(list(c["overall"]), 0.028)
+    for r, yl in zip(c.itertuples(), ys):
+        ax.text(r.cost_per_image * 1.08, yl, f"{r.name}", va="center", fontsize=6.5,
+                color=INK)
+    ax.set_xscale("log")
+    ax.set_xlabel("cost per image (USD, log scale)", color=INK)
+    ax.set_ylabel("overall skill", color=INK)
+    ax.set_ylim(0, 1)
+    ax.set_xlim(c["cost_per_image"].min() / 1.5, c["cost_per_image"].max() * 3.5)
+    ax.plot([], [], "o", mfc=SERIES[0], mec=SERIES[0], label="current generation")
+    if (c.get("gen", pd.Series(dtype=str)) == "T0").any():
+        ax.plot([], [], "o", mfc="white", mec=SERIES[0], label="earliest generation")
+    if (c.get("gen", pd.Series(dtype=str)) == "R").any():
+        ax.plot([], [], "s", mfc=SERIES[0], mec=SERIES[0], label="open-weight reference")
+    ax.legend(fontsize=7, frameon=False, loc="upper left")
+    ax.set_title("Overall skill against cost per image", fontsize=9, loc="left", color=INK)
+    _style(ax)
+    fig.tight_layout()
+    fig.savefig(path)
+    plt.close(fig)
+
+
+def all_figures(analysis_dir=None, fig_dir=None):
+    analysis_dir = analysis_dir or (C.OUT / "analysis")
+    fig_dir = fig_dir or (C.OUT / "figures")
+    fig_dir.mkdir(parents=True, exist_ok=True)
+    mbs = pd.read_csv(analysis_dir / "model_by_study.csv") if (analysis_dir / "model_by_study.csv").is_file() else None
+    res = json.loads((analysis_dir / "results.json").read_text())
+    if mbs is not None:
+        heatmap(mbs, fig_dir / "fig2_heatmap.png")
+    if "family_A" in res and "levels" in res["family_A"].get("H2", {}):
+        emergence(res["family_A"]["H2"]["levels"], fig_dir / "fig3_emergence.png")
+    if "family_B" in res:
+        forest(res["family_B"]["H3a"], "H3a: thick_p10 (fineness)", fig_dir / "fig5a_forest_thick.png")
+        forest(res["family_B"]["H3b"], "H3b: bhatt (colour separation)", fig_dir / "fig5b_forest_bhatt.png")
+    if "family_C" in res:
+        paired(res["family_C"], fig_dir / "fig6_zoom_separation.png")
+    if (analysis_dir / "scorecard.csv").is_file():
+        card = pd.read_csv(analysis_dir / "scorecard.csv")
+        scorecard_fig(card, fig_dir / "bench_scorecard.png")
+        if "cost_per_image" in card:
+            value_fig(card, fig_dir / "bench_value.png")
+    if (analysis_dir / "generations.csv").is_file():
+        g = pd.read_csv(analysis_dir / "generations.csv")
+        g = g[g["score"] == "overall"]
+        if len(g):
+            emergence({r.lab: {"t0": r.t0_mean, "t1": r.t1_mean} for r in g.itertuples()},
+                      fig_dir / "bench_generations.png", ylabel="overall skill (positions 1-5)")
+    from .gallery import all_gallery
+    if fig_dir == C.OUT / "figures" and "simulated" not in fig_dir.parts:  # image figures: real outputs only
+        all_gallery(fig_dir)
+    return sorted(p.name for p in fig_dir.glob("*.png"))

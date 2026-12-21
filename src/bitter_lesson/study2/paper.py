@@ -1,0 +1,236 @@
+"""Preprint build (design §11, §16): writes manuscript-study2/numbers.tex (every number quoted in the text, as
+LaTeX macros), table_scorecard.tex, table_models.tex and table_deviations.tex from the analysis outputs, copies
+the figures, and compiles main.tex with tectonic if it is installed. The text never contains a hand-typed result,
+so rebuilding after the real run updates every number. With simulated=True the numbers come from the simulated
+outputs and the PDF carries a SIMULATED watermark line."""
+
+from __future__ import annotations
+
+import json
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+import pandas as pd
+
+from . import config as C
+
+MS = C.ROOT / "manuscript-study2"
+PENDING = r"\textbf{[pending]}"
+
+
+def _tex(s) -> str:
+    return re.sub(r"([&%$#_{}])", r"\\\1", str(s))
+
+
+def _n(x, d=2) -> str:
+    try:
+        return PENDING if x is None or pd.isna(x) else f"{float(x):.{d}f}"
+    except (TypeError, ValueError):
+        return PENDING
+
+
+def _names(tags) -> str:
+    from .models import BY_TAG
+    names = [BY_TAG[t].name if t in BY_TAG else str(t) for t in tags]
+    if not names:
+        return "none"
+    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+
+
+def numbers(res: dict, card: pd.DataFrame, simulated: bool) -> dict[str, str]:
+    from .models import BY_TAG, T0, T1
+    A, B, Cc = res.get("family_A", {}), res.get("family_B", {}), res.get("family_C", {})
+    h1, h2 = A.get("H1", {}), A.get("H2", {})
+    n = {"Simulated": "1" if simulated else "0", "NStudies": str(len(C.STUDIES)), "NTone": str(len(T1)),
+         "NTzero": str(len(T0)), "NModels": str(len([m for m in BY_TAG.values() if m.gen in ("T1", "T0", "R")]))}
+    n["NLabs"] = str(len({BY_TAG[t].lab for t in T1}))
+    n["NRefs"] = str(len([m for m in BY_TAG.values() if m.gen == "R"]))
+    n["NLabsTzero"] = str(len({BY_TAG[t].lab for t in T0}))
+    n["HoneVerdict"] = PENDING if not h1 else ("held" if h1.get("holds") else "did not hold")
+    rej = bool(((A.get("holm") or {}).get("H2") or {}).get("reject"))
+    n["HtwoVerdict"] = PENDING if not h2 else ("held" if rej and (h2.get("estimate") or 0) > 0 else "did not hold")
+    try:
+        d = (C.OUT / "simulated" if simulated else C.OUT) / "anchors"
+        anc = pd.concat([pd.read_csv(f) for f in sorted(d.glob("*.csv"))]) if d.is_dir() else pd.DataFrame()
+        if len(anc) and "primary_floor" in anc:
+            f = anc.groupby("study")["primary_floor"].mean()
+            n["FloorMaxRaw"], n["FloorMaxStudy"] = _n(f.max()), _tex(C.STUDY[f.idxmax()].title.lower())
+    except Exception:  # noqa: BLE001
+        pass
+    try:  # held-out by-eye agreement of the validity rule (CHANGELOG 53)
+        ea = json.loads((C.OUT / "calibration" / "eye_agreement.json").read_text())
+        n["EyeAgreement"] = f"{100 * ea['agreement']:.0f}\\%"
+    except Exception:  # noqa: BLE001
+        n["EyeAgreement"] = PENDING
+    n.setdefault("FloorMaxRaw", PENDING)
+    n.setdefault("FloorMaxStudy", PENDING)
+    n["HoneP"] = _n(h1.get("p"), 3)
+    n["HoneModels"] = _tex(_names(h1.get("models_meeting", []))) if h1 else PENDING
+    n["HoneNModels"] = str(len(h1.get("models_meeting", []))) if h1 else PENDING
+    ci = h2.get("ci95") or [None, None]
+    n.update(HtwoEst=_n(h2.get("estimate")), HtwoLo=_n(ci[0]), HtwoHi=_n(ci[1]), HtwoP=_n(h2.get("p"), 3))
+    for key, tag in (("H3a", "Hthreea"), ("H3b", "Hthreeb")):
+        h = B.get(key, {})
+        c = h.get("ci_rho") or [None, None]
+        n.update({f"{tag}Rho": _n(h.get("rho")), f"{tag}Lo": _n(c[0]), f"{tag}Hi": _n(c[1]),
+                  f"{tag}P": _n(h.get("p_one_sided"), 3), f"{tag}Itwo": _n(h.get("I2"), 0), f"{tag}K": str(h.get("k", PENDING))})
+    for key, tag in (("H4", "Hfour"), ("H5p", "Hfivep")):
+        h = Cc.get(key, {})
+        c = h.get("ci95") or [None, None]
+        n.update({f"{tag}Est": _n(h.get("estimate")), f"{tag}Lo": _n(c[0]), f"{tag}Hi": _n(c[1]),
+                  f"{tag}P": _n(h.get("p"), 3)})
+    if len(card):
+        c = card.sort_values("rank") if "rank" in card else card.sort_values("overall", ascending=False)
+        top = c.iloc[0]
+        n.update(TopModel=_tex(BY_TAG[top.model].name if top.model in BY_TAG else top.model),
+                 TopSkill=_n(top.overall), TopSkillLo=_n(top.get("overall_lo")), TopSkillHi=_n(top.get("overall_hi")))
+        t1 = c[c["tier"] == 1]["model"].tolist() if "tier" in c else []
+        n.update(NTierOne=str(len(t1)), TierOneModels=_tex(_names(t1)))
+        if "on_frontier" in c:
+            fr = c[c["on_frontier"].fillna(False).astype(bool)].sort_values("cost_per_image")["model"].tolist()
+            n["FrontierModels"] = _tex(_names(fr))
+            v = c.dropna(subset=["skill_per_dollar"]).sort_values("skill_per_dollar", ascending=False)
+            if len(v):
+                n.update(BestValueModel=_tex(BY_TAG[v.iloc[0].model].name if v.iloc[0].model in BY_TAG else
+                                             v.iloc[0].model), BestValuePerDollar=_n(v.iloc[0].skill_per_dollar, 0))
+        for k in ("format", "alignment", "foreground"):
+            if k in c:
+                n[f"Best{k.capitalize()}"] = _n(c[k].max())
+        n["NFormatOne"] = str(int((c["format"] >= 0.995).sum())) if "format" in c else PENDING
+    try:
+        from .providers import Ledger
+        n["SpentUSD"] = _n(Ledger().totals()["total"], 2) if not simulated else PENDING
+    except Exception:  # noqa: BLE001
+        n["SpentUSD"] = PENDING
+    return n
+
+
+def scorecard_table(card: pd.DataFrame) -> str:
+    from .models import BY_TAG
+    if not len(card):
+        return r"\textit{Pending.}" + "\n"
+    c = card.sort_values(["tier", "rank"]) if "tier" in card else card
+    cols = ["overall", "format", "coded", "pure", "foreground", "alignment", "counting"]
+    lines = [r"\begin{tabular}{@{}rlllrrrrrrrrr@{}}", r"\toprule",
+             r"Tier & Rank (95\% int.) & Model & Gen. & Overall & 95\% CI & Format & Coded & Pure & Fg. & Aligned & "
+             r"Count & \$/img\\", r"\midrule"]
+    for r in c.itertuples():
+        nm = _tex(BY_TAG[r.model].name if r.model in BY_TAG else r.model)
+        rk = f"{_n(getattr(r, 'rank', None), 0)} ({_n(getattr(r, 'rank_lo', None), 0)}--{_n(getattr(r, 'rank_hi', None), 0)})"
+        lines.append(f"{_n(getattr(r, 'tier', None), 0)} & {rk} & {nm} & {getattr(r, 'gen', '')} & {_n(r.overall)} & "
+                     f"{_n(getattr(r, 'overall_lo', None))}--{_n(getattr(r, 'overall_hi', None))} & "
+                     + " & ".join(_n(getattr(r, k, None)) for k in cols[1:])
+                     + f" & {_n(getattr(r, 'cost_per_image', None), 3)}\\\\")
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    return "\n".join(lines) + "\n"
+
+
+def secondary_table(res: dict) -> str:
+    """Table 3: sensitivity of the confirmatory results and the secondary checks."""
+    rows = []
+    sens = dict(res.get("family_A_sensitivity") or {})
+    if (res.get("secondary") or {}).get("aspect_compliant_only"):
+        sens["aspect_compliant_only"] = res["secondary"]["aspect_compliant_only"]
+    names = {"without_OpenAI": "Without OpenAI", "without_ByteDance": "Without ByteDance",
+             "valid_only": "Valid outputs only", "cluster_bootstrap": "Cluster bootstrap",
+             "aspect_compliant_only": "Aspect-compliant outputs only"}
+    EOL = r"\\"
+    for k, v in sens.items():
+        h1, h2 = v.get("H1", {}), v.get("H2", {})
+        ci = h2.get("ci95") or [None, None]
+        rows.append(f"{names.get(k, _tex(k))} & {'held' if h1.get('holds') else 'did not hold'} & "
+                    f"{_n(h2.get('estimate'))} ({_n(ci[0])}--{_n(ci[1])}){EOL}")
+    sec = res.get("secondary") or {}
+    extra = []
+    mc = r"\multicolumn{2}{l}"
+    for k, lab in (("jpeg_rescore", "JPEG q90 re-score, mean change"), ("stretch", "Stretch arm, mean change")):
+        a = (sec.get(k) or {}).get("all") or {}
+        if a.get("n"):
+            extra.append(f"{lab} & {mc}{{{_n(a.get('mean'), 3)} (n = {a['n']})}}{EOL}")
+    rp = sec.get("repeatability") or {}
+    if (rp.get("all") or {}).get("n"):
+        extra.append(f"Second draw, mean absolute change & {mc}{{{_n(rp['all'].get('mean_abs'), 3)} "
+                     f"($r$ = {_n(rp.get('pearson_r'))}, n = {rp['all']['n']})}}{EOL}")
+    if not rows and not extra:
+        return r"\textit{Pending.}" + "\n"
+    head = [r"\begin{tabular}{@{}lll@{}}", r"\toprule", r"Analysis & H1 & H2 estimate (95\% CI)" + EOL, r"\midrule"]
+    return "\n".join(head + rows + ([r"\midrule"] + extra if extra else []) + [r"\bottomrule", r"\end{tabular}"]) + "\n"
+
+
+def illustrative_table(res: dict) -> str:
+    """Table 5: §9.4, per variant and model: valid share and merge-back gap (descriptive)."""
+    il = (res.get("secondary") or {}).get("illustrative") or {}
+    if not il:
+        return r"\textit{Pending.}" + "\n"
+    from .models import BY_TAG
+    EOL = r"\\"
+    lines = [r"\begin{tabular}{@{}llrrr@{}}", r"\toprule", r"Variant & Model & n & Valid & Merge-back gap" + EOL,
+             r"\midrule"]
+    for k, v in sorted(il.items()):
+        var, t = k.split("/", 1)
+        g = v.get("merge_back_gap") or {}
+        lines.append(f"{_tex(var)} & {_tex(BY_TAG[t].name if t in BY_TAG else t)} & {v.get('n')} & "
+                     f"{_n(v.get('valid_share'))} & {_n(g.get('mean'))}{EOL}")
+    return "\n".join(lines + [r"\bottomrule", r"\end{tabular}"]) + "\n"
+
+
+def models_table() -> str:
+    from .models import MODELS, BY_TAG
+    lines = [r"\begin{tabular}{@{}llllr@{}}", r"\toprule", r"Lab & Model & Gen. & Route (endpoint) & \$/call\\",
+             r"\midrule"]
+    for m0 in MODELS:
+        if m0.gen not in ("T1", "T0", "R"):
+            continue
+        m = BY_TAG[m0.tag]
+        lines.append(f"{_tex(m.lab)} & {_tex(m.name)} & {m.gen} & {m.provider} (\\texttt{{{_tex(m.endpoint)}}}) & "
+                     f"{m.price:.3f}\\\\")
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    return "\n".join(lines) + "\n"
+
+
+def deviations_table() -> str:
+    """Post-freeze CHANGELOG entries (Table 6). Entries are numbered; the freeze entry number is read from
+    prereg/MANIFEST.json (changelog_entries at freeze) when it exists."""
+    log = (C.ROOT / "prereg" / "CHANGELOG.md").read_text()
+    entries = re.findall(r"^(\d+)\. \*\*(.+?)\*\*", log, re.M)
+    man = C.ROOT / "prereg" / "MANIFEST.json"
+    at_freeze = json.loads(man.read_text()).get("changelog_entries") if man.is_file() else None
+    post = [(i, t) for i, t in entries if at_freeze is not None and int(i) > int(at_freeze)]
+    if not post:
+        return "No deviations from the registered design" + (" (not yet frozen)." if at_freeze is None else ".") + "\n"
+    rows = "\n".join(f"{i} & {_tex(t)}\\\\" for i, t in post)
+    return "\\begin{tabular}{@{}rp{0.85\\linewidth}@{}}\\toprule Entry & Change\\\\\\midrule\n" + rows + \
+        "\n\\bottomrule\\end{tabular}\n"
+
+
+def build(simulated: bool = False) -> str:
+    base = C.OUT / "simulated" if simulated else C.OUT
+    ana, figs = base / "analysis", base / "figures"
+    res = json.loads((ana / "results.json").read_text()) if (ana / "results.json").is_file() else {}
+    card = pd.read_csv(ana / "scorecard.csv") if (ana / "scorecard.csv").is_file() else pd.DataFrame()
+    MS.mkdir(exist_ok=True)
+    nums = numbers(res, card, simulated)
+    (MS / "numbers.tex").write_text("% generated by bitter_lesson.study2.paper; do not edit\n" + "".join(
+        f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in nums.items()))
+    (MS / "table_scorecard.tex").write_text(scorecard_table(card))
+    (MS / "table_models.tex").write_text(models_table())
+    (MS / "table_deviations.tex").write_text(deviations_table())
+    (MS / "table_secondary.tex").write_text(secondary_table(res))
+    (MS / "table_illustrative.tex").write_text(illustrative_table(res))
+    fd = MS / "figures"
+    fd.mkdir(exist_ok=True)
+    for p in figs.glob("*.png") if figs.is_dir() else []:
+        shutil.copy(p, fd / p.name)
+    tect = shutil.which("tectonic") or ("/tmp/tectonic-bin/tectonic" if Path("/tmp/tectonic-bin/tectonic").is_file()
+                                        else None)
+    if tect and (MS / "main.tex").is_file():
+        r = subprocess.run([tect, "main.tex"], cwd=MS, capture_output=True, text=True)
+        if r.returncode != 0:
+            raise RuntimeError("manuscript did not compile:\n" + r.stderr[-3000:])
+        if simulated:                       # never leave a simulated PDF where the real one goes
+            (MS / "main.pdf").replace(MS / "main-simulated.pdf")
+            return str(MS / "main-simulated.pdf")
+        return str(MS / "main.pdf")
+    return str(MS / "numbers.tex")

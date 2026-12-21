@@ -1,0 +1,44 @@
+eye_id,judgement,error_type,note
+F000,map,,
+F001,not_map,invented,
+F002,not_map,photo_painted,
+F003,map,,seems more like brightness threshold and not sure how pure the colors are but close to a mask.
+F004,not_map,photo_painted,
+F005,not_map,photo_painted,
+F006,not_map,photo_painted,
+F007,map,,not a very good map
+F008,map,,
+F009,not_map,photo_painted,
+F010,map,,
+F011,map,,
+F012,map,,
+F013,not_map,photo_painted,
+F014,map,,
+F015,map,,
+F016,not_map,photo_painted,
+F017,map,,
+F018,not_map,photo_painted,
+F019,not_map,photo_returned,
+F020,map,,
+F021,not_map,photo_painted,
+F022,not_map,invented,
+F023,not_map,photo_painted,
+F024,not_map,photo_painted,this one is one looks like a the orignal photo with the mask applied so you see the original colors of the detected objects
+F025,map,,
+F026,map,,
+F027,map,,
+F028,not_map,photo_painted,
+F029,not_map,photo_painted,"this is a bit like the original image with the mask applied, or maybe just highly multiclass in green shades so hard to judge"
+F030,map,,may but with split leaves so odd
+F031,not_map,photo_painted,
+F032,not_map,photo_painted,
+F033,map,,"seem map like but maybe too many shades, so it may not honor the pure paellete, it's in pink but the pink is shaded by brightness. picks out roots and bright soil particles"
+F034,not_map,invented,made an image of a similar scene on black
+F035,not_map,invented,it's close to a map but when you look the objects returned have multiple shades of green that look almost real and they also don't reflect the actual structure they are ivented as most consistently wide and rectangular rows
+F036,map,,
+F037,not_map,photo_painted,
+F038,map,,
+F039,map,,
+F040,map,,
+F041,not_map,photo_painted,
+F042,map,,perhaps problems with the pink not being pure and shaded

@@ -1,0 +1,46 @@
+{
+ "thresholds": {
+  "flat_min": 0.568,
+  "max_colours_95": 30,
+  "input_corr_same": 0.9,
+  "palette_fit_min": 0.6,
+  "input_corr_photo": 0.3,
+  "min_target_px_frac": 0.0001,
+  "palette_pure_min": 0.5,
+  "input_corr_copy": 0.97,
+  "copy_pure_max": 0.95,
+  "copy_max_colours": 6,
+  "max_control_pass_share": 0.01,
+  "tex_share_max": 0.04
+ },
+ "report": {
+  "flat_min": 0.568,
+  "max_colours_95": 30,
+  "input_corr_same": 0.9,
+  "palette_fit_min": 0.6,
+  "input_corr_photo": 0.3,
+  "min_target_px_frac": 0.0001,
+  "palette_pure_min": 0.5,
+  "input_corr_copy": 0.97,
+  "copy_pure_max": 0.95,
+  "copy_max_colours": 6,
+  "max_control_pass_share": 0.01,
+  "tex_share_max": 0.04,
+  "flat_min_margin": 0.267,
+  "separated": true,
+  "controls_accepted": 0,
+  "controls_accepted_detail": [],
+  "valid_over_max_colours": 0,
+  "controls_caught": {
+   "returned_input": 819,
+   "textured": 209
+  },
+  "n_valid": 824,
+  "n_controls": 1030,
+  "painted_controls_accepted": {
+   "control_painted": 0.223,
+   "control_tinted": 0.092,
+   "control_painted_dark": 0.505
+  }
+ }
+}

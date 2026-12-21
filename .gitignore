@@ -35,3 +35,16 @@ output/hard_cases/*/
 output/figures/**/*.png
 output/figures/*.png
 output/report/*.html
+
+# Study 2: large or released elsewhere (the data release carries inputs, references and outputs)
+data/study2/cache/
+data/study2/prepared/
+runs/study2/calls/
+release/
+manuscript-study2/*.aux
+manuscript-study2/*.log
+manuscript-study2/*.out
+manuscript-study2/*.bbl
+manuscript-study2/*.blg
+site-preview/
+manuscript-study2/main-simulated.pdf

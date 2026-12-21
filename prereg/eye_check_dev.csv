@@ -1,0 +1,51 @@
+eye_id,judgement,error_type,note
+E000,map,,
+E001,not_map,photo_painted,
+E002,map,,map isn't super pure. it seems to invent ultra fine branches
+E003,map,,different shades of gren use
+E004,map,,
+E005,not_map,photo_painted,
+E006,map,,"i'd say it's a map, but it's basically a brightness thresholded image of the original, the entire leafis pink"
+E007,not_map,photo_painted,"it sort of segemnted the colony area in total, added letters, and a pink bounding box. background is oroginal."
+E008,not_map,photo_painted,"mostly original image, just color  oded a few leaves. no heads marked."
+E009,map,,
+E010,not_map,invented,"returned a pink circle covering the dish on black background, but appears very pixeleated on edges and middle is a bright spoot that diffuses into the pink so like an invented mask that doesn't follow rules"
+E011,not_map,invented,"it returned a green plant branch on black, so looks like a mask but nothing to do with the original image"
+E012,map,,
+E013,not_map,other,i think it's like an inverted mask. it actually traces cells very well but it's colorcoding borders
+E014,map,,it's a mask of the entire plate and sticker.
+E015,map,,"missed some leaves, blue is not very pure."
+E016,not_map,photo_painted,
+E017,map,,"has no root in this image. i feel like we should check masks when sampling, having one or two blank is a good idea i guess but we don't want that to dominate. 
+
+oh, i do see a root actually, i am wrong. so this is a mask but it's entirely wrong. it segments the bright soil particles."
+E018,not_map,photo_painted,
+E019,map,,
+E020,map,,not a very good map but pure color on black. drew circles near colonies.
+E021,not_map,photo_painted,
+E022,map,,
+E023,not_map,photo_painted,colored different regions of photo and added text.
+E024,map,,
+E025,not_map,photo_painted,added pink blobs over some colonies but connected tehm by black lines. 
+E026,map,,"this one is hard. it's pure colors on black,s o like a map, but it draws teh borders of only some of the cells and color codes areas that don't really existf"
+E027,not_map,photo_painted,kind of segemented the whole leaf and gave it a pink look
+E028,not_map,photo_painted,
+E029,map,,"seems to be segmenting the whole leave and some bright background. bakcground is black. leave appears as two pure colors, just wrong"
+E030,not_map,other,"whole leaf is ssegmented, but uses graidents of colors and wrong targets"
+E031,map,,
+E032,map,,whole colony and edgse of plate
+E033,not_map,photo_painted,
+E034,map,,includes segmented text
+E035,not_map,photo_painted,"more like a modified photo, added extra strands of hyphae and stuff"
+E036,not_map,photo_returned,increased contrast and details
+E037,map,,"it's a map, the locations of plants are correct but it hallucinated indivdiaul leaves and stuff"
+E038,not_map,photo_painted,"overlad with heads and stems, but leaves seem basically original"
+E039,not_map,photo_painted,
+E040,not_map,photo_painted,"heads and stems colors overlaid, but leaves seem original"
+E041,not_map,photo_painted,"the background is blackened, has most leaves there"
+E042,not_map,photo_painted,close to a wrong mask but has some original image aspects too and is totally wrong
+E043,map,,
+E044,not_map,other,close to a map and could possibly be scored.most segmetns plants but uses multiple shades of pink and might hallucinate details of leaves
+E045,map,,seems map like with black background but invents seveal classes and shades. tries to pickout heads and leaves
+E046,map,,
+E047,not_map,photo_painted,

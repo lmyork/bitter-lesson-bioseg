@@ -1,0 +1,311 @@
+# Change log (append-only)
+
+Each entry gives the date, the files changed (in backticks), what changed, why, whether any model output
+had been seen, and which results it affects. Entries are never edited or removed.
+
+---
+
+## 2026-12-18: Pre-freeze specifications (implementation of design v1.1)
+
+No model output had been seen under this design. These entries record choices the design left open,
+or where the implementation deviates from its wording. They are part of the registration.
+
+### Analysis
+
+1. **Mixed model df** (`src/bitter_lesson/study2/analysis/stats.py`).
+   - The design asks for Satterthwaite df, which the Python stack lacks.
+   - The secondary Experiment 3b mixed model is fitted by REML in statsmodels: crossed random intercepts and treatment slopes for study and model, plus a random intercept for parent.
+   - It is tested with t on (number of studies − 1) df.
+   - It remains secondary. The primary test is the paired cluster bootstrap.
+2. **H1 p-value for Holm** (`analysis/stats.py`).
+   - H1 is a decision rule, so for Holm it needs a p-value.
+   - The p-value is the bootstrap probability that the max-t null statistic reaches T. T is the 2nd largest, over models, of each model's 5th largest t across studies.
+   - The rule "≥ 2 models with lower bound > 0 on ≥ 5 studies" holds at simultaneous level 1 − α exactly when p ≤ α.
+   - The 97.5 % simultaneous bounds are reported as designed.
+3. **Bootstrap p-values for H2, H4 and H5′** (`analysis/stats.py`).
+   - The test is the null-centred bootstrap, p = (1 + #{θ* − θ̂ ≥ θ̂}) / (B + 1), with the direction reversed for H5′.
+   - B = 10,000.
+   - Units (H2) or parents (H4, H5′) are resampled within studies.
+4. **Rules for H3** (`analysis/stats.py`).
+   - A study needs at least 4 images.
+   - A study whose predictor or score is constant is excluded, and the exclusion is reported.
+   - Ties are handled by average ranks.
+   - ρ is clipped at ±0.97.
+   - The HKSJ SE is truncated so it is never smaller than the REML SE. The test is t with k − 1 df.
+5. **Coarser clustering sensitivity:** whole clusters (institution, contributor, species and so on) are resampled within studies.
+
+### Sampling
+
+6. **Zoom and separation parents** (`selector.py`).
+   - "Lower half of `thick_p10`" and "upper half of `bhatt`" are taken relative to the study's own stage-1 set, split at its median.
+   - The first 3 qualifying positions in draw order are the parents.
+7. **Second draws** (`runner.py`).
+   - The 16 stage-1 images are position 1 of every study plus position 2 of six studies, chosen with seed 20263218.
+   - Each image is run on the 9 T1 models without Grok.
+8. **Seeds:**
+   - selector: 20261218 + study number;
+   - manipulations: 20262218;
+   - schedule: 20263218;
+   - bootstrap: 20264218 (+ offsets);
+   - per-call seeds: SHA-256 of input, model and draw.
+
+### Studies
+
+9. **Wheat** (`studies/plant.py`).
+   - Eligibility adds "at least 50 head pixels in the reference", because the H3 target (heads) must exist.
+   - Paper-1 images are excluded by exact pixel hash, since their HF row offsets were never mapped to file names.
+   - Institutions with no parseable unit ID are capped at 2 of 20.
+10. **Rosettes** (`studies/plant.py`).
+    - **Pot grid:** the tray's pot grid is fixed once, by k-means (k = 20) on plant centroids over all annotated frames. The pot square side is the median nearest-centre distance.
+    - **Separability rule:** exactly one plant component (11-px dilation) meets the square, and no component crosses its edge.
+    - **Growth stage strata:** days after sowing < 28, 28–34, ≥ 35.
+    - **Paper-1 pots:** excluded (§3.1 rule 2), so the pool is below 20 pots. The shortfall is accepted, as the design allows.
+11. **Cells** (`studies/plant.py`).
+    - The crop window side is half the shorter image side. It is placed at the highest grey-level variance (stride 8, ties by seed).
+    - Cell fragments cut by the window that are smaller than 50 px are dropped from the reference.
+12. **Anatomy crop** (`studies/plant.py`).
+    1. Gaussian blur 5×5.
+    2. Otsu threshold. The side that touches the image border least is the section.
+    3. Opening 7×7.
+    4. Largest component.
+    5. Bounding box plus a 5 % margin on each side.
+13. **Veins** (`studies/plant.py`).
+    - The reference is `*_seg.png` within `*_roi.png`, cropped to the ROI's bounding box.
+    - The CNN's held-out leaves are **not yet confirmed**. Until they are, all leaves are eligible and the specialist comparison is flagged.
+    - The unit is the tree (site + T-number). Trees SLF-T111, T114 and T116 are excluded (pilot).
+14. **MV003** (`studies/microbe_uav.py`).
+    - The source defines no test split, so all 30 plates except the 3 pilot plates (13, 16, 26) are eligible.
+    - The stratum is strain × nitrogen. The day (growth stage) is the random image choice within each plate and is not a balancing level.
+    - The reference is the black area of the gt mask, cropped at (1188, 684) to the 1504-px transmission frame.
+15. **Colony counting (AGAR)** (`studies/microbe_uav.py`, `decode.py`, `roundtrip.py`).
+    - **Unit:** the plate is AGAR's `sample_id`, which can differ from the file name.
+    - **Countable:** `colonies_number` ≠ −1, and the number of non-contaminant boxes equals `colonies_number` (box completeness).
+    - **Colony range:** 5–80 colonies, counting contaminant boxes. AGAR's `colonies_number` leaves contaminants out (demo plate 734: 54 listed, plus 24 contaminant boxes).
+    - **Contaminants:** counted as colonies, because the prompt is class-agnostic.
+    - **Demo plates:** the 40 public demo plates are development and illustrative material, excluded from the pool.
+    - **Strata:** read from the plate's `classes`.
+    - **Decoder:** connected components use **4-connectivity**, so a 1-px black line separates touching colonies. With 8-connectivity the oracle ceiling on the demo was 0.88.
+    - **Oracle:** ellipses are drawn largest first, with 1-px black lines where two touch. On the 30 countable demo plates the oracle scores detection F1 = 1.000 at native resolution and at the 1 MP grid (minimum 0.981 at the 0.59 MP grid).
+
+### Pipeline
+
+16. **Input preparation** (`prepare.py`).
+    - The image is padded with grey (128) along one axis to the nearest of the five aspects, then the padded canvas is resized: INTER_AREA when shrinking, bicubic when enlarging.
+    - Bicubic enlargement can bleed up to 2 px of content into the padding.
+    - PNG at compression level 6, checked lossless on encode.
+17. **Reading outputs** (`readout.py`).
+    - The full returned frame is mapped proportionally onto the requested canvas. A frame of a different aspect is therefore stretched and flagged.
+    - The content box is cut on the output grid and decoded there. Labels are resampled to the reference with pixel-centred nearest neighbour.
+    - The padding is reported as % black and % grey.
+18. **Shift-corrected score** (`scoring.py`).
+    - **Mask studies:** the search covers all integer shifts within ±40 px on the 1024 content grid, by FFT correlation with zero fill. The smallest shift wins ties. The shift is then applied in reference pixels.
+    - **Colonies:** centroids are translated on a 4-px grid, then refined at 1 px.
+19. **Instance decoder** (`decode.py`).
+    - Paper 1's thresholds are kept.
+    - It runs on each model's output grid, with area thresholds scaled to that grid, instead of on a fixed 512 grid.
+20. **Validity** (`validity.py`).
+    - **Features:** palette fit (RGB distance < 60, or vivid/black for instance maps), flatness, grey-level correlation with the input, and colour counts.
+    - **Rule:** invalid if palette fit < 0.60 or flatness < 0.60. Such an output is classed "photo" if its correlation with the input is ≥ 0.50, otherwise "invented". "Empty" means the top colour covers > 99.9 % of the frame or the target covers < 0.01 %.
+    - **Calibration:** thresholds are re-calibrated on perfect labels and synthetic controls, then checked on the pilot as designed. The calibrated values replace the defaults in a logged entry before the freeze.
+21. **Zoom arms** (`manipulations.py`).
+    - Both arms are 1:1, 1024-px canvases. The crop side is half the shorter parent canvas side, limited by the content.
+    - The crop is centred at the highest grey-level variance within the content (stride 4, ties by seed) and cut from the native image.
+    - Arm (a) places it at the parent scale and arm (b) at 2× that scale, both centred on grey. The achieved scale is logged.
+22. **Noise challenge** (`manipulations.py`).
+    - The noise goes on the content only, never the grey padding.
+    - The noise field is seeded per parent. σ is found by bisection until the realised `bhatt` is within 3 % of half the parent's.
+    - σ, realised `bhatt`, ΔE2000 between means before and after, and the clipped share are logged.
+23. **JPEG sensitivity and oracle** (`runner.py`, `roundtrip.py`): 4:2:0 JPEG at quality 90. The oracles for Grok and Seedream 4 use the same JPEG.
+24. **Provider caps** (`config.py`): fal $75 and OpenRouter $40, inside the $100 total cap enforced by the ledger.
+25. **Prompts** (`prompts.py`).
+    - Version 1 of each template is frozen as written. The texts and their SHA-256 are recorded in `MANIFEST.json`.
+    - The rosette and cell templates ask for "bright, saturated, flat" colours with black gaps, as the instance decoder expects.
+26. **Loader fixes found while building the pools** (`studies/plant.py`, `pool.py`).
+    - **PRMI masks** are RGBA. The alpha channel is always 255, so the mask is now the maximum over the three colour channels only, thresholded at > 128, as in paper 1. Before this fix every pixel read as root and no image was eligible.
+    - **Images tried per unit:** at most 25 (`MAX_TRIES`), in the seeded random order, before the unit is dropped as ineligible. This bounds the time spent on PRMI tubes with thousands of frames.
+    - **Wheat:** the paper-1 raw palette is confirmed; many GWFSS images have no head pixels (early growth stages), and those units are dropped by the existing ≥ 50 px rule.
+27. **Analysis code** (`analysis/stats.py`, `analysis/hypotheses.py`, `analysis/figures.py`).
+    - **Partial ρ controlling for `fg_pct`** (design §8, "also reported"): per study, the Pearson correlation of the residuals of rank(predictor) and rank(score) after regression on rank(`fg_pct`). Fisher z with variance 1.06/(n−4); pooled with the same REML + HKSJ meta-analysis.
+    - **Boundary per area** (`perim_per_area`) is analysed descriptively by the same meta-analysis. Pool features `fg_pct` and `perim_per_area` are carried into the selection and score rows.
+    - **The mixed model** takes a fresh 0..n−1 index and numeric `treated`; the configuration module is no longer imported as `C`, which clashed with the formula's `C()` for categorical terms.
+    - **Bootstrap replicates:** `run_all(n_boot)` now reaches the H4 and H5′ bootstraps too (default 10 000 everywhere).
+    - **Figure 3** plots the T0 and T1 levels from the H2 result itself, i.e. the paired positions 1–5 images, with dodged direct labels.
+    - The full analysis and every figure were run end to end on simulated outputs (`output/study2/simulated/`).
+28. **Rosettes: second tray** (`studies/plant.py`, design §3 table and §5.2).
+    - **Why:** Tray032 has 20 pots, and paper 1 used 9 of them, so only 11 units were left for a 20-image sequence plus reserves.
+    - **Change:** the pool now also draws from PSI_Tray031, the only other annotated tray in the ALED record (Zenodo 168158; 43 annotated frames, the same sowing date and camera geometry). Each tray gets its own pot grid. The unit is tray × pot, and the cluster is the tray.
+    - **Exclusions:** paper 1 used two Tray031 plants as in-context exemplars (`exemplar_01_d31`, `exemplar_02_d39`), so their pots (Tray031 pots 10 and 02) are excluded like the test pots.
+    - **Result:** 40 pots, 11 excluded, 29 eligible (Tray031 18, Tray032 11). Decided before any selection was frozen.
+29. **Wheat: paper-1 exclusion and RRES units** (`studies/plant.py`, `audit/independence/units.py`).
+    - **Paper-1 images mapped:** paper 1 took its 12 wheat images (10 test, 2 exemplars) by Hugging Face row offset through the datasets-server API, which re-encodes them, so the pixel-hash check never matched. They are now mapped to file names by 64×64 grey-thumbnail distance (≤ 1.0 grey level; the 12 matches are ≤ 0.11 and the next candidates ≥ 22). The whole unit of every match is excluded. The map is in `audit/independence/wheat_gwfss_paper1_map.json`. This closes the open item in `audit/independence/README.md`.
+    - **RRES units:** GWFSS stores some RRES photos twice, once as `15-1-NIT-…` and once with a numeric prefix (`0_15-1-NIT-…`). The plot rule now allows the prefix, so both copies fall in the same plot. A thumbnail scan of all 1 096 labelled images found 14 duplicate pairs, all RRES and all across units before the fix, and none after. Units: 736 → 716.
+    - The wheat pool was rebuilt after both fixes, before any selection was frozen.
+30. **One target colour for two-class studies** (`studies/base.py: BINARY_TARGET_RGB`, prompts).
+    - **Why:** the binary, thin-network and colony studies used red (lesions, veins, colonies, fungal) or green (PRMI, SCS). Green is the natural colour of the SCS target, so a returned photo could land near the "canopy" colour; red has a milder form of the same problem for rust lesions. A single colour also makes the two-class studies comparable.
+    - **Change:** all six two-class studies and the colony study now ask for magenta (RGB 255, 0, 255), which no plant, soil, agar or stain in these images has naturally. Multi-class (wheat, anatomy) and instance palettes are unchanged.
+    - **Effect:** the prompt texts and SHA-256 of lesions, PRMI, veins, colonies, SCS and fungal changed (template versions stay 1: no model had been run with them). Decoders and scoring read the palette, so they are unchanged.
+31. **Fineness measured at native resolution** (`image_metrics.py`, `pool.py`).
+    - **Why:** on the 1024 grid, `thick_p10` took only a few odd whole-pixel values for fine-structure studies (anatomy 3, 5, 7, 9 px; about half the anatomy pool at exactly 3), so the tertile cuts and the H3a correlation were limited by measurement resolution.
+    - **Change:** local thickness is measured on the reference target at its native resolution and converted to 1024-grid px by the image's content scale. The radius grid now uses every distinct distance-transform value up to 8 px (square roots of integers) instead of 0.5-px steps. The grid-measured values are kept as `thick_p10_grid` and `thick_med_grid`. Every other metric (including `bhatt`) is still measured on the 1024 grid.
+    - All pools were rebuilt with the new measure before any selection was frozen.
+32. **Cells: shortfall accepted** (design §3 table, §5 rule 5).
+    - **Dry run:** the StomataQuant S2 test split has 27 eligible specimens after the paper-1 exclusions, 14 of them from one contributor (`set9`). With the contributor cap (≤ 2 in 10, ≤ 3 in 20) and the dev and reserve images taken first, the selector draws 14 images: positions 1–10 complete, positions 11–14 in stage 2, 6 short of 20.
+    - **Decision:** accept n = 14 under the existing shortfall rule (take all eligible units in drawn order, report n, never repeat). The cap is not raised, so no contributor dominates, and S1/S3 (the source model's training sets) are not added, so the test-split rule stands.
+    - **Effect on analysis:** cells contributes 10 images to every stage-1 analysis and 14 to analyses over positions 1–20; the per-study n is reported. Decided before any selection was frozen.
+33. **Development-exposure audit; four fungal plates excluded** (`studies/microbe_uav.py`, design §3.1, §3.4).
+    - **Audit:** every earlier exploratory session on this machine (other agent tools as well as this repository) was searched for images from the ten pools. Images sent to a model count as development use.
+    - **Found:** MV003 plates 1, 14, 15 and 18 were sent to NB3 and NB2 through OpenRouter on 13 December 2026, in exploratory 6-zone, few-shot and figure work outside this repository. Other plates appear only in a printed list of the U-Net's scores; no image of theirs was sent, so they stay eligible. The earlier `roots-prmi-benchmark` NB3 run used the same 12 PRMI images as paper 1, which are already excluded. The rhizobox and switchgrass images used elsewhere are not from any pool. No other pool's images were found.
+    - **Change:** plates 1, 14, 15 and 18 are excluded as development units (`Fungal.DEV_PLATES`), like the pilot plates 13, 16 and 26.
+    - **Result:** 30 plates, 7 excluded, 23 eligible. With the pilot unit and 3 reserves taken first, the draw gives 19 images: positions 1–10 complete, one short at position 20, under the shortfall rule (as for cells, item 32). The other nine studies' draws are unchanged. Decided before any selection was frozen.
+34. **§9.4 implemented: finer label sets with merge-back scoring** (`illustrative.py`, `models.py`, `providers.py`, `prereg.py`, `__main__.py`, design §9.4).
+    - **Why:** §9.4 had no code, and its outputs could only be shown, not checked. Exploratory calls on 13 December 2026 (item 33) had NB3 separate lateral from main roots and split a fungal colony into plug, dense body and sparse margin.
+    - **Design:** six variants ask for classes the datasets never annotated: wheat awns apart from the spike body; main and lateral roots (PRMI); lesion, healthy tissue and background (PlantSeg); six plate zones (MV003); colony types on mixed AGAR plates, zero-shot and one-shot. The finer classes merge back onto the dataset's classes, and the merged map is scored against the existing reference exactly as in the benchmark. The merge-back gap is the merged score minus the standard prompt's score on the same image and model. Colony types are also scored directly: type agreement on matched colonies under the better of the two colour-to-species assignments.
+    - **Images and models:** fixed in advance. For the plant and fungal variants, the development unit and the first unused reserve; for colony types, two mixed-culture AGAR demo plates as queries and a third as the one-shot example, drawn with seed 20265218. NB3 plus the two non-Google T1 models with the highest stage-1 index, chosen by code after Experiment 1. About 54 paid calls, within the §10 line of $3.
+    - **Example images:** request bodies take optional example images after the image to label; the cache key covers all of them. Requests without examples, and their cache keys, are unchanged. Single-image T0 endpoints refuse examples.
+    - The prompts' SHA-256 are written to `MANIFEST.json` at the freeze. Offline check: perfect refined maps merge back to a 4-class mIoU of 1.000 on wheat, to the resampling ceiling on the binary studies, and to detection F1 and type agreement of 1.000 on the colony plates. Tests: `tests/study2/test_design.py`.
+35. **Development (pilot) units come from already-used images** (`pool.py: build_used`, `selector.py: choose_dev`, design §3.2 step 2, §6.5).
+    - **Why:** the pilot checks formats, seeds, grids, the validity rule and prompt readability, not accuracy, so it does not need unseen images. The old rule took one fresh unit per study from the pool, which cost a benchmark image in the two studies already short (cells, fungal). Units already used (paper 1, earlier pilots, development, the AGAR demo with the full set) are excluded from the benchmark anyway; showing them to models again adds no exposure.
+    - **Rule:** `pools` also writes `<study>_used.jsonl`: one eligible image (same eligibility and preparation as the pool, seeded per unit) for every unit excluded as used. Units excluded for other reasons (for example on both sides of a source split) are never used. The draw no longer takes a development unit from the pool: after the sequence is drawn, one used unit is taken for each aspect ratio in the sequence, most frequent first, at random with the study's seed + 1. An aspect no used unit has is covered by an undrawn pool unit of that aspect (else a reserve of that aspect), which then never enters the benchmark. A study with no eligible used unit would keep the old rule; none does.
+    - **Effect** (dry run, 2026-12-19): 11 development units, all already used: one per study (wheat, cells, lesions, anatomy, PRMI: paper 1; rosettes: a paper-1 exemplar pot; veins, SCS, fungal: earlier pilot or development units; colonies: a §9.4 demo plate), plus SCS_SHD_007 for 9:16. They cover all five aspects, so no pool unit is spent. Fungal now fills all 20 positions (shortfall withdrawn; item 33's 19 is superseded) and cells draws 15 instead of 14 (item 32). Because the draw no longer removes a development unit before the reserves, the reserves and sequences were redrawn: stage-1 overlap with the previous dry run is 10/10 for wheat, lesions, veins and SCS, 9/10 for rosettes, cells and fungal, 6/10 for anatomy and PRMI (colonies changed pool, item 36). The flagged near-duplicate pairs are ones already reviewed (SCS_SHD_089/158; MV003 plates 3/8). Pre-flight: 11 units ($7.9) and cross-provider check ($1.1); the contingency falls from $9.1 to $8.3.
+    - Decided before any selection was frozen and before any pilot call.
+36. **AGAR public demo as the first colony-counting fallback** (`studies/microbe_uav.py`, design §2.1, §15).
+    - **Why:** the full AGAR set needs registration and a licence reply that may not come. The 40 demo plates are real AGAR plates, 10 from each of its four subsets (bright, dark, vague, lower-resolution), with the same cameras, boxes and species. 30 are countable (5–80 colonies, boxes complete), covering all four culture strata. They are public, so the study can be reproduced by anyone.
+    - **Rule:** if the full set is not available at the freeze, the pool is the 30 countable demo plates minus the three §9.4 colony-type plates (11884, 11761, 11764, drawn with seed 20265218), which become the used (development) units: 27 plates. Draw, unit rule, prompt and scoring are unchanged. ADBC and the Zenodo set move to second and third. The earlier sentence "the demo plates are never the benchmark" is withdrawn.
+    - **Caveats stated in the paper:** the plates were picked by the dataset authors as representative, not sampled, so the colony results describe this curated set; the decoder and ellipse oracle were built on their reference boxes, but no model output on them has been seen; strata are uneven (B. subtilis 6, mixed with P. aeruginosa 3, other mixed 6, other single 12).
+    - Decided before any selection was frozen and before any model call on colony plates.
+37. **Exploratory calls on three ineligible AGAR demo plates** (development exposure record; no design change).
+    - On 20 December 2026, demo plates 525 (*B. subtilis*, bright, 83 colonies), 5206 (*S. aureus*, dark, 101) and 14581 (*E. coli* + *S. aureus*, lower-resolution, 125) were sent to NB3 on fal. All three have more than 80 colonies, so none is in any pool under the full set or the demo fallback. 14 calls, $0.75, separate ledger and cache (`runs/exploratory/`); scripts outside the package; outputs in `output/study2/exploratory/`.
+    - **Prompts:** the frozen colony prompt (v1) and three rewrites: v2 and v3 add instructions about small, rim-hidden and overlapping colonies (v3 also asks for shrunken blobs); v4 only strengthens the gap sentence. Plate 525 also got two more seeds with v1.
+    - **Result:** every output was valid and had almost no invented colonies (0 false positives in 14 outputs). Detection F1 with v1: 525 0.97, 0.73, 0.72 over three seeds; 5206 0.97; 14581 0.92. The rewrites gave 525 0.66–0.74, 5206 0.975, 14581 0.91–0.92: no better than v1 once the seed spread on 525 is seen. Misses are almost all touching colonies painted as one fused blob, not colonies left out.
+    - **Decoder check (offline, no calls):** splitting fused blobs with a distance-transform watershed raised the fused 525 outputs to 0.92–0.95 and 5206 to 0.99, but split large irregular colonies on 14581 (F1 0.92 → 0.73, about 26 false colonies) and lowered the good 525 run. Not adopted: it trades one error for another, and it would be tuned on these plates.
+    - **Decisions:** the frozen prompt and decoder stand (no rule, prompt, decoder or threshold changed). The large draw-to-draw spread on a crowded plate supports the second-draw plan (§6.4); colony counting already gets a second draw at position 1. Plates 525, 5206 and 14581 stay out of every pool.
+38. **Benchmark scorecard: skill scale and seven headline scores** (`benchmark.py`, `analysis/scorecard.py`, `analysis/hypotheses.py`, `analysis/figures.py`, `analysis/simulate.py`, `checks.py`, `scoring.py`, `validity.py`, `config.py`, `__main__.py`, `tests/study2/test_design.py`, `tests/study2/test_pipeline.py`, design §6.2, §7, §7.4, §11, §14.2).
+    - **Why:** the study is also a benchmark, and later models should be scored on the same scale. The v1.1 headline index averaged raw primary scores, which are not comparable across studies. On the dry-run images a constant all-foreground answer scores 0.39 IoU on SCS and veins and 0.26 on fungal plates, and a perfect answer on the 1024 grid reaches only 0.91 mIoU on anatomy and 0.92 SBD on rosettes. One number also hides why a model fails.
+    - **Scale:** per image, a floor (the best constant answer) and a ceiling (the perfect answer on the standard 1024 grid, PNG, through the full read/decode/score pipeline). Both depend on the image only. Skill = (score − floor) / (ceiling − floor), clipped to [0, 1]; undefined where the range is < 0.05.
+    - **Headline scores:** overall skill (the new headline index), follows the format, codes every pixel, pure colours (new feature `palette_pure`, RGB ≤ 16), finds the foreground (new score `fg_iou` for the semantic studies), stays aligned, counts objects. Equal weights over the studies where each is defined, 95% cluster-bootstrap intervals.
+    - **Comparisons:** paired differences and win rates for every model pair; bootstrap rank intervals; per lab T1 − T0 for every score, with the share of the remaining gap closed.
+    - **Kept:** H1–H5′ and their scores are unchanged. The raw-score index becomes a sensitivity analysis.
+    - **Found while checking (validity, §6.2):** with the provisional flatness threshold (0.60), the perfect answer on the 1024 grid is classed invalid for 5 of the 10 dry-run anatomy images (flatness 0.47–0.59), though it passes at native resolution. The calibration set of perfect labels therefore includes the 1024-grid perfect answer of every selected image. The thresholds themselves are set at calibration, as planned. Until then the ceiling uses the decoded score and flags the image.
+    - **Preview on existing outputs (no calls):** the scorecard was applied to the paper-1 model comparison (one median image for each of 7 paper-1 datasets, 18 models; `output/study2/preview_paper1/`). It found that the provisional validity rule classes some flat label maps in the wrong shades as photos (§6.2). The preview is exploratory: those images are paper-1 units and are excluded from every pool.
+    - Checked on the simulated outputs end to end and on the 90 prepared dry-run images of nine studies (colony plates are covered by a test). Decided before the freeze and before any benchmark call.
+39. **Scorecard and validity revised after the paper-1 preview** (`validity.py`, `scoring.py`, `analysis/scorecard.py`, `analysis/figures.py`, `analysis/simulate.py`, `benchmark.py`, `evaluate.py`, `config.py`, `tests/study2/test_design.py`, `tests/study2/test_pipeline.py`, design §6.2, §6.5, §7.4, §11).
+    - **Why:** the scorecard preview on the paper-1 outputs (125 outputs, 18 models, images outside every pool) showed four problems. (1) The v1.1 validity rule made clean label maps invalid when they used wrong shades (HY, MiniMax, Muse on wheat), had thin structures (HY and MAI on roots, flatness 0.59–0.60), or had many anti-aliased class edges (HY on anatomy, MAI on veins). (2) Foreground IoU gave a constant answer 0.72–0.89 on wheat and cells. (3) Alignment averaged 0.85–0.99 for every model. (4) Format averaged near 1 and hid the outputs that failed.
+    - **Validity (§6.2):** an output is invalid if it is the input returned (correlation with the input ≥ 0.90 *and* palette fit < 0.60), or photo-like (flatness < 0.60 *and* more than 30 colour bins; instance studies: flatness alone). Palette fit alone no longer decides: wrong shades are decoded to the nearest colour and penalised by pure colours. Thresholds are still set at calibration. The calibration set adds wrong-shade label maps (valid) and is checked on the paper-1 outputs.
+    - **Foreground:** skill on the mean of foreground and background IoU (`scoring.fg_miou`); not defined for colonies.
+    - **Alignment:** share of valid outputs not misaligned. Misaligned = best shift > 3 grid px *and* it recovers ≥ 0.05 skill (`config.ALIGN_MIN_GAIN`), judged where the shift-corrected skill is ≥ 0.2 (`config.ALIGN_MIN_SKILL`). The shift length is now stored (`shift_grid_px`; colonies through `scoring.colony_shift`, which breaks ties towards the smallest shift).
+    - **Format:** share of outputs fully compliant; each check is still reported.
+    - **Leaderboard:** tiers from overlapping rank intervals (`scorecard.add_tiers`).
+    - **Prompt bias:** the pilot records whether each model uses the palette at least once; the paper states that the templates were developed with Nano Banana 3.
+    - **Effect:** all 90 dry-run perfect answers are now valid (5 anatomy answers were not). In the preview, 4 of 125 outputs are invalid, all the input returned (Nano Banana 1 on wheat and lesions, FLUX.1 Kontext on veins, Qwen-Image-Edit on anatomy). H1–H5′ are unchanged except that their invalid outputs follow the revised rule, which is still to be calibrated. Decided before the freeze and before any benchmark call.
+40. **Score per cost** (`analysis/scorecard.py: costs, value`, `analysis/figures.py: value_fig`, `tests/study2/test_design.py`, design §7.4, §10).
+    - **Added:** cost per image per model from the ledger (first draws, retries included; the price list where no cost is recorded); skill per dollar per image; the cost-skill frontier; a skill-against-cost figure. Descriptive, like the rest of the scorecard.
+    - **Budget wording (§10):** the prices were called "pilot means" before any pilot ran. They are list prices checked against earlier calls. The pilot means replace them before Experiment 1.
+    - **Preview:** Muse 61 skill per dollar, Nano Banana 3 12; Muse and Nano Banana 3 form the frontier (`output/study2/preview_paper1/value.csv`).
+41. **Open-weight references, benchmark maintenance, and checks-not-rankings wording** (`models.py`, `runner.py`, `analysis/hypotheses.py`, `analysis/figures.py`, `tests/study2/test_design.py`, design §4.5, §7.4, §7.5, §10, §14.2).
+    - **Why:** the benchmark is meant to be re-run on later models. Every hosted model can change or close, so at least some models must stay re-runnable from fixed weights. Of the 15 models, only Qwen-Image-Edit has open weights, and it scored 0.07 overall skill in the paper-1 preview, too close to the floor to show how much harder later image sets are.
+    - **Added:** FLUX 3 Image Klein (5.6B) and FLUX.1 Kontext [dev] (12B) as open-weight references (`gen` "R"; new manifest field `weights`). Both run through fal now (endpoints and settings in §4.5), on the stage-1 images (new experiment `refs`) and in pre-flight. They join the scorecard only; H1–H5′, the T0–T1 pairs and the T1 index are unchanged. FLUX.1 Kontext Pro stays the T0 model, because [dev] is a smaller distilled version and replacing Pro would mix generation with product tier in H2. Their weights, with Qwen-Image-Edit's, are to be archived at a pinned revision (about 54 GB for the two references; needs the author's Hugging Face login). No local runs now: the local machine has no CUDA GPU.
+    - **Maintenance (§7.5):** frozen versions; the v1 stage-1 images as a permanent core with its own score; raw outputs kept and re-scored when metrics change; references re-run on each version to link versions, with drift checks for API models; item-response linking once several versions exist; studies retired to a legacy group when the best overall skill exceeds 0.95; a hidden set per version for contamination.
+    - **Wording (§7.4):** format, coded, pure, alignment and counting are presented as checks that separate failing from compliant models, since the best models score near 1 on them in the preview; the room left is in overall skill and foreground, mainly in the many-class, thin and small-target studies.
+    - **Budget (§10):** references $3.4 on 100 images plus $0.4 in pre-flight; contingency falls from $8.3 to $4.5 within the $100 cap.
+    - Decided before the freeze and before any benchmark call. No calls made.
+42. **Routes, run book and products** (`models.py`, `providers.py`, `config.py`, `runner.py`, `calibration.py`, `pipeline.py`, `site.py`, `release.py`, `paper.py`, `prereg.py`, `validity.py`, `__main__.py`, `analysis/figures.py`, `analysis/gallery.py`, `tests/study2/test_design.py`, `Makefile`, `reproduce/requirements-lock.txt`, `reproduce/download_weights.sh`, `pyproject.toml`, design §0, §4.1–4.3, §6.2, §10, §14.2, §15, §16, §17).
+    - **Why:** the author added a dedicated OpenRouter key ($75) and asked that OpenRouter be used where it serves the benchmark, fal where its version is better, and that the study run end to end into a scorecard, website, standardised data release, reproducibility scripts and preprint.
+    - **Routes (§4.3):** a rule on documented capabilities only (PNG, then prompt rewriting off, then seed, then OpenRouter on a tie). It moves GPT Image 2.6 Sunburst and GPT Image 2 to OpenRouter; the other fal models stay on fal because OpenRouter cannot request PNG (Nano Banana 3 and 1, Qwen Image 3), a seed (Seedream 5.5, FLUX 3.1) or prompt rewriting off (FLUX 3.1, Qwen Image 3, Klein). Each model has a twin on the other route (`ROUTE_TWIN`); the pre-flight route check swaps a route that returns PNG or succeeds on fewer than 90% of calls. The cross-provider check becomes part of it (twin `gpt26s_or` renamed `gpt26s_fal` since GPT Image 2.6 now runs on OpenRouter). Scores never choose a route.
+    - **Keys and caps:** `OPENROUTER_BENCH_KEY` is preferred over `OPENROUTER_API_KEY`; keys are never written or logged. Provider caps: OpenRouter $75, fal $50; total cap $100 unchanged.
+    - **Calibration to registered files:** routes, pilot prices and validity thresholds are written to `prereg/routes.json`, `pilot_prices.json`, `validity.json` and read at import, so no code changes after the pilot; the by-eye check is recorded in `prereg/eye_check.md`. These files and `reproduce/`, `Makefile` join the registered files; the manifest records the number of CHANGELOG entries at the freeze so later entries form the deviations table.
+    - **Products (§16):** run book in four phases with gates (phase D refuses to start unless frozen, registered and with no unlogged change); static website; data release with every input, reference, raw output, call record, score, licence and checksum; preprint draft whose every number is generated; image figures 1, 4 and 7; `make rescore` re-derives everything from stored outputs.
+    - **Budget (§10):** route check $2.4 (was $1.1 for the cross-provider check); contingency $3.2.
+    - **Effect:** H1–H5′, the studies, selection, prompts and scoring are unchanged. Tests: 52 pass. Decided before the freeze and before any benchmark call. No calls made.
+43. **Fixes from the final reviews of v1.1 (Sol, Neon, DeepSeek)** (`prereg.py`, `pipeline.py`, `calibration.py`, `validity.py`, `providers.py`, `models.py`, `runner.py`, `config.py`, `benchmark.py`, `release.py`, `site.py`, `paper.py`, `illustrative.py`, `__main__.py`, `analysis/scorecard.py`, `analysis/stats.py`, `analysis/simulate.py`, `analysis/hypotheses.py`, `analysis/figures.py`, `tests/study2/test_design.py`, `tests/study2/test_pipeline.py`, `Makefile`, `reproduce/download_weights.sh`, `manuscript-study2/main.tex`, design §4.4, §6.2, §6.4–6.6, §7.4, §9.2–9.4, §10, §13.2, §15, §16, §17; review synthesis in `docs/design-review/synthesis-v1.1-final.md`).
+    - **Why:** all three reviewers found the design sound but the new v1.1 infrastructure not ready to freeze: gates that could be bypassed, a release that could not be replayed, calibration run in the wrong order, API cost and caching bugs, scorecard loopholes, registered analyses never run, and a 3% contingency.
+    - **Registration gates:** `prereg verify` matches only CHANGELOG entries after the freeze (by path, basename or suffix) and fails on changed job lists or prepared inputs and references, which the freeze now hashes; `eye_check.md`, `eye_check.csv`, `scripts/28_study2.py`, `pyproject.toml`, `Makefile` and `reproduce/` are registered. Phase C refuses to freeze without the calibration files and a passing eye check, and refuses to tag until the registered files are committed. Phase D refuses unless `verify` passes, and no analysis runs until every job of every experiment is complete; a budget stop returns a non-zero code.
+    - **Calibration:** both routes failing stops calibration (no silent default). Validity thresholds are the midpoint of the widest range separating every valid control (perfect answers at 1024 and native resolution, wrong-shade maps) from every invalid control, and calibration fails loudly if none does. The pilot is re-scored with the new thresholds in a fresh process before a blind, paginated, untruncated by-eye sample (invalid, near-threshold and a seeded 10% of valid outputs, shuffled, ids only); phase C requires every id judged and ≥ 90% agreement. The prompt-bias check uses purity, as §6.5 says.
+    - **API and cost:** failed calls settle at $0 unless the provider reports a charge; transient failures are retried (fal polling and downloads too) and never cached; a setting a provider rejects is dropped once, persisted and logged; the key's variable name is logged; a swapped route takes the chosen twin's pilot price, endpoint and settings, and the pilot is scored with the routes it was run on.
+    - **Seed check (§6.4):** new pilot experiment `seedcheck` (draw 1001 repeats draw 1's seed; draw 2 a new seed) on one development unit per seeded model; reported, decides nothing.
+    - **Scorecard:** invalid outputs score 0 on coded and pure; follows the format requires a valid map; upper rank bounds use the ceiling; alignment is reported with its n and described as conditional; counting is labelled aggregate count accuracy; the share below the floor is reported; the colony floor is "no colony" only; skill per dollar is no longer a ranking column and "the cheaper one is the better buy" is removed.
+    - **Statistics:** a degenerate H1 panel (non-finite bootstrap) does not hold and reports p = 1; H2's bootstrap tolerates gaps in sensitivity subsets; the simulated H3 inflation is sample minus pool ρ.
+    - **Analyses now run and reported (§8.3, §9):** JPEG re-score, aspect-compliant-only sensitivity, H2 leave-one-lab-out, second-draw repeatability, route and cross-provider differences, seed reproducibility, the stretch arm (if run), the §9.4 summary, and an H5′ dose-attainment sensitivity (dose attained: realised `bhatt` within 3% of target and ≤ 5% clipped; the primary test keeps every parent). H5′ is described as robustness to noise that lowers measured separation.
+    - **Budget (§10):** second draws on 10 images (was 16; −$1.9); §9.4 with NB3 only (was 3 models; −$2.0); seed check +$0.9. Subtotal $93.8, contingency $6.2. Fallbacks reordered; the dissociation arm (not budgeted) has its own rule. §13.2's "12%" corrected. Second draws are described as repeatability, not drift sentinels.
+    - **Products:** the release holds only the frozen items with correct roles, the selection, design document, CHANGELOG, eye check, ledger, checks, round trips, figures, a class and colour legend, colony species, and a `replay/` tree; `make rescore-release` re-derives every score from it; §9.4 call labels are parsed correctly; `CITATION.cff` states CC-BY-NC-4.0 when non-commercial sources are included. The website shows tier as a column, the right model counts, alignment n and a working command; simulated builds go to `site-preview/` and `main-simulated.pdf`, and image figures are built only from real outputs. The preprint has a neutral title and claims, no typed numbers, rank intervals, sensitivity and §9.4 tables, and Figures 1, 4, 5b and 7; a failed LaTeX build stops the pipeline. Qwen-Image-Edit is archived by default.
+    - **Effect:** H1–H5′, studies, selection rule, prompts and the primary scoring are unchanged. Tests: 54 pass. Decided before the freeze and before any benchmark call. No calls made.
+44. **Colony counting uses the AGAR public demo** (`config.py`, `studies/microbe_uav.py`, `pool.py`, `checks.py`, `release.py`, `__main__.py`, `tests/study2/test_design.py`, `manuscript-study2/main.tex`, design §2, §2.1, §3.2, §14.2, §15, §16.1, §17).
+    - **Why:** the author decided on 2026-12-20 not to wait for the full AGAR set. The demo is the first declared fallback (CHANGELOG 36), so the draw, unit rule, prompt and scoring are unchanged.
+    - **Change:** `config.AGAR_USE_DEMO = True` makes the demo the registered pool by default, so the selection no longer depends on a command-line flag or on whether a full download is on disk. The pool is unchanged: 27 plates (30 countable demo plates minus the three §9.4 colony-type plates, which are the development units); rebuilding it gives identical files.
+    - **Release:** the demo zip carries no licence file, so the AGAR images are withheld from the data release (`config.RELEASE_WITHHOLD_INPUTS`) until the maintainers confirm redistribution; the release keeps references, outputs, scores, the source link and the SHA-256 of every input, and the replay README says how to rebuild the inputs.
+    - **Claims:** colony results describe a curated, public set of 27 plates; stated in §2.1 and the preprint's limits. The full set is a candidate for a later version.
+    - Decided before the freeze and before any benchmark call. No calls made.
+45. **Provider caps and the NB3 route confirmed** (`config.py`, design §10, §17).
+    - **Why:** the author asked that the dedicated OpenRouter key be the main route. Expected spend is about $51 on OpenRouter and $43 on fal. What stays on fal is either fal-only (Kontext Pro, Seedream 4, Qwen-Image-Edit, Kontext [dev], the cross-provider twins) or worse on OpenRouter for this task (no PNG for Nano Banana 3 and 1 and Qwen Image 3; no switch for prompt rewriting for FLUX 3.1 and Klein).
+    - **Considered and rejected:** getting PNG from Nano Banana 3 on OpenRouter by asking for a transparent background (it works: PNG on all 7 paper-1 images, `scripts/17_transparent_background.py`). It changes the prompt for one model, and that model is the H1 anchor; giving every model the transparent prompt would penalise models without real transparency. Seedream 5.5 stays on fal (OpenRouter has no seed for it).
+    - **Change:** fal cap lowered from $50 to $45. The dedicated OpenRouter key was stored by the author as `agenticforge-openrouter` (`config.BENCH_KEY_FILE`, read by `providers.load_keys` and logged by that name only); the account check shows $75 of granted credit and a $70 key limit, so the OpenRouter cap is $70. Total cap $100 unchanged. Routes unchanged. Decided before the freeze; the only call was OpenRouter's free key-status check.
+46. **Empty-map rule and the native round-trip check** (`validity.py`, `checks.py`, `tests/study2/test_design.py`).
+    - **Found in phase A** (offline check on the frozen selection, no calls): the perfect answer for two PRMI images with very few root pixels (134 px, 0.03% of the image; one is stage-2 position 18, one is outside the selection) was classed "empty" and scored 0, because the rule also called any map more than 99.9% one colour empty.
+    - **Change:** a map is empty when its decoded target share is below `min_target_px_frac` (1e-4); the single-colour share is used only when the target share is unknown. Both images' perfect answers are now valid with IoU 1.
+    - **Clarified:** the native round trip scores 1 for semantic, binary, thin and colony studies (all 225 selected images except those two). Instance studies score below 1 at native resolution by construction, because the prompt asks for a 1-px black gap between touching objects, which removes much of a small leaf (rosettes 0.32–0.94 native; 0.78–0.98 on the 1024 output grid, the ceiling the skill scale uses). Nothing else changes.
+    - Decided before the freeze and before any benchmark call.
+47. **Regions with no target** (`evaluate.py`, `analysis/hypotheses.py`, design §9.1).
+    - **Found in phase A** (anchors on the frozen selection, no calls): the zoom crop of PRMI parent `Switchgrass_T523_L7_2018.05.09_121216_TMPL_DPI300_1_5.png` holds no root pixel; the registered crop rule uses the image only. Its perfect answer (an empty map) was classed "empty" and invalid. The other 20 zoom crops hold 2–100% target.
+    - **Change:** every score row records `ref_target_px` (target pixels or colony boxes in the scored region). Where it is 0, an empty map is the correct answer and valid (it scores IoU 1; any painted target scores 0). Parents whose crop holds no target are excluded from H4 and listed in the results; their outputs are still scored and released. H4 has 20 parents.
+    - Decided after phase A and before any call; the selection, crops and jobs are unchanged.
+48. **Validity rule revised at pilot calibration** (`validity.py`, `calibration.py`, `tests/study2/test_design.py`, design §6.2).
+    - **Found:** the strict calibration (CHANGELOG 43) stopped. With the v1.1 rule, 53 of 1,030 synthetic photo-like controls (the input, its JPEG, a recoloured and a blurred copy) passed as label maps, mostly in cells, wheat and anatomy, and no `flat_min` could change that: those photos are flat, and their colours sit near the palette (dark fluorescence images; green wheat leaves), so the "off the palette" test (palette fit < 60%) did not catch them.
+    - **Seen in the pilot outputs** (before any eye judgement; used only to set how close a real map can come to the input): the highest input correlation of a real label map was 0.94 (lesion maps of a leaf on black), while edited photos ranged from 0.89 to 0.99.
+    - **Change:** "the input came back" now means similar to the input (correlation ≥ 0.90) and less than 50% pure palette pixels (was: palette fit < 60%); or a near-copy (correlation ≥ 0.97) that is not almost all pure palette colours (< 95%) or has more colours than a label map (> 6 bins). Calibration gate: every valid map accepted (perfect answers at 1024 and native resolution, wrong-shade maps) and at most 1% of controls accepted; `flat_min` is the midpoint of the widest run that accepts the fewest controls. Exact separation of the synthetic controls is no longer required: a few recoloured or blurred photos of flat images match real maps on every feature. Real outputs are checked by the blind by-eye sample (≥ 90% agreement gate).
+    - **Effect on the pilot:** 5 of 1,030 controls (0.5%) are accepted; 3 of 253 pilot calls change class (two edited photos become invalid; one plate photo with painted colonies becomes valid). Decided before the freeze and before any benchmark call; no further calls.
+49. **fal cap raised to $50** (`config.py`, design §10, §17).
+    - **Why:** at pilot prices the benchmark plus §9.4 needs about $43 on fal (pilot $5.29 already spent on fal), leaving almost no room for retries under the $45 cap from CHANGELOG 45. The author raised the fal cap to $50 on 2026-12-21 after the pilot.
+    - **Change:** `PROVIDER_CAPS_USD["fal"]` 45 → 50. The OpenRouter cap ($70) and the $100 total cap are unchanged, so total spend is still bounded at $100. Routes, models and the design are unchanged. Decided before the freeze and before any benchmark call.
+50. **By-eye check shown one item at a time, with the input** (`scripts/30_eye_check_page.py`, `scripts/eye_check_page.html`).
+    - **Why:** the author found the contact sheet hard to judge without the original image beside each output (an edited photo and a map can look alike on their own).
+    - **Change:** the same 48 blind ids, in the same order, are shown one per screen: the prepared input beside the model output (model, route and scores still hidden). The judge records map / not map, an error type for "not map" (photo returned, photo with colour painted on, invented scene, blank, refusal or text, other) and an optional note. `prereg/eye_check.csv` gains an `error_type` column; the ≥ 90% agreement gate and the rule are unchanged. Decided before any eye judgement was made.
+51. **By-eye agreement gate failed** (`prereg/eye_check.csv`, `output/study2/calibration/eye_agreement.json`).
+    - **Result (2026-12-21):** the author judged all 48 blind ids (map / not map, with error type and notes) using the page from CHANGELOG 50. Agreement with the rule was 0.73 (35 of 48), below the 0.90 gate. The freeze is blocked.
+    - **Direction:** every disagreement but one is a false accept: the rule accepted 12 outputs that the author called "not a map". No real map was rejected. Nine were near a threshold, three came from the random 10% sample of accepted outputs (17 of 20 agreed there), and the one rule-invalid disagreement (E011) was classed empty while the author saw an invented picture. By type: nine photos with colour painted on, two invented images, two "other" (a border-only map; graded colours).
+    - **Why the rule missed them:** the painted photos (mostly lesions, rosettes, colonies, cells) correlate with the input at 0.88–0.95 and are 55–85% pure palette pixels. Real maps of a leaf on black have the same values (for example E029: correlation 0.93, 76% pure), so the six features cannot separate them. Two accepted outputs had almost no palette pixels (E016, E039).
+    - **Note:** some outputs the author called "not a map" still score well when decoded (E010, a pink disc over a fungal colony: IoU 0.92).
+    - The labels are kept as judged. The thresholds were not refitted to them. The next step is the author's decision and will be logged here.
+52. **"Photo left behind" added to the validity rule; held-out eye test** (`validity.py`, `calibration.py`, `prereg.py`, `release.py`, `prereg/validity.json`, `prereg/eye_check_dev.csv`).
+    - **Why:** CHANGELOG 51. A label map in any shades is flat inside its regions; a photo with colour painted on or tinted in keeps the input's fine texture.
+    - **Feature:** `tex_share`, the share of output pixels more than 4 px from the output's own colour edges (steps > 24 levels) whose 5×5 grey-level SD exceeds 4. `detail_corr` (high-pass correlation with the input over the same pixels) is recorded but not used. The constants were fixed before they were measured on any output.
+    - **Rule:** not a label map if `tex_share` > 0.04 (`tex_share_max`). The threshold was chosen on the development eye set (CHANGELOG 51: real maps ≤ 0.029; the caught painted photos ≥ 0.043), so that set no longer tests the rule.
+    - **Calibration sets:** valid cases now include the perfect answer as a JPEG (quality 90). New "painted" controls are the input with the perfect answer painted on, tinted in at 50%, or painted on a photo dimmed to 35%. These are reported, not gated: on an image whose photo is already flat, a painted photo is a label map by construction.
+    - **Calibration result:** all 824 valid maps accepted (`tex_share` = 0 on every one); 0 of 1,030 photo-like controls accepted (was 5); `flat_min` unchanged at 0.568. Painted controls accepted: 22% painted, 9% tinted, 51% painted on a dimmed photo (images with flat photos).
+    - **Development set (48, judged before this change):** agreement rises from 0.73 to 0.875. The five remaining disagreements are a gradient disc, two maps with graded or border-only colours, a painted colony plate and a cells map the author called "close to a wrong mask".
+    - **Test set:** a new blind sample of pilot outputs the author has not seen. It holds every rule-invalid and near-threshold output (now also within 0.02 of `tex_share_max`) and at least 20 random accepted outputs; ids start with F. It is judged on the same page. The ≥ 90% gate applies to this set (`prereg/eye_check.csv`); the development labels are kept in `prereg/eye_check_dev.csv`.
+    - The pilot was re-scored with the new rule; no calls were made.
+53. **By-eye test set: agreement 0.84; gate still fails** (`prereg/eye_check.csv`, `output/study2/calibration/eye_agreement.json`).
+    - **Result (2026-12-21):** the author judged all 43 held-out ids (F000–F042), none seen before and none used to set the rule. Agreement with the revised rule (CHANGELOG 52) was 0.84 (36 of 43), below the 0.90 gate.
+    - **Disagreements, now in both directions:**
+      - **2 false rejects:** F003 and F042, seedream maps in brightness-shaded pink. The shading counts as texture (`tex_share` 0.054 and 0.073).
+      - **5 false accepts:** F001, F016, F024, F028 and F029, photos with the mask applied or invented green shapes. Three of them sit just under the threshold (0.020–0.037).
+    - **Effect:** several of these the author marked hard to judge. Development and test results together (0.875 and 0.84) suggest an automatic rule tops out at about 85% agreement with an expert on these outputs. Tightening or loosening the threshold trades one direction for the other.
+    - **Next step:** the author decides whether scores depend on the rule (gated) or every output is scored as decoded, with the rule kept as a descriptive format measure and a sensitivity analysis. Logged when decided.
+54. **One-row-per-output tracking file; label parsing fixed** (`index.py`, `release.py`, `pipeline.py`, `__main__.py`, `Makefile`, `tests/study2/test_design.py`).
+    - **Added:** `output/study2/outputs.csv` (`make index`; also built by `make rescore` and copied into the release with release paths). It has one row per call. Each row holds:
+      - URL- and file-safe ids: `item_uid` = `<study>-<10 hex of SHA-256(image id)>`; `output_uid` = `<experiment>__<item_uid>__<arm>__<model>__d<draw>`;
+      - the request (prompt and input SHA-256, aspect, seed, settings);
+      - the route (provider, endpoint, version);
+      - the result (format, size, output SHA-256, the raw file and call record in the run store);
+      - cost, latency and attempts;
+      - the validity verdict and features;
+      - the primary metric, the score as scored and as decoded, the image's floor and ceiling, and skill both ways.
+    - **Fixed:** call labels whose image id contains "/" (wheat ids such as `UQ_new/<hash>.png`) were split wrongly when parsed. That gave wrong study, image and arm fields in the release's `calls.csv` and output file names. Scoring was not affected, because it does not parse labels.
+    - Nothing in the design changes.
+55. **Every output is scored as decoded; validity becomes descriptive** (`evaluate.py`, `scoring.py`, `analysis/scorecard.py`, `analysis/hypotheses.py`, `calibration.py`, `pipeline.py`, `paper.py`, `manuscript-study2/main.tex`, design §6.2, §7.4, §8, §17; `tests/study2/test_pipeline.py`; `prereg/eye_check.md`).
+    - **Decision (author, 2026-12-21):** after CHANGELOG 53.
+    - **Why:** the validity rule agreed with the author's blind judgement on 84% of held-out outputs, and the disagreements are borderline. For example, F003, a shaded pink colony map, decodes to IoU 0.86 but would score 0 under gating. A yes/no call should not swing an output between 0 and its real score. Scoring everything barely changes the ranking: on the pilot, rank correlation with gating is 0.98 and only weak models move. Gating mainly enlarges H2, because the old models return more photos.
+    - **Change:**
+      - **Primary scores:** every output that holds an image is scored as decoded (primary and count accuracy). Refusals, errors and frames with no content score 0.
+      - **What the rule still decides:** "follows the format", and 0 on the coding and purity scores. Alignment is still computed among outputs the rule accepts.
+      - **New sensitivity analysis:** `family_A_sensitivity.gated` scores outputs the rule rejects as 0 (the earlier design), beside `valid_only`.
+      - **By-eye check:** agreement is reported (`\EyeAgreement` in the paper), no longer a gate; phase C still needs every id judged. `prereg/eye_check.md` summarises both rounds.
+    - **Stated limit:** returning the input unchanged earns about 0.04 skill on average (0 on fungal, SCS and veins; most on PRMI). The paper states this.
+    - **Pilot re-scored:** no calls. Tests: 57 pass.
+56. **Output types refined and tracked per output** (`validity.py`, `prereg/validity.json`, `index.py`).
+    - **Why:** the author asked that every output keep the type information that predicts their judgement and notes.
+    - **Change:**
+      - **Type split:** among outputs the rule does not call a label map, "photo" (returned, painted on or tinted) now means |input correlation| ≥ 0.30 (was input correlation ≥ 0.50). A recoloured or inverted photo keeps the input's layout with either sign. This was set using the author's 91 judgements, and it is descriptive only: scores do not depend on it (CHANGELOG 55).
+      - **`outputs.csv`:** gains `output_type` (map, photo, invented, empty, refusal), a documented key to the descriptive measures (`vf_palette_pure` purity, `vf_tex_share` photo texture, `vf_detail_corr` photo detail, `vf_input_corr`, `vf_flat`, colour count), and, for the 91 pilot outputs in the eye check, the author's judgement, error type, note and round.
+    - **Agreement with the author's types:** on all 91 judged outputs (map, photo, invented; "other" counted as map) the automatic type agrees on 85% (77 of 91). Main confusions: 6 photos typed as maps, 2 maps typed as photos.
+    - **Ceiling check (exploratory, not used):** a logistic model on all validity features, fitted leave-one-out to the 91 judgements, predicts "map / not map" at 82%, no better than the rule (80% over both rounds). These features are near their limit; the rest is expert judgement.
+    - **Pilot re-scored:** no calls. Tests: 57 pass.

@@ -1,0 +1,1878 @@
+{
+ "design": "docs/study-design-v1.1.md",
+ "version": "1.1",
+ "frozen_utc": "2026-12-21T14:57:30.313135+00:00",
+ "note": "v1.1 freeze after pilot calibration",
+ "files": {
+  "Makefile": "34088f71b8bc5a5850c687ec09e062bd121738fc00db3a6b59cecfd5f629aad5",
+  "audit/independence/arabidopsis_aled_units.csv": "c6259008560b933cd3be0951ecc42a7c4936b75b05c043465bd4336e78ab3f93",
+  "audit/independence/deeprootlab_units.csv": "3cb3b1f5686b5520d2d7acc00374449041fdc133d6980edef54272acbe8c4987",
+  "audit/independence/plant_cells_units.csv": "0fd25f04c955e162670237b61df80c67e69779f870831738d3ce4c36662bd676",
+  "audit/independence/plantrootseg_units.csv": "149294d0ec464e87adf524887b211356fa9083e1eba7afbdde3a15803d5a4437",
+  "audit/independence/plantseg_Metadata.csv": "03025e84fd4847e21a8cf1a7690b9c5ba40a933022f973df0a5611ffc0439fd2",
+  "audit/independence/plantseg_disease_units.csv": "19c2f509d330604f3cd5b2a290b4f65fb415ad9ca74bf14eac880321863ce612",
+  "audit/independence/populus_veins_units.csv": "11e2ab140eab8a68927f5a1bc046c13430dc0c07fdbe68055ed871b7adf5b1a7",
+  "audit/independence/root_anatomy_units.csv": "fa240bc3c50f6d0db9085b18523491465bc0fd6d0bf2dc1968c33d3ed70f09a1",
+  "audit/independence/roots_prmi_units.csv": "d8b39df7fcbac765915591cac4c2e32ff8c553b822850d5c27b6daed2b94a90a",
+  "audit/independence/units.py": "4c97cb9654565357dc1313e5845f08c6ab87b4e70691411242394c5e8bd3adef",
+  "audit/independence/wheat_gwfss_units.csv": "ef97857c1e116b787ca2c92140c4beaf798c1087ac1ecf98362a402efddd6dc3",
+  "docs/study-design-v1.1.md": "7ef0ea2aa6ce58a5ce6b494bea358459c8b5c6bdf758146d75f43940f6c7e285",
+  "prereg/eye_check.csv": "1a1bcb6402a9fc7e5a07f40f7d81f02de13c6684d9282d5bd3528daeda0538a4",
+  "prereg/eye_check.md": "496c17d56a009d840e2e4cba370afc1d6802c8a5b16854ea0c9dd3f2526de26b",
+  "prereg/eye_check_dev.csv": "525e54db59c02692629bfe3b605dc03894552880b2ebb7a0af1a7885df0b1107",
+  "prereg/pilot_prices.json": "65a0ac2c788f43a6ec2c5070a2ddb9c7bcc2c432019b6be938227af4464f04ec",
+  "prereg/routes.json": "9b67812f3b181420378cc66dc05ca231c9d90c76073afaef5d35c6834c2ce491",
+  "prereg/validity.json": "7ddd4cd8ac1c1711b8452f03763197f2f4cf99d9d0b2a11e07b2b5a57ced3e0e",
+  "pyproject.toml": "d077e3e3c24892ddc376108c6cc7dfb0f3762365065f291a4ccd6e2431236644",
+  "reproduce/download_weights.sh": "6e39d7cbf26fd16391edab3988a945eb9c840ecf8f6cc2c2c0c14faef7910c31",
+  "reproduce/requirements-lock.txt": "5261d8e3ca48f6aed73c1342b4e2c23f49ab96fc03664f57ea8c3983c84fc4bd",
+  "scripts/28_study2.py": "ad44991502cf7912c50b2d5246f25f03293e342b57b6ac05b2a5e9356cf1346a",
+  "src/bitter_lesson/study2/__init__.py": "6d08c16281f094782f5cf417d339cc0d9c448e2269c8e3da8dcfbec4181bd2e9",
+  "src/bitter_lesson/study2/__main__.py": "5d62638d627b77c24724cbb7d8ee14c8cc07f42a0045e780db65527c18513f12",
+  "src/bitter_lesson/study2/analysis/__init__.py": "e5e73b69d06ac372d90ebc8ad16a7d36b4de0afa266358e4191c8f84041a783f",
+  "src/bitter_lesson/study2/analysis/figures.py": "67d85ec181b1d034f74cbfbf21b448aea719c5a42b79c09fa18e4067e1a0fc70",
+  "src/bitter_lesson/study2/analysis/gallery.py": "f042bf8c0d5ca097bdf8ba284bd7edb1efbcf21dce9c1ace3aa40d78347b66a0",
+  "src/bitter_lesson/study2/analysis/hypotheses.py": "18f90fdd860244835b93eb8e215437a0ab06d87a9e26f274647d916f912d1189",
+  "src/bitter_lesson/study2/analysis/scorecard.py": "f27f001cf752d766db06add8605ad552e0d934009f5f166ace7454809d62d35a",
+  "src/bitter_lesson/study2/analysis/simulate.py": "7fe85651127935f87497f7409bd388bae82e2c84c303e282dbaad97c9bb0db00",
+  "src/bitter_lesson/study2/analysis/stats.py": "2e75b50cb27de80d4ea23a815c342da0ceff9fbea229ddc28c1c2f4b74371a06",
+  "src/bitter_lesson/study2/benchmark.py": "b1f3e93326bb4e1fe359585342a57bc86dc77fccd0c367da786f84f4a859733b",
+  "src/bitter_lesson/study2/calibration.py": "855a0a2c42dd71f44878beb623c946778043b5093b71fe3db86f7309d0bfab6c",
+  "src/bitter_lesson/study2/checks.py": "ce76d6581c82816af607149fdac0193eec13b83ece739e6dcc22db3fb466d44a",
+  "src/bitter_lesson/study2/config.py": "9ac427b09b797a211fc7eccefdf4961ed7bdda8e0bfc2b2b3c57ebcfaec1cf97",
+  "src/bitter_lesson/study2/decode.py": "65429422ad2459a3b5a3c20563a63a8c268c9e8f80ce45ef38bc32e45296670f",
+  "src/bitter_lesson/study2/evaluate.py": "1aa30686a3127164b4bd7579551ab495589358b0382864bcc9906bc77070c929",
+  "src/bitter_lesson/study2/illustrative.py": "34b890d3fb2da1b3af3f9b70ab2566f5262b3045a336433758b0d6b0e83445de",
+  "src/bitter_lesson/study2/image_metrics.py": "4b20b4beebff6922b048a9a473ddba4f38e3b1400057980165e6cadf9595cd36",
+  "src/bitter_lesson/study2/index.py": "ab6b2848a663229bbfd9fe350dd74312b44dfe9eb37fe0fbafd68275197f8e09",
+  "src/bitter_lesson/study2/manipulations.py": "9ff877dadf660f06f51a4e121c9fdd5e99d18db075af0c716f690b66c324f10a",
+  "src/bitter_lesson/study2/models.py": "c27aa9729b5ec58e3f51c43e51983b52129048ccfba3ab2ccf759d5943a8b9b2",
+  "src/bitter_lesson/study2/paper.py": "3f7b9572c73d39016c6cd2ac6d79797ad897d6d68d51ae539c82cd8fed00237b",
+  "src/bitter_lesson/study2/pipeline.py": "57659810c7bfe39dba6c7cc68c196ec2c25a7cfa84898fdca126e06a0ffb9de2",
+  "src/bitter_lesson/study2/pool.py": "142aa31b58fcadf71fccaaaf7b86abfa871fcc9a771c706083a3a20123a3b617",
+  "src/bitter_lesson/study2/prepare.py": "ead8f96d1efe55e17f80096b2b2730b540741d52e8e5306b0b1d4784dd07e0d9",
+  "src/bitter_lesson/study2/prereg.py": "78d533d761ca7134c0e7c8c1f5d0a8bfd922d68a405adceb06b9087a3419e5c1",
+  "src/bitter_lesson/study2/prompts.py": "14e02ddf886b0e45d9bdd5690a26299e4845eb4e15d2b4f5b9a081ece924b725",
+  "src/bitter_lesson/study2/providers.py": "c380ce1866947dd549f2de1608b0eed811b27e00bac9fdb968f0fcb934d38d9e",
+  "src/bitter_lesson/study2/readout.py": "ddcc9eb6efc8b9cf23d4664bec1135125cce0e38b9539d9227d91b358bf88daf",
+  "src/bitter_lesson/study2/release.py": "dd358d0c1882f4450b41093c316187d5829533450af6f941e0ac1107de3a0846",
+  "src/bitter_lesson/study2/roundtrip.py": "82f2e4f2d302fc5af0d94e92fc4bae1bc49d559d9feb84faec3be4dbe91b034e",
+  "src/bitter_lesson/study2/runner.py": "add2d1a72df635f0a8fed3231e4e04a6d6722ace0c819e5c4431a4f491598655",
+  "src/bitter_lesson/study2/scoring.py": "b7b4cadf151e124d4e19ca16f6baf1e5632a688ab655c1a7610d399f6d763331",
+  "src/bitter_lesson/study2/selector.py": "92ae0d43e86e2a74525e0506954890dc042d1ec9f0fc6fcc36e40b031359554c",
+  "src/bitter_lesson/study2/site.py": "1f63e79eb462edfb5c13d8b6805037c68eec3a80380e8d9af51aebbccedd54d5",
+  "src/bitter_lesson/study2/studies/__init__.py": "26d043590a7393cbb8266d169192dc22162a5114579272d086386d517549d0d8",
+  "src/bitter_lesson/study2/studies/base.py": "83bc484b305cf5393d2001091712627c87fbd225fc5d148555bba1bfe70b73e8",
+  "src/bitter_lesson/study2/studies/microbe_uav.py": "273cc7e004cbf2f912431eec3f635e90894c7f576483a5e3634a9addc5b53001",
+  "src/bitter_lesson/study2/studies/plant.py": "93d1391ee210bc8f73fc55e85499fd66d2f178e798cfc84920c90a7adcd60869",
+  "src/bitter_lesson/study2/validity.py": "cc8a04ac42dfa0be858ba413235551c6bc8deb4c5a621046f309dbc8914a68e7",
+  "tests/study2/conftest.py": "bf0aa339f8fe1b164203411ec835a6fb40afc3279759f26fa5cf4277906bcc40",
+  "tests/study2/test_design.py": "5d021238d7e83b3662b17d5a8f9e89420668477436cac3b3b4d54ed5e874cb12",
+  "tests/study2/test_pipeline.py": "5ce765f9b89c8786e2b42907e710f487ace38f2992d6232d768970baf88d878e"
+ },
+ "prompts": {
+  "wheat": {
+   "sha256": "1f4a0122ce37805e96bdac8e983eadf8ae1f2562ac6613d3808445add9f04746",
+   "version": 1
+  },
+  "rosettes": {
+   "sha256": "6dd69b799205a191fd4f821f14e5c5a7b8f35752624e5b49da21c40e884176a2",
+   "version": 1
+  },
+  "cells": {
+   "sha256": "331d629444994e198b1ef6494bf2114b47e7df1d56997a6c2eba643300180fd7",
+   "version": 1
+  },
+  "lesions": {
+   "sha256": "1b4f5f5a637893c42313add9046ef482bbbc1e4f014eeb60ae95ba569aa94c3f",
+   "version": 1
+  },
+  "anatomy": {
+   "sha256": "faa139d762a43a7f4fe33c41f4f82ca67c100f72cc8b6dac625f53434567739c",
+   "version": 1
+  },
+  "prmi": {
+   "sha256": "b9e7eb7811a760cc49a720f04a3963fa09eb8a2faf6f87f8ccad0774de0d3ded",
+   "version": 1
+  },
+  "veins": {
+   "sha256": "14d4796d3f1906fd3fabb27502e7f67d05279cd01ad6c9794cb7d1142f8be007",
+   "version": 1
+  },
+  "colonies": {
+   "sha256": "b4c03d95f65ee1ff686adf8e27e516772500becfbadd152b3f44e0bd121a8ed2",
+   "version": 1
+  },
+  "scs": {
+   "sha256": "8aaa7690b2afbabea92f53613a3d1b0c34098307258eb8f3b4c788738cccbdc8",
+   "version": 1
+  },
+  "fungal": {
+   "sha256": "67b38a9b41f38e8454ab488939c67967fef8886118511f671901b82a6d7ab785",
+   "version": 1
+  }
+ },
+ "illustrative_prompts": {
+  "wheat_awns": "632aabfd5e8afdffb25a4fd220ae3eb20bb4d97566e40f6f224ef0e9670d7eea",
+  "prmi_root_orders": "427a0bcc6fee45cab68f84257536ba2fbd7828eaafc09f28370080749756e3a7",
+  "lesion_tissue": "1f628425d0c9b61724689e99b8adbdb74e6a6de84774b4f1b04a4f2ecadbe2f0",
+  "fungal_zones": "42b6fb90f963f4b55ed29b3828eeaf68536b2029cf30aff7212c69e8a63de708",
+  "colony_types": "dffdc1106b4b43800663ed693e2973413b3fbbdd903d6456340ce011b3329cfb",
+  "colony_types_oneshot": "523b59c6ad7ec48cdd29d526478ebc7ed7605f794b7af220318529c64a7d7db3"
+ },
+ "changelog_entries": 56,
+ "selection_sha256": "653c77e04dd0492f0429b05b00f7dbea9b2146b0e5ac7d19e2da8679f3d7f135",
+ "jobs_sha256": {
+  "preflight": "525ff71e62ad312d733ee7c8729671b14e60572f730f312e0f8f1096d8f4f241",
+  "crossprov": "c2a5a659708746bafeb8365d557fc06d9977d0ccc018bd3aa002288567ce441b",
+  "seedcheck": "e0118b760a4517899d1acc5821c59bc0728811e1f9a0753d45e7d46b1010e7cf",
+  "exp1": "bbd42e139fa054701b0380ac2cb3a4ef846493a2a2c7c9a83266228100b68f58",
+  "exp2": "08d588bbd7f5379b83ade5e28b1f104c8d26e1542de14f06759a3547f0ed4839",
+  "refs": "9a11a86befab677d893b954f6d5ec1f9731cd3ce4705c9027c95496c7c4f16fe",
+  "zoom": "5440ab1cf411a1434298ef2a55408b3134bd6de01a8c7be0108c76786139f95e",
+  "separation": "15b7f7aa1fd46a5db4a6ee5e8526f9f2778e5bf3fd098c5d9c5fb424b56aa5f6",
+  "draws2": "48faa2779d61ee5363be1be9ebc1151b9412dcd02129f2bf9e6c02c5270b5721",
+  "stretch": "4bacae76384fcb02e7c6e43cd106a7bad0baead12d78d9a15d76e91fb6625819",
+  "stage2": "c67b34b5f5a9d7713feb5c3411d6c6d5828c2056891c87847f0838b2d734e9ec"
+ },
+ "inputs": {
+  "wheat/UQ_new/2346b905d4073f707de79e00193ebb29054e4381.png/base": {
+   "input": "734a5a59c39f7d9cbad412b0a07356855c662276899dbf78b05b636db4397c47",
+   "ref": {
+    "labels": "2897a555f0bfc0d4f27b7e8eb13dcb31f2f25162edb2683888c33e4d5d5207d4"
+   }
+  },
+  "rosettes/PSI_Tray031_2015-12-19--20-26-54#pot10/base": {
+   "input": "88f422d74c9aafae323852d9e8265a61fcb85ca71c8a8ce413b44733f377e298",
+   "ref": {
+    "labels": "bcc50ba2287705bffe42d224725743fa09731d007463db5da17ec267aea04d9c"
+   }
+  },
+  "cells/wt 0.01 DCB- d7 PI 1-3-260/base": {
+   "input": "0667de3d2ac84bad254385df86c8ca26f4e24132aca447b96f1c8283b4855ca8",
+   "ref": {
+    "labels": "e539c8a79756b3d41348970328dd191934339e9ff80b28462309790910e435f7"
+   }
+  },
+  "lesions/basil_downy_mildew_google_0073.jpg/base": {
+   "input": "b5d9f5e4dcf1abc1e4f23a7b33b5dc7df8bb7eece125cd3d1445bb9d6515ca76",
+   "ref": {
+    "labels": "c320ec04b862ee7db4663bd2d77d85b7e7ac2d5e3734e9e45b03abf6c96122e4"
+   }
+  },
+  "anatomy/108.png/base": {
+   "input": "9229ac2204a33f80e2482ec5d07d131417e42858313d9a00ada170c916d98638",
+   "ref": {
+    "labels": "42df81df887fe48262a2694f272c03711379b2ce2f565c7e2a8c5c7552ee79ac"
+   }
+  },
+  "prmi/Peanut_T015_L041_2015.06.11_132650_BAZ_DPI150.jpg/base": {
+   "input": "8f7f3d7f893481c85f272408939a45e30378333ceec8561d625fb017923fa004",
+   "ref": {
+    "labels": "e807170c1d7d20b0da3ec1c1483bb1ce54ac074a9a8955a8acd02809e26560ae"
+   }
+  },
+  "veins/SLF-T111-B2SH/base": {
+   "input": "a4b0a3cf2747784ae8a7773ff7231abdd08975adbfedc86c9104457ec06a8d58",
+   "ref": {
+    "labels": "3f084ad90693b1c66a21fdb108d2f64b7b72c69da05e207d267d4108ef835322",
+    "roi": "826102b312eddfac5f89f979ba02b9f8db55a8b612045b6e913f95b29efde87d"
+   }
+  },
+  "colonies/11884/base": {
+   "input": "3a6e3a4a024c00b94795db7e3211c219e2775f1804076e8d0a31348cba620e3b",
+   "ref": {
+    "boxes": "b53de2aea5112a38cada8f816c678455b3157ebe4296d2bef8b47a2e041b3da0"
+   }
+  },
+  "scs/SCS_VS_288/base": {
+   "input": "bd92d986b5b98a295a3fef68cc2864c0dd049b761628eb21c0de0f82c4dfab81",
+   "ref": {
+    "labels": "b6638a49d736f0c6dec2d6498e7959c67b8a29752f2c52349d63e386d766db4d"
+   }
+  },
+  "scs/SCS_SHD_007/base": {
+   "input": "378e2e235db655772710012f70c228d659d27bea7598601f9d30f84db8fed674",
+   "ref": {
+    "labels": "f843d5d78cc56b77c518f8f0b290b339afc8b8c3d528ee8aa713a3840381149f"
+   }
+  },
+  "fungal/2024-12-30__1_FG_N-10_3_MV.003/base": {
+   "input": "b21ba4fefaddd61a4dde498751567cf796940bfe651af52db13b1895cb74f0fc",
+   "ref": {
+    "labels": "4fc5028b47fec789c7d8d439b302a93308577a783d829547f4ccb13512b8336f"
+   }
+  },
+  "wheat/UQ_new/1c95521cd8139d535f8c2968721f40d6aba0dea6.png/base": {
+   "input": "2447bcf01d80f065ac1e05bf9553a1bec0d915e309dd82e900a4c3c33eba0be3",
+   "ref": {
+    "labels": "bbc8c4a5ae6a65c8f40c991109d51bc923d0fbe3c56597f0542e47452f8755e9"
+   }
+  },
+  "wheat/ULiege_CRA-W/4727_01_im1_2021_07_08_12_57_22_L776.png/base": {
+   "input": "eb7ce5bd33fe22f6fea8ee0c0d07d87dfd8c9d982b28de01a3571a4eacf9d745",
+   "ref": {
+    "labels": "4dde114580c4d103b3cde8e81fb5ca2e017f7c2fc36e72708f32f988881e9ca0"
+   }
+  },
+  "wheat/Arvalis/ARVALIS_ (10).png/base": {
+   "input": "3fb70cf8467536a22e990fbd8930f765f17d678a79a0bdf8958cc46613c0d32c",
+   "ref": {
+    "labels": "b0cf9b98c576333308aaeebca35f554f99f6675c6d9d5837710c690c7812d176"
+   }
+  },
+  "wheat/USASK/4707-compressed_001.png/base": {
+   "input": "cfa9d9086a9ce873872b0dfe52542ab631de8dff440f2796d2a510efc1d37193",
+   "ref": {
+    "labels": "c22075e67bbcd656d3ea44b7dbe742ef38f3e06239c687f69adbc1068c11dbbf"
+   }
+  },
+  "wheat/ETHZ/Plot9657WW0010070_Camera2_2.png/base": {
+   "input": "6107ba9940ddafc7ec9b47b8ab41b74ee5e63b6b9ee17092c8e9d64722085a49",
+   "ref": {
+    "labels": "14ab85f9dfaf63e60cdc6554142f26198a0765eba84e09bd48841c48cedf49d9"
+   }
+  },
+  "wheat/NJAU/2022-0510-41-45.png/base": {
+   "input": "721aa00b10d0135508ea1e381fe88c245f8cde9910e179d7f46070dc1391b92f",
+   "ref": {
+    "labels": "1f7f6b7e04d9f3eb6df745d10681b97abf46545b08f099fcb34c10e43a067d97"
+   }
+  },
+  "wheat/INRAE/phenomobile_45_2023_FFAST_Toulouse_2023-05-22_uplot_23ZM8_Y02X033_camera_2_2_RGB_WB.png/base": {
+   "input": "5094e60e9d680aaba5c98785384d9fa4c0141a824c0a0b3911f3c250f5043abe",
+   "ref": {
+    "labels": "4844a32a700665bf34d80e6060f61e218d8326a73c12700886a21a3197ef145d"
+   }
+  },
+  "wheat/UTokyo/20150530_EOS15_IMG_1621.png/base": {
+   "input": "f4ce0568fb157fb033d438081e9671eb33fcfa8942bd66004f712e4f6e5ae919",
+   "ref": {
+    "labels": "2d5121a0105df101ef1e6d6e16a0d5e48caf9f308e02ee8296d78711468ed414"
+   }
+  },
+  "wheat/RRES/24-1-NIT-N2-Her_06-17-2021_16-17-44_flowering_top.png/base": {
+   "input": "43d0ebd4893ef15baaa58a92e244a084ed3d113ccb132dfe7cbcf471f1b117e9",
+   "ref": {
+    "labels": "d04ec27fe4985a915170850061bcf3a51a692a4348e6aba6ad1d248faf7ac0d7"
+   }
+  },
+  "wheat/CIMMYT/IMG_0560.png/base": {
+   "input": "6a6cd2134e51da89d402ad4217335de3d7eee2076c4fb55217c1895b1b5c5730",
+   "ref": {
+    "labels": "30b0e4b18fddb06a13aa141512d18430aeb39304a6f58cb708c5fbdf041a4b9c"
+   }
+  },
+  "rosettes/PSI_Tray031_2015-12-18--20-24-39#pot07/base": {
+   "input": "f04ba1378846176cbb48ea6a53739019f5edf8c20723dcb5b18758bb4053cc84",
+   "ref": {
+    "labels": "e8ff52b2b4c3427de604824222a589b5ed20151b27264cfbe9a3276a6701db1f"
+   }
+  },
+  "rosettes/PSI_Tray032_2015-12-30--14-03-50#pot02/base": {
+   "input": "981e8f9b21afcc024b7b91dccb593bbbc2cb822fb2296aa44c298af24c85de4a",
+   "ref": {
+    "labels": "13b68c1880224287a9f62edfcc831caf6099333eb8475279ef4a7cb266b3c544"
+   }
+  },
+  "rosettes/PSI_Tray032_2015-12-24--14-11-42#pot17/base": {
+   "input": "7cd3a449d8f17b266aeec0fae4217dac439364b0129e240f3e3e849e5135dd3d",
+   "ref": {
+    "labels": "d701e4976787814f350f2e74d45a63cc3b117b045c31138f56035f685016ea48"
+   }
+  },
+  "rosettes/PSI_Tray032_2015-12-21--14-11-41#pot19/base": {
+   "input": "360bf39f6bbaae9f5f295a2f525a90d2e5ed4fbbff19a2a56fb6134774ded4de",
+   "ref": {
+    "labels": "f7419d87c7209a1efa4175dc603e94b51b436dd5b01d4e3a1456f4e48ee74962"
+   }
+  },
+  "rosettes/PSI_Tray032_2015-12-18--14-08-19#pot04/base": {
+   "input": "aa4c76961715bbc29210a98427600fbb318786c8bd0cc905bffe063dbc43bd14",
+   "ref": {
+    "labels": "0789c632da1888f8dc1a85c2ba67f872125efaa68ad58806d9ccdf33a4dfc66f"
+   }
+  },
+  "rosettes/PSI_Tray031_2016-01-03--14-06-26#pot11/base": {
+   "input": "182c754db615ddcbe379875ef0a8bae62c555e13920b7e2ebdc525405fa9aeee",
+   "ref": {
+    "labels": "f0681fdc579532ad8b4bf96b2cce5fdae6efaafcbbfb813686187d8dfced3095"
+   }
+  },
+  "rosettes/PSI_Tray032_2016-01-05--14-08-11#pot14/base": {
+   "input": "f5c38f4e49090536ac394f59d18650525057281a7cd93d4c1c5da82fe20f9d7a",
+   "ref": {
+    "labels": "92e23860b88502180dc5f0cfcb9727932b9ca4f3897dfaea286983ae8d880c13"
+   }
+  },
+  "rosettes/PSI_Tray031_2015-12-14--12-54-06#pot16/base": {
+   "input": "6e3fa765533f30058df344fd76353c96751330dcf6a7c31ba81fc9fa21e52f17",
+   "ref": {
+    "labels": "a1753290f84b4ebca5db860ab4299187c2c93431757363182efa69a01e276a70"
+   }
+  },
+  "rosettes/PSI_Tray031_2015-12-27--20-49-37#pot13/base": {
+   "input": "a811b4dc27efc1c765bcca53c3d43240e0107b46e44cc172458652167f584ac9",
+   "ref": {
+    "labels": "ee2e409daad12b514f0f8044334c485ff37eabf060c8fe86e7b319cd79ce3738"
+   }
+  },
+  "rosettes/PSI_Tray031_2015-12-20--14-09-27#pot00/base": {
+   "input": "27652fb123171a57fd51381a6644b1835686f051a5188c7e7944f55cb0951e92",
+   "ref": {
+    "labels": "3bec97f4f6b27e799475cd77043379bceac508f6c96109b4594415824c0b410a"
+   }
+  },
+  "cells/wzy_AT_top_1-4/base": {
+   "input": "d3274c2ec5c004288482b3d8bfbc75fd9136e59e7e5f2cfc6cc40177b693fe11",
+   "ref": {
+    "labels": "4bd9bb7cd12c30be2fdce8aa545a4ea4437a74374643b99822cd01b0bf6b0bf1"
+   }
+  },
+  "cells/czq_0059/base": {
+   "input": "b915efaa4de4d4c2ee90931286071e4fb918dff4a99ca05698e1d5b0653ee040",
+   "ref": {
+    "labels": "e1ae9d0d93635dc6413ad92f247d72bcc0adcd8aeceda2264fc3a364d5c60943"
+   }
+  },
+  "cells/fsq_0054/base": {
+   "input": "8a0f9bf4c4d1631144dd229a2574d8bade677569fe979848dfe19c4b3742abd3",
+   "ref": {
+    "labels": "c9510bb11cef5ee92add41310d295bd17434971e6c42b8044f647dc592caf5ff"
+   }
+  },
+  "cells/wt- d5 PI 2-2-21/base": {
+   "input": "c3b828150acfa2aab91266dbf5c48a982790aa0e638c8e0d348643344da57153",
+   "ref": {
+    "labels": "ddf29c6a35c03ce768e4021853e0a8899d1c4da17697b5f1630a018cf4eda03b"
+   }
+  },
+  "cells/cby_Arabidopsis_OldLeaf_2-4/base": {
+   "input": "3aa840d4c33e7ef662d4459f67299cecf9304c3349dc062b190cc8b1d594b49e",
+   "ref": {
+    "labels": "c8b52618fe82666c8095cde9b18e388e5c18dcdbd2190540dde72bbd4ad263c6"
+   }
+  },
+  "cells/hlz_Arabidopsis_adaxial_2-2/base": {
+   "input": "3e137d820d069cb4e7d415bf2fb1a2c21f9e23f55b7ec75b6c840acedfdaa1fc",
+   "ref": {
+    "labels": "eabbec088b03ef2c6468534ad1bc11ae20600b63e5a2df9cea1865568cc31d26"
+   }
+  },
+  "cells/9.05.2.1/base": {
+   "input": "7338fc6850a00ad896d4a47a8f68d822615ab954d89f63590dd96c789d60fc89",
+   "ref": {
+    "labels": "34fdca8a81c377fa28b5f3e2cca98260fdf1bfb61c48aa05e786d0733cb27c25"
+   }
+  },
+  "cells/wyy_Arabidopsis_adaxial_-5_1 pixel_0.3059um/base": {
+   "input": "4a5e1503992f861aa70ab1fc48cc71023b67e2442226280511b2c370abefc5d7",
+   "ref": {
+    "labels": "9aaae14c1a2256c1ed68211ac9dfb935f0ab8d10c9550451c3f52ac55800fa66"
+   }
+  },
+  "cells/gp15-012_003/base": {
+   "input": "2f1f75dc94a6f289a81c103aae59f96f2628afd8ea9f36b68d370f12b05d7c29",
+   "ref": {
+    "labels": "f9521026175843699efeaa8b5ea8fa2dac94db3a3dd1aa99d7eb857e6d19cc18"
+   }
+  },
+  "cells/9.08.1.1/base": {
+   "input": "a9945d31e1005ba75843643b8d4d96bfcd141b731788e3bba69291200d73c870",
+   "ref": {
+    "labels": "3a9c43f62aa53b1984b88e79467318e62ad9ffe4f4098e3af1c22d87cc17e2db"
+   }
+  },
+  "lesions/tobacco_frogeye_leaf_spot_Google_0052.jpg/base": {
+   "input": "cbb29d1fda178c3cf4943905125264ecb59f62191bb05c6644c3b301099a2885",
+   "ref": {
+    "labels": "46cee503d7bfa06b6c65d390f8c631317ebca4abc3feb79ea90bd6dec53c3ca7"
+   }
+  },
+  "lesions/tomato_yellow_leaf_curl_virus_google_0146.jpg/base": {
+   "input": "f0d51eb603f4d4f0556af6d50ae32339ffad00c25a157b9bfd01dfa6c48a11f1",
+   "ref": {
+    "labels": "78ecf16532f0ee8867748425985b6844f0b7064ac901bbe7f90b275d1954154f"
+   }
+  },
+  "lesions/cucumber_angular_leaf_spot_48.jpg/base": {
+   "input": "a8df4bb83818e024e8663410afa7d6ec4279e1f29addba31ea66b9b25fe635f0",
+   "ref": {
+    "labels": "db064d7d4c8ff8275f3b481ce753b8a82ac58af85fc82e74068c663de501623d"
+   }
+  },
+  "lesions/banana_anthracnose_Google_0227.jpg/base": {
+   "input": "88b28d1deb07cb464534d0387d93ad64ed14542ac4eb0af2bc0f694752b2cb6e",
+   "ref": {
+    "labels": "6e2d1a5b9219d1a2c22f0762b2259d9089e2f87585803850198518c1428ce997"
+   }
+  },
+  "lesions/blueberry_rust_google_0075.jpg/base": {
+   "input": "042211e4eedee267d54f56039b5c22d93d71d531ec4f1274b7bc252b8c8d2d92",
+   "ref": {
+    "labels": "bc0acfdef08ef0651e7629c5315448083c7fdb49f57a3e44af6838a5f912a7c9"
+   }
+  },
+  "lesions/wheat_leaf_rust_Google_0058.jpg/base": {
+   "input": "79f10e1ae92543408a672175baea79890112eeeded49b95ea72897b83e11c538",
+   "ref": {
+    "labels": "58f71dbeae1bfa75f0fc648ea3f14f79f631c0bff6e4d32b114914a926da30fb"
+   }
+  },
+  "lesions/wheat_head_scab_Baidu_0185.jpg/base": {
+   "input": "4d96803a53589f20aa082794dd74241e50bd4b776a4eec8e544309d6818866d0",
+   "ref": {
+    "labels": "ae73bd26393bf1443ff0b3f53f699c7aac7d3a1b2bc198dbca0b915a390b5699"
+   }
+  },
+  "lesions/tomato_mosaic_virus_194.jpg/base": {
+   "input": "69ac34cbe8f73f0f8f5301c91067f38be7377eb702c77c935c3ee72d9b686d59",
+   "ref": {
+    "labels": "b094b4cd0d274535604f1aa8f249e707045819fe79ea932217c5aed41e6fc860"
+   }
+  },
+  "lesions/wheat_septoria_blotch_Baidu_0123.jpg/base": {
+   "input": "43a43ad2fd51c7800e8bf9f28f804c6a218a1b3437b106dcd54a13f6495235c7",
+   "ref": {
+    "labels": "6e5f4e76e3166f3d75432f69cfe2420cc2ef0d850472328a9eec3e5eca691df2"
+   }
+  },
+  "lesions/bean_rust_8.jpg/base": {
+   "input": "733a225a52735b45a4a65b24b547d64423b279a5bf5362e47230083cbfbfbdd7",
+   "ref": {
+    "labels": "f4be71b932debf768eee6f132544f2d2c730aa1d5189d1506297b2468ceab8a1"
+   }
+  },
+  "anatomy/110.png/base": {
+   "input": "0ba554ddc70d35fa3983286dab41dc2e5e9923550a125fd6b48db8ea5628cfaa",
+   "ref": {
+    "labels": "ee1d24f3fbf7db7a0f6bf8e12b394545f53bd559314413b3edcd8f98d8095367"
+   }
+  },
+  "anatomy/60.png/base": {
+   "input": "c8fbb1b8e0ba6ad8bc38183a08911fb06865cc5bde6e99d1ba0d648eca82ec78",
+   "ref": {
+    "labels": "03f8d15dd5a4ed5a0bdc560824a30dbbaa518208cfa649efb6c1a7c4c316bcdf"
+   }
+  },
+  "anatomy/21.png/base": {
+   "input": "34ab6dd7a8430a88f581b46c907cfbe52169e1858415356fe6444cce691e936e",
+   "ref": {
+    "labels": "148efae8d8a0d0e0c32ae11c4dea56ddbcc4ee54b4074307c3ad2dff27711eff"
+   }
+  },
+  "anatomy/96.png/base": {
+   "input": "f2c08cdfeb82b170636b4a001705b96d9a1a28f37ae10c45b2439a47e43f5930",
+   "ref": {
+    "labels": "d3034cedcf35911a64ef1e320ea76e619001fdb6c3364fa6943d11429f501987"
+   }
+  },
+  "anatomy/106.png/base": {
+   "input": "de119fc027a80375296c46582d638197cba1cc8ec7779131780a22e06113bf57",
+   "ref": {
+    "labels": "4ad367923d5b6ad4547e444dc65cae65dbf987e90333dc496714c93fbdac4c4d"
+   }
+  },
+  "anatomy/7.png/base": {
+   "input": "5e509a89c7a91956238903763128cca6c0ec3a2de15dcbdb09336a253eddb1e6",
+   "ref": {
+    "labels": "b5136ceb483652dfd2487056a8a1dcf95c2a3742691cd2c5d95f286130fc5290"
+   }
+  },
+  "anatomy/70.png/base": {
+   "input": "bfb7f2084ce5d42f952a793d2c0f6767e8167c844ded3a9e29cfabd2c76af008",
+   "ref": {
+    "labels": "779e1db0ed479debffcc639a4274793c80e47df7d92c8b77fe1e5cfa116ce724"
+   }
+  },
+  "anatomy/107.png/base": {
+   "input": "f9fb8e02890571eb701c249df81e736c3225e13e44bcef0ee2017a1c609cf078",
+   "ref": {
+    "labels": "ffa8f727b7b0052f01233aa1ec56103a600c358edb5d0f151dbe1ef16b1d5c2f"
+   }
+  },
+  "anatomy/109.png/base": {
+   "input": "7f0035e190df68a5b197f401ae73b5327c635534bf3b4920e6f14dd21b67643a",
+   "ref": {
+    "labels": "42b834938ef4854ed9da701c28c2c3dbb3b6b02ea3f6fc5994223eeb2bf1da91"
+   }
+  },
+  "anatomy/79.png/base": {
+   "input": "2418ec01effceaf6cf8cb9f004d5fc48ee666dab37f0ea0877cbfdb38a130183",
+   "ref": {
+    "labels": "01e808b3b033bfbbc85351a9a67bc526baa5f57f5395ca6920afa7c88fc4ac1a"
+   }
+  },
+  "prmi/Peanut_T017_L036_2015.05.21_152539_BAZ_DPI150.jpg/base": {
+   "input": "2b06c07bfecb7098a2192920f2838d73bf161a99ad469659b39ac826ef19028b",
+   "ref": {
+    "labels": "c65c3985401be47b2bbd810380bc95ef737d74140593c886d0d991dbbb1a72f3"
+   }
+  },
+  "prmi/Cotton_T002_L026_2012.08.06_131837_AMC_DPI150.jpg/base": {
+   "input": "fbdcb13d402793ca5b844badd6c7ce1dd3f3871ba3b157f2240f74db23af849a",
+   "ref": {
+    "labels": "b87a59eb31ef471f392a20b6696f77ff1dc62e99b405f549e5c4cd0613c31409"
+   }
+  },
+  "prmi/Switchgrass_T523_L7_2018.05.09_121216_TMPL_DPI300_1_5.png/base": {
+   "input": "44e51157b81f4bb9e787132f861052d54b867376f3039997389958e271f5609a",
+   "ref": {
+    "labels": "528a48eb834ce266cf9cbdb787c93808c619c7899bacd192c2b01120748a7a45"
+   }
+  },
+  "prmi/Sunflower_T010_L090_2017.07.18_104940_EED_DPI120.jpg/base": {
+   "input": "9f8f49811b11586c916d20e27e757603109beb8e90169ea1e0e2de1ab79e317e",
+   "ref": {
+    "labels": "5d187b80a293315a01345ba009c0faf61a3c414687e20b8eaeb361b2636b4ea8"
+   }
+  },
+  "prmi/Sesame_T012_L044_2012.08.01_135606_BCC_DPI150.jpg/base": {
+   "input": "aebebe505d09b83eccd7213c878d8767ac63e0c547b116a0072b042bfe0ddf52",
+   "ref": {
+    "labels": "e5640f98cc9c3b741034e6509245bf58ba2da9e154d67604e20f2beae7d06d97"
+   }
+  },
+  "prmi/Peanut_T009_L044_2017.07.13_091437_EED_DPI120.jpg/base": {
+   "input": "b520405a8da65ec261860fd496f6108c2b5a986c0ce215e08bf6d676dc4e090d",
+   "ref": {
+    "labels": "6e8d5069ab9c1cd2dbda00d11a2a29846d5a45a3504739d3fd84396b7a46ad10"
+   }
+  },
+  "prmi/Switchgrass_T112_L4_2017.05.22_123606_FRMI_DPI300_3_4.png/base": {
+   "input": "6489464de0454f08cd55ddfd9fa6049a7877d6a05990cfdd6c555c7ffc991ed4",
+   "ref": {
+    "labels": "e9355c7d11bd7f6f9cd22d634260710a44b783de078527aba7c9d71f279436be"
+   }
+  },
+  "prmi/Cotton_T013_L045_2012.08.06_150445_AMC_DPI150.jpg/base": {
+   "input": "58ddb3d29c024f7b6f83119930ac40a6fab8e7a802f2951b4284a403ae203d5d",
+   "ref": {
+    "labels": "f817db7d7945220513ad1239a56d99008f3626eb9bd6bd3fd402c5eb8193f97a"
+   }
+  },
+  "prmi/Sesame_T012_L080_2018.07.17_103045_RS_DPI120.jpg/base": {
+   "input": "9f3aed3586c958b855cb24482880e9692ff0e40183cf718e24d79d48c3923ea2",
+   "ref": {
+    "labels": "1eebc484f59fc6eac77c58cfb1865c5f8a546a95200c1e4dda93af93a5b75368"
+   }
+  },
+  "prmi/Sunflower_T003_L047_2017.07.18_063937_EED_DPI120.jpg/base": {
+   "input": "814828d0a95b49ec744d1117a06473ea284a14df8af22d06505679fb179a2076",
+   "ref": {
+    "labels": "32d237ce39edd3bb00cb14b7ff2b39a036854f6b9cdede431f5662727eec24cd"
+   }
+  },
+  "veins/SLF-T61-B2S (R)/base": {
+   "input": "9bc806b4f78ba98941603c420ebefa60a90966f7e1e7bee0fe346da67d2a6b0c",
+   "ref": {
+    "labels": "70d4648abcb3cbd1562156c790b2363b269799c9ff98b07b28e6eb2302ae61c9",
+    "roi": "fb4e3df566a5b96513cebcb8d86e3380330be7924703e5e61cb32e117a810118"
+   }
+  },
+  "veins/DAS1-T020093-B2S (R)/base": {
+   "input": "a41d7b430fdf347696d055bae096ca5b5f6be9bf95403e1aa59f7653bc0451d3",
+   "ref": {
+    "labels": "709c7c794f76ff6b06771cddf7ea61b731cd865ebbc9fa207bec1abad7976874",
+    "roi": "17c88235adebdb2fb7685bd596f815c94c4e2918d9c3f1a145dfd2453589b269"
+   }
+  },
+  "veins/ESA-T509-B2S (R)/base": {
+   "input": "f35f9a5b263c9c7339abe2a1ba5eef5cb7cab4e7693354e7adda104ff0f22ca9",
+   "ref": {
+    "labels": "45864881d58fc30d8a146c407ea3ce45d752de49e9c621800623e44131249f65",
+    "roi": "7af9ab0edcc16239652339ba3917d1e6284717bc43a3bbc07c354b2f407d1eaa"
+   }
+  },
+  "veins/BNT-T3495-B2SH/base": {
+   "input": "5d552e623c2b6e8adc464691e0a90a0b7452042645baadd71d3d9c32f157d7b9",
+   "ref": {
+    "labels": "837b6ddd97108c44133134e8350a12b9ecf25776a830be765e6ca5c394b6ad0d",
+    "roi": "3aa3040935bcad6827571f9b5d0ac4b86166c129b1a06ef1d73090c82cfd9195"
+   }
+  },
+  "veins/DAF2-T110043-B2SH/base": {
+   "input": "30f045b86ff6fd0fd15ffcc43cf3320134e201465bc4a363cda3f06e1c0507ef",
+   "ref": {
+    "labels": "d345a3959feb6d9361e3aceac8f2be7526ba9c1ab4b0bafd1da5826867166e7d",
+    "roi": "7833d10261036a5a847a36eb578e9616e30bb5e99c45a2318ec59c3b515e6f4a"
+   }
+  },
+  "veins/BNT-T208-B2SH/base": {
+   "input": "5b15cfe4874ad3dedf5058095842b3fc045bd33d63f570f0ce7160420d9b320c",
+   "ref": {
+    "labels": "7ae696dbb28f7b14d61b2307a0ef9ac44fc58dc1883c1289259c1cb2ac38d88e",
+    "roi": "323135f31dad4ba02aa5e55278ac3ba9ea4b946569c72f2bf3cba909516fba42"
+   }
+  },
+  "veins/BSO-T5075-B2SH/base": {
+   "input": "3b687782c23c724d76757cff5e5f198f40e239070dd854f4bf9741bdebb249e2",
+   "ref": {
+    "labels": "fb1d626f658b8c90829216d65f0781bda81f1ea1474eed7f0002421d2cd1c303",
+    "roi": "be10830c0ed7cfe6cfdb83d3d0dbbec0a29e5ac81d2021a43924a2748c28dab3"
+   }
+  },
+  "veins/ESA-T46-B1S/base": {
+   "input": "b9949db283324b261911ea95e1c94897c61303f4628d2ed692f436a3ee6dcd9e",
+   "ref": {
+    "labels": "4d3e9bdc6b06da387d297da9333fc62888a72e536d51ce3833d3cb7c1afbc309",
+    "roi": "bba006b245f1636aeb328087ee49f4696ed9f921cfe213d320071de280203b6c"
+   }
+  },
+  "veins/BEL-T135-B1S/base": {
+   "input": "00a190f6096473bbe2b2c34a0ca181831b7c6d4cf7113cfab20436ecfad73222",
+   "ref": {
+    "labels": "93e222dfa9ffe24b788c81b62706282d7999efc54cf8a799939c8f16d6cb906b",
+    "roi": "f01cfb2e8e9383cef5ce00f44a22aca5db97fb688e10841cae4ab35b0383b727"
+   }
+  },
+  "veins/SER-T484-B2SH/base": {
+   "input": "a4ef94276536122931f4f758ff53ae40c61c0ef46b7d9d2bccff55dcfbdb3c27",
+   "ref": {
+    "labels": "cceb074e485cdd4f31c7dc492a952d7d46d47f4c1a4c0bf456b810d1b710b387",
+    "roi": "090f3e6d367c27dd0783e528c80fdc3e49694203fbba91ddfd5a3e462368c66e"
+   }
+  },
+  "colonies/14380/base": {
+   "input": "9d39c0ec50e9d9ef0475a8d373fb0fe86c639752c949b99874e605719033ae87",
+   "ref": {
+    "boxes": "d88792c32cdc3592a694e298d4e8891187a45273960afd95daba7320b17f9e77"
+   }
+  },
+  "colonies/5308/base": {
+   "input": "e061e68b8d4894f3c01459d60187b1b00a8c46d5ab0f9190b1823a762dfa7fb1",
+   "ref": {
+    "boxes": "a5811ba084109c18bebcc92c7751b6fd6611ce9af2f68822c98a91af006c3ac4"
+   }
+  },
+  "colonies/12028/base": {
+   "input": "413e174ce6ba05b74be2fae07d757469a1b118bcc896dabf53b723d42f5426ac",
+   "ref": {
+    "boxes": "b437ae0f561388b1bb5e59fe9794d2fba9387ece7e076f362940cc61e145757f"
+   }
+  },
+  "colonies/12031/base": {
+   "input": "00c31672cae9c3fc1a607f2f2b50fb66e8fd2c2d72711e4db3036b49916abff5",
+   "ref": {
+    "boxes": "4573edad186a5188eca820e5b10da46964947c41827ed48e20ac5b041d64c968"
+   }
+  },
+  "colonies/14130/base": {
+   "input": "98e7080bb93314464277333a4d394b11876ef46c0dbb18581c8da45feda4fef4",
+   "ref": {
+    "boxes": "03af7dc67a8989caee4af09b0afcb704ca99f3326bd1054494c39c22efdf072c"
+   }
+  },
+  "colonies/5270/base": {
+   "input": "4ef531bbe1c86a89c05b0deac6ce099793e37994eeb228b7dad7f9344888a9e0",
+   "ref": {
+    "boxes": "395136754c96f4182e1da9d9533fa662d61783bbad3746729643dd65f0587f74"
+   }
+  },
+  "colonies/14512/base": {
+   "input": "f2aaa8007ca8b002a7a8c98754128adf9e592004bf64f60b3698d141bed53efd",
+   "ref": {
+    "boxes": "553154c9197b634cdecefff7408ed43904e18b9bab443f87f02f4ab2d25c5e56"
+   }
+  },
+  "colonies/11924/base": {
+   "input": "400be99d9a39ff4f4b090e9352a4dfda3e7e092379881de1d97aa4c3d9b9478b",
+   "ref": {
+    "boxes": "cd250899c3170cb607d4670ea9601262c5575ec9d4ddd92bd92f3e1c6130a57f"
+   }
+  },
+  "colonies/14627/base": {
+   "input": "2873cbe9a32b5dbebe3c3b8bbe8baaaa5084e2bbc39e3c58ae2deb5f6ef52cde",
+   "ref": {
+    "boxes": "375e69bf67799bab60c04844b51fb95b7ba3c0a440433addac2a298befbd24bd"
+   }
+  },
+  "colonies/510/base": {
+   "input": "81c2f550abd01dc1e0116a798097df80ede87b962501ffab74d02bf37b55713c",
+   "ref": {
+    "boxes": "a7a40935f3aa8dde9730b7bce67abc6cc757e4b6d5c3721b682c40efb4dc8c65"
+   }
+  },
+  "scs/SCS_WI_135/base": {
+   "input": "7ef9c6a42869e48a425ed4eee97e364f361768b65c69265aa76566bc31821287",
+   "ref": {
+    "labels": "d1b78ac762a5ec9fe193524710a80905c0ca7e7a08c5d46893234a55a449c5c8"
+   }
+  },
+  "scs/SCS_SHD_019/base": {
+   "input": "9af317b119439492b9d1a08696cd1403785794872b197809ca013dd2af5be249",
+   "ref": {
+    "labels": "20d1b3e5900f0b54519acc0e4a87359a070175c9d0a2595d06781ae41dbc6cd1"
+   }
+  },
+  "scs/SCS_RS_097/base": {
+   "input": "88d555fd114ff36bfde79a42539c984b2666f667c329f3dcc07fa8baf0337497",
+   "ref": {
+    "labels": "a46e996bb2dc60acd124ebf233f8df9a73048a664e211cf9de6f26f84240f059"
+   }
+  },
+  "scs/SCS_VS_311/base": {
+   "input": "2f413023b7bf4fa468286de7cfb63f73dba9f93121d3790c124e09db20564045",
+   "ref": {
+    "labels": "ff28079b82adc5d3a029dbced76197fdfd04763fd0bcd263aa4cfbc7ad97d0fb"
+   }
+  },
+  "scs/SCS_SHD_089/base": {
+   "input": "dc9cb7547bb004da7e7bcc6725715f63436c9e56e2ae66d5208ec9c53d43eb4a",
+   "ref": {
+    "labels": "48d8d19de9a0b5229f925551a5b9b403ba1c93a1080366a4e6f9228208c38733"
+   }
+  },
+  "scs/SCS_RS_060/base": {
+   "input": "cfc38d61c30b3ddd9cf770cb6365f029ffa944a3018eea5e8d30f7ed9832db0e",
+   "ref": {
+    "labels": "20cfe11cd63709f752c21ecb8b1f105ff27bbd87cceb44fd5f4f89c8ef8fa8c4"
+   }
+  },
+  "scs/SCS_WI_009/base": {
+   "input": "1d42bd9faa560078943c3bc9a72d154378e8f5cc10f5c816bde76db8726481c7",
+   "ref": {
+    "labels": "9db433f2ee951771b77293cd1698d6ccba89bfa688274deb9a6d54d7730715b0"
+   }
+  },
+  "scs/SCS_VS_142/base": {
+   "input": "9ded789e4e6eefa2d19e8a03f02f932096c8d346037ae1ea8c543cefc58f9905",
+   "ref": {
+    "labels": "2b7e7077211a6c2ac455f97aaf7e42bb90d05d8bfbfb386361047c89d32f403d"
+   }
+  },
+  "scs/SCS_WI_121/base": {
+   "input": "a40d2918c9be0f41e31e958fb5fad471c053b6b055df29a5072bf097e062276f",
+   "ref": {
+    "labels": "a0a61177fea541a256c3c23e5211c8cad7b2a8dd54e906cfc20e35485d5b1521"
+   }
+  },
+  "scs/SCS_SHD_158/base": {
+   "input": "a8e671d54d0ffc296161105083bdfe7be7713069caef02eef0179203e2904b49",
+   "ref": {
+    "labels": "fcb2554032d1eff2f7c5425ff1041ec57830b9c7f96fe377128b2690e750f9e4"
+   }
+  },
+  "fungal/2024-12-20__20_FG_N-10_5_MV.003/base": {
+   "input": "a8e97dc876e32839aa528fd5559c37495933bec9fb042fe45a221d1a2d219601",
+   "ref": {
+    "labels": "fdefe2c5de1fc9b4d421d624517b9ef0d8ec84cdc859fcc03b3ab03ba1e2b955"
+   }
+  },
+  "fungal/2024-12-27__21_FG_N-100_5_MV.003/base": {
+   "input": "428bd9b8ac956a2722f3ea5aeefb388299919a061135ba035a332f471b2b8a51",
+   "ref": {
+    "labels": "17592528ab59c0d68dc3da588275053dabb9abaa30ffe9245c5064dcc8b42066"
+   }
+  },
+  "fungal/2024-12-29__6_LE_N-1_4_MV.003/base": {
+   "input": "9a6fdf3e4681332bb7dbb2f8c7293378e9a11dd4f47e7a225946c53ea93ef2c2",
+   "ref": {
+    "labels": "890a9a2cb6cce12eefbe890ad16520b964339cbf1890b4107be4ebca3fe59d21"
+   }
+  },
+  "fungal/2024-12-25__27_LE_N-10_5_MV.003/base": {
+   "input": "e9215b0a3419624d3a2b5747b1a92289cc3fc1dd1286f3cec0fbd8f4a3942df9",
+   "ref": {
+    "labels": "9f7d995880b1e7eabbbbb8793029a9c4faf8d861cc21258d8cad689c04d485b8"
+   }
+  },
+  "fungal/2024-12-27__11_FG_N-1_4_MV.003/base": {
+   "input": "fad0540f5c01f5aa031d36aa982ca224dc3ffcda181146e88b90beb25492950e",
+   "ref": {
+    "labels": "7010cae66e49acda6ce90d18b02b535aca024e46226e6bdc524b5a07da2557c1"
+   }
+  },
+  "fungal/2024-12-23__2_LE_N-100_1_MV.003/base": {
+   "input": "5f58508e4f4fdb6289b3e498273966c82177db7fc83126134c76ce9e07026047",
+   "ref": {
+    "labels": "471f27349e9fecf0f170cdf6b6c6f546d8111d9c610dfb840825a6ad81e25259"
+   }
+  },
+  "fungal/2024-12-25__28_LE_N-10_4_MV.003/base": {
+   "input": "905f3ad198eedf18954c9a7732d4c741aecbeb2daf91ad550629a1c4050a49dd",
+   "ref": {
+    "labels": "deeed8ab506a1b20ff55ecf21d91c06ed0d9324d905adb6c087cad646f49550a"
+   }
+  },
+  "fungal/2024-12-28__29_LE_N-100_4_MV.003/base": {
+   "input": "41021f4184bd3a7b84dfa42a7132cdc6d587021a8970f14c7a42645e556cafc4",
+   "ref": {
+    "labels": "913040d9860f898307513b8344dba99101d800e7e911009ae274ceaeead9a27f"
+   }
+  },
+  "fungal/2024-12-24__17_LE_N-1_3_MV.003/base": {
+   "input": "8da17c634f42bd1bfd864ed6750cbefcd26d2131710b3f871d38bf6b3602b09b",
+   "ref": {
+    "labels": "f87351e4adfcfcb650c5328f08c9793316d046f97f9b0a018b32fddbe6ccf6a1"
+   }
+  },
+  "fungal/2024-12-29__24_FG_N-100_3_MV.003/base": {
+   "input": "a2b660aae45e00f225bb26a5f56a988538d02634df28369aa4e59a7c6924bff5",
+   "ref": {
+    "labels": "7e3800e5590e25ab32c2a1fced0ffc7d28bc38a4ba646cc4a6b502d3caec3c73"
+   }
+  },
+  "wheat/UQ_new/1c95521cd8139d535f8c2968721f40d6aba0dea6.png/zoom1x": {
+   "input": "5412816c53bd81a148ab208d97e8ed6751fecdc8981287cc3ed5dd8394fe5d96",
+   "ref": {
+    "labels": "bbc8c4a5ae6a65c8f40c991109d51bc923d0fbe3c56597f0542e47452f8755e9"
+   }
+  },
+  "wheat/UQ_new/1c95521cd8139d535f8c2968721f40d6aba0dea6.png/zoom2x": {
+   "input": "8ec686ff9f6bf56c6080b5451f452937f079ab2f62527e2e6230b4e0dd2fa076",
+   "ref": {
+    "labels": "bbc8c4a5ae6a65c8f40c991109d51bc923d0fbe3c56597f0542e47452f8755e9"
+   }
+  },
+  "wheat/ULiege_CRA-W/4727_01_im1_2021_07_08_12_57_22_L776.png/zoom1x": {
+   "input": "39bd26279b2ba57809cf22e96ec63aa105bbfb63e534ed93025d2c4d0ba7aa24",
+   "ref": {
+    "labels": "4dde114580c4d103b3cde8e81fb5ca2e017f7c2fc36e72708f32f988881e9ca0"
+   }
+  },
+  "wheat/ULiege_CRA-W/4727_01_im1_2021_07_08_12_57_22_L776.png/zoom2x": {
+   "input": "cf729533de81c98506c27162d5af2d045148d5d8dc7a69af892f7d2b237319c2",
+   "ref": {
+    "labels": "4dde114580c4d103b3cde8e81fb5ca2e017f7c2fc36e72708f32f988881e9ca0"
+   }
+  },
+  "wheat/Arvalis/ARVALIS_ (10).png/zoom1x": {
+   "input": "6657cc06647c25848014bcf3d4354217476ac90f6fc9687184bfbd2d30f25fe5",
+   "ref": {
+    "labels": "b0cf9b98c576333308aaeebca35f554f99f6675c6d9d5837710c690c7812d176"
+   }
+  },
+  "wheat/Arvalis/ARVALIS_ (10).png/zoom2x": {
+   "input": "5b90c30a6668957eeb6b9be756ce2faecd430a216231121349a75cf71e02c15d",
+   "ref": {
+    "labels": "b0cf9b98c576333308aaeebca35f554f99f6675c6d9d5837710c690c7812d176"
+   }
+  },
+  "lesions/tomato_yellow_leaf_curl_virus_google_0146.jpg/zoom1x": {
+   "input": "7273f6bd090358caca50d5ddf6ab93303322cb4ecf91645d89da04f85aa0a30e",
+   "ref": {
+    "labels": "78ecf16532f0ee8867748425985b6844f0b7064ac901bbe7f90b275d1954154f"
+   }
+  },
+  "lesions/tomato_yellow_leaf_curl_virus_google_0146.jpg/zoom2x": {
+   "input": "359d73ba7bcea2e745c7eb629b76d3d5ba861d1506ea5a1448035170f1fa0eca",
+   "ref": {
+    "labels": "78ecf16532f0ee8867748425985b6844f0b7064ac901bbe7f90b275d1954154f"
+   }
+  },
+  "lesions/cucumber_angular_leaf_spot_48.jpg/zoom1x": {
+   "input": "9247f2b3a5eec3085427344d37c14487f415a5253fdf5735206c4106ceca4319",
+   "ref": {
+    "labels": "db064d7d4c8ff8275f3b481ce753b8a82ac58af85fc82e74068c663de501623d"
+   }
+  },
+  "lesions/cucumber_angular_leaf_spot_48.jpg/zoom2x": {
+   "input": "3755c74bec11461768a416244e2d5efd04f988810c300740daf15d4c9b95ef2e",
+   "ref": {
+    "labels": "db064d7d4c8ff8275f3b481ce753b8a82ac58af85fc82e74068c663de501623d"
+   }
+  },
+  "lesions/banana_anthracnose_Google_0227.jpg/zoom1x": {
+   "input": "7ca3ddf2cb87da3832d6eb0212f878ab1ee26482799123eda6d323ea5dfb111f",
+   "ref": {
+    "labels": "6e2d1a5b9219d1a2c22f0762b2259d9089e2f87585803850198518c1428ce997"
+   }
+  },
+  "lesions/banana_anthracnose_Google_0227.jpg/zoom2x": {
+   "input": "9da64aeb7f20242489ebbd599ee45205c5f205f3465c2630486c1e608ef41787",
+   "ref": {
+    "labels": "6e2d1a5b9219d1a2c22f0762b2259d9089e2f87585803850198518c1428ce997"
+   }
+  },
+  "anatomy/110.png/zoom1x": {
+   "input": "78cd8956603e06a57738752196854c22790d7079e7b9f53bbf167cabe0033507",
+   "ref": {
+    "labels": "ee1d24f3fbf7db7a0f6bf8e12b394545f53bd559314413b3edcd8f98d8095367"
+   }
+  },
+  "anatomy/110.png/zoom2x": {
+   "input": "01a4f357eea4cc693c3f6199bbbea8dbb58074794212c24901422170fceb7247",
+   "ref": {
+    "labels": "ee1d24f3fbf7db7a0f6bf8e12b394545f53bd559314413b3edcd8f98d8095367"
+   }
+  },
+  "anatomy/60.png/zoom1x": {
+   "input": "7128cac30d606c130f2866ded913a0258ce59b2d2c1fdd8985b45844084ef180",
+   "ref": {
+    "labels": "03f8d15dd5a4ed5a0bdc560824a30dbbaa518208cfa649efb6c1a7c4c316bcdf"
+   }
+  },
+  "anatomy/60.png/zoom2x": {
+   "input": "817a5ca339d9be132b517568c24f33fd295fc63580ae67c861889dc765b0fbe3",
+   "ref": {
+    "labels": "03f8d15dd5a4ed5a0bdc560824a30dbbaa518208cfa649efb6c1a7c4c316bcdf"
+   }
+  },
+  "anatomy/21.png/zoom1x": {
+   "input": "9b9d1cf310def6a4e54f3f19bbc3e76e4804e59d47e763699bedd3559c5cabe9",
+   "ref": {
+    "labels": "148efae8d8a0d0e0c32ae11c4dea56ddbcc4ee54b4074307c3ad2dff27711eff"
+   }
+  },
+  "anatomy/21.png/zoom2x": {
+   "input": "a08e031800259e84ee48255b2ab423434265406dc3b466af8eee1461768b18aa",
+   "ref": {
+    "labels": "148efae8d8a0d0e0c32ae11c4dea56ddbcc4ee54b4074307c3ad2dff27711eff"
+   }
+  },
+  "prmi/Peanut_T017_L036_2015.05.21_152539_BAZ_DPI150.jpg/zoom1x": {
+   "input": "b5130046e246525bc80a783363ccab658c8b43d07789c12772379e4ff09ad230",
+   "ref": {
+    "labels": "c65c3985401be47b2bbd810380bc95ef737d74140593c886d0d991dbbb1a72f3"
+   }
+  },
+  "prmi/Peanut_T017_L036_2015.05.21_152539_BAZ_DPI150.jpg/zoom2x": {
+   "input": "8482d562f7dbdcf6a015ad1a135754043a745a27a0ece67fc4935e60b1070fc5",
+   "ref": {
+    "labels": "c65c3985401be47b2bbd810380bc95ef737d74140593c886d0d991dbbb1a72f3"
+   }
+  },
+  "prmi/Cotton_T002_L026_2012.08.06_131837_AMC_DPI150.jpg/zoom1x": {
+   "input": "932490c23df008ea661ac297fb8e2d9a513e85dd0ea35a542033fd8cde6ebff0",
+   "ref": {
+    "labels": "b87a59eb31ef471f392a20b6696f77ff1dc62e99b405f549e5c4cd0613c31409"
+   }
+  },
+  "prmi/Cotton_T002_L026_2012.08.06_131837_AMC_DPI150.jpg/zoom2x": {
+   "input": "13b5bed424b38f7f0e61338198f340519f7f26b66ccc4a85d5b18cb137f9dff8",
+   "ref": {
+    "labels": "b87a59eb31ef471f392a20b6696f77ff1dc62e99b405f549e5c4cd0613c31409"
+   }
+  },
+  "prmi/Switchgrass_T523_L7_2018.05.09_121216_TMPL_DPI300_1_5.png/zoom1x": {
+   "input": "ece55ddb2dba0f5f717c28aefc2467af749aa1341377fefe94e129c689956ccb",
+   "ref": {
+    "labels": "528a48eb834ce266cf9cbdb787c93808c619c7899bacd192c2b01120748a7a45"
+   }
+  },
+  "prmi/Switchgrass_T523_L7_2018.05.09_121216_TMPL_DPI300_1_5.png/zoom2x": {
+   "input": "8b1410055c046530a53ffb07ed95379ce3c5b8a52a22790926a40935b24931d3",
+   "ref": {
+    "labels": "528a48eb834ce266cf9cbdb787c93808c619c7899bacd192c2b01120748a7a45"
+   }
+  },
+  "veins/SLF-T61-B2S (R)/zoom1x": {
+   "input": "afec33f5da57c3081b4a06147df86fbfbb224510c7f977eb507a87cea661bcb4",
+   "ref": {
+    "labels": "70d4648abcb3cbd1562156c790b2363b269799c9ff98b07b28e6eb2302ae61c9",
+    "roi": "fb4e3df566a5b96513cebcb8d86e3380330be7924703e5e61cb32e117a810118"
+   }
+  },
+  "veins/SLF-T61-B2S (R)/zoom2x": {
+   "input": "85e6812dcc05d3c7d4c5f2ad7ab63dde094ea647275472d94c429838a92f6cca",
+   "ref": {
+    "labels": "70d4648abcb3cbd1562156c790b2363b269799c9ff98b07b28e6eb2302ae61c9",
+    "roi": "fb4e3df566a5b96513cebcb8d86e3380330be7924703e5e61cb32e117a810118"
+   }
+  },
+  "veins/DAS1-T020093-B2S (R)/zoom1x": {
+   "input": "b368f1930bdbf35fe564c0ac548471d2273090dc88be95a32642745f3770d6f5",
+   "ref": {
+    "labels": "709c7c794f76ff6b06771cddf7ea61b731cd865ebbc9fa207bec1abad7976874",
+    "roi": "17c88235adebdb2fb7685bd596f815c94c4e2918d9c3f1a145dfd2453589b269"
+   }
+  },
+  "veins/DAS1-T020093-B2S (R)/zoom2x": {
+   "input": "7cde7a723cdfe74b5de394d3425bfb54a8d9e7cd1b5da5ab7f56a84100c535bb",
+   "ref": {
+    "labels": "709c7c794f76ff6b06771cddf7ea61b731cd865ebbc9fa207bec1abad7976874",
+    "roi": "17c88235adebdb2fb7685bd596f815c94c4e2918d9c3f1a145dfd2453589b269"
+   }
+  },
+  "veins/BNT-T3495-B2SH/zoom1x": {
+   "input": "c98ce9398ad1c457d36f806cf3a9545526fa3877bfd72220641ac39fa107abb4",
+   "ref": {
+    "labels": "837b6ddd97108c44133134e8350a12b9ecf25776a830be765e6ca5c394b6ad0d",
+    "roi": "3aa3040935bcad6827571f9b5d0ac4b86166c129b1a06ef1d73090c82cfd9195"
+   }
+  },
+  "veins/BNT-T3495-B2SH/zoom2x": {
+   "input": "d2b608719235a56bef29f81d8b7f5421254dc1f59b4261f936b5b8d1de412b55",
+   "ref": {
+    "labels": "837b6ddd97108c44133134e8350a12b9ecf25776a830be765e6ca5c394b6ad0d",
+    "roi": "3aa3040935bcad6827571f9b5d0ac4b86166c129b1a06ef1d73090c82cfd9195"
+   }
+  },
+  "scs/SCS_WI_135/zoom1x": {
+   "input": "a228c213784ffbd4bea1ae89a08b85c6741f7434f5c5a3fdd9584466631c1c69",
+   "ref": {
+    "labels": "d1b78ac762a5ec9fe193524710a80905c0ca7e7a08c5d46893234a55a449c5c8"
+   }
+  },
+  "scs/SCS_WI_135/zoom2x": {
+   "input": "1de53e276d2faaf54ab24c9ad8b9c2c330e62d36d35406da775f93fe96756795",
+   "ref": {
+    "labels": "d1b78ac762a5ec9fe193524710a80905c0ca7e7a08c5d46893234a55a449c5c8"
+   }
+  },
+  "scs/SCS_SHD_089/zoom1x": {
+   "input": "c5157ad2fc1e100705fce3afe15b49f6fee7c0558dbe6b43ed176b3a05a218f6",
+   "ref": {
+    "labels": "48d8d19de9a0b5229f925551a5b9b403ba1c93a1080366a4e6f9228208c38733"
+   }
+  },
+  "scs/SCS_SHD_089/zoom2x": {
+   "input": "cb3a9a58a499d55a67ad19df1acc50d533a19c18ffdc59be70b875880c1b094e",
+   "ref": {
+    "labels": "48d8d19de9a0b5229f925551a5b9b403ba1c93a1080366a4e6f9228208c38733"
+   }
+  },
+  "scs/SCS_VS_142/zoom1x": {
+   "input": "dea01f57a82f81ae1bb4cef232794fee6ac60d2af1c605a26ac706188c7d99f5",
+   "ref": {
+    "labels": "2b7e7077211a6c2ac455f97aaf7e42bb90d05d8bfbfb386361047c89d32f403d"
+   }
+  },
+  "scs/SCS_VS_142/zoom2x": {
+   "input": "5e6be2f4267c261d0dfc7aecdc0631db18168a5544dce250de881c64dba231cb",
+   "ref": {
+    "labels": "2b7e7077211a6c2ac455f97aaf7e42bb90d05d8bfbfb386361047c89d32f403d"
+   }
+  },
+  "fungal/2024-12-20__20_FG_N-10_5_MV.003/zoom1x": {
+   "input": "36a4cc60ab6a76520ee756d18990a52cd1ce7b274caa5bdb3f606cb53eb46f8a",
+   "ref": {
+    "labels": "fdefe2c5de1fc9b4d421d624517b9ef0d8ec84cdc859fcc03b3ab03ba1e2b955"
+   }
+  },
+  "fungal/2024-12-20__20_FG_N-10_5_MV.003/zoom2x": {
+   "input": "e43587559551a9b0773d8c69c8fcc6912bfe036d2de0ff70076e7c28b47ed999",
+   "ref": {
+    "labels": "fdefe2c5de1fc9b4d421d624517b9ef0d8ec84cdc859fcc03b3ab03ba1e2b955"
+   }
+  },
+  "fungal/2024-12-25__27_LE_N-10_5_MV.003/zoom1x": {
+   "input": "9f1c824749228e4ef872f506f5b435a2cc911e15e1b5240d16998fe7c81064c2",
+   "ref": {
+    "labels": "9f7d995880b1e7eabbbbb8793029a9c4faf8d861cc21258d8cad689c04d485b8"
+   }
+  },
+  "fungal/2024-12-25__27_LE_N-10_5_MV.003/zoom2x": {
+   "input": "541f16f27f9974eac3fb8a32cffd2d10d5d591c9bb0fc67384c9dbede0553283",
+   "ref": {
+    "labels": "9f7d995880b1e7eabbbbb8793029a9c4faf8d861cc21258d8cad689c04d485b8"
+   }
+  },
+  "fungal/2024-12-23__2_LE_N-100_1_MV.003/zoom1x": {
+   "input": "a39c3358d2fc1493c8d46768a42b929b2515ce5af2f8f037301064c101edf047",
+   "ref": {
+    "labels": "471f27349e9fecf0f170cdf6b6c6f546d8111d9c610dfb840825a6ad81e25259"
+   }
+  },
+  "fungal/2024-12-23__2_LE_N-100_1_MV.003/zoom2x": {
+   "input": "a4307513166eafb2068a9de9bababd721fb5487c5d4d655888e62bf6877184c0",
+   "ref": {
+    "labels": "471f27349e9fecf0f170cdf6b6c6f546d8111d9c610dfb840825a6ad81e25259"
+   }
+  },
+  "wheat/ETHZ/Plot9657WW0010070_Camera2_2.png/noise": {
+   "input": "b873b32b899324c0280b108adc59f776b7e9438253c769f953f0d7810721476f",
+   "ref": {
+    "labels": "14ab85f9dfaf63e60cdc6554142f26198a0765eba84e09bd48841c48cedf49d9"
+   }
+  },
+  "wheat/NJAU/2022-0510-41-45.png/noise": {
+   "input": "e5ce6ff4f6bc67190d1301ed3b4c12516192f7079c77c74ac08cc5c09c5aac9a",
+   "ref": {
+    "labels": "1f7f6b7e04d9f3eb6df745d10681b97abf46545b08f099fcb34c10e43a067d97"
+   }
+  },
+  "wheat/INRAE/phenomobile_45_2023_FFAST_Toulouse_2023-05-22_uplot_23ZM8_Y02X033_camera_2_2_RGB_WB.png/noise": {
+   "input": "b4f956a71812f6292c3885d973208a9a212731ceb58724203f0338d064be6d50",
+   "ref": {
+    "labels": "4844a32a700665bf34d80e6060f61e218d8326a73c12700886a21a3197ef145d"
+   }
+  },
+  "lesions/tobacco_frogeye_leaf_spot_Google_0052.jpg/noise": {
+   "input": "efc2a07884ed0e6338293189eb75072f56b14483753a4759ef4f2f7eb369f942",
+   "ref": {
+    "labels": "46cee503d7bfa06b6c65d390f8c631317ebca4abc3feb79ea90bd6dec53c3ca7"
+   }
+  },
+  "lesions/blueberry_rust_google_0075.jpg/noise": {
+   "input": "8049b79193c0b9721b8598ef96dd0ddb4fa891d0faf0b23ad70e3a61ae6e09c5",
+   "ref": {
+    "labels": "bc0acfdef08ef0651e7629c5315448083c7fdb49f57a3e44af6838a5f912a7c9"
+   }
+  },
+  "lesions/wheat_leaf_rust_Google_0058.jpg/noise": {
+   "input": "bf8e08bfda6070c01765ce7173ded4130f11bd502359ebcb9143c3c40b692a4c",
+   "ref": {
+    "labels": "58f71dbeae1bfa75f0fc648ea3f14f79f631c0bff6e4d32b114914a926da30fb"
+   }
+  },
+  "prmi/Switchgrass_T523_L7_2018.05.09_121216_TMPL_DPI300_1_5.png/noise": {
+   "input": "ca802f4aeca170d727d77f2e7bc7d124f2112e0fce9cd1a9cbfa6b828a32237e",
+   "ref": {
+    "labels": "528a48eb834ce266cf9cbdb787c93808c619c7899bacd192c2b01120748a7a45"
+   }
+  },
+  "prmi/Sunflower_T010_L090_2017.07.18_104940_EED_DPI120.jpg/noise": {
+   "input": "64960b7a79dd4bf707f8abd254071e7dc3e136e7ce53dff4054c5baf36bcdb4d",
+   "ref": {
+    "labels": "5d187b80a293315a01345ba009c0faf61a3c414687e20b8eaeb361b2636b4ea8"
+   }
+  },
+  "prmi/Switchgrass_T112_L4_2017.05.22_123606_FRMI_DPI300_3_4.png/noise": {
+   "input": "2026aa54e8595aa99c9e1458d2f5faf2f860e9f1e35bff67859c0f6ad3a3427d",
+   "ref": {
+    "labels": "e9355c7d11bd7f6f9cd22d634260710a44b783de078527aba7c9d71f279436be"
+   }
+  },
+  "veins/SLF-T61-B2S (R)/noise": {
+   "input": "67b3b9aac63503a50ab6ba94117dc639bcaaf76b58ea09171e68c95f327d8f84",
+   "ref": {
+    "labels": "70d4648abcb3cbd1562156c790b2363b269799c9ff98b07b28e6eb2302ae61c9",
+    "roi": "fb4e3df566a5b96513cebcb8d86e3380330be7924703e5e61cb32e117a810118"
+   }
+  },
+  "veins/ESA-T509-B2S (R)/noise": {
+   "input": "68aee88780ee4eff70e44c3e5e6f14d3914ef8c2c1e16e661ae7715c3f8b79f1",
+   "ref": {
+    "labels": "45864881d58fc30d8a146c407ea3ce45d752de49e9c621800623e44131249f65",
+    "roi": "7af9ab0edcc16239652339ba3917d1e6284717bc43a3bbc07c354b2f407d1eaa"
+   }
+  },
+  "veins/DAF2-T110043-B2SH/noise": {
+   "input": "474a7ebee4a6cfb6aa7045c31800b240baab1f6eb0f0e8066392b47ec8b726df",
+   "ref": {
+    "labels": "d345a3959feb6d9361e3aceac8f2be7526ba9c1ab4b0bafd1da5826867166e7d",
+    "roi": "7833d10261036a5a847a36eb578e9616e30bb5e99c45a2318ec59c3b515e6f4a"
+   }
+  },
+  "scs/SCS_SHD_019/noise": {
+   "input": "dda5401335e6bb75015b84d75848bf0b9888cf29e31a1a5e05c9f339c6c81266",
+   "ref": {
+    "labels": "20d1b3e5900f0b54519acc0e4a87359a070175c9d0a2595d06781ae41dbc6cd1"
+   }
+  },
+  "scs/SCS_SHD_089/noise": {
+   "input": "b3a51a80b049f544c589136443fc308a58640b98cfb2ae4926e7d7ba744401bd",
+   "ref": {
+    "labels": "48d8d19de9a0b5229f925551a5b9b403ba1c93a1080366a4e6f9228208c38733"
+   }
+  },
+  "scs/SCS_RS_060/noise": {
+   "input": "9c09b39587df61b0e9ee5dcd230e4f32541de87c9b96b379e908812a54d82ec4",
+   "ref": {
+    "labels": "20cfe11cd63709f752c21ecb8b1f105ff27bbd87cceb44fd5f4f89c8ef8fa8c4"
+   }
+  },
+  "fungal/2024-12-20__20_FG_N-10_5_MV.003/noise": {
+   "input": "d9269dd567a9005dcf57aa8d4e2aa60fc1a94962723c28c752757bf08e66e08b",
+   "ref": {
+    "labels": "fdefe2c5de1fc9b4d421d624517b9ef0d8ec84cdc859fcc03b3ab03ba1e2b955"
+   }
+  },
+  "fungal/2024-12-25__27_LE_N-10_5_MV.003/noise": {
+   "input": "2c3912795e8c187dd00bfcd6e56d4b6f9614aeb6bc7a0ccdeee1da7db6ac3ecf",
+   "ref": {
+    "labels": "9f7d995880b1e7eabbbbb8793029a9c4faf8d861cc21258d8cad689c04d485b8"
+   }
+  },
+  "fungal/2024-12-27__11_FG_N-1_4_MV.003/noise": {
+   "input": "eeb065e0c64a1f6d6646d02c5a225491f59a9a9765533dbf7757ed886e494b44",
+   "ref": {
+    "labels": "7010cae66e49acda6ce90d18b02b535aca024e46226e6bdc524b5a07da2557c1"
+   }
+  },
+  "wheat/ETHZ/Plot9657WW0010070_Camera2_2.png/stretch": {
+   "input": "e477421499d727ad31079f23152c48d18e21cc38b455a2680f4620c5dbf01bfe",
+   "ref": {
+    "labels": "14ab85f9dfaf63e60cdc6554142f26198a0765eba84e09bd48841c48cedf49d9"
+   }
+  },
+  "wheat/NJAU/2022-0510-41-45.png/stretch": {
+   "input": "2bb59f266a8721976859d58e904490b47f4543ff20fb816f8b95db089ba98e17",
+   "ref": {
+    "labels": "1f7f6b7e04d9f3eb6df745d10681b97abf46545b08f099fcb34c10e43a067d97"
+   }
+  },
+  "wheat/INRAE/phenomobile_45_2023_FFAST_Toulouse_2023-05-22_uplot_23ZM8_Y02X033_camera_2_2_RGB_WB.png/stretch": {
+   "input": "b89c8bd88960c74e866443bd93a1a4ffda62d5c44a648621a55defa5cd10bb7f",
+   "ref": {
+    "labels": "4844a32a700665bf34d80e6060f61e218d8326a73c12700886a21a3197ef145d"
+   }
+  },
+  "lesions/tobacco_frogeye_leaf_spot_Google_0052.jpg/stretch": {
+   "input": "4ab0a0d3546ae33da6d8ad38a85161781d397a1c98deb4b9446b062fa7ab9aff",
+   "ref": {
+    "labels": "46cee503d7bfa06b6c65d390f8c631317ebca4abc3feb79ea90bd6dec53c3ca7"
+   }
+  },
+  "lesions/blueberry_rust_google_0075.jpg/stretch": {
+   "input": "b2695a62e459dabfb0032a90fac810b8c5f961b1b30c0298681bcfcb30241e1c",
+   "ref": {
+    "labels": "bc0acfdef08ef0651e7629c5315448083c7fdb49f57a3e44af6838a5f912a7c9"
+   }
+  },
+  "lesions/wheat_leaf_rust_Google_0058.jpg/stretch": {
+   "input": "a1b008af8e76497ea05d6d158c7e415078e983696c68b9cc167e39104e1dcf97",
+   "ref": {
+    "labels": "58f71dbeae1bfa75f0fc648ea3f14f79f631c0bff6e4d32b114914a926da30fb"
+   }
+  },
+  "prmi/Switchgrass_T523_L7_2018.05.09_121216_TMPL_DPI300_1_5.png/stretch": {
+   "input": "91738e28836209108b58092fe5970a6265043336acf2f33492a8a3031e5b3278",
+   "ref": {
+    "labels": "528a48eb834ce266cf9cbdb787c93808c619c7899bacd192c2b01120748a7a45"
+   }
+  },
+  "prmi/Sunflower_T010_L090_2017.07.18_104940_EED_DPI120.jpg/stretch": {
+   "input": "2e6ed66b47b2040e1097788007a5da6a16af1742540143669ce5ae2eec784fe4",
+   "ref": {
+    "labels": "5d187b80a293315a01345ba009c0faf61a3c414687e20b8eaeb361b2636b4ea8"
+   }
+  },
+  "prmi/Switchgrass_T112_L4_2017.05.22_123606_FRMI_DPI300_3_4.png/stretch": {
+   "input": "c0662027b059bce7f394b199d8b7f725ca5488336a9726211d29a7a74a92e7e7",
+   "ref": {
+    "labels": "e9355c7d11bd7f6f9cd22d634260710a44b783de078527aba7c9d71f279436be"
+   }
+  },
+  "veins/SLF-T61-B2S (R)/stretch": {
+   "input": "f63c34de0f0f0f32efb14cd5b5319f78bab2d19092974fcd5aea83bd018b55a7",
+   "ref": {
+    "labels": "70d4648abcb3cbd1562156c790b2363b269799c9ff98b07b28e6eb2302ae61c9",
+    "roi": "fb4e3df566a5b96513cebcb8d86e3380330be7924703e5e61cb32e117a810118"
+   }
+  },
+  "veins/ESA-T509-B2S (R)/stretch": {
+   "input": "912c8b0ea3572eb8455251d35ba5bdf2b6cb74ac4ba754d7ff844b5dc125b172",
+   "ref": {
+    "labels": "45864881d58fc30d8a146c407ea3ce45d752de49e9c621800623e44131249f65",
+    "roi": "7af9ab0edcc16239652339ba3917d1e6284717bc43a3bbc07c354b2f407d1eaa"
+   }
+  },
+  "veins/DAF2-T110043-B2SH/stretch": {
+   "input": "38b2b4ca137e5063e236be89956b7381636740be7c755c54f135a53e0d049ca6",
+   "ref": {
+    "labels": "d345a3959feb6d9361e3aceac8f2be7526ba9c1ab4b0bafd1da5826867166e7d",
+    "roi": "7833d10261036a5a847a36eb578e9616e30bb5e99c45a2318ec59c3b515e6f4a"
+   }
+  },
+  "scs/SCS_SHD_019/stretch": {
+   "input": "70b4c8db567e1a47da0b78f6f56dfc11686e5d9d3d6e8511f5842e6ed00515d3",
+   "ref": {
+    "labels": "20d1b3e5900f0b54519acc0e4a87359a070175c9d0a2595d06781ae41dbc6cd1"
+   }
+  },
+  "scs/SCS_SHD_089/stretch": {
+   "input": "921280a85bd456f714747fe87a7bf8ed3f0eca237f7b35e9309a14ac3f6d3442",
+   "ref": {
+    "labels": "48d8d19de9a0b5229f925551a5b9b403ba1c93a1080366a4e6f9228208c38733"
+   }
+  },
+  "scs/SCS_RS_060/stretch": {
+   "input": "420533cb20a6d26a9b6bcdcd79387614c9ccac0eb168942dac6c2bb89e057822",
+   "ref": {
+    "labels": "20cfe11cd63709f752c21ecb8b1f105ff27bbd87cceb44fd5f4f89c8ef8fa8c4"
+   }
+  },
+  "fungal/2024-12-20__20_FG_N-10_5_MV.003/stretch": {
+   "input": "d6a3e545854a092c0f1115b362df7112c2dfface6be29d397e604dfe6bde1d32",
+   "ref": {
+    "labels": "fdefe2c5de1fc9b4d421d624517b9ef0d8ec84cdc859fcc03b3ab03ba1e2b955"
+   }
+  },
+  "fungal/2024-12-25__27_LE_N-10_5_MV.003/stretch": {
+   "input": "56c0a49f149f3c558174378b3a65c153a33d38a11c45791381c8c0c7c4bdfc90",
+   "ref": {
+    "labels": "9f7d995880b1e7eabbbbb8793029a9c4faf8d861cc21258d8cad689c04d485b8"
+   }
+  },
+  "fungal/2024-12-27__11_FG_N-1_4_MV.003/stretch": {
+   "input": "1f7010f2583ad75732b4807c347570db58b33017b5b2ace87436cd6a46c050d6",
+   "ref": {
+    "labels": "7010cae66e49acda6ce90d18b02b535aca024e46226e6bdc524b5a07da2557c1"
+   }
+  },
+  "wheat/UTokyo/20150523_EOS12_IMG_1111.png/base": {
+   "input": "0599d9a3c6a91c508f990ad1bc71895fb50786f7911bedc75dce8d65a12224af",
+   "ref": {
+    "labels": "eda3a77b3ec7dc5c326bbc49664fb0c91253a3c752aec17c47f41fe42d0287a7"
+   }
+  },
+  "wheat/UQ_new/1d3932aceec079a07679b332dd7d3cd1c545d333.png/base": {
+   "input": "8a663abe3dd455e0ece8de9bcb730f4b2a43630473372ea0db7a41d6d1f9091c",
+   "ref": {
+    "labels": "e01e9be63bbb4392b5aef1d7b54f814bb8a7ceaf83fc18bcb098912918f6cc74"
+   }
+  },
+  "wheat/NJAU/2022-0425-29-0.png/base": {
+   "input": "dd68d5d2eb0acc88a4a745067d5c1ca546f48b1a1abb7dbb21df008d33cd99ca",
+   "ref": {
+    "labels": "595510d9102a6a24e8ac515fb1419d0d681eb96bfbb10041ac6059bc1ea61f57"
+   }
+  },
+  "wheat/CIMMYT/IMG_1869.png/base": {
+   "input": "fa00d12dbceb7ad88dc84324cabf69d7c6f98c72f7a3f24db9ca06ef7da2fc3a",
+   "ref": {
+    "labels": "d79d5b48b356f0cc1317f524d28d63a5e2519d43f7dfdb74be1c52586e872b18"
+   }
+  },
+  "wheat/USASK/3382-compressed_002.png/base": {
+   "input": "3831909eeb8a04a43ec8cc593d6678fa8f2adcaaef3feb7cd2842a0b24870be1",
+   "ref": {
+    "labels": "86bf0ae9203c7cca68b2cc1bc69b32c3fa8fd7416dd9f2ed6f64127a4d01aa62"
+   }
+  },
+  "wheat/RRES/4-1-NIT-N6-Ista-B2_06-10-2019_08-03-21_flowering_top.png/base": {
+   "input": "645465a30b4da14d92749c49c782d73cc9a94d0585776e063fdca1353418fe38",
+   "ref": {
+    "labels": "1958b43c7fd00d28058189072afd17c9eeb338726fc4a5598efbdc1bb2f9a461"
+   }
+  },
+  "wheat/ULiege_CRA-W/0368_26_im1_2021_07_02_13_18_37_L776.png/base": {
+   "input": "8a7206bc445062d03264e8b21a1111bb1e365fa6e46548a3c8f63b0dd8cac6e8",
+   "ref": {
+    "labels": "1d7068a5a5cee93b655d70f6b7e669c4ba2361b8e93f1c6b6847ed7fdb99b581"
+   }
+  },
+  "wheat/ETHZ/FPWW0320806_RGB1_20210723_104210.png/base": {
+   "input": "076b79b7f822f1db84070f8e0cf70072789087e6e265ea00ccfe614d55217b4c",
+   "ref": {
+    "labels": "6fc4c15baf4e9c6cdbc4dd47e3de64fae5f1ea4c2b65a0b11f891208e386d035"
+   }
+  },
+  "wheat/INRAE/phenomobile_45_2023_FFAST_Toulouse_2023-06-16_uplot_23ZM8_Y01X010_camera_2_2_RGB_WB.png/base": {
+   "input": "1320aa0dd3210dcf71ef1cae031c355765cc800c147ef42a8ad0f6ae4dff443b",
+   "ref": {
+    "labels": "4bd5fd5df943bd2ee942b8bcc9d4923fba258fb04ad9da13717a6e2980de7295"
+   }
+  },
+  "wheat/Arvalis/ARVALIS_ (81).png/base": {
+   "input": "53ff92cb46092acfaf18427cd6ccef4603c5596b59c3c6a5952a240b2c802ad1",
+   "ref": {
+    "labels": "60782707070b30d55ebdb0e715fb33bddf80437b8f794f3670003c25bc985903"
+   }
+  },
+  "rosettes/PSI_Tray032_2015-12-21--14-11-41#pot16/base": {
+   "input": "dbe0635ac22af2e6ab3490873790067ed55b30de6766a92a5beae4e6de98a1a6",
+   "ref": {
+    "labels": "8f0269fe8c684c7b74d36fd7070b42f194069e1f4cfef5fce1109481ffe80c65"
+   }
+  },
+  "rosettes/PSI_Tray031_2015-12-30--20-44-06#pot01/base": {
+   "input": "cc60c1c52bd4f96a28d349c36009ce5f436abc6b2cc5cfe404e1e754c7669592",
+   "ref": {
+    "labels": "db990002bd677111d34ee99fe43593ecfb44edd317ee11d47f98782a84604c5c"
+   }
+  },
+  "rosettes/PSI_Tray032_2015-12-24--14-11-42#pot11/base": {
+   "input": "f5e87a3361f03edbee27603253e65b8c3fa5e65159cd9fa1f1abc18663efc731",
+   "ref": {
+    "labels": "f239b7dd709cd77eec99599b771e2c7931db5f28279be1fcb65d7b215858c0da"
+   }
+  },
+  "rosettes/PSI_Tray031_2015-12-20--20-30-06#pot15/base": {
+   "input": "09c75b7ca20aa09fedbceaf2e72204a6d7ffea65adb89df8796468636c0fc58d",
+   "ref": {
+    "labels": "51e1d8c2c698a1617cd7d1aeabcb704c9821c3d37e571ff2c5698f6f107f6863"
+   }
+  },
+  "rosettes/PSI_Tray031_2016-01-01--10-01-36#pot06/base": {
+   "input": "a52719208c670ce1dd9c344135646efe42d859f1d33ff8223e7a518aca035cbc",
+   "ref": {
+    "labels": "d96b17a2a7d788f4c7a838b8e577df15ea0f3e5e48d6779fad7561f2123deeff"
+   }
+  },
+  "rosettes/PSI_Tray031_2015-12-14--16-24-55#pot18/base": {
+   "input": "586b9cbff545f3dc76c744d2eb61296591ac74e26c6600f1c4628a06e2db08dd",
+   "ref": {
+    "labels": "f3bea75812c2dc2a8a187a68c13dfd5359c2fa967b0cbe6cb2ce1ddf9d9edecc"
+   }
+  },
+  "rosettes/PSI_Tray031_2016-01-03--20-51-47#pot03/base": {
+   "input": "dd6303763a11083b3077aeb3fad0c9820419b6fccc025f02c2606130d820aa99",
+   "ref": {
+    "labels": "b8f618d924e78aee654aad6544134fd97978cbb1b94b9fe4d4fad96961349886"
+   }
+  },
+  "rosettes/PSI_Tray031_2015-12-17--20-23-02#pot08/base": {
+   "input": "6a81c38a775747f2139f25982da8ee79f4cdb6cd7caf1d1ab90ebb1a11edff49",
+   "ref": {
+    "labels": "70f96e01bae08a0b2d8177ee2ac444a6164ba6779089e2338ae3fe8104ce78b6"
+   }
+  },
+  "rosettes/PSI_Tray031_2015-12-20--09-03-55#pot09/base": {
+   "input": "9e28d6ddcc411d6ea8f285afb4fc2acd13f9b4f576ea09d2c9fd0805e27a9895",
+   "ref": {
+    "labels": "74d2642e201e0751b66fb613c35473c933b0de0ddaebf23c17b4e33c7dc3a079"
+   }
+  },
+  "rosettes/PSI_Tray032_2015-12-15--14-00-48#pot12/base": {
+   "input": "0ee2dba6f453883220b784a7edb4dbec76c32726a2522b8b6ff9ec5eee85f25f",
+   "ref": {
+    "labels": "d2bb71d33e34f685b21dc44cfbaf67f07664623c18939e8771c34c402dbc738d"
+   }
+  },
+  "cells/wt- d5 PI 3-1-24/base": {
+   "input": "08c03594395d47f9c5d99a3a9ff9b168212f5e3cdef2f872c739c32b50cdea95",
+   "ref": {
+    "labels": "5ed69895f39bea6bf16f5c45d95737c38b72a4f5aaf8a1d3c28e9e504bbca2bd"
+   }
+  },
+  "cells/wzy_AT_top_4-1/base": {
+   "input": "75b8fc9ac45a3efe6f1660cfd3f84e6f2283795a3e296d8122e015f7d710c5ab",
+   "ref": {
+    "labels": "0311d32dd64958549053ba8e6982b73286902a5c5ffb587efdd6cc87b9213a69"
+   }
+  },
+  "cells/gp15-010-001 4x/base": {
+   "input": "85ac83856fcbe86640e50af19cfb65b9f1e14c08a41447cd8a0389f43425541f",
+   "ref": {
+    "labels": "cf67e53af81df5d85934ee1cdf3e90bfe7244c7c4b3a7dbee83217ae003dd4b5"
+   }
+  },
+  "cells/czq_0058/base": {
+   "input": "a428e38b01d969715423897e0725eab4016d2241d32bf63fef999a4f60f0e5d3",
+   "ref": {
+    "labels": "33a002a453c2bffca52966091c3612e04f04f989f13aad275d256048ed5a36c4"
+   }
+  },
+  "cells/9.15.1.3/base": {
+   "input": "cd075bbcfe21066f1f1c554be4536463d7d4910f766cf885f391b91df360de03",
+   "ref": {
+    "labels": "06b434e6782d7018e3f582e2baac84b2f601e463e15b9672aea45b0a9116a260"
+   }
+  },
+  "lesions/zucchini_downy_mildew_Bing_0025.jpg/base": {
+   "input": "fe79f1e19413f25f0c05826dab8c394e643467c8a51073973ade022f83d67763",
+   "ref": {
+    "labels": "8a7ccc500adde1200b900b1a531c50ece5fec578631ec580c151000454aa03ed"
+   }
+  },
+  "lesions/coffee_berry_blotch_Bing_0058.jpg/base": {
+   "input": "a13934f805efaa74099865861e45f55badc53a97e92826690cfdf3d57d36efc1",
+   "ref": {
+    "labels": "40e51fc18cc452250f3d5623d15abe84089ff9f0f6cf2a5550ffe0b9e47844ef"
+   }
+  },
+  "lesions/plum_rust_Bing_0024.jpg/base": {
+   "input": "9f5fcc606712375ca81b7c8d91f64bedbfe3ede7f23b3386d7f886f95f3b2ab6",
+   "ref": {
+    "labels": "a6796629b426cc7f8ceb2d67458cb535e8e6b92f3706de136ea0a360f88d8df5"
+   }
+  },
+  "lesions/blueberry_botrytis_blight_Bing_0021.jpg/base": {
+   "input": "82b73cb45b506c299ac7ac80328a18fe3610f85182cc63866cb2926fdc290a74",
+   "ref": {
+    "labels": "0a56e4e3a21fdbbbda91126cf18a2eb96727a652f65844ae13999dbd7392183e"
+   }
+  },
+  "lesions/blueberry_scorch_Bing_0039.jpg/base": {
+   "input": "23a13b8bce0780496f437537cf3476d9b76312c6cb096d84014c25f11b7b94a5",
+   "ref": {
+    "labels": "59adf6385a7c8f786585873e8b1d5a8b2a4b50b0dab4e1de9a90749d7b6b7481"
+   }
+  },
+  "lesions/garlic_rust_89.jpg/base": {
+   "input": "4fc4ad9f1df71c23f26b13041630a8b1d1f133ecc398315f707bcb32c7774264",
+   "ref": {
+    "labels": "be3ef6e674b07294740732d1b57ce8b9df9168e9e6f6c9c043b496f9e13a4a3f"
+   }
+  },
+  "lesions/cherry_powdery_mildew_67.jpg/base": {
+   "input": "59f84dc20d29f7e998edb63addef02b1227423cd0e8e6e94f66d5895fc262066",
+   "ref": {
+    "labels": "ee48e3b4a593857131cd2d9eac89e640d6658af6354eb79dfab46293ae19753d"
+   }
+  },
+  "lesions/grapevine_leafroll_disease_google_0050.jpg/base": {
+   "input": "0f5d3c220c81e0283b46abd112f8b20419170180cff3987bc3105f9f6806404e",
+   "ref": {
+    "labels": "4a93e55ed4bb57276d35e3d1951673236702cb88a0f48d02e58172234fa18b65"
+   }
+  },
+  "lesions/eggplant_phytophthora_blight_Google_0028.jpg/base": {
+   "input": "0368ebb631135bf00805d05831d69a8e1682a6875108a38e885d8b509ba004cd",
+   "ref": {
+    "labels": "530b43a0c4df6793b49c3e244187cc9a05a87b092b7ced3edb30381e120b7ee8"
+   }
+  },
+  "lesions/plum_brown_rot_Bing_0084.jpg/base": {
+   "input": "7633ff27c10aa71010079cbe9be2f3fcc02435bcf3df520a0fa56a5e953d014d",
+   "ref": {
+    "labels": "7386738db1e2ed9305f8a8c856342addfd6ccb830cd38e0727318f7fe1f50e22"
+   }
+  },
+  "anatomy/92.png/base": {
+   "input": "871bd916b35989a79b3a715520796bb4468354d085dddcc436598b9214bcbb2b",
+   "ref": {
+    "labels": "a81fe4ea0557b9cb75d8b7d4ac27857f03556d42cdad4edbb1c3e1c9c539d68b"
+   }
+  },
+  "anatomy/67.png/base": {
+   "input": "9212484c96a0824c1fa2894d3b9aca240f38400a97017c0bfca6bf567b7fb870",
+   "ref": {
+    "labels": "2a6840f795e17ae40ed09ece5b151ea5d146f89fb934ac0d59cacc15edcd2ebf"
+   }
+  },
+  "anatomy/113.png/base": {
+   "input": "da78f9ce88118f31afa5f83da944782a121f42cb88d17e7a91ab134a913b5d6b",
+   "ref": {
+    "labels": "ecf543b13d5e04ecb17c5c0ab9cafdfa06e5ad667acf25ab6fd407d4431893c8"
+   }
+  },
+  "anatomy/63.png/base": {
+   "input": "4116ee565f5a11fc707b883da652210458a112f695a9ce4c93eb6cfd8888715a",
+   "ref": {
+    "labels": "3a69c7823d1b657d5d9d9c41a2bef764993e92904a0644d30af43e04f30d7d95"
+   }
+  },
+  "anatomy/33.png/base": {
+   "input": "b4f1642ca0758d38cb70f356fd63bbf0e1bf26ea5892c80e5ea672633d69e3a7",
+   "ref": {
+    "labels": "227e678926b2caae12a90739ac58be66e882bd1c84de03f5f9a0b0274710d0ca"
+   }
+  },
+  "anatomy/46.png/base": {
+   "input": "054ac8855b6f90addcad76b1a7c407cf6aa272735410c62c69f44f6872ea5fa5",
+   "ref": {
+    "labels": "285caa6e5aebbb5c6d824976596788139c273c8573480483de2a3179e0a02533"
+   }
+  },
+  "anatomy/14.png/base": {
+   "input": "86ab0b3841a8328360611abec7f27d064fa1271389d1177011f0d27bac881b8b",
+   "ref": {
+    "labels": "1ebbd4c2f9a24115e472e19661be92b8bca0d186b4f1e7e1d67358f0e45703b7"
+   }
+  },
+  "anatomy/6.png/base": {
+   "input": "2f6e6af5c4b53dabe49f5887c16d75deee04f4beea24afa54554720977a877c0",
+   "ref": {
+    "labels": "27852b1395f28d884f315ec1719870d427eecee3aa4a2fcfc713ae640005b60c"
+   }
+  },
+  "anatomy/28.png/base": {
+   "input": "3c59f4fe96513cccc5c5151bcfd8b402a3abeb1d19ebdc941526e977cc365aea",
+   "ref": {
+    "labels": "95dd50abeabec94c5a6ae9acf6045b21e7a03836ede7a5fc8f94869a65c7e162"
+   }
+  },
+  "anatomy/27.png/base": {
+   "input": "1a9af4a2c0b19d9bb020df8da3e321594abf5b591d23b9d4bb59cb347f03d99f",
+   "ref": {
+    "labels": "ec2d569b6ed9d321faad11410317e35ed8e10276b7b9ec5134b16a311d5006eb"
+   }
+  },
+  "prmi/Sesame_T017_L023_2014.09.11_111353_AMC_DPI150.jpg/base": {
+   "input": "dc521f818f5c30847f1d4f2145f832b2564cf1c45942edd823c1dc8bdf87340e",
+   "ref": {
+    "labels": "95e701aa0c2a74d8a7eddc1acd8786b24b5913438090511988fd371bf5e1127d"
+   }
+  },
+  "prmi/Peanut_T024_L076_2016.07.12_171535_BAZ_DPI150.jpg/base": {
+   "input": "fbe48337cc837ce488afcf6a355621693491f9d028f91b05ce175a3250538d5d",
+   "ref": {
+    "labels": "a9edbdc25049a1e5bf0ff7599ed5f3bfc9bfb023b72c0bc99b5d200942aeabaf"
+   }
+  },
+  "prmi/Switchgrass_T351_L5_2017.10.20_133537_FRMI_DPI300_1_5.png/base": {
+   "input": "8f61df02d1a2a592424b88bc6a3dba0ca656fd9ac152aab88376e4190e0707ab",
+   "ref": {
+    "labels": "8376f0303a29e1fd0f8e968263d8803ad49288651775620a8935985a1e29f387"
+   }
+  },
+  "prmi/Peanut_T018_L030_2016.07.25_165616_BAZ_DPI150.jpg/base": {
+   "input": "cc3f25a0f7146919cdd8b024901114b24a6edf3cc76a6b378de6b6dd4c989a11",
+   "ref": {
+    "labels": "b434c9c26f86354f51f87ca27cb51e42e51558ab14c07d4d0019a44138ea3524"
+   }
+  },
+  "prmi/Sesame_T001_L041_2012.08.01_123754_BCC_DPI150.jpg/base": {
+   "input": "e1e91727bdb85824a7569079fa24d397f8b77a77fbb4b665aab92fca77bbeef7",
+   "ref": {
+    "labels": "5329d5c3428ca55c41434bd309b2c1f98e2aaaab6dd0e1bb356c73928ee9478b"
+   }
+  },
+  "prmi/Switchgrass_T362_L3_2018.05.09_110407_TMPL_DPI300_3_2.png/base": {
+   "input": "32d6fb9955037cff8c53c7aa4ffc10ee3ef7c4629567458ec9d1e01ec20dd7ef",
+   "ref": {
+    "labels": "6b153c4231af652a38838eb34bae78933ae7a78c1b6ab2f7e8837c52c98616d5"
+   }
+  },
+  "prmi/Peanut_T028_L020_2017.06.29_125705_EED_DPI120.jpg/base": {
+   "input": "169eebc898c767c153e00a9aa4de568e857a25cf6d94bd97774df8bff9df230c",
+   "ref": {
+    "labels": "a7340fe5c380f2a9124ef5f17c81fd6559813ceaf0a89ce7156193100cd81828"
+   }
+  },
+  "prmi/Switchgrass_T332_L6_2017.08.09_125252_FRMI_DPI300_3_5.png/base": {
+   "input": "4e3157280f2133e1097f54cfcd239d8848d656fb5539c029411638755ee7e30f",
+   "ref": {
+    "labels": "fb22f1b19ff46f7a97447f5484120eabd7bfc91312a3f8f00f9239d2e56a3bbe"
+   }
+  },
+  "prmi/Sesame_T003_L030_2019.07.17_051145_RMG_DPI120.jpg/base": {
+   "input": "10332e7d90ba6694a33ba152d0ebe8f70eb2c36e2b7380bc71aa094c8734291d",
+   "ref": {
+    "labels": "78feabe73ad72f288c4947acd37d0436701301c16445ce3ff3b85de843b47b92"
+   }
+  },
+  "prmi/Sesame_T021_L078_2014.09.11_100534_AMC_DPI150.jpg/base": {
+   "input": "9d4ae084a8662273c1a3df157a05fe175bb78a1a940963e477d226e12c342542",
+   "ref": {
+    "labels": "1ad0c90bc8578f40150b088dfa6304188b8876383132209ca7dc5ab72b13bec7"
+   }
+  },
+  "veins/BEL-T195-B2S/base": {
+   "input": "dfd31ad11ee65bcc75710475486dcaf346786e569f7d26ba18ffeb363420ecfa",
+   "ref": {
+    "labels": "4265999c3137b707e47cb7d8a41d8a3a627be6c8ded0dde81c5a082a63337811",
+    "roi": "9dd0172b4e786dee23d2668b3bc168b3c3e5977751c4ef8990a8c6713a4f20b7"
+   }
+  },
+  "veins/BSO-T499-B2SH/base": {
+   "input": "c63f20420f3672be1d9a5aab61502c2ce2bdba2053895747789c3a9105f11ee9",
+   "ref": {
+    "labels": "7364d17e213cd9db5b96340b979666e42672d18ad89724a5b39d013ec19b7a0f",
+    "roi": "8c4d3f86e145a941005b925ace8e792d8d1435826184149b8516540b1734ad7e"
+   }
+  },
+  "veins/BNT-T34-B1S/base": {
+   "input": "2e1fa98685d1141e711e16b91a608e4852dcb0e77abbec81128a31e55fbe9d00",
+   "ref": {
+    "labels": "fd86b91e3d050ec28b410cfb11fb7f98f5c7e2918ef564969ea3ebfe4b227a6b",
+    "roi": "c72e5b683d203e0de906826bb384fb7606ac6b8a1ac9a6bfa8107c49f0582a48"
+   }
+  },
+  "veins/BNT-T3491-B2S (R)/base": {
+   "input": "e75affb03488e0189881859dcec5b58834fcfdf6b7886a3f096bc41676259b1e",
+   "ref": {
+    "labels": "b667b975eec853bcf0612d01d03b898219d5e9058f2a1ab0799900d1fecc0ca1",
+    "roi": "626e1f1fd119844a6e9300fe012310dbdadb04f8130f9cee39b3dafb1cd8228f"
+   }
+  },
+  "veins/DAS1-T020318-B1S/base": {
+   "input": "35f4f7a6dff56b6e812d08c9fc945d72197b2e34f7ea006e801a25a0693552de",
+   "ref": {
+    "labels": "74411c9a6bb3d43979c8ab6b4a868cc760024967f8c26014bd8fba2948aa905f",
+    "roi": "b1af9929be710bae29a1d2e96d764afc38acaaa206e939682c158e699aab7ba4"
+   }
+  },
+  "veins/SLF-T55-B2SH/base": {
+   "input": "bde48b94b59bebbb1d407f9021c311c82ea1fa533926850f54a07c2539d6512c",
+   "ref": {
+    "labels": "2185f4a51cc7442e4e225c67e8e231fad0d0ecf68deae947a2642ab8a2bac7db",
+    "roi": "7e8518ad4bfd31573f5b8751b2ace8521612b7df9285736a91afb3dcd4abe949"
+   }
+  },
+  "veins/DAF2-T112861-B2S/base": {
+   "input": "6c5823f93e68165e1a5421de733b2dc51e862963ade0fac2efa5817677631cbc",
+   "ref": {
+    "labels": "3ff7730201ca04f533d07c0fb63dc0b7c6ebc3fb8553c492674f94b9ec318d9e",
+    "roi": "bf1164fface24a6bb186dd2a203cfd88abb1add93362b604fd8015a09032247f"
+   }
+  },
+  "veins/ESA-T458-B2S/base": {
+   "input": "3f3e08f40e41d36da9b75e8bc177665373453f6ba6736af40089a35e70233ddf",
+   "ref": {
+    "labels": "aae947733beb281e4a0eba3f4a04d43a812bc665f1056a5475a21452e0fe545c",
+    "roi": "b060b4c72813e7f76e162e685c6020514ae0c5c8db34c9287b528a38797f9481"
+   }
+  },
+  "veins/ESA-T151-B2SH (R)/base": {
+   "input": "6e88e59fbc0bf27897c3b909c512966f98492156cd9304b5228b0d354257b90a",
+   "ref": {
+    "labels": "09948023dad0d72c02fc5ec439a4aef36b894a226e524455061b0fefed5cb5d2",
+    "roi": "e6a58b3eb8ff82c10b6116a2a7314d2d16067a3a13d192116e3fc8fc2d444006"
+   }
+  },
+  "veins/SER-T475-B1SH/base": {
+   "input": "cbe6b69353f93678cf34cd293871e09bc63f0be83929bc9307ff4ae0d69eca6e",
+   "ref": {
+    "labels": "9b51334a0bd4b787cb1e39334a594cab9935355cecb52f3517355d194592650e",
+    "roi": "90c71800ae7bc815c9fd06b263074520fdd58ef2b844aca97b2146c55be8dc61"
+   }
+  },
+  "colonies/14618/base": {
+   "input": "f4cc112e117ad1baf3f4634b3fa4319e85039a7456f4cd40663e21522500dbd9",
+   "ref": {
+    "boxes": "24ccc7c1644a4b86e0a39d923d4bec634d535461e1ad93cfb29723df4fa036e6"
+   }
+  },
+  "colonies/8386/base": {
+   "input": "0514aa82e346981e63be8e821dafabfa545d1f0029d9826482364880a8b6d5e8",
+   "ref": {
+    "boxes": "9ffd32cddaec12ca93719a8e4c4e03710b20523445d84c2fb8818e76e2e29e26"
+   }
+  },
+  "colonies/11773/base": {
+   "input": "8b66bb09663c4e7fa60ba18f1c68fae87753a6c07246d65679aed38e36891a85",
+   "ref": {
+    "boxes": "eac9c4977bbfc302b477f4d8076e52fcfac8192402696f4663752fb94253dab4"
+   }
+  },
+  "colonies/4904/base": {
+   "input": "d548106bb349101ab6f295ce97b2b6b5516f8009d9a0e7a5d44a1f4df7d91ada",
+   "ref": {
+    "boxes": "4ea7124d5c4b261fe89f3a4de55a2c85efe76b0fc19552ae3f30631e3f8ac2b3"
+   }
+  },
+  "colonies/14684/base": {
+   "input": "994a899178e4e15d7f46e27f4f6067c914ebd8d4296769ad9e75a1c33036d382",
+   "ref": {
+    "boxes": "c89ef83b5c4480318d1e5155f0866b05415052899c686682ba6902475235a455"
+   }
+  },
+  "colonies/4826/base": {
+   "input": "7a1a6498765bb2c01d78d39b8e3b7d4c550f0a070db8fcfa434d8b72806b9080",
+   "ref": {
+    "boxes": "2f75aaf4123cfbc8c95b0c42be935dcc17374f5306a1ad7880e35c8b2c73913a"
+   }
+  },
+  "colonies/13938/base": {
+   "input": "7d0a33ee28738691540400149a786bc7a540b26e68c8e07d196cccff7d7c25e5",
+   "ref": {
+    "boxes": "f4f2fbcb24f34cc05fbc243889ab91e22089b18de4c809510ffa8b3f89161435"
+   }
+  },
+  "colonies/14410/base": {
+   "input": "fe4130eda7af7e6d08dea5e32c9cc3ea320344e9d5a216fd97808bbe6d77d750",
+   "ref": {
+    "boxes": "68822c19bf14b74a840cd770316660f01ee6172a82747cb1362ec938b69be5e4"
+   }
+  },
+  "colonies/5212/base": {
+   "input": "0ea20e425ec029dfbb946ef3abc0a47db2218bca06a1e08a00ec2527396f43bd",
+   "ref": {
+    "boxes": "483c1b34a8d9374980d11a7d8e673f2ca78de5140a3606505a89d8950dfb99bd"
+   }
+  },
+  "colonies/12033/base": {
+   "input": "4d6310ce61f3051f610aed5818450d00e6bb734faff7283184c5490a06a0578d",
+   "ref": {
+    "boxes": "5994309a456efcc4224f1e7a416459db8d05f712a15440555c4986eb61945702"
+   }
+  },
+  "scs/SCS_VS_028/base": {
+   "input": "9c6f1f5f625d1eaaeef9d6487822742929e0b5f4a812d4d6b2633287e78877fd",
+   "ref": {
+    "labels": "7dc4a42c50d078b785520e695ddef11785677b0a6dcf557dc899cc89eb0e0646"
+   }
+  },
+  "scs/SCS_RS_313/base": {
+   "input": "fa01c9a6473789b1db0acde1a86c4b9d3ab983347680ca6ed84ad7ad8e278b0f",
+   "ref": {
+    "labels": "4a2e3d5aa91a004251418e14129b41e20793bbfd9cfec80cb34011e626794a02"
+   }
+  },
+  "scs/SCS_VS_093/base": {
+   "input": "8b497f609266d01e33ff294a650c98127571decf8448208518ec182d1ed60734",
+   "ref": {
+    "labels": "dc5eb1d979df4d56bbd5e89a85aff2bbb2dab29676eb284417334b9618806b25"
+   }
+  },
+  "scs/SCS_RS_047/base": {
+   "input": "3e73a9087a49ab1e5cd12fe3e7e30e6858dbbb52b17de9883487d041705f0e28",
+   "ref": {
+    "labels": "87bbee9e35acbefc0fcfffbb20cd6d3fdb10dc3391478ceee85de2d292b0cc53"
+   }
+  },
+  "scs/SCS_SHD_037/base": {
+   "input": "cc12a95673e967cace50ba4b6216b251f28fd0ab1d82b5819305618a7c75050d",
+   "ref": {
+    "labels": "211fe5d422f336f8dacd28133d4817df87bebda3dcaf2d0d8e19a72522489d28"
+   }
+  },
+  "scs/SCS_WI_096/base": {
+   "input": "46097ea0fec4a8fa0b1b19205817e450528a85f7b79827736303c063ca9912cb",
+   "ref": {
+    "labels": "cc9102c69658d5d291db2e55c3f180f5f1e67c00d60db338c3ac8ae9bdcc339d"
+   }
+  },
+  "scs/SCS_SHD_096/base": {
+   "input": "01562f916534606e2a843c6bf9c18bf0f14b86f3919d6dd48c9aa0df0bcc8ee2",
+   "ref": {
+    "labels": "8a4328fff937388792731086f980ceedfb9a2b75deb2139b46479d94a9a2eb9e"
+   }
+  },
+  "scs/SCS_VS_003/base": {
+   "input": "5a9952cf3bbb71a683a086d2009767910f0e4d3a483510b8b3898596ea8eaaa9",
+   "ref": {
+    "labels": "99f8e35c4b26abfd57560c0549563c6c48025e86bd796899189619ac0204c1d1"
+   }
+  },
+  "scs/SCS_WI_114/base": {
+   "input": "fa00ec5359be16e8be19dc349de22a4588bc0e28421ffb88597a2cdc0bed4ff9",
+   "ref": {
+    "labels": "a67f59a21f610570a1592ad2ca4f31615e842fb51cca70dd8a25b3909dd2c3ca"
+   }
+  },
+  "scs/SCS_RS_368/base": {
+   "input": "0971cb9a9c28ce98feacefbfb1b46ac88c0eee1b8cb1f1aa4a19a0f857bde3b5",
+   "ref": {
+    "labels": "b5b89ecff089eab83b1251022903480af61ae5d053dc9b6c7fe8dd455d52391f"
+   }
+  },
+  "fungal/2024-12-29__4_FG_N-10_1_MV.003/base": {
+   "input": "c59be32f0a027f2ad3756ec8f8d9dd4f6b0ed8f43d8c712963240be8daca3a18",
+   "ref": {
+    "labels": "326f74cde1a7a17d5164f0f575241564ca3bdc0e23191e0bb8f8f1a73c9ae53b"
+   }
+  },
+  "fungal/2024-12-31__5_FG_N-1_3_MV.003/base": {
+   "input": "395d48e424a93f82d41099781e5a31edb8d2de022ab3e28db39c6e4ef011511d",
+   "ref": {
+    "labels": "31484ec2ef2e471b1c01f0fe3aee78fcebd19fa08e8affcbeddfc307e6fd669c"
+   }
+  },
+  "fungal/2024-12-28__23_FG_N-100_4_MV.003/base": {
+   "input": "9758acfacc14f62236fbe2bd3d84acb8799d70e068fea5cc7e6921386842c133",
+   "ref": {
+    "labels": "29b414f0e621dc64faafc272d12aa2310289bbe9071dc34d6cecbcbc43b5d3fc"
+   }
+  },
+  "fungal/2024-12-30__30_LE_N-100_3_MV.003/base": {
+   "input": "3c3ffebef4e5d12843e46223ed49fc87dbe19b5dfe568d167a03f28bfed70eac",
+   "ref": {
+    "labels": "a40e5ef47ce4ece70fe0fad64b6bffa1d31aa78c3441c96abcd0f5a36b7e640a"
+   }
+  },
+  "fungal/2024-12-20__8_FG_N-10_2_MV.003/base": {
+   "input": "4f7157e73ca8b72a254b256e9dfbe413ee0a0879b10241c5fd59788d6642cba6",
+   "ref": {
+    "labels": "afa009259d5e0be09bc63b5295170899b75bcdc8e5ac3f6a01d02bac85f0c361"
+   }
+  },
+  "fungal/2024-12-25__19_LE_N-1_2_MV.003/base": {
+   "input": "792e03d3691c44485ce6acdfdbe9e739bbdad88bbd36a87beebd339138e4f70a",
+   "ref": {
+    "labels": "037bd01907103fb5b5b1b963758c964417f4e196648ed61b08b1b98b4e466f82"
+   }
+  },
+  "fungal/2024-12-20__3_FG_N-1_2_MV.003/base": {
+   "input": "ccf7b13581ac2fe5fe700335d75c0ab330cd09fe2baad75d50698f5b14f7c465",
+   "ref": {
+    "labels": "839f12c3251c1a26bc62c0be72cb9d3cf8f1e711ac5bf9eb69aef04501494344"
+   }
+  },
+  "fungal/2024-12-21__7_LE_N-10_2_MV.003/base": {
+   "input": "22ef71547a13011d4c05db7faccd9af0d407047596f4a8fd6962ed6b9260f63a",
+   "ref": {
+    "labels": "45968a7743ecbb33b2fa32d3ecea005e2ade3fbb36b56ebb88b845753176b7a7"
+   }
+  },
+  "fungal/2024-12-31__10_LE_N-1_1_MV.003/base": {
+   "input": "6c25d4ff81ba10d271b8eca87655b53140d998d7474cc9cc2a1d588cb9f72c7a",
+   "ref": {
+    "labels": "e77248e627dc439e8cb20c856a366274e977e4ef1d62bd150d273cba046944ea"
+   }
+  },
+  "fungal/2024-12-21__25_FG_N-100_2_MV.003/base": {
+   "input": "a9334894e52b32e90b8af3cfa492c82f420746a8438546ca81358965c65d4918",
+   "ref": {
+    "labels": "2448f1b8187a0ae46ef59936931f934767ad25b3de9f283f593df032c67029e5"
+   }
+  }
+ },
+ "git_commit": "0d59540041ef8b244d949aff2d82edd89db552be"
+}

@@ -1,0 +1,42 @@
+[
+ {
+  "unit": "gp:gp15-001",
+  "reason": "paper 1 (cell_05)"
+ },
+ {
+  "unit": "hlz:1",
+  "reason": "paper 1 (cell_07)"
+ },
+ {
+  "unit": "fsq:fsq_0015",
+  "reason": "paper 1 (cell_04)"
+ },
+ {
+  "unit": "czq:czq_0030",
+  "reason": "paper 1 (cell_03)"
+ },
+ {
+  "unit": "gp:gp17-009",
+  "reason": "paper 1 (cell_06)"
+ },
+ {
+  "unit": "cby:NewLeaf",
+  "reason": "paper 1 (cell_02)"
+ },
+ {
+  "unit": "set9:9.01",
+  "reason": "paper 1 (cell_01)"
+ },
+ {
+  "unit": "wt:wt- d5_1",
+  "reason": "paper 1 (cell_09)"
+ },
+ {
+  "unit": "wyy:-2",
+  "reason": "paper 1 (cell_10)"
+ },
+ {
+  "unit": "wt:wt 0.01 DCB- d7_1",
+  "reason": "paper 1 (cell_08)"
+ }
+]

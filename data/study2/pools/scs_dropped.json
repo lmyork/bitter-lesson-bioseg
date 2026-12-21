@@ -1,0 +1,34 @@
+[
+ {
+  "unit": "SCS_RS_360",
+  "reason": "pilot (10-lab examples; exploratory metrics)"
+ },
+ {
+  "unit": "SCS_WI_141",
+  "reason": "pilot (10-lab examples; exploratory metrics)"
+ },
+ {
+  "unit": "SCS_SHD_061",
+  "reason": "pilot (10-lab examples; exploratory metrics)"
+ },
+ {
+  "unit": "SCS_RS_249",
+  "reason": "pilot (10-lab examples; exploratory metrics)"
+ },
+ {
+  "unit": "SCS_VS_011",
+  "reason": "pilot (10-lab examples; exploratory metrics)"
+ },
+ {
+  "unit": "SCS_VS_288",
+  "reason": "pilot (10-lab examples; exploratory metrics)"
+ },
+ {
+  "unit": "SCS_WI_047",
+  "reason": "pilot (10-lab examples; exploratory metrics)"
+ },
+ {
+  "unit": "SCS_SHD_007",
+  "reason": "pilot (10-lab examples; exploratory metrics)"
+ }
+]

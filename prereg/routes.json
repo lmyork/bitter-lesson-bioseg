@@ -1,0 +1,146 @@
+{
+ "nb3": {
+  "documented_choice": "nb3",
+  "chosen": "nb3",
+  "swap": false,
+  "check": {
+   "nb3": {
+    "n": 11,
+    "ok_share": 1.0,
+    "png_share": 1.0
+   },
+   "nb3_or": {
+    "n": 11,
+    "ok_share": 1.0,
+    "png_share": 0.0
+   }
+  },
+  "gate": "pass"
+ },
+ "gpt26s": {
+  "documented_choice": "gpt26s",
+  "chosen": "gpt26s",
+  "swap": false,
+  "check": {
+   "gpt26s": {
+    "n": 11,
+    "ok_share": 1.0,
+    "png_share": 1.0
+   },
+   "gpt26s_fal": {
+    "n": 11,
+    "ok_share": 1.0,
+    "png_share": 1.0
+   }
+  },
+  "gate": "pass"
+ },
+ "seedream55": {
+  "documented_choice": "seedream55",
+  "chosen": "seedream55",
+  "swap": false,
+  "check": {
+   "seedream55": {
+    "n": 11,
+    "ok_share": 1.0,
+    "png_share": 1.0
+   },
+   "seedream55_or": {
+    "n": 3,
+    "ok_share": 1.0,
+    "png_share": 1.0
+   }
+  },
+  "gate": "pass"
+ },
+ "flux31": {
+  "documented_choice": "flux31",
+  "chosen": "flux31",
+  "swap": false,
+  "check": {
+   "flux31": {
+    "n": 11,
+    "ok_share": 1.0,
+    "png_share": 1.0
+   },
+   "flux31_or": {
+    "n": 3,
+    "ok_share": 1.0,
+    "png_share": 1.0
+   }
+  },
+  "gate": "pass"
+ },
+ "qwen3": {
+  "documented_choice": "qwen3",
+  "chosen": "qwen3",
+  "swap": false,
+  "check": {
+   "qwen3": {
+    "n": 11,
+    "ok_share": 1.0,
+    "png_share": 1.0
+   },
+   "qwen3_or": {
+    "n": 3,
+    "ok_share": 1.0,
+    "png_share": 1.0
+   }
+  },
+  "gate": "pass"
+ },
+ "nb1": {
+  "documented_choice": "nb1",
+  "chosen": "nb1",
+  "swap": false,
+  "check": {
+   "nb1": {
+    "n": 11,
+    "ok_share": 0.9090909090909091,
+    "png_share": 0.9090909090909091
+   },
+   "nb1_or": {
+    "n": 3,
+    "ok_share": 1.0,
+    "png_share": 1.0
+   }
+  },
+  "gate": "pass"
+ },
+ "gpt2": {
+  "documented_choice": "gpt2",
+  "chosen": "gpt2",
+  "swap": false,
+  "check": {
+   "gpt2": {
+    "n": 11,
+    "ok_share": 1.0,
+    "png_share": 1.0
+   },
+   "gpt2_fal": {
+    "n": 3,
+    "ok_share": 1.0,
+    "png_share": 1.0
+   }
+  },
+  "gate": "pass"
+ },
+ "klein": {
+  "documented_choice": "klein",
+  "chosen": "klein",
+  "swap": false,
+  "check": {
+   "klein": {
+    "n": 11,
+    "ok_share": 1.0,
+    "png_share": 1.0
+   },
+   "klein_or": {
+    "n": 3,
+    "ok_share": 1.0,
+    "png_share": 1.0
+   }
+  },
+  "gate": "pass"
+ }
+}

@@ -1,0 +1,54 @@
+[
+ {
+  "unit": "sample:525",
+  "reason": "no eligible image: outside 5-80 colonies"
+ },
+ {
+  "unit": "sample:14581",
+  "reason": "no eligible image: outside 5-80 colonies"
+ },
+ {
+  "unit": "sample:349",
+  "reason": "no eligible image: outside 5-80 colonies"
+ },
+ {
+  "unit": "sample:972",
+  "reason": "no eligible image: outside 5-80 colonies"
+ },
+ {
+  "unit": "sample:518",
+  "reason": "no eligible image: outside 5-80 colonies"
+ },
+ {
+  "unit": "sample:11884",
+  "reason": "development (\u00a79.4 illustrative colony-type plates)"
+ },
+ {
+  "unit": "sample:356",
+  "reason": "no eligible image: outside 5-80 colonies"
+ },
+ {
+  "unit": "sample:11761",
+  "reason": "development (\u00a79.4 illustrative colony-type plates)"
+ },
+ {
+  "unit": "sample:11764",
+  "reason": "development (\u00a79.4 illustrative colony-type plates)"
+ },
+ {
+  "unit": "sample:1399",
+  "reason": "no eligible image: uncountable plate"
+ },
+ {
+  "unit": "sample:11955",
+  "reason": "no eligible image: outside 5-80 colonies"
+ },
+ {
+  "unit": "sample:11890",
+  "reason": "no eligible image: outside 5-80 colonies"
+ },
+ {
+  "unit": "sample:5206",
+  "reason": "no eligible image: outside 5-80 colonies"
+ }
+]
