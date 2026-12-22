@@ -37,5 +37,8 @@
    "text": "The first image is the plate to label. The second image is another plate of the same kind and the third image is its correct label map, drawn with the rules below; follow it.\nThis is a photo of an agar plate with colonies of two different microorganisms. Paint every individual colony as a separate filled blob matching its position and size: colonies of one kind pure RGB 255, 0, 0 and colonies of the other kind pure RGB 0, 0, 255, telling the kinds apart by their appearance (colour, size, texture, edge). Keep touching colonies apart with a thin black gap. The plate, agar, rim, labels and everything else are background.\nOutput a label map of the input image, not a photo. Keep the exact framing and geometry of the input: same size and aspect ratio, no cropping, zooming, shifting, rotating or added content. Every pixel must be pure black or one of the flat, solid colours described above; no shading, texture, gradients, outlines, anti-aliasing, text or legend. Paint the background opaque pure black (RGB 0, 0, 0). Any uniform grey border around the picture is padding, not image: paint it black. This applies to the first image only; output one label map for it.",
    "sha256": "523b59c6ad7ec48cdd29d526478ebc7ed7605f794b7af220318529c64a7d7db3"
   }
- }
+ },
+ "models": [
+  "nb3"
+ ]
 }

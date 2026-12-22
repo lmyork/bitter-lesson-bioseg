@@ -337,8 +337,13 @@ class Client:
                 except (TimeoutError, urllib.error.URLError, ConnectionError):
                     s3 = 503
                 time.sleep(5 * (i + 1))
+            if s3 in TRANSIENT:  # the generation failed downstream (5xx): a transport error, so resubmit (§4.4)
+                attempts.append(f"result HTTP {s3}")
+                time.sleep(5 * (attempt + 1))
+                continue
             if s3 >= 400 or not isinstance(res, dict) or not res.get("images"):
-                return None, {"error": f"result HTTP {s3}: {str(res)[:400]}", "request_id": sub.get("request_id")}
+                return None, {"error": f"result HTTP {s3}: {str(res)[:400]}", "request_id": sub.get("request_id"),
+                              "attempts": attempts, "http_status": s3}
             img = res["images"][0]
             try:
                 data = _fetch_bytes(img["url"])

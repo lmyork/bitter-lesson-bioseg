@@ -26,9 +26,31 @@ def _tex(s) -> str:
 
 def _n(x, d=2) -> str:
     try:
-        return PENDING if x is None or pd.isna(x) else f"{float(x):.{d}f}"
+        return PENDING if x is None or pd.isna(x) else f"{float(x) + 0.0:.{d}f}".replace("-0." + "0" * d, "0." + "0" * d)
     except (TypeError, ValueError):
         return PENDING
+
+
+def _p(x) -> str:
+    """A p-value as a full math expression. Bootstrap and permutation p-values have a resolution of
+    1/(B+1) (B = 10,000), so anything below 0.001 is reported as an inequality, never as p = 0.000."""
+    try:
+        if x is None or pd.isna(x):
+            return PENDING
+        x = float(x)
+    except (TypeError, ValueError):
+        return PENDING
+    return r"$p < 0.001$" if x < 0.001 else f"$p = {x:.3f}$"
+
+
+def _verdict(holm: dict, key: str) -> str:
+    h = (holm or {}).get(key) or {}
+    return PENDING if not h else ("held" if h.get("reject") else "did not hold")
+
+
+def _study(s: str) -> str:
+    t = C.STUDY[s].title.split(" (")[0]
+    return _tex(t[0].lower() + t[1:])
 
 
 def _names(tags) -> str:
@@ -66,21 +88,24 @@ def numbers(res: dict, card: pd.DataFrame, simulated: bool) -> dict[str, str]:
         n["EyeAgreement"] = PENDING
     n.setdefault("FloorMaxRaw", PENDING)
     n.setdefault("FloorMaxStudy", PENDING)
-    n["HoneP"] = _n(h1.get("p"), 3)
+    n["HoneP"] = _p(h1.get("p"))
     n["HoneModels"] = _tex(_names(h1.get("models_meeting", []))) if h1 else PENDING
     n["HoneNModels"] = str(len(h1.get("models_meeting", []))) if h1 else PENDING
     ci = h2.get("ci95") or [None, None]
-    n.update(HtwoEst=_n(h2.get("estimate")), HtwoLo=_n(ci[0]), HtwoHi=_n(ci[1]), HtwoP=_n(h2.get("p"), 3))
+    n.update(HtwoEst=_n(h2.get("estimate")), HtwoLo=_n(ci[0]), HtwoHi=_n(ci[1]), HtwoP=_p(h2.get("p")))
+    hv = ((res.get("family_A_sensitivity") or {}).get("valid_only") or {}).get("H2") or {}
+    cv = hv.get("ci95") or [None, None]
+    n.update(HtwoValidEst=_n(hv.get("estimate")), HtwoValidLo=_n(cv[0]), HtwoValidHi=_n(cv[1]))
     for key, tag in (("H3a", "Hthreea"), ("H3b", "Hthreeb")):
         h = B.get(key, {})
         c = h.get("ci_rho") or [None, None]
         n.update({f"{tag}Rho": _n(h.get("rho")), f"{tag}Lo": _n(c[0]), f"{tag}Hi": _n(c[1]),
-                  f"{tag}P": _n(h.get("p_one_sided"), 3), f"{tag}Itwo": _n(h.get("I2"), 0), f"{tag}K": str(h.get("k", PENDING))})
+                  f"{tag}P": _p(h.get("p_one_sided")), f"{tag}Itwo": _n(h.get("I2"), 0), f"{tag}K": str(h.get("k", PENDING))})
     for key, tag in (("H4", "Hfour"), ("H5p", "Hfivep")):
         h = Cc.get(key, {})
         c = h.get("ci95") or [None, None]
         n.update({f"{tag}Est": _n(h.get("estimate")), f"{tag}Lo": _n(c[0]), f"{tag}Hi": _n(c[1]),
-                  f"{tag}P": _n(h.get("p"), 3)})
+                  f"{tag}P": _p(h.get("p"))})
     if len(card):
         c = card.sort_values("rank") if "rank" in card else card.sort_values("overall", ascending=False)
         top = c.iloc[0]
@@ -99,12 +124,69 @@ def numbers(res: dict, card: pd.DataFrame, simulated: bool) -> dict[str, str]:
             if k in c:
                 n[f"Best{k.capitalize()}"] = _n(c[k].max())
         n["NFormatOne"] = str(int((c["format"] >= 0.995).sum())) if "format" in c else PENDING
+    n.update(_results_text(res, h1, B, Cc))
     try:
         from .providers import Ledger
         n["SpentUSD"] = _n(Ledger().totals()["total"], 2) if not simulated else PENDING
     except Exception:  # noqa: BLE001
         n["SpentUSD"] = PENDING
     return n
+
+
+def _results_text(res: dict, h1: dict, B: dict, Cc: dict) -> dict[str, str]:
+    """Macros for the results prose: H1's closest model, the per-study profile, the verdicts of H3-H5' and
+    what the earliest models returned instead of a label map."""
+    from .models import BY_TAG, T0, T1
+    n: dict[str, str] = {}
+    pos = h1.get("n_studies_positive") or {}
+    if pos:
+        best = max(pos.values())
+        top = sorted(t for t, v in pos.items() if v == best)
+        n.update(HoneBestModels=_tex(_names(top)), HoneBestN=str(best))
+    n["HthreeaVerdict"] = _verdict(B.get("holm"), "H3a")
+    n["HthreebVerdict"] = _verdict(B.get("holm"), "H3b")
+    n["HfourVerdict"] = _verdict(Cc.get("holm"), "H4")
+    n["HfivepVerdict"] = _verdict(Cc.get("holm"), "H5p")
+    for key, tag in (("H4_mixed", "HfourMixedP"), ("H5p_mixed", "HfivepMixedP")):
+        n[tag] = _p((Cc.get(key) or {}).get("p_two_sided"))
+    try:
+        mbs = pd.read_csv(C.OUT / "analysis" / "model_by_study.csv")
+        m = mbs[mbs["model"].isin(T1)].groupby("study")["mean"].mean().sort_values()
+        fmt = lambda ss: _names_plain([f"{_study(k)} ({m[k]:.2f})" for k in ss])
+        n["StudiesEasy"] = fmt(list(m.index[::-1][:3]))
+        n["StudiesHard"] = fmt(list(m.index[:3]))
+        bm = mbs[mbs["model"].isin(T1)].groupby("study")["mean"].max()[list(m.index[::-1][:3])]
+        n.update(EasyBestLo=f"{bm.min():.2f}", EasyBestHi=f"{bm.max():.2f}")
+    except Exception:  # noqa: BLE001
+        n.update(StudiesEasy=PENDING, StudiesHard=PENDING, EasyBestLo=PENDING, EasyBestHi=PENDING)
+    try:  # what the earliest models returned (Experiment 2, base arm), from the per-output tracking file
+        o = pd.read_csv(C.OUT / "outputs.csv", low_memory=False, usecols=["experiment", "model", "arm",
+                                                                         "output_type"])
+        o = o[o["arm"].fillna("base") == "base"]
+        t0 = o[(o["experiment"] == "exp2") & o["model"].isin(T0)]
+        t1 = o[(o["experiment"] == "exp1") & o["model"].isin(T1)]
+        sh = t0["output_type"].value_counts(normalize=True)
+        n.update(TzeroMapPct=f"{100 * sh.get('map', 0):.0f}", TzeroPhotoPct=f"{100 * sh.get('photo', 0):.0f}",
+                 TzeroInventedPct=f"{100 * sh.get('invented', 0):.0f}",
+                 ToneMapPct=f"{100 * (t1['output_type'] == 'map').mean():.0f}")
+        per = t0.groupby("model")["output_type"].agg(lambda x: (x == "photo").sum())
+        tot = t0.groupby("model").size()
+        w = per.idxmax()
+        n.update(TzeroPhotoWorst=_tex(BY_TAG[w].name), TzeroPhotoWorstN=str(int(per[w])),
+                 TzeroN=str(int(tot[w])))
+        allmap = [t for t in tot.index if (t0[t0["model"] == t]["output_type"] == "map").all()]
+        n["TzeroAllMap"] = _tex(_names(allmap)) if allmap else "none"
+    except Exception:  # noqa: BLE001
+        for k in ("TzeroMapPct", "TzeroPhotoPct", "TzeroInventedPct", "ToneMapPct", "TzeroPhotoWorst",
+                  "TzeroPhotoWorstN", "TzeroN", "TzeroAllMap"):
+            n[k] = PENDING
+    osf = C.ROOT / "prereg" / "OSF.txt"
+    n["OSFURL"] = "\\url{" + osf.read_text().strip() + "}" if osf.is_file() else PENDING
+    return n
+
+
+def _names_plain(items: list[str]) -> str:
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
 
 
 def scorecard_table(card: pd.DataFrame) -> str:
@@ -135,12 +217,13 @@ def secondary_table(res: dict) -> str:
         sens["aspect_compliant_only"] = res["secondary"]["aspect_compliant_only"]
     names = {"without_OpenAI": "Without OpenAI", "without_ByteDance": "Without ByteDance",
              "valid_only": "Valid outputs only", "cluster_bootstrap": "Cluster bootstrap",
-             "aspect_compliant_only": "Aspect-compliant outputs only"}
+             "aspect_compliant_only": "Aspect-compliant outputs only",
+             "gated": "Rule-rejected outputs scored 0"}
     EOL = r"\\"
     for k, v in sens.items():
         h1, h2 = v.get("H1", {}), v.get("H2", {})
         ci = h2.get("ci95") or [None, None]
-        rows.append(f"{names.get(k, _tex(k))} & {'held' if h1.get('holds') else 'did not hold'} & "
+        rows.append(f"{names.get(k, _tex(k))} & {'held' if h1.get('holds') else 'not met'} & "
                     f"{_n(h2.get('estimate'))} ({_n(ci[0])}--{_n(ci[1])}){EOL}")
     sec = res.get("secondary") or {}
     extra = []
@@ -155,7 +238,8 @@ def secondary_table(res: dict) -> str:
                      f"($r$ = {_n(rp.get('pearson_r'))}, n = {rp['all']['n']})}}{EOL}")
     if not rows and not extra:
         return r"\textit{Pending.}" + "\n"
-    head = [r"\begin{tabular}{@{}lll@{}}", r"\toprule", r"Analysis & H1 & H2 estimate (95\% CI)" + EOL, r"\midrule"]
+    head = [r"\begin{tabular}{@{}p{0.47\linewidth}ll@{}}", r"\toprule", r"Analysis & H1 & H2 (95\% CI)" + EOL,
+            r"\midrule"]
     return "\n".join(head + rows + ([r"\midrule"] + extra if extra else []) + [r"\bottomrule", r"\end{tabular}"]) + "\n"
 
 
@@ -166,13 +250,16 @@ def illustrative_table(res: dict) -> str:
         return r"\textit{Pending.}" + "\n"
     from .models import BY_TAG
     EOL = r"\\"
-    lines = [r"\begin{tabular}{@{}llrrr@{}}", r"\toprule", r"Variant & Model & n & Valid & Merge-back gap" + EOL,
+    label = {"colony_types": "Colony types", "colony_types_oneshot": "Colony types, one example",
+             "fungal_zones": "Fungal zones", "lesion_tissue": "Lesion tissue types",
+             "prmi_root_orders": "Root orders", "wheat_awns": "Wheat awns"}
+    lines = [r"\begin{tabular}{@{}lrrr@{}}", r"\toprule", r"Variant (Nano Banana 3) & n & Valid & Gap" + EOL,
              r"\midrule"]
     for k, v in sorted(il.items()):
         var, t = k.split("/", 1)
         g = v.get("merge_back_gap") or {}
-        lines.append(f"{_tex(var)} & {_tex(BY_TAG[t].name if t in BY_TAG else t)} & {v.get('n')} & "
-                     f"{_n(v.get('valid_share'))} & {_n(g.get('mean'))}{EOL}")
+        nm = label.get(var, _tex(var)) + ("" if t == "nb3" else f" ({_tex(BY_TAG[t].name if t in BY_TAG else t)})")
+        lines.append(f"{nm} & {v.get('n')} & {_n(v.get('valid_share'))} & {_n(g.get('mean'))}{EOL}")
     return "\n".join(lines + [r"\bottomrule", r"\end{tabular}"]) + "\n"
 
 

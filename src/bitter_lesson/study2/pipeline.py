@@ -159,6 +159,7 @@ def phase_d(yes: bool, env_file: str | None = None, n_boot: int = C.N_BOOT) -> N
         return
     if (inc := _incomplete(PHASE_D_RUNS)):
         raise SystemExit(f"benchmark incomplete {inc}: rerun phase D (cached calls are free); analysis is blocked")
+    _fresh("score", "exp1")                          # the §9.4 models are chosen from Experiment 1's scores
     _cli("illustrative", "plan")
     _cli("illustrative", "run", *extra)
     analyse_all(n_boot)

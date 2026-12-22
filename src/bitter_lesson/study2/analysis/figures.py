@@ -32,20 +32,41 @@ def _style(ax):
     ax.set_axisbelow(True)
 
 
-def heatmap(mbs: pd.DataFrame, path):
-    """Figure 2: model x study mean primary score (sequential blue), values printed in each cell."""
+def heatmap(mbs: pd.DataFrame, path, ceiling: pd.Series | None = None):
+    """Figure 2: current model x study mean primary score as decoded (sequential blue), each cell printing the
+    mean and its 95% interval; a last row, set apart, gives the perfect answer read back from the output grid
+    (the per-image ceiling, averaged), which is the most any model can score on that study."""
     d = mbs[mbs["model"].isin(T1)].pivot(index="model", columns="study", values="mean")
-    d = d.loc[d.mean(1).sort_values(ascending=False).index, [s.key for s in C.STUDIES if s.key in d.columns]]
-    fig, ax = plt.subplots(figsize=(1.0 * d.shape[1] + 2.5, 0.45 * d.shape[0] + 1.6), dpi=200)
-    ax.imshow(d.to_numpy(float), cmap=SEQ, vmin=0, vmax=1, aspect="auto")
-    for i in range(d.shape[0]):
-        for j in range(d.shape[1]):
-            v = d.iat[i, j]
-            if np.isfinite(v):
-                ax.text(j, i, f"{v:.2f}", ha="center", va="center", fontsize=7, color="white" if v > 0.6 else INK)
-    ax.set_xticks(range(d.shape[1]), [STUDY_LABEL[s] for s in d.columns], rotation=35, ha="right", fontsize=8)
-    ax.set_yticks(range(d.shape[0]), [BY_TAG[m].name for m in d.index], fontsize=8)
-    ax.set_title("Mean primary score per study (first draws; invalid = 0)", fontsize=9, color=INK, loc="left")
+    order = d.mean(1).sort_values(ascending=False).index
+    cols = [s.key for s in C.STUDIES if s.key in d.columns]
+    d = d.loc[order, cols]
+    lo = mbs[mbs["model"].isin(T1)].pivot(index="model", columns="study", values="lo").reindex(index=order, columns=cols)
+    hi = mbs[mbs["model"].isin(T1)].pivot(index="model", columns="study", values="hi").reindex(index=order, columns=cols)
+    rows = [BY_TAG[m].name for m in d.index]
+    mat = d.to_numpy(float)
+    if ceiling is not None:
+        mat = np.vstack([mat, ceiling.reindex(cols).to_numpy(float)])
+        rows.append("Perfect answer (ceiling)")
+    fig, ax = plt.subplots(figsize=(1.05 * d.shape[1] + 2.6, 0.5 * len(rows) + 1.7), dpi=200)
+    ax.imshow(mat, cmap=SEQ, vmin=0, vmax=1, aspect="auto")
+    for i in range(mat.shape[0]):
+        for j in range(mat.shape[1]):
+            v = mat[i, j]
+            if not np.isfinite(v):
+                continue
+            col = "white" if v > 0.6 else INK
+            if i < d.shape[0]:
+                ax.text(j, i - 0.12, f"{v:.2f}", ha="center", va="center", fontsize=7.5, color=col)
+                ax.text(j, i + 0.22, f"{lo.iat[i, j]:.2f}\u2013{hi.iat[i, j]:.2f}", ha="center", va="center",
+                        fontsize=5.2, color=col)
+            else:
+                ax.text(j, i, f"{v:.2f}", ha="center", va="center", fontsize=7.5, color=col, style="italic")
+    if ceiling is not None:
+        ax.axhline(d.shape[0] - 0.5, color="white", lw=3)
+    ax.set_xticks(range(len(cols)), [STUDY_LABEL[s] for s in cols], rotation=35, ha="right", fontsize=8)
+    ax.set_yticks(range(len(rows)), rows, fontsize=8)
+    ax.set_title("Mean primary score per study, as decoded (first draws; refusals and errors = 0); "
+                 "small text: 95% interval", fontsize=8.5, color=INK, loc="left")
     for sp in ax.spines.values():
         sp.set_visible(False)
     fig.tight_layout()
@@ -230,7 +251,13 @@ def all_figures(analysis_dir=None, fig_dir=None):
     mbs = pd.read_csv(analysis_dir / "model_by_study.csv") if (analysis_dir / "model_by_study.csv").is_file() else None
     res = json.loads((analysis_dir / "results.json").read_text())
     if mbs is not None:
-        heatmap(mbs, fig_dir / "fig2_heatmap.png")
+        ceiling = None
+        anc = analysis_dir.parent / "anchors" / "exp1.csv"
+        if anc.is_file():
+            a = pd.read_csv(anc)
+            a = a[a["arm"].fillna("base") == "base"] if "arm" in a else a
+            ceiling = a.groupby("study")["primary_ceil"].mean()
+        heatmap(mbs, fig_dir / "fig2_heatmap.png", ceiling)
     if "family_A" in res and "levels" in res["family_A"].get("H2", {}):
         emergence(res["family_A"]["H2"]["levels"], fig_dir / "fig3_emergence.png")
     if "family_B" in res:

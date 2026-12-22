@@ -11,7 +11,8 @@ score tables only, so `make rescore` rebuilds it. Ids are URL- and file-safe:
   item_uid    <study>-<first 10 hex of SHA-256 of the image id>, e.g. wheat-1c95521cd8
   output_uid  <experiment>__<item_uid>__<arm>__<model>__d<draw>, unique per output
 
-Rows whose call failed (refusal, error) are kept, with no output file and score 0.
+Rows whose call failed (refusal, error) are kept, with no output file and score 0. A call retried after the
+freeze (CHANGELOG 61) has retried = True and keeps the first attempt's error and archived record in retry_*.
 
 Describing each output (descriptive only; scores never depend on them, CHANGELOG 55-56):
   output_type       map | photo (returned, painted on or tinted) | invented | empty | refusal (validity rule, §6.2)
@@ -47,6 +48,8 @@ def _parse(label: str) -> tuple[str, str, str, str]:
 
 
 def calls_table() -> pd.DataFrame:
+    from .retries import log as retry_log
+    retried = retry_log()
     rows = []
     for rp in sorted((C.RUNS / "calls").glob("*/*/*.json")):
         rec = json.loads(rp.read_text())
@@ -66,14 +69,19 @@ def calls_table() -> pd.DataFrame:
             "returned_format": ret.get("format"), "returned_w": ret.get("width"), "returned_h": ret.get("height"),
             "returned_alpha": ret.get("alpha"), "output_bytes": ret.get("bytes"), "output_sha256": ret.get("sha256"),
             "output_file": str(out.relative_to(C.ROOT)) if out.is_file() else "",
-            "call_record": str(rp.relative_to(C.ROOT)), "cache_key": rec.get("cache_key")})
+            "call_record": str(rp.relative_to(C.ROOT)), "cache_key": rec.get("cache_key"),
+            # a retry after the freeze (CHANGELOG 61): the first attempt's error and record, and why it was retried
+            "retried": rec.get("cache_key") in retried,
+            "retry_previous_error": (retried.get(rec.get("cache_key")) or {}).get("previous_error"),
+            "retry_previous_record": (retried.get(rec.get("cache_key")) or {}).get("previous_record"),
+            "retry_reason": (retried.get(rec.get("cache_key")) or {}).get("reason")})
     return pd.DataFrame(rows)
 
 
 def scores_table() -> pd.DataFrame:
     parts = []
     for p in sorted((C.OUT / "scores").glob("*.csv")):
-        if p.stem.endswith("_jpeg"):
+        if p.stem.endswith("_jpeg") or p.stem == "illustrative":   # §9.4 has its own per-variant table
             continue
         d = pd.read_csv(p, dtype={"image_id": str}, low_memory=False)
         if "experiment" not in d:

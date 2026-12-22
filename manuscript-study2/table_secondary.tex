@@ -1,11 +1,15 @@
-\begin{tabular}{@{}lll@{}}
+\begin{tabular}{@{}p{0.47\linewidth}ll@{}}
 \toprule
-Analysis & H1 & H2 estimate (95\% CI)\\
+Analysis & H1 & H2 (95\% CI)\\
 \midrule
-Without OpenAI & held & 0.22 (0.18--0.26)\\
-Without ByteDance & held & 0.26 (0.22--0.30)\\
-Valid outputs only & held & 0.24 (0.20--0.28)\\
-Cluster bootstrap & held & 0.24 (0.21--0.28)\\
-Aspect-compliant outputs only & held & 0.24 (0.20--0.28)\\
+Without OpenAI & not met & 0.33 (0.30--0.36)\\
+Without ByteDance & not met & 0.30 (0.28--0.33)\\
+Valid outputs only & not met & 0.27 (0.22--0.31)\\
+Rule-rejected outputs scored 0 & not met & 0.37 (0.34--0.41)\\
+Cluster bootstrap & not met & 0.30 (0.28--0.33)\\
+Aspect-compliant outputs only & not met & 0.29 (0.26--0.32)\\
+\midrule
+JPEG q90 re-score, mean change & \multicolumn{2}{l}{0.000 (n = 1000)}\\
+Second draw, mean absolute change & \multicolumn{2}{l}{0.102 ($r$ = 0.81, n = 90)}\\
 \bottomrule
 \end{tabular}
