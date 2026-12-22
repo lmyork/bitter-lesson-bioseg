@@ -184,3 +184,14 @@ def body(m: Model, prompt: str, image_uri: str, aspect: str, seed: int | None, e
 
 
 _apply_pilot_files()
+
+
+# Release months of the current models that have an earliest counterpart (public announcements, checked
+# 2026-12-21; CHANGELOG 67). Other models carry their month in `Model.release` where it is known.
+RELEASED = {"nb3": "2026-12", "gpt26s": "2026-11", "seedream55": "2026-11", "flux31": "2026-12", "qwen3": "2026-07"}
+
+
+def release_month(tag: str) -> str | None:
+    """YYYY-MM of a model's release, or None where only the year is known."""
+    r = RELEASED.get(tag) or BY_TAG[tag].release
+    return r if r and len(r) == 7 else None

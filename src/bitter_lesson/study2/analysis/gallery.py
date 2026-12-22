@@ -161,6 +161,92 @@ def failures(e1: pd.DataFrame, path, per_type: int = 3) -> bool:
     return True
 
 
+def _beyond_tiles(p: dict) -> list:
+    """Input, standard output and finer output of one §9.4 panel, cropped to the image area."""
+    from ..pool import item_dir, load_prepared
+    m = json.loads((item_dir(p["study"], p["image_id"]) / "item.json").read_text())["mapping"]
+    x0, y0, x1, y1 = m["box"]
+    out = []
+    for t in (cv2.imdecode(np.frombuffer(load_prepared(p["study"], p["image_id"])[2], np.uint8), 1),
+              p["standard"] and cv2.imread(str(p["standard"])), p["finer"] and cv2.imread(str(p["finer"]))):
+        if t is None:
+            out.append(None)
+            continue
+        sx, sy = t.shape[1] / m["canvas_w"], t.shape[0] / m["canvas_h"]
+        out.append(_rgb(t[int(y0 * sy):int(round(y1 * sy)), int(x0 * sx):int(round(x1 * sx))]))
+    return out
+
+
+def _beyond_key(ax, title: str, variant: str, y0: float = 0.62) -> None:
+    from ..illustrative import ALL_VARIANTS, SHORT
+    ax.text(0, 0.95, title, fontsize=8, fontweight="bold", va="top", transform=ax.transAxes)
+    for j, (n, (_, c)) in enumerate(zip(SHORT[variant][1], ALL_VARIANTS[variant].palette[1:])):
+        y = y0 - 0.125 * j
+        ax.add_patch(plt.Rectangle((0, y - 0.04), 0.08, 0.08, transform=ax.transAxes, color=[x / 255 for x in c]))
+        ax.text(0.12, y, n, fontsize=7, va="center", transform=ax.transAxes)
+
+
+def beyond_labels(path) -> bool:
+    """Figure S1 (§9.4): every finer-label output of the set fixed in advance."""
+    from ..illustrative import SHORT, VARIANTS, panels
+    ps = panels("fixed")
+    if not ps:
+        return False
+    keys = [k for k in VARIANTS if any(p["variant"] == k for p in ps)]
+    fig, axes = plt.subplots(len(keys), 7, figsize=(11.2, 1.62 * len(keys)), dpi=200,
+                             gridspec_kw={"width_ratios": [0.95] + [1] * 6})
+    for a in axes.ravel():
+        a.axis("off")
+    for i, k in enumerate(keys):
+        _beyond_key(axes[i, 0], SHORT[k][0].replace(", one example given", ",\none example given")
+                    .replace("Lesion and healthy", "Lesion and\nhealthy"), k)
+        for b, p in enumerate([p for p in ps if p["variant"] == k][:2]):
+            for c, img in enumerate(_beyond_tiles(p)):
+                if img is not None and (c == 2 or k != "colony_types_oneshot"):   # same plates as the row above
+                    axes[i, 1 + 3 * b + c].imshow(img)
+    for b in range(2):
+        for c, n in enumerate(("input", "standard labels", "finer labels")):
+            axes[0, 1 + 3 * b + c].set_title(n, fontsize=8)
+    fig.tight_layout(pad=0.4)
+    fig.savefig(path)
+    plt.close(fig)
+    return True
+
+
+CHOSEN_TITLES = {"tomato_late_blight_google_0221.jpg": "Tomato:\ndisease by organ",
+                 "Peanut_T032_L104_2017.07.13_105501_EED_DPI120.jpg": "Peanut:\nroot orders",
+                 "2024-12-28__23_FG_N-100_4_MV.003": "$\\bf{\\it{F.\\ graminearum}}$:\ncolony zones",
+                 "2024-12-30__30_LE_N-100_3_MV.003": "$\\bf{\\it{L.\\ elongata}}$:\ncolony zones"}
+
+
+def beyond_chosen(path) -> bool:
+    """Figure 8: the hand-picked examples, then the first wheat image and the first mixed plate of the fixed set."""
+    from ..illustrative import panels
+    ch, fx = panels("chosen"), panels("fixed")
+    if not ch or not fx:
+        return False
+    first = lambda k: next(p for p in fx if p["variant"] == k)  # noqa: E731
+    ps = [(p, CHOSEN_TITLES[p["image_id"]]) for p in ch] + [
+        (first("wheat_awns"), "Wheat:\nawns and spike"), (first("colony_types"), "Mixed plate:\ntwo colony types")]
+    fig, axes = plt.subplots(3, 8, figsize=(11.6, 4.75), dpi=220, gridspec_kw={"width_ratios": [0.95, 1, 1, 1] * 2})
+    for a in axes.ravel():
+        a.axis("off")
+    for n, (p, title) in enumerate(ps):
+        i, o = n // 2, 4 * (n % 2)
+        _beyond_key(axes[i, o], title, p["variant"], 0.60)
+        for c, img in enumerate(_beyond_tiles(p)):
+            if img is not None:
+                axes[i, o + 1 + c].imshow(img)
+                axes[i, o + 1 + c].set_anchor("N")
+    for b in (0, 4):
+        for c, n in enumerate(("input", "standard labels", "finer labels")):
+            axes[0, b + 1 + c].set_title(n, fontsize=8)
+    fig.tight_layout(pad=0.4)
+    fig.savefig(path)
+    plt.close(fig)
+    return True
+
+
 def all_gallery(fig_dir=None) -> list[str]:
     fig_dir = fig_dir or (C.OUT / "figures")
     fig_dir.mkdir(parents=True, exist_ok=True)
@@ -174,4 +260,8 @@ def all_gallery(fig_dir=None) -> list[str]:
         made.append("fig4_what_changed.png")
     if failures(e1, fig_dir / "fig7_failures.png"):
         made.append("fig7_failures.png")
+    if beyond_chosen(fig_dir / "fig8_beyond.png"):
+        made.append("fig8_beyond.png")
+    if beyond_labels(fig_dir / "figS1_beyond_all.png"):
+        made.append("figS1_beyond_all.png")
     return made

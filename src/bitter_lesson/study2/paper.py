@@ -21,7 +21,7 @@ PENDING = r"\textbf{[pending]}"
 
 
 def _tex(s) -> str:
-    return re.sub(r"([&%$#_{}])", r"\\\1", str(s))
+    return re.sub(r"([&%$#_{}])", r"\\\1", str(s)).replace("§", r"\S")
 
 
 def _n(x, d=2) -> str:
@@ -75,10 +75,10 @@ def numbers(res: dict, card: pd.DataFrame, simulated: bool) -> dict[str, str]:
     n["HtwoVerdict"] = PENDING if not h2 else ("held" if rej and (h2.get("estimate") or 0) > 0 else "did not hold")
     try:
         d = (C.OUT / "simulated" if simulated else C.OUT) / "anchors"
-        anc = pd.concat([pd.read_csv(f) for f in sorted(d.glob("*.csv"))]) if d.is_dir() else pd.DataFrame()
+        anc = pd.read_csv(d / "exp1.csv") if (d / "exp1.csv").is_file() else pd.DataFrame()  # benchmark images only
         if len(anc) and "primary_floor" in anc:
             f = anc.groupby("study")["primary_floor"].mean()
-            n["FloorMaxRaw"], n["FloorMaxStudy"] = _n(f.max()), _tex(C.STUDY[f.idxmax()].title.lower())
+            n["FloorMaxRaw"], n["FloorMaxStudy"] = _n(f.max()), _study(f.idxmax())
     except Exception:  # noqa: BLE001
         pass
     try:  # held-out by-eye agreement of the validity rule (CHANGELOG 53)
@@ -90,19 +90,40 @@ def numbers(res: dict, card: pd.DataFrame, simulated: bool) -> dict[str, str]:
     n.setdefault("FloorMaxStudy", PENDING)
     n["HoneP"] = _p(h1.get("p"))
     n["HoneModels"] = _tex(_names(h1.get("models_meeting", []))) if h1 else PENDING
-    n["HoneNModels"] = str(len(h1.get("models_meeting", []))) if h1 else PENDING
+    met = h1.get("models_meeting", [])
+    n["HoneCount"] = PENDING if not h1 else ("no model" if not met else f"one model ({_tex(_names(met))})"
+                                             if len(met) == 1 else f"{len(met)} models ({_tex(_names(met))})")
+    n["HoneLevel"] = f"{100 * C.H1_LOWER_LEVEL:g}\\%"
     ci = h2.get("ci95") or [None, None]
     n.update(HtwoEst=_n(h2.get("estimate")), HtwoLo=_n(ci[0]), HtwoHi=_n(ci[1]), HtwoP=_p(h2.get("p")))
     hv = ((res.get("family_A_sensitivity") or {}).get("valid_only") or {}).get("H2") or {}
     cv = hv.get("ci95") or [None, None]
-    n.update(HtwoValidEst=_n(hv.get("estimate")), HtwoValidLo=_n(cv[0]), HtwoValidHi=_n(cv[1]))
+    n.update(HtwoValidEst=_n(hv.get("estimate")), HtwoValidLo=_n(cv[0]), HtwoValidHi=_n(cv[1]),
+             HtwoValidPairs=str(sum((hv.get("n_pairs") or {}).values()) or PENDING),
+             HtwoPairs=str(sum((h2.get("n_pairs") or {}).values()) or PENDING))
     for key, tag in (("H3a", "Hthreea"), ("H3b", "Hthreeb")):
         h = B.get(key, {})
         c = h.get("ci_rho") or [None, None]
         n.update({f"{tag}Rho": _n(h.get("rho")), f"{tag}Lo": _n(c[0]), f"{tag}Hi": _n(c[1]),
                   f"{tag}P": _p(h.get("p_one_sided")), f"{tag}Itwo": _n(h.get("I2"), 0), f"{tag}K": str(h.get("k", PENDING))})
+    for key, tag in (("H3a", "HthreeaTol"), ("H3b", "HthreebTol")):   # registered sensitivity on tolerant F1
+        h = (B.get("tolerant_f1") or {}).get(key) or {}
+        c = h.get("ci_rho") or [None, None]
+        n.update({f"{tag}Rho": _n(h.get("rho")), f"{tag}Lo": _n(c[0]), f"{tag}Hi": _n(c[1]),
+                  f"{tag}K": str(h.get("k", PENDING))})
+    rh = [s.get("rho") for s in (B.get("H3b") or {}).get("studies", []) if s.get("rho") is not None]
+    n["HthreebNPos"] = str(sum(r > 0 for r in rh)) if rh else PENDING
+    n["HthreebHolmP"] = _p(((B.get("holm") or {}).get("H3b") or {}).get("p_holm"))
     for key, tag in (("H4", "Hfour"), ("H5p", "Hfivep")):
         h = Cc.get(key, {})
+        ps = h.get("per_study") or {}
+        n[f"{tag}N"], n[f"{tag}NStudies"] = str(h.get("n_parents", PENDING)), str(len(ps) or PENDING)
+        if ps:
+            hi, lo = max(ps, key=ps.get), min(ps, key=ps.get)
+            rest = [v for s, v in ps.items() if s != hi]
+            n.update({f"{tag}MaxStudy": _study(hi), f"{tag}Max": f"{ps[hi]:+.2f}", f"{tag}MinStudy": _study(lo),
+                      f"{tag}Min": f"{ps[lo]:+.2f}", f"{tag}Rest": _n(sum(rest) / len(rest)),
+                      f"{tag}NDown": str(sum(v < 0 for v in ps.values()))})
         c = h.get("ci95") or [None, None]
         n.update({f"{tag}Est": _n(h.get("estimate")), f"{tag}Lo": _n(c[0]), f"{tag}Hi": _n(c[1]),
                   f"{tag}P": _p(h.get("p"))})
@@ -125,6 +146,7 @@ def numbers(res: dict, card: pd.DataFrame, simulated: bool) -> dict[str, str]:
                 n[f"Best{k.capitalize()}"] = _n(c[k].max())
         n["NFormatOne"] = str(int((c["format"] >= 0.995).sum())) if "format" in c else PENDING
     n.update(_results_text(res, h1, B, Cc))
+    n.update(_exploratory_text(res, simulated))
     try:
         from .providers import Ledger
         n["SpentUSD"] = _n(Ledger().totals()["total"], 2) if not simulated else PENDING
@@ -148,7 +170,10 @@ def _results_text(res: dict, h1: dict, B: dict, Cc: dict) -> dict[str, str]:
     n["HfourVerdict"] = _verdict(Cc.get("holm"), "H4")
     n["HfivepVerdict"] = _verdict(Cc.get("holm"), "H5p")
     for key, tag in (("H4_mixed", "HfourMixedP"), ("H5p_mixed", "HfivepMixedP")):
-        n[tag] = _p((Cc.get(key) or {}).get("p_two_sided"))
+        mm = Cc.get(key) or {}
+        n[tag] = _p(mm.get("p_two_sided"))
+        pv = [f["p_two_sided"] for f in (mm.get("fits") or {}).values() if f.get("converged")]
+        n[tag + "Lo"], n[tag + "Hi"] = (_n(min(pv)), _n(max(pv))) if pv else (PENDING, PENDING)
     try:
         mbs = pd.read_csv(C.OUT / "analysis" / "model_by_study.csv")
         m = mbs[mbs["model"].isin(T1)].groupby("study")["mean"].mean().sort_values()
@@ -165,10 +190,13 @@ def _results_text(res: dict, h1: dict, B: dict, Cc: dict) -> dict[str, str]:
         o = o[o["arm"].fillna("base") == "base"]
         t0 = o[(o["experiment"] == "exp2") & o["model"].isin(T0)]
         t1 = o[(o["experiment"] == "exp1") & o["model"].isin(T1)]
+        same = {BY_TAG[t].lab for t in T0}
+        t1p = o[(o["experiment"] == "exp1") & o["model"].isin([t for t in T1 if BY_TAG[t].lab in same])]
         sh = t0["output_type"].value_counts(normalize=True)
         n.update(TzeroMapPct=f"{100 * sh.get('map', 0):.0f}", TzeroPhotoPct=f"{100 * sh.get('photo', 0):.0f}",
                  TzeroInventedPct=f"{100 * sh.get('invented', 0):.0f}",
-                 ToneMapPct=f"{100 * (t1['output_type'] == 'map').mean():.0f}")
+                 ToneMapPct=f"{100 * (t1['output_type'] == 'map').mean():.0f}",
+                 TonePairMapPct=f"{100 * (t1p['output_type'] == 'map').mean():.0f}")
         per = t0.groupby("model")["output_type"].agg(lambda x: (x == "photo").sum())
         tot = t0.groupby("model").size()
         w = per.idxmax()
@@ -177,11 +205,93 @@ def _results_text(res: dict, h1: dict, B: dict, Cc: dict) -> dict[str, str]:
         allmap = [t for t in tot.index if (t0[t0["model"] == t]["output_type"] == "map").all()]
         n["TzeroAllMap"] = _tex(_names(allmap)) if allmap else "none"
     except Exception:  # noqa: BLE001
-        for k in ("TzeroMapPct", "TzeroPhotoPct", "TzeroInventedPct", "ToneMapPct", "TzeroPhotoWorst",
+        for k in ("TzeroMapPct", "TzeroPhotoPct", "TzeroInventedPct", "ToneMapPct", "TonePairMapPct", "TzeroPhotoWorst",
                   "TzeroPhotoWorstN", "TzeroN", "TzeroAllMap"):
             n[k] = PENDING
+    sec = res.get("secondary") or {}
+    rz = (((res.get("family_A_sensitivity") or {}).get("retried_zero") or {}).get("H1") or {}).get("n_studies_positive")
+    cs = C.OUT / "scores" / "illustrative_chosen.csv"
+    cs = pd.read_csv(cs) if cs.is_file() else pd.DataFrame(columns=["variant"])
+    tom, sts = cs[cs["variant"] == "organ_lesions"], cs[(cs["variant"] == "standard")]
+    n["TomatoMerged"] = _n(tom["merged_iou"].iloc[0]).lstrip("+") if len(tom) else PENDING
+    n["TomatoFruitOnly"] = _n(tom["fruit_only_iou"].iloc[0]).lstrip("+") if len(tom) else PENDING
+    n["TomatoStandard"] = _n(sts.loc[sts["study"] == "lesions", "iou"].iloc[0]).lstrip("+") if len(tom) else PENDING
+    gaps = release_gaps().values()
+    n["GapMin"], n["GapMax"] = str(min(gaps)), str(max(gaps))
+    from .published import MASKS, comparison
+    if MASKS.is_file():
+        cmp_, d = {r["study"]: r for r in comparison()}, pd.read_csv(MASKS)
+        words = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
+        tr = [r["better"] for k, r in cmp_.items() if k != "scs" and r["better"]]      # SAM 3 was not trained on SCS
+        n["PubBehind"], n["PubAhead"], n["PubN"] = (words[x] for x in (tr.count("published"), tr.count("ours"), len(tr)))
+        n["PubSamTheirs"], n["PubSamOurs"] = _n(cmp_["scs"]["hi"]), _n(cmp_["scs"]["ours"])
+        for k, nm in (("veins", "Vein"), ("fungal", "Fungal")):
+            g = d[d["study"] == k]
+            n[f"Rel{nm}Theirs"], n[f"Rel{nm}Ours"] = _n(g["released_iou"].mean()), _n(g["nb3_iou"].mean())
+            n[f"Rel{nm}Wins"] = str(int((g["released_iou"] > g["nb3_iou"]).sum()))
+    n["HoneBestNRetryZero"] = str(max(rz.values())) if rz else PENDING
+    n["RepeatAbs"] = _n(((sec.get("repeatability") or {}).get("all") or {}).get("mean_abs"))
+    sd = [v.get("same_seed_identical_bytes") for v in (sec.get("seed_reproducibility") or {}).values()]
+    n["SeedN"] = str(len(sd)) if sd and not any(sd) else PENDING
     osf = C.ROOT / "prereg" / "OSF.txt"
     n["OSFURL"] = "\\url{" + osf.read_text().strip() + "}" if osf.is_file() else PENDING
+    return n
+
+
+EXPLORATORY_KEYS = ("ProgYear ProgLo ProgHi ProgR ProgNModels ProgNImages NImproved NPairsLS Declined GainEasy GainHard "
+                    "GainMax GainMaxStudy GainMin GainMinStudy GainRho VarStudy VarImage VarStudyImage VarModel "
+                    "VarModelStudy CrossR BoTN BoTNModels BoTFirst BoTBest BoTNbFirst BoTNbBest BestSingle BestPerImage "
+                    "BreadthTop BreadthTopN BreadthTopShown MCSeeds MCModel MCModelPct MCHoldPct SignFourP SignFiveP "
+                    "SignFourHolmP SignFiveHolmP JpegPngN JpegPngMeanAbs DoseAttained DoseN").split()
+
+
+def _exploratory_text(res: dict, simulated: bool) -> dict[str, str]:
+    """Macros of the exploratory analyses (analysis/exploratory.py, CHANGELOG 69)."""
+    from .models import BY_TAG
+    n = dict.fromkeys(EXPLORATORY_KEYS, PENDING)
+    f = C.OUT / "analysis" / "exploratory.json"
+    if simulated or not f.is_file():
+        return n
+    x = json.loads(f.read_text())
+    pct = lambda v: f"{100 * v:.0f}"  # noqa: E731
+    pr = x["progress"]
+    n.update(ProgYear=_n(pr["slope_per_year"]), ProgLo=_n(pr["ci95"][0]), ProgHi=_n(pr["ci95"][1]),
+             ProgR=_n(pr["pearson_r"]), ProgNModels=str(pr["n_models"]), ProgNImages=str(pr["n_images"]),
+             NImproved=str(x["n_improved"]), NPairsLS=str(x["n_pairs"]))
+    dec = [d.split("/") for d in x["declined"]]
+    n["Declined"] = _names_plain([f"{_tex(lab)} on {_study(s)}" for lab, s in dec]) if dec else "none"
+    g = x["gains"]
+    n.update(GainEasy=_n(g["easy_mean"]), GainHard=_n(g["hard_mean"]), GainMax=_n(g["max"]),
+             GainMaxStudy=_study(g["max_study"]), GainMin=_n(g["min"]), GainMinStudy=_study(g["min_study"]),
+             GainRho=_n(g["spearman_gain_vs_level"]))
+    v = x["variance"]
+    n.update(VarStudy=pct(v["study"]), VarImage=pct(v["image_within_study"]),
+             VarStudyImage=pct(v["study"] + v["image_within_study"]), VarModel=pct(v["model"]),
+             VarModelStudy=pct(v["model_x_study"]), CrossR=_n(v["cross_model_image_r"]))
+    b = x["best_of_two"]
+    n.update(BoTN=str(b["n"]), BoTNModels=str(b["n_models"]), BoTFirst=_n(b["first"]), BoTBest=_n(b["best"]),
+             BoTNbFirst=_n(b["nb3_first"]), BoTNbBest=_n(b["nb3_best"]), BestSingle=_n(b["best_single_model"]),
+             BestPerImage=_n(b["best_model_per_image"]))
+    br = x["breadth"]
+    top = max(v["point"] for v in br.values())
+    tops = sorted(m for m, v in br.items() if v["point"] == top)
+    shown = sorted(br[m]["shown"] for m in tops)
+    n.update(BreadthTop=_tex(_names(tops)), BreadthTopN=str(top),
+             BreadthTopShown=f"{shown[0]}" if shown[0] == shown[-1] else f"{shown[0]}--{shown[-1]}")
+    mc = x["h1_monte_carlo"]
+    meet = mc["share_seeds_model_meets"]
+    mm = max(meet, key=meet.get)
+    n.update(MCSeeds=str(mc["n_seeds"]), MCModel=_tex(BY_TAG[mm].name), MCModelPct=pct(meet[mm]),
+             MCHoldPct=pct(mc["share_seeds_h1_holds"]))
+    sf = x["signflip"]
+    n.update(SignFourP=_p(sf["H4"]["p_one_sided"]), SignFiveP=_p(sf["H5p"]["p_one_sided"]),
+             SignFourHolmP=_p(sf["holm"]["H4"]["p_holm"]), SignFiveHolmP=_p(sf["holm"]["H5p"]["p_holm"]))
+    j = x.get("jpeg_png_only") or {}
+    if j:
+        n.update(JpegPngN=str(j["n"]), JpegPngMeanAbs=_n(j["mean_abs"], 3))
+    da = (res.get("family_C") or {}).get("H5p_dose_attained") or {}
+    if da:
+        n.update(DoseAttained=str(da["n_attained"]), DoseN=str(da["n_parents"]))
     return n
 
 
@@ -195,15 +305,16 @@ def scorecard_table(card: pd.DataFrame) -> str:
         return r"\textit{Pending.}" + "\n"
     c = card.sort_values(["tier", "rank"]) if "tier" in card else card
     cols = ["overall", "format", "coded", "pure", "foreground", "alignment", "counting"]
-    lines = [r"\begin{tabular}{@{}rlllrrrrrrrrr@{}}", r"\toprule",
-             r"Tier & Rank (95\% int.) & Model & Gen. & Overall & 95\% CI & Format & Coded & Pure & Fg. & Aligned & "
+    lines = [r"\begin{tabular}{@{}rlllrrrrrrrrrr@{}}", r"\toprule",
+             r"Tier & Rank (95\% int.) & Model & Gen. & Overall & 95\% CI & Format & Coded & Pure & Fg. & Aligned & $n$ & "
              r"Count & \$/img\\", r"\midrule"]
     for r in c.itertuples():
         nm = _tex(BY_TAG[r.model].name if r.model in BY_TAG else r.model)
         rk = f"{_n(getattr(r, 'rank', None), 0)} ({_n(getattr(r, 'rank_lo', None), 0)}--{_n(getattr(r, 'rank_hi', None), 0)})"
         lines.append(f"{_n(getattr(r, 'tier', None), 0)} & {rk} & {nm} & {getattr(r, 'gen', '')} & {_n(r.overall)} & "
                      f"{_n(getattr(r, 'overall_lo', None))}--{_n(getattr(r, 'overall_hi', None))} & "
-                     + " & ".join(_n(getattr(r, k, None)) for k in cols[1:])
+                     + " & ".join(_n(getattr(r, k, None)) + (f" & {int(getattr(r, 'alignment_n', 0) or 0)}"
+                                                             if k == "alignment" else "") for k in cols[1:])
                      + f" & {_n(getattr(r, 'cost_per_image', None), 3)}\\\\")
     lines += [r"\bottomrule", r"\end{tabular}"]
     return "\n".join(lines) + "\n"
@@ -218,23 +329,36 @@ def secondary_table(res: dict) -> str:
     names = {"without_OpenAI": "Without OpenAI", "without_ByteDance": "Without ByteDance",
              "valid_only": "Valid outputs only", "cluster_bootstrap": "Cluster bootstrap",
              "aspect_compliant_only": "Aspect-compliant outputs only",
-             "gated": "Rule-rejected outputs scored 0"}
+             "gated": "Rule-rejected outputs scored 0", "retried_zero": "Retried model error scored 0"}
+    for lab, v in ((res.get("secondary") or {}).get("H2_leave_one_lab_out") or {}).items():
+        if f"without_{lab}" not in sens:       # H1 does not use the earliest models; only H2 is repeated
+            names[f"without_{lab}"] = f"Without {_tex(lab)}"
+            sens[f"without_{lab}"] = {"H1": None, "H2": v}
+    sens = dict(sorted(sens.items(), key=lambda kv: not kv[0].startswith("without_")))
     EOL = r"\\"
     for k, v in sens.items():
-        h1, h2 = v.get("H1", {}), v.get("H2", {})
+        h1, h2 = v.get("H1"), v.get("H2", {})
         ci = h2.get("ci95") or [None, None]
-        rows.append(f"{names.get(k, _tex(k))} & {'held' if h1.get('holds') else 'not met'} & "
+        rows.append(f"{names.get(k, _tex(k))} & {'--' if h1 is None else 'held' if h1.get('holds') else 'not met'} & "
                     f"{_n(h2.get('estimate'))} ({_n(ci[0])}--{_n(ci[1])}){EOL}")
     sec = res.get("secondary") or {}
     extra = []
     mc = r"\multicolumn{2}{l}"
-    for k, lab in (("jpeg_rescore", "JPEG q90 re-score, mean change"), ("stretch", "Stretch arm, mean change")):
+    xf = C.OUT / "analysis" / "exploratory.json"
+    jp = (json.loads(xf.read_text()).get("jpeg_png_only") or {}) if xf.is_file() else {}
+    if jp.get("n"):     # PNG outputs only: outputs returned as JPEG cannot change when re-encoded (CHANGELOG 69)
+        extra.append(f"JPEG q90 re-score of PNG outputs, mean (mean abs.) change & {mc}{{{_n(jp['mean'], 3)} "
+                     f"({_n(jp['mean_abs'], 3)}; n = {jp['n']})}}{EOL}")
+    rows_sec = [("stretch", "Stretch arm, mean change")]
+    if not jp.get("n"):
+        rows_sec.insert(0, ("jpeg_rescore", "JPEG q90 re-score, mean change"))
+    for k, lab in rows_sec:
         a = (sec.get(k) or {}).get("all") or {}
         if a.get("n"):
             extra.append(f"{lab} & {mc}{{{_n(a.get('mean'), 3)} (n = {a['n']})}}{EOL}")
     rp = sec.get("repeatability") or {}
     if (rp.get("all") or {}).get("n"):
-        extra.append(f"Second draw, mean absolute change & {mc}{{{_n(rp['all'].get('mean_abs'), 3)} "
+        extra.append(f"Second draw, mean absolute change in primary score & {mc}{{{_n(rp['all'].get('mean_abs'), 3)} "
                      f"($r$ = {_n(rp.get('pearson_r'))}, n = {rp['all']['n']})}}{EOL}")
     if not rows and not extra:
         return r"\textit{Pending.}" + "\n"
@@ -243,8 +367,16 @@ def secondary_table(res: dict) -> str:
     return "\n".join(head + rows + ([r"\midrule"] + extra if extra else []) + [r"\bottomrule", r"\end{tabular}"]) + "\n"
 
 
+def _pct_n(x) -> str:
+    """A share as a percentage, with its count of matched colonies where there is one."""
+    if isinstance(x, tuple):
+        v, k = x
+        return f"{100 * v:.0f}\\%" + (f" (of {k})" if k is not None else "")
+    return f"{100 * x:.0f}\\%"
+
+
 def illustrative_table(res: dict) -> str:
-    """Table 5: §9.4, per variant and model: valid share and merge-back gap (descriptive)."""
+    """Table 5: §9.4, per variant and model: merge-back gap and colony-type agreement (descriptive)."""
     il = (res.get("secondary") or {}).get("illustrative") or {}
     if not il:
         return r"\textit{Pending.}" + "\n"
@@ -253,25 +385,75 @@ def illustrative_table(res: dict) -> str:
     label = {"colony_types": "Colony types", "colony_types_oneshot": "Colony types, one example",
              "fungal_zones": "Fungal zones", "lesion_tissue": "Lesion tissue types",
              "prmi_root_orders": "Root orders", "wheat_awns": "Wheat awns"}
-    lines = [r"\begin{tabular}{@{}lrrr@{}}", r"\toprule", r"Variant (Nano Banana 3) & n & Valid & Gap" + EOL,
-             r"\midrule"]
+    from .illustrative import panels
+    meas: dict = {}
+    for p in panels():
+        if p["measures"] and p["measures"][0]["value"] is not None:
+            meas.setdefault(p["variant"], (p["measures"][0]["name"], []))[1].append(p["measures"][0]["value"])
+        elif p["type_agreement"] is not None and pd.notna(p["type_agreement"]):
+            # the colour-to-species assignment is chosen per plate, so this is separation into the two types among
+            # matched colonies, not identification of the species
+            n_m = p.get("n_typed_matches")
+            meas.setdefault(p["variant"], ("matched colonies separated by type", []))[1].append(
+                (p["type_agreement"], int(n_m) if n_m is not None and pd.notna(n_m) else None))
+    lines = [r"\begin{tabular}{@{}lrl@{}}", r"\toprule", r"Finer labels & Gap & New measurement (image 1, image 2)" + EOL,
+             r"\midrule", r"\multicolumn{3}{@{}l}{\textit{Fixed in advance (two images each)}}" + EOL]
     for k, v in sorted(il.items()):
         var, t = k.split("/", 1)
         g = v.get("merge_back_gap") or {}
         nm = label.get(var, _tex(var)) + ("" if t == "nb3" else f" ({_tex(BY_TAG[t].name if t in BY_TAG else t)})")
-        lines.append(f"{nm} & {v.get('n')} & {_n(v.get('valid_share'))} & {_n(g.get('mean'))}{EOL}")
+        lines.append(f"{nm} & {_n(g.get('mean'))} & "
+                     + (f"{meas[var][0]}: " + ", ".join(_pct_n(x) for x in meas[var][1])
+                        if t == "nb3" and var in meas else "--") + EOL)
+    names = {"organ_lesions": "Tomato, disease by organ", "prmi_root_orders": "Peanut root orders"}
+    ch = panels("chosen")
+    if ch:
+        lines += [r"\midrule", r"\multicolumn{3}{@{}l}{\textit{Picked by hand (one image each)}}" + EOL]
+    for p in ch:
+        nm = names.get(p["variant"]) or (r"\textit{F. graminearum} zones" if "_FG_" in p["image_id"]
+                                         else r"\textit{L. elongata} zones")
+        lines.append(f"{nm} & {_n(p['gap'])} & " + "; ".join(
+            f"{x['name']}: {100 * x['value']:.0f}\\%" for x in p["measures"] if x["value"] is not None) + EOL)
     return "\n".join(lines + [r"\bottomrule", r"\end{tabular}"]) + "\n"
+
+
+def published_table() -> str:
+    """Table: the anchor model beside the published score of the model built for each dataset (descriptive)."""
+    from .published import comparison
+    EOL = r"\\"
+    f = lambda r, v: "--" if v is None else (f"{100 * v:.1f}\\%" if r["metric"].startswith("count") else f"{v:.3f}" if v == 0.945 else f"{v:.2f}")  # noqa: E731
+    rows = []
+    for r in comparison():
+        pub = "--" if r["lo"] is None else f(r, r["lo"]) + ("" if f(r, r["lo"]) == f(r, r["hi"]) else "--" + f(r, r["hi"]))
+        mark = r"$^{a}$" if r["same_images"] else r"$^{b}$" if r["study"] == "scs" else ""
+        rows.append(f"{_tex(C.STUDY[r['study']].title.split(' (')[0])} & {_tex(r['metric'])} & {f(r, r['ours'])} & {pub}{mark} & "
+                    f"{_tex(r['model'])} \\citep{{{r['cite']}}}" + EOL)
+    return "\n".join([r"\begin{tabular}{@{}lllll@{}}", r"\toprule",
+                      r"Study & Metric & Nano Banana 3 & Published & Published model" + EOL, r"\midrule", *rows,
+                      r"\bottomrule", r"\end{tabular}"]) + "\n"
+
+
+# Release months of the current models of the five labs with an earliest model (public announcements, checked
+# 2026-12-21; the registered model list gives the year only).
+from .models import RELEASED  # noqa: E402  (release months, CHANGELOG 67)
+
+
+def release_gaps() -> dict[str, int]:
+    """Months from the earliest to the current model of each lab, by calendar month."""
+    from .models import BY_TAG, PAIRS_T0_T1
+    ym = lambda s: 12 * int(s[:4]) + int(s[5:7])  # noqa: E731
+    return {lab: ym(RELEASED[b]) - ym(BY_TAG[a].release) for lab, (a, b) in PAIRS_T0_T1.items()}
 
 
 def models_table() -> str:
     from .models import MODELS, BY_TAG
-    lines = [r"\begin{tabular}{@{}llllr@{}}", r"\toprule", r"Lab & Model & Gen. & Route (endpoint) & \$/call\\",
+    lines = [r"\begin{tabular}{@{}lllllr@{}}", r"\toprule", r"Lab & Model & Gen. & Released & Route (endpoint) & \$/call\\",
              r"\midrule"]
     for m0 in MODELS:
         if m0.gen not in ("T1", "T0", "R"):
             continue
         m = BY_TAG[m0.tag]
-        lines.append(f"{_tex(m.lab)} & {_tex(m.name)} & {m.gen} & {m.provider} (\\texttt{{{_tex(m.endpoint)}}}) & "
+        lines.append(f"{_tex(m.lab)} & {_tex(m.name)} & {m.gen} & {RELEASED.get(m0.tag, m.release)} & {m.provider} (\\texttt{{{_tex(m.endpoint)}}}) & "
                      f"{m.price:.3f}\\\\")
     lines += [r"\bottomrule", r"\end{tabular}"]
     return "\n".join(lines) + "\n"
@@ -305,6 +487,8 @@ def build(simulated: bool = False) -> str:
     (MS / "table_models.tex").write_text(models_table())
     (MS / "table_deviations.tex").write_text(deviations_table())
     (MS / "table_secondary.tex").write_text(secondary_table(res))
+    if not simulated:
+        (MS / "table_published.tex").write_text(published_table())
     (MS / "table_illustrative.tex").write_text(illustrative_table(res))
     fd = MS / "figures"
     fd.mkdir(exist_ok=True)

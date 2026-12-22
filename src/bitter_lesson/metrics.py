@@ -284,6 +284,11 @@ def instance_overlap_matrices(pred_inst: np.ndarray, gt_inst: np.ndarray) -> dic
 
 
 def hungarian_f1_sweep(iou_mat: np.ndarray) -> dict[str, float]:
+    """Instance F1 at IoU thresholds 0.50-0.90. Convention: one one-to-one assignment that maximises total IoU is
+    made first, and a pair counts as a match at a threshold when its IoU reaches it. This can count fewer matches
+    than an assignment chosen per threshold to maximise the number of pairs above it (a high-IoU pair may displace
+    two pairs just above the threshold); rescoring the Study 2 cell outputs with per-threshold maximum matching
+    changed no score."""
     n_p, n_g = iou_mat.shape
     if n_p > 0 and n_g > 0:
         r_ind, c_ind = optimize.linear_sum_assignment(-iou_mat)

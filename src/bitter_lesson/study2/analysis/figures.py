@@ -192,8 +192,8 @@ def scorecard_fig(card: pd.DataFrame, path):
                 ax.axhline(b + 0.5, color=INK2, lw=0.6, ls="--")
             if j == 0:
                 for tv in np.unique(tiers):
-                    ax.text(0.01, np.where(tiers == tv)[0].max() + 0.35, f"tier {tv}", fontsize=6, color=INK2,
-                            va="bottom")
+                    ax.text(0.01, np.where(tiers == tv)[0].max() + 0.42, f"tier {tv}", fontsize=6, color=INK2,
+                            va="top")
         st = int(card[f"{k}_studies"].max()) if f"{k}_studies" in card else 0
         ax.set_title(f"{LABELS[k]}\n({st} studies)", fontsize=7.5, color=INK, loc="left")
         _style(ax)

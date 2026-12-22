@@ -58,8 +58,8 @@ NOISE_TOL = 0.03                     # accept |realised/target - 1| <= 3 %
 NOISE_CLIP_MAX_PCT = 5.0             # H5' dose attained only if <= 5 % of pixels clipped (§9.2)
 AGAR_USE_DEMO = True                 # colony study uses the AGAR public demo as its pool (author's decision,
                                      # 2026-12-20; CHANGELOG 44). False = the full AGAR set at data/raw/new_sets/agar/full
-RELEASE_WITHHOLD_INPUTS = ("colonies",)  # source images not redistributed until the licence for it is confirmed
-                                     # (AGAR demo: no licence file); the release keeps their SHA-256 and source link
+RELEASE_WITHHOLD_INPUTS: tuple[str, ...] = ()  # studies whose source images are not redistributed. Empty since
+                                     # CHANGELOG 68: the AGAR demo is released under AGAR's CC BY-NC 4.0, with attribution
 STRETCH_FACTOR = 2.0                 # optional dissociation arm
 
 # ------------------------------------------------------------------ analysis

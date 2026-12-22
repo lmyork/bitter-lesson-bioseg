@@ -47,6 +47,7 @@ main { max-width: 1320px; margin: 0 auto; padding: 28px; }
 main.wide { max-width: none; }
 h1 { font-size: 34px; line-height: 1.15; margin: 0 0 10px; letter-spacing: -.01em; }
 h2 { font-size: 22px; margin: 0 0 6px; }
+.set-head { margin-top: 36px; font-size: 26px; }
 h3 { font-size: 16px; margin: 0 0 6px; }
 .lead { font-size: 18px; color: var(--ink-2); max-width: 760px; margin: 0 0 20px; }
 .sub { color: var(--ink-2); }
@@ -252,3 +253,14 @@ footer { max-width: 1320px; margin: 40px auto 0; padding: 20px 28px 40px; color:
 .pairrow .noimg { aspect-ratio: 1; border-radius: 8px; background: var(--surface-2); border: 1px dashed var(--axis); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 12px; text-align: center; color: var(--ink-2); font-size: 12.5px; }
 .pairrow .noimg b { color: var(--ink); font-size: 14px; }
 .typepill.retry { right: auto; left: auto; top: auto; bottom: 8px; right: 8px; background: var(--accent-soft); color: var(--accent); }
+
+/* finer labels page */
+.beyond { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+@media (max-width: 1000px) { .beyond { grid-template-columns: 1fr; } }
+.beyond .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.beyond figure { margin: 0; }
+.beyond img, .beyond .none { width: 100%; aspect-ratio: 1; object-fit: contain; display: block; border-radius: 6px; background: #000; }
+.beyond .none { display: flex; align-items: center; justify-content: center; text-align: center; padding: 10px; font-size: 12.5px; color: var(--ink-2); background: var(--surface-2); }
+.beyond figcaption { font-size: 12.5px; color: var(--ink-2); margin-top: 4px; }
+/* seven menu items: tighten before they are cut off */
+@media (max-width: 1420px) { #nav a { padding-left: 9px; padding-right: 9px; font-size: 14px; } .brand small { display: none; } }

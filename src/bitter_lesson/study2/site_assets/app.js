@@ -214,7 +214,7 @@
         h("div", { class: "card finding" }, h("div", { class: "k" }, "Leader"), h("div", { class: "big" }, name(top.model)),
           h("p", {}, `Overall skill ${f2(top.overall[0])}, ahead of ${name(second.model)} at ${f2(second.overall[0])}. It is the only model in the top tier.`)),
         h("div", { class: "card finding" }, h("div", { class: "k" }, "New beats old"), h("div", { class: "big" }, (B.h2.est > 0 ? "+" : "") + f2(B.h2.est)),
-          h("p", {}, `${allUp ? "Every lab's" : "The average"} current model beat its earliest one on the same images. Old models often handed back the photo instead of a map.`)),
+          h("p", {}, `${allUp ? "Every lab's" : "The average"} current model beat its earliest one on the same images (raw score). Old models often handed back the photo instead of a map.`)),
         h("div", { class: "card finding" }, h("div", { class: "k" }, "Task matters most"), h("div", { class: "big" }, `${f2(t1Means[0][1])} vs ${f2(t1Means[t1Means.length - 1][1])}`),
           h("p", {}, `Average current-model score on ${STUDY[t1Means[0][0]].title} against ${STUDY[t1Means[t1Means.length - 1][0]].title}. Within a study, images whose target blends into the background tend to score lower.`)),
         value ? h("div", { class: "card finding" }, h("div", { class: "k" }, "Best value"), h("div", { class: "big" }, name(value.model)),
@@ -508,9 +508,23 @@
   }
 
   // ------------------------------------------------------------------ studies
+  function publishedTable() {
+    const P = B.published || [];
+    if (!P.length) return null;
+    const val = (r, v) => (r.metric.startsWith("count") ? `${(100 * v).toFixed(1)}%` : v === 0.945 ? "0.945" : f2(v));
+    const pub = (r) => (r.lo == null ? "–" : val(r, r.lo) === val(r, r.hi) ? val(r, r.lo) : `${val(r, r.lo)}–${val(r, r.hi)}`);
+    return h("div", { class: "section" }, section("Against models built for each dataset",
+      "Nano Banana 3 beside the score published for each dataset's own model. Those models still lead in most studies. Most published scores come from other test images, so small differences mean little. The better score is bold.",
+      h("div", { class: "tablewrap" }, h("table", { class: "data" },
+        h("thead", {}, h("tr", {}, ["Study", "Measure", "Nano Banana 3", "Published", "Model", "Note"].map((x) => h("th", {}, x)))),
+        h("tbody", {}, P.map((r) => h("tr", {}, h("td", {}, h("a", { href: `#/studies/${r.study}` }, STUDY[r.study].title)),
+          h("td", {}, r.metric.startsWith("count") ? "count error (lower is better)" : r.metric),
+          h("td", {}, h(r.better === "ours" ? "b" : "span", {}, val(r, r.ours))), h("td", {}, h(r.better === "published" ? "b" : "span", {}, pub(r))),
+          h("td", {}, r.model), h("td", { style: { whiteSpace: "normal" } }, r.note))))))));
+  }
   function studies(key, q) {
     if (!key || !STUDY[key]) {
-      return [h("h1", {}, "Studies"), h("p", { class: "lead" }, "Ten imaging setups, from drone images of a field to microscope sections of a root. Each has ten benchmark images and an expert reference."), studyCards()];
+      return [h("h1", {}, "Studies"), h("p", { class: "lead" }, "Ten imaging setups, from drone images of a field to microscope sections of a root. Each has ten benchmark images and an expert reference."), studyCards(), publishedTable()];
     }
     const st = STUDY[key], list = byStudy(key);
     const withOld = q.get("old") === "1";
@@ -604,13 +618,42 @@
 
     return [
       h("h1", {}, "Earliest vs current models"),
-      h("p", { class: "lead" }, `Five labs have both an early image-editing model and a current one. On the same images, current models score ${f2(B.h2.est)} higher on average (95% interval ${f2(B.h2.ci[0])}–${f2(B.h2.ci[1])}).`),
+      h("p", { class: "lead" }, `Five labs have both an early image-editing model and a current one. On the same images, current models score ${f2(B.h2.est)} higher on average in raw score (95% interval ${f2(B.h2.ci[0])}–${f2(B.h2.ci[1])}). The chart below uses the skill scale, so its gains differ slightly.`),
       h("div", { class: "grid g2" },
         section("Overall skill, earliest → current", "Same five images per study for both models. Hover a line for the models and the interval.", slope),
-        section("What each model returned", `On the same images (positions 1–5 of each study). Old models often returned something other than a map, but their maps were also worse: counting valid outputs only, current models still lead by ${f2(B.h2.valid)}.`,
+        section("What each model returned", `On the same images (positions 1–5 of each study). Old models often returned something other than a map. Where both models returned a valid one (${B.h2.valid_pairs} of ${B.h2.pairs} pairs), current models still scored ${f2(B.h2.valid)} higher.`,
           legend(kinds.map(([, l, c]) => [c, l, "sq"])), stack)),
       h("div", { class: "section card" }, h("div", { class: "card-head" }, h("div", {}, h("h2", {}, "See it on the images"), h("div", { class: "sub" }, "Open the comparator with each lab's earliest and current model side by side.")),
         h("a", { class: "btn primary", href: `#/compare?i=${(byStudy("rosettes")[0] || ITEMS[0]).uid}&p=pairs` }, "Compare earliest and current →"))),
+    ];
+  }
+
+  // ------------------------------------------------------------------ beyond the dataset labels
+  const WHY = {
+    wheat_awns: "The dataset labels the whole head. Splitting off the awns gives awn traits from ordinary canopy photos.",
+    prmi_root_orders: "The dataset labels all roots alike. Splitting main roots from laterals gives branching from existing minirhizotron images.",
+    lesion_tissue: "The dataset labels lesions only. Adding healthy tissue gives disease severity as a share of the plant.",
+    organ_lesions: "The dataset labels lesions only. Separating fruit from leaves gives disease severity for each organ.",
+    fungal_zones: "The dataset labels the colony as one area. Splitting it into zones shows how far the thin growing margin extends.",
+    colony_types: "Two microbes share the plate. The model separates them by appearance, so a mixed culture can be counted by type.",
+    colony_types_oneshot: "The same plates, with one worked example in the prompt. It did not help here.",
+  };
+  function beyond() {
+    const groups = [];
+    for (const r of B.beyond || []) { const g = groups.find((x) => x[0].variant === r.variant && x[0].set === r.set); if (g) g.push(r); else groups.push([r]); }
+    const tile = (src, cap) => h("figure", {}, src ? h("img", { src, alt: cap, loading: "lazy" }) : h("div", { class: "none" }, "No image"), h("figcaption", {}, cap));
+    return [
+      h("h1", {}, "Asking new questions of the same images"),
+      h("p", { class: "lead" }, "A trained model only finds the classes it was trained on. Here one changed sentence in the prompt asked Nano Banana 3 for finer classes than the datasets ever labelled."),
+      h("p", { class: "sub" }, "Examples, not results. The finer boundaries have no expert reference, so check them on your own images before measuring with them."),
+      ["chosen", "fixed"].map((set) => [
+        h("h2", { class: "set-head" }, set === "chosen" ? "Clear examples, picked by hand" : "The set fixed in advance"),
+        h("p", { class: "sub" }, set === "chosen" ? "We chose these photos because they show the finer classes well. Each shows the first image the model returned; the tomato needed a second request after an error."
+          : "Two images per question, drawn by rule before any model was run. Every output is shown."),
+        groups.filter((g) => g[0].set === set).map((g) => h("div", { class: "section" }, section(g[0].title, WHY[g[0].variant], legend(g[0].classes.map(([n, c]) => [c, n, "sq"])),
+        h("div", { class: "beyond" }, g.map((r) => h("div", {}, h("div", { class: "trio" }, tile(r.input, "Photo"), tile(r.standard, "Standard labels"), tile(r.finer, "Finer labels")),
+          h("p", { class: "small" }, r.measures.length ? h("b", {}, r.measures.map((x) => `${x.name}: ${pct(x.value)}`).join(" · ")) : r.type_agreement != null ? h("b", {}, `colonies given the right type: ${pct(r.type_agreement)}`) : null))))))),
+      ]),
     ];
   }
 
@@ -620,23 +663,27 @@
       h("h1", {}, "Method and data"),
       h("p", { class: "lead" }, "A short version of how the benchmark works. The paper has the details."),
       h("h2", {}, "What each model was asked"),
-      h("p", {}, "Every model received the same lossless image, padded to a standard shape, and one written instruction for the task: paint a label map in a fixed set of colours (for example, head yellow, stem blue, leaf green, background black for wheat). No examples, no fine-tuning. Where a provider offered settings, every model got the same ones."),
+      h("p", {}, "Every model received the same lossless image, padded to a standard shape, and one written instruction for the task: paint a label map in a fixed set of colours (for example, head yellow, stem blue, leaf green, background black for wheat). No examples, no fine-tuning. Settings were matched where the provider allowed it; a few models return only JPEG or take no seed."),
       h("h2", {}, "How answers are scored"),
-      h("p", {}, "Each output is mapped back onto the original image, its colours are decoded to labels, and the labels are compared with the expert annotation using the study's usual measure (IoU, mIoU, F1 or Dice). Every output counts: a model that returns the photo, or refuses, gets the score that answer earns, which is usually near zero."),
-      h("p", {}, "Raw scores are not comparable across studies, so each image also gets a floor (the best constant answer, such as \"all background\") and a ceiling (a perfect answer passed through the same processing). Skill = (score − floor) / (ceiling − floor), so 0 means no better than guessing and 1 means perfect."),
+      h("p", {}, "Each output is mapped back onto the original image, its colours are decoded to labels, and the labels are compared with the expert annotation using the study's usual measure (IoU, mIoU, F1 or Dice). Every output counts: a model that returns the photo, or refuses, is scored too. Refusals and errors score 0; a returned photo is decoded like any other answer and scores whatever it earns."),
+      h("p", {}, "Raw scores are not comparable across studies, so each image also gets a floor (the best constant answer, such as \"all background\") and a ceiling (a perfect answer passed through the same processing). Skill = (score − floor) / (ceiling − floor), so 0 means no better than one flat answer and 1 means perfect."),
+      h("p", {}, `The "label map", "photo returned" and "invented scene" tags come from an automatic rule${B.eye_agreement ? ` that agreed with a blind expert on ${Math.round(100 * B.eye_agreement)}% of test images` : ""}. They describe the output and do not change its score, so a tagged output can still score well.`),
+      B.tests && B.tests.length ? h("h2", {}, "What the registered tests found") : null,
+      B.tests && B.tests.length ? h("ul", {}, B.tests.map((t) => h("li", {}, t.q + " ", h("b", {}, t.ok ? "Yes" : "Not shown"), t.est != null ? ` (${f2(t.est)}, 95% interval ${f2(t.ci[0])} to ${f2(t.ci[1])}).` : "."))) : null,
+      B.tests && B.tests.length ? h("p", {}, "The zoom and noise effects are small averages over these models and studies, and were not shown to generalise beyond them.") : null,
       h("h2", {}, "Tiers and intervals"),
       h("p", {}, "With ten images per study, small differences are uncertain. Every score has a 95% interval from resampling the images, and models whose rank intervals overlap share a tier."),
       h("h2", {}, "Pre-registration"),
-      h("p", {}, "The images, prompts, scoring code and analysis were frozen and registered before any benchmark call", B.osf ? [" (", h("a", { href: B.osf }, "OSF registration"), ")"] : null, ". Every later change is logged with its reason."),
+      h("p", {}, "The images, prompts, scoring code and analysis were frozen and registered before any benchmark call", B.osf ? [" (", h("a", { href: B.osf }, "OSF registration"), ")"] : null, ". Every later change is logged with its reason. Three calls that returned an error were retried once; their outputs carry a \"retry\" tag."),
       h("h2", {}, "Caveats"),
       h("ul", {}, h("li", {}, "Images come from public datasets, so models may have seen them in training."), h("li", {}, "Hosted models bundle the model, the provider and the image codec; results describe the system as called."),
-        h("li", {}, "Prices are list prices at the time of the run and change often.")),
+        h("li", {}, "Prices are as billed, or the list price where the provider reported none, and change often."), h("li", {}, "The prompts were developed with Nano Banana 3, which may favour it."), h("li", {}, "The same model can score quite differently on a second try, so do not read much into one image.")),
       h("h2", {}, "Downloads"),
       h("ul", {},
         B.has_paper ? h("li", {}, h("a", { href: "paper.pdf" }, "Preprint (PDF)")) : null,
         h("li", {}, h("a", { href: "data/outputs.csv" }, "outputs.csv"), ": one row per model output, with scores and output type"),
         h("li", {}, h("a", { href: "data/scorecard.csv" }, "scorecard.csv"), ", ", h("a", { href: "data/model_by_study.csv" }, "model_by_study.csv"), ", ", h("a", { href: "data/generations.csv" }, "generations.csv"), ", ", h("a", { href: "data/pairwise.csv" }, "pairwise.csv"), ", ", h("a", { href: "data/ranks.csv" }, "ranks.csv")),
-        h("li", {}, "The full data release (every input, reference, raw output and call record) and the code are linked from the paper.")),
+        h("li", {}, "The full data release (inputs, references, raw outputs and call records) and the code are linked from the paper. Images keep their source licences; the leaf-lesion (PlantSeg) and colony (AGAR) images are CC BY-NC 4.0.")),
       h("h2", {}, "Scoring a new model"),
       h("p", {}, "Add the model to the code's model list as a reference, run it on the frozen images, and rescore. It lands on the same scale and anchors as every model here."),
       h("pre", {}, ".venv/bin/python -I scripts/28_study2.py run refs --models NEWTAG --yes\nmake rescore site"));
@@ -659,6 +706,7 @@
     else if (r === "h2h") view = h2h(q);
     else if (r === "studies") view = studies(parts[1], q);
     else if (r === "generations") view = generations();
+    else if (r === "beyond") view = beyond();
     else if (r === "about") view = about();
     else view = overview();
     app.replaceChildren();

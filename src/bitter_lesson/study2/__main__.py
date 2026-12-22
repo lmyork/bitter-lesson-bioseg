@@ -252,6 +252,7 @@ def illustrative_cmd(a) -> int:
         plan_p.write_text(json.dumps(plan, indent=1))
     sel = load_selection()
     J = IL.jobs(sel, plan["models"], plan["colony"])
+    J += IL.chosen_jobs(plan["models"])
     cost = sum(BY_TAG[j["model"]].price for j in J)
     print(f"illustrative: models {plan['models']}; {len(J)} calls (cached calls are free); estimated <= ${cost:.2f}")
     if a.action == "plan":
@@ -270,6 +271,11 @@ def illustrative_cmd(a) -> int:
     out = C.OUT / "scores" / "illustrative.csv"
     write_rows(out, rows)
     print(f"{len(rows)} rows -> {out}")
+    rows = IL.score_all(Client({}, Ledger(), dry=True), plan["models"], plan["colony"], sel,
+                        IL.chosen_jobs(plan["models"]))
+    if rows:
+        write_rows(C.OUT / "scores" / "illustrative_chosen.csv", rows)
+        print(f"{len(rows)} rows for the chosen examples")
     return 0
 
 

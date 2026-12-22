@@ -176,8 +176,14 @@ def analyse_all(n_boot: int = C.N_BOOT, products: bool = True) -> None:
     _fresh("roundtrip", "exp1")
     _fresh("anchors", "exp1", "exp2", "refs", "zoom", "separation", "draws2")
     _fresh("analyse", "--n-boot", str(n_boot))
-    from . import index
+    from . import index, published
+    try:                                             # dataset authors' released masks on our images (CHANGELOG 66)
+        published.released_masks()
+    except (FileNotFoundError, KeyError, OSError) as e:  # needs the source archives; a replay without them keeps
+        _log("released masks not rescored (source archives missing); kept the released table", error=str(e))
     index.build()                                    # output/study2/outputs.csv, one row per output
+    from .analysis import exploratory
+    exploratory.run()                                # exploratory analyses and figures (CHANGELOG 69)
     if products:
         finish()
 
@@ -186,7 +192,7 @@ def finish(simulated: bool = False) -> None:
     """Products from whatever analysis exists: website, data release, preprint numbers and PDF. Simulated
     builds go to separate destinations (site-preview/, main-simulated.pdf) and never touch the release."""
     from . import paper, release, site
+    paper.build(simulated=simulated)     # first: the site ships the PDF
     site.build(simulated=simulated)
     if not simulated:
         release.build()
-    paper.build(simulated=simulated)

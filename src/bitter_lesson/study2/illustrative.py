@@ -115,8 +115,86 @@ VARIANTS: dict[str, Variant] = {v.key: v for v in (
 )}
 
 
+# Chosen examples (CHANGELOG 65). Not part of the registered set above: images picked by hand because they
+# show the finer classes clearly. The tomato is the fixed set's own (its earlier outputs had been seen; the label set is
+# new); the other three had not been given to any model. Same model; the first image returned is used. Kept apart from
+# VARIANTS so that the registered prompts and the fixed-in-advance set stay as frozen.
+CHOSEN_VARIANTS: dict[str, Variant] = {v.key: v for v in (
+    Variant("organ_lesions", "lesions", "labels",
+            (("background", BLACK), ("healthy fruit tissue", RED), ("diseased fruit tissue", (120, 50, 50)),
+             ("healthy leaf and stem tissue", GREEN), ("diseased leaf and stem tissue", (110, 110, 30))),
+            merge=(0, 0, 1, 0, 1),
+            definitions="Diseased tissue is any visibly diseased tissue on the plant (spots, blight, rust pustules, "
+                        "mildew, mosaic or necrotic areas). Healthy tissue is any plant tissue without visible "
+                        "disease. Everything that is not plant is background.",
+            notes="PlantSeg annotates lesions only; diseased fruit + leaf merge to lesion."),
+)}
+ALL_VARIANTS = {**VARIANTS, **CHOSEN_VARIANTS}
+CHOSEN = (("organ_lesions", "tomato_late_blight_google_0221.jpg"),
+          ("prmi_root_orders", "Peanut_T032_L104_2017.07.13_105501_EED_DPI120.jpg"),
+          ("fungal_zones", "2024-12-28__23_FG_N-100_4_MV.003"),
+          ("fungal_zones", "2024-12-30__30_LE_N-100_3_MV.003"))
+
+
+# What each finer map lets a user measure that the dataset's own labels do not: (name, numerator classes,
+# denominator classes), as palette indices. Descriptive: the finer boundaries have no reference.
+MEASURES = {"wheat_awns": ("awns as a share of the head", (2,), (1, 2)),
+            "prmi_root_orders": ("laterals as a share of root area", (2,), (1, 2)),
+            "lesion_tissue": ("lesion as a share of plant area", (1,), (1, 2)),
+            "fungal_zones": ("sparse margin as a share of the colony", (3,), (3, 4, 5)),
+            "organ_lesions": (("diseased share of fruit", (2,), (1, 2)), ("diseased share of leaves and stems", (4,), (3, 4)))}
+SHORT = {"wheat_awns": ("Wheat awns", ("spike", "awns", "stem", "leaf")),
+         "prmi_root_orders": ("Root orders", ("main roots", "lateral roots")),
+         "lesion_tissue": ("Lesion and healthy tissue", ("lesion", "healthy tissue")),
+         "organ_lesions": ("Disease by organ", ("healthy fruit", "diseased fruit", "healthy leaf, stem", "diseased leaf, stem")),
+         "fungal_zones": ("Fungal colony zones", ("rim", "bare agar", "sparse margin", "dense body", "plug")),
+         "colony_types": ("Two colony types", ("one kind", "other kind")),
+         "colony_types_oneshot": ("Two colony types, one example given", ("one kind", "other kind"))}
+
+
+def _measures(key: str, row: dict) -> list[dict]:
+    ms = MEASURES.get(key, ())
+    ms = (ms,) if ms and isinstance(ms[0], str) else ms
+    out = []
+    for nm, num, den in ms:
+        d = sum(row[f"share_c{i}"] for i in den)
+        out.append({"name": nm, "value": sum(row[f"share_c{i}"] for i in num) / d if d else None})
+    return out
+
+
+def panels(which: str = "fixed") -> list[dict]:
+    """The §9.4 outputs behind the paper's figures and the website's page, with the measures the finer labels
+    allow. `which`: "fixed" (the set fixed in advance, every output) or "chosen" (the hand-picked examples).
+    Paths are None where there is no output."""
+    import pandas as pd
+    f = C.OUT / "outputs.csv"
+    s = C.OUT / "scores" / ("illustrative.csv" if which == "fixed" else "illustrative_chosen.csv")
+    if not (f.is_file() and s.is_file()):
+        return []
+    o = pd.read_csv(f, dtype={"image_id": str}, low_memory=False)
+    o = o[(o["model"] == "nb3") & (o["draw"] == 1) & (o["arm"].fillna("base") == "base")]
+    sc = pd.read_csv(s, dtype={"image_id": str})
+    sc = sc[(sc["model"] == "nb3") & (sc["variant"] != "standard")]
+    path = lambda exp, st, i: next((C.ROOT / p for p in o.loc[  # noqa: E731
+        (o["experiment"] == exp) & (o["study"] == st) & (o["image_id"] == i), "output_file"].dropna() if p), None)
+    rank = {k: n for n, k in enumerate(VARIANTS)} if which == "fixed" else {k: n for n, k in enumerate(CHOSEN)}
+    recs = sc.to_dict("records")
+    recs.sort(key=lambda r: (rank[r["variant"]], r["image_id"]) if which == "fixed"
+              else (rank[(r["variant"], r["image_id"])], ""))
+    out = []
+    for r in recs:
+        key, iid = r["variant"], r["image_id"]
+        st = ALL_VARIANTS[key].study
+        out.append({"set": which, "variant": key, "study": st, "image_id": iid, "measures": _measures(key, r),
+                    "gap": r.get("merge_back_gap"), "type_agreement": r.get("type_agreement"),
+                    "n_typed_matches": r.get("n_typed_matches"),
+                    "standard": path("illustrative/standard", st, iid) or path("preflight", st, iid),
+                    "finer": path(f"illustrative/{key}", st, iid)})
+    return out
+
+
 def prompt(key: str) -> str:
-    v = VARIANTS[key]
+    v = ALL_VARIANTS[key]
     if v.kind == "labels":
         lead = f"Segment the image into these classes, one flat colour each — {_classes(v.palette)}. " \
                f"Everything else is background."
@@ -249,6 +327,15 @@ def jobs(sel: dict, models: list[str], colony: dict) -> list[dict]:
     return out
 
 
+def chosen_jobs(models: list[str]) -> list[dict]:
+    """The hand-picked examples: the finer prompt and the standard prompt on each image."""
+    out = []
+    for k, iid in CHOSEN:
+        for t in models:
+            out += [{"variant": v, "study": ALL_VARIANTS[k].study, "image_id": iid, "model": t} for v in (k, "standard")]
+    return out
+
+
 def _standard_prompt(study: str) -> str:
     from .prompts import build
     return build(study)[0]
@@ -257,7 +344,7 @@ def _standard_prompt(study: str) -> str:
 def call(job: dict, client, colony: dict):
     from .pool import load_prepared
     rec, ref, png = load_prepared(job["study"], job["image_id"])
-    v = VARIANTS.get(job["variant"])
+    v = ALL_VARIANTS.get(job["variant"])
     text = _standard_prompt(job["study"]) if v is None else prompt(job["variant"])
     extra = example_pngs(colony["example"]) if (v is not None and v.oneshot) else ()
     return client.call(job["model"], text, png, rec["mapping"]["aspect"], 1,
@@ -278,6 +365,9 @@ def score_labels(v: Variant, data: bytes, m: Mapping, ref: dict) -> dict:
     sd = C.STUDY[v.study]
     row.update({f"merged_{k}": x for k, x in score(v.study, sd.task, {"labels": merged}, ref, m).items()
                 if isinstance(x, (int, float)) or x is None})
+    if v.key == "organ_lesions":         # the reference of the chosen tomato marks the diseased fruit only
+        fruit = labels_to_ref(np.array((0, 0, 1, 0, 0), np.uint8)[cls], m)
+        row["fruit_only_iou"] = score(v.study, sd.task, {"labels": fruit}, ref, m)["iou"]
     return row
 
 
@@ -314,14 +404,14 @@ def score_colony_types(data: bytes, m: Mapping, ref: dict) -> dict:
     return row
 
 
-def score_all(client, models: list[str], colony: dict, sel: dict) -> list[dict]:
-    """Score every illustrative job from the call cache (no new calls) and add the merge-back gap."""
+def score_all(client, models: list[str], colony: dict, sel: dict, todo: list | None = None) -> list[dict]:
+    """Score every illustrative job (or `todo`) from the call cache (no new calls) and add the merge-back gap."""
     from .evaluate import evaluate
     from .pool import item_dir
     from .providers import Client
     cached = Client(client.keys, client.ledger, client.out_root, client.drops, dry=True)
     rows = []
-    for j in jobs(sel, models, colony):
+    for j in (jobs(sel, models, colony) if todo is None else todo):
         res, rec, ref, png = call(j, cached, colony)
         if not res.record.get("ok") and res.record.get("error") == "dry run":
             continue
@@ -332,10 +422,10 @@ def score_all(client, models: list[str], colony: dict, sel: dict) -> list[dict]:
         elif j["variant"] == "standard":
             base = json.loads((item_dir(j["study"], j["image_id"]) / "item.json").read_text())
             row.update(evaluate(j["study"], res.data, m, ref, png, tuple(base["native_hw"])))
-        elif VARIANTS[j["variant"]].kind == "colony_types":
+        elif ALL_VARIANTS[j["variant"]].kind == "colony_types":
             row.update(score_colony_types(res.data, m, ref))
         else:
-            row.update(score_labels(VARIANTS[j["variant"]], res.data, m, ref))
+            row.update(score_labels(ALL_VARIANTS[j["variant"]], res.data, m, ref))
         rows.append(row)
     std = {(r["study"], r["image_id"], r["model"]): r for r in rows if r["variant"] == "standard"}
     for r in rows:

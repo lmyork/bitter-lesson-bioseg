@@ -81,7 +81,7 @@ def calls_table() -> pd.DataFrame:
 def scores_table() -> pd.DataFrame:
     parts = []
     for p in sorted((C.OUT / "scores").glob("*.csv")):
-        if p.stem.endswith("_jpeg") or p.stem == "illustrative":   # §9.4 has its own per-variant table
+        if p.stem.endswith("_jpeg") or p.stem.startswith("illustrative"):   # §9.4 has its own per-variant table
             continue
         d = pd.read_csv(p, dtype={"image_id": str}, low_memory=False)
         if "experiment" not in d:
@@ -146,6 +146,9 @@ def build(out_csv=None) -> pd.DataFrame:
         it = df["invalid_type"].where(df["invalid_type"].notna(), None)
         df["output_type"] = [("refusal" if not ok else "map") if pd.isna(t) or t in ("", "nan") else t
                              for t, ok in zip(it, df["ok"].fillna(False).astype(bool))]
+        # the §9.4 finer palettes are not judged by the validity rule
+        finer = df["experiment"].str.startswith("illustrative/") & df["valid"].isna() & (df["output_type"] == "map")
+        df.loc[finer, "output_type"] = "not assessed"
     df = df.merge(eye_labels(), on=["model", "study", "image_id", "arm", "draw"], how="left")
     df = df.copy()
     df.insert(0, "item_uid", [item_uid(s, i) for s, i in zip(df["study"], df["image_id"])])

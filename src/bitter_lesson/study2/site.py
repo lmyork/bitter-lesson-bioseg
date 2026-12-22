@@ -35,7 +35,7 @@ STUDY_BLURB = {
     "lesions": "Photos of diseased leaves. Mark the lesions against healthy tissue and background.",
     "anatomy": "Microscope cross-sections of pearl millet and sorghum roots. Colour nine tissue types.",
     "prmi": "Minirhizotron images of roots growing in soil. Mark root against soil.",
-    "veins": "Cleared poplar leaves. Trace the vein network inside the annotated region.",
+    "veins": "Cleared leaves of many tree species. Trace the vein network inside the annotated region.",
     "colonies": "Photos of agar plates. Paint each bacterial colony as a separate blob; scored by detection.",
     "scs": "Drone images of a soybean field. Mark plant canopy against soil.",
     "fungal": "Photos of fungal colonies on plates. Mark the colony against the medium.",
@@ -44,17 +44,17 @@ STUDY_BLURB = {
 SCORE_DEFS = [
     ("overall", "Overall skill", "Primary score rescaled per image: 0 = the best constant answer, 1 = a perfect "
      "answer. Mean over the 10 studies."),
-    ("format", "Follows the format", "Share of outputs that are a label map in the requested shape."),
+    ("format", "Follows the format", "Share of outputs that are a label map in the requested shape, with the grey padding painted black as asked."),
     ("coded", "Codes every pixel", "How much of the image is painted in an allowed colour, relative to a perfect "
      "answer."),
     ("pure", "Pure colours", "How much of the image uses exactly the allowed colours, relative to a perfect "
      "answer."),
     ("foreground", "Finds the foreground", "Skill at separating target from background, ignoring classes."),
-    ("alignment", "Stays aligned", "Share of label maps that are not shifted against the input."),
+    ("alignment", "Stays aligned", "Share of label maps not shifted against the input, among those accurate enough to judge."),
     ("counting", "Counts objects", "Count accuracy where objects are counted (leaves, cells, colonies)."),
 ]
 
-TYPE_LABEL = {"map": "label map", "photo": "photo returned", "invented": "invented scene", "empty": "empty",
+TYPE_LABEL = {"map": "label map", "photo": "photo returned", "invented": "invented scene", "empty": "empty", "not assessed": "not assessed",
               "refusal": "refused", "error": "error"}
 
 
@@ -234,8 +234,58 @@ def bench_data(base: Path, with_images: bool, img_out: Path | None) -> dict:
                 it["out"][t] = rec
             items.append(it)
 
+    published = []
+    if with_images:                          # real builds only, like the finer-label examples
+        from .published import MASKS, comparison
+        if MASKS.is_file():
+            published = [{k: r[k] for k in ("study", "metric", "ours", "lo", "hi", "model", "note", "same_images", "better")}
+                         for r in comparison()]
+    beyond = []
+    if with_images and img_out:
+        from .illustrative import ALL_VARIANTS, SHORT, panels
+        from .index import item_uid
+        from .pool import item_dir
+        for p in panels("chosen") + panels("fixed"):
+            v, (title, names) = ALL_VARIANTS[p["variant"]], SHORT[p["variant"]]
+            m = json.loads((item_dir(p["study"], p["image_id"]) / "item.json").read_text())["mapping"]
+            box, canvas, uid = m["box"], (m["canvas_w"], m["canvas_h"]), item_uid(p["study"], p["image_id"])
+            row = {"set": p["set"], "variant": p["variant"], "title": title, "study": p["study"], "gap": _num(p["gap"], 2),
+                   "type_agreement": _num(p["type_agreement"], 2),
+                   "measures": [{"name": x["name"], "value": _num(x["value"], 3)} for x in p["measures"]],
+                   "classes": [[n, "rgb({},{},{})".format(*c)] for n, (_, c) in zip(names, v.palette[1:])]}
+            d = img_out / "beyond"
+            _item_images(p["study"], p["image_id"], uid, cache)
+            d.mkdir(parents=True, exist_ok=True)
+            shutil.copy(cache / "items" / uid / "input.webp", d / f"{uid}__input.webp")
+            row["input"] = f"img/beyond/{uid}__input.webp"
+            for k in ("standard", "finer"):
+                img = _decode(p[k]) if p[k] else None
+                if img is not None:
+                    n = f"{uid}__{p['variant'] if k == 'finer' else 'standard'}.webp"
+                    _encode(_crop(img, box, canvas), d / n, LONG_SIDE)
+                    row[k] = f"img/beyond/{n}"
+            beyond.append(row)
+
     A = res.get("family_A") or {}
     h1, h2 = A.get("H1") or {}, A.get("H2") or {}
+    hv = ((res.get("family_A_sensitivity") or {}).get("valid_only") or {}).get("H2") or {}
+    B, Cc = res.get("family_B") or {}, res.get("family_C") or {}
+    held = lambda fam, k: bool(((fam.get("holm") or {}).get(k) or {}).get("reject"))  # noqa: E731
+    tests = [{"q": q, "ok": ok, "est": _num(e, 2), "ci": [_num(x, 2) for x in (c or [None, None])]} for q, ok, e, c in (
+        ("Do at least two other models come close to Nano Banana 3 on half the studies?", bool(h1.get("holds")), None, None),
+        ("Do current models beat the same labs' earliest ones?", held(A, "H2"), h2.get("estimate"), h2.get("ci95")),
+        ("Within a study, do images with thicker structures score higher?", held(B, "H3a"),
+         (B.get("H3a") or {}).get("rho"), (B.get("H3a") or {}).get("ci_rho")),
+        ("Within a study, do images with better colour separation score higher?", held(B, "H3b"),
+         (B.get("H3b") or {}).get("rho"), (B.get("H3b") or {}).get("ci_rho")),
+        ("Does drawing the same crop at twice the size help?", held(Cc, "H4"),
+         (Cc.get("H4") or {}).get("estimate"), (Cc.get("H4") or {}).get("ci95")),
+        ("Does added noise hurt?", held(Cc, "H5p"), (Cc.get("H5p") or {}).get("estimate"),
+         (Cc.get("H5p") or {}).get("ci95")))] if res else []
+    try:
+        eye = _num(json.loads((C.OUT / "calibration" / "eye_agreement.json").read_text())["agreement"], 2)
+    except Exception:  # noqa: BLE001
+        eye = None
     osf = C.ROOT / "prereg" / "OSF.txt"
     from .providers import Ledger
     try:
@@ -250,7 +300,9 @@ def bench_data(base: Path, with_images: bool, img_out: Path | None) -> dict:
         "studies": studies, "items": items,
         "h1": {"holds": h1.get("holds"), "p": _num(h1.get("p"), 3), "n_studies": h1.get("n_studies_positive")},
         "h2": {"est": _num(h2.get("estimate"), 3), "ci": [_num(x, 3) for x in (h2.get("ci95") or [None, None])],
-               "valid": _num((((res.get("family_A_sensitivity") or {}).get("valid_only") or {}).get("H2") or {}).get("estimate"), 3)},
+               "valid": _num(hv.get("estimate"), 3), "valid_pairs": sum((hv.get("n_pairs") or {}).values()),
+               "pairs": sum((h2.get("n_pairs") or {}).values())},
+        "tests": tests, "eye_agreement": eye, "beyond": beyond, "published": published,
     }
 
 

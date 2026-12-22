@@ -395,7 +395,7 @@ def test_colonies_use_the_agar_demo_by_default():
     """CHANGELOG 44: the registered colony pool is the AGAR public demo, whatever else is on disk."""
     from bitter_lesson.study2 import config as C
     from bitter_lesson.study2.studies.microbe_uav import Colonies
-    assert C.AGAR_USE_DEMO and "colonies" in C.RELEASE_WITHHOLD_INPUTS
+    assert C.AGAR_USE_DEMO and "colonies" not in C.RELEASE_WITHHOLD_INPUTS  # CHANGELOG 68: released, CC BY-NC 4.0
     a = Colonies(root=C.ROOT)  # an existing directory must not switch the pool to a "full" set
     assert a.use_demo and a._root() == Colonies.DEMO
 

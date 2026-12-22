@@ -17,6 +17,7 @@ Hugging Face dataset repository:
                        (as scored and as decoded), floor, ceiling and skill (index.py)
   calls.csv            every call: experiment, model, provider, endpoint, settings, seed, cost, latency,
                        version string, returned format and size, error (no keys are ever recorded)
+  superseded_calls/, retries.jsonl   the first attempt of every retried call, its error and why it was retried
   scores/, anchors/, analysis/   every score, anchor and analysis table
   MANIFEST.sha256      checksum of every file
 
@@ -92,6 +93,9 @@ def release_set(sel: dict) -> dict[tuple[str, str, str], str]:
             roles[("colonies", iid, "base")] = "illustrative"
         if col.get("example"):
             roles[("colonies", col["example"], "base")] = "illustrative_example"
+        from .illustrative import ALL_VARIANTS, CHOSEN
+        for k, iid in CHOSEN:              # hand-picked examples (CHANGELOG 65); a role they already have is kept
+            roles.setdefault((ALL_VARIANTS[k].study, iid, "base"), "illustrative_chosen")
     return roles
 
 
@@ -191,6 +195,8 @@ def replay(out, sel_path=None) -> Path:
             shutil.copy(f, r / f.relative_to(C.ROOT))
     if (C.RUNS / "calls").is_dir():
         shutil.copytree(C.RUNS / "calls", r / "runs" / "study2" / "calls", dirs_exist_ok=True)
+    if (C.RUNS / "retries.jsonl").is_file():   # the retried-error sensitivity (CHANGELOG 61) reads it
+        shutil.copy(C.RUNS / "retries.jsonl", r / "runs" / "study2" / "retries.jsonl")
     for f in ("routes.json", "pilot_prices.json", "validity.json"):
         if (C.PREREG / f).is_file():
             (r / "prereg").mkdir(parents=True, exist_ok=True)
@@ -245,21 +251,27 @@ def _csv(path, rows: list[dict]) -> None:
 
 
 def datasheet(n_items: int, n_calls: int, n_outputs: int) -> str:
+    held = ", ".join(C.RELEASE_WITHHOLD_INPUTS)
+    withheld = (f"\n**Withheld inputs.** The input images of these studies are not included, because their source does "
+                f"not clearly permit redistribution: {held}. `items.csv` marks them (`input_withheld`) and gives the "
+                "source link and the SHA-256 each rebuilt input must match; `replay/README.md` says how to rebuild "
+                "them.\n") if held else ""
     lic = "\n".join(f"| {k} | {v[0]} | {v[1]} | {v[2]} |" for k, v in SOURCES.items())
     return f"""# Plant and microbe segmentation by image generators: benchmark v1 data release
 
-**What it is.** The complete inputs, references, model outputs and scores of benchmark v1 (round 1): {n_items}
+**What it is.** The inputs, references, model outputs and scores of benchmark v1 (round 1): {n_items}
 image-arm items from 10 public plant and microbial datasets, {n_calls} model calls and {n_outputs} raw outputs
 from image generation and editing models of 10 labs, each prompted to draw a colour-coded label map with one
 frozen protocol. Design, pre-registration and code: see the repository and its `prereg/` folder.
-
+{withheld}
 **Layout.** See the module docstring of `bitter_lesson/study2/release.py`; every file is listed with its SHA-256
 in `MANIFEST.sha256`.
 
 **Formats.** Inputs are the exact PNG bytes sent. References are PNG label images (8-bit class index, or 16-bit
 instance id where the study is an instance task) at native resolution; colony references are JSON boxes. Model
 outputs are the unmodified bytes each provider returned (PNG unless the model returned another format; the format
-is in `calls.csv`). `items.csv` maps each native reference onto the sent canvas (`mapping`: canvas size, content
+is in `calls.csv`). `calls.csv` holds the final record of each call; the first attempts of retried calls are in
+`superseded_calls/` with the reasons in `retries.jsonl`. `items.csv` maps each native reference onto the sent canvas (`mapping`: canvas size, content
 box, reference box, aspect).
 
 **How it was made.** Images were drawn from the test split of each source by a pre-registered balanced draw
@@ -301,7 +313,12 @@ def build(out_dir=None, version: str = "v1") -> str:
         rel = {c["cache_key"]: c["output_file"] for c in calls}
         ix["output_file"] = ix["cache_key"].map(rel).fillna("")
         ix = ix.drop(columns=["call_record"])
+        ix["retry_previous_record"] = ix["retry_previous_record"].str.replace("runs/study2/", "", regex=False)
         ix.to_csv(out / "outputs.csv", index=False)
+    if (C.RUNS / "superseded_calls").is_dir():
+        shutil.copytree(C.RUNS / "superseded_calls", out / "superseded_calls")
+    if (C.RUNS / "retries.jsonl").is_file():
+        (out / "retries.jsonl").write_text((C.RUNS / "retries.jsonl").read_text().replace("runs/study2/", ""))
     from .prompts import build as build_prompt
     (out / "prompts").mkdir()
     for s in C.STUDIES:

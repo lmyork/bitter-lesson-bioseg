@@ -9,19 +9,22 @@
 \newcommand{\NLabsTzero}{5}
 \newcommand{\HoneVerdict}{did not hold}
 \newcommand{\HtwoVerdict}{held}
-\newcommand{\FloorMaxRaw}{0.36}
-\newcommand{\FloorMaxStudy}{leaf veins (leafveincnn)}
+\newcommand{\FloorMaxRaw}{0.39}
+\newcommand{\FloorMaxStudy}{soybean canopy UAV}
 \newcommand{\EyeAgreement}{84\%}
 \newcommand{\HoneP}{$p = 0.918$}
 \newcommand{\HoneModels}{MiniMax H3}
-\newcommand{\HoneNModels}{1}
+\newcommand{\HoneCount}{one model (MiniMax H3)}
+\newcommand{\HoneLevel}{97.5\%}
 \newcommand{\HtwoEst}{0.30}
 \newcommand{\HtwoLo}{0.27}
 \newcommand{\HtwoHi}{0.33}
 \newcommand{\HtwoP}{$p < 0.001$}
-\newcommand{\HtwoValidEst}{0.27}
-\newcommand{\HtwoValidLo}{0.22}
+\newcommand{\HtwoValidEst}{0.25}
+\newcommand{\HtwoValidLo}{0.21}
 \newcommand{\HtwoValidHi}{0.31}
+\newcommand{\HtwoValidPairs}{119}
+\newcommand{\HtwoPairs}{250}
 \newcommand{\HthreeaRho}{0.32}
 \newcommand{\HthreeaLo}{-0.17}
 \newcommand{\HthreeaHi}{0.68}
@@ -34,10 +37,36 @@
 \newcommand{\HthreebP}{$p = 0.014$}
 \newcommand{\HthreebItwo}{0}
 \newcommand{\HthreebK}{9}
+\newcommand{\HthreeaTolRho}{0.27}
+\newcommand{\HthreeaTolLo}{-0.41}
+\newcommand{\HthreeaTolHi}{0.76}
+\newcommand{\HthreeaTolK}{6}
+\newcommand{\HthreebTolRho}{0.29}
+\newcommand{\HthreebTolLo}{-0.11}
+\newcommand{\HthreebTolHi}{0.61}
+\newcommand{\HthreebTolK}{6}
+\newcommand{\HthreebNPos}{8}
+\newcommand{\HthreebHolmP}{$p = 0.028$}
+\newcommand{\HfourN}{20}
+\newcommand{\HfourNStudies}{7}
+\newcommand{\HfourMaxStudy}{soybean canopy UAV}
+\newcommand{\HfourMax}{+0.21}
+\newcommand{\HfourMinStudy}{leaf veins}
+\newcommand{\HfourMin}{-0.06}
+\newcommand{\HfourRest}{0.01}
+\newcommand{\HfourNDown}{2}
 \newcommand{\HfourEst}{0.04}
 \newcommand{\HfourLo}{0.03}
 \newcommand{\HfourHi}{0.06}
 \newcommand{\HfourP}{$p < 0.001$}
+\newcommand{\HfivepN}{18}
+\newcommand{\HfivepNStudies}{6}
+\newcommand{\HfivepMaxStudy}{soybean canopy UAV}
+\newcommand{\HfivepMax}{+0.03}
+\newcommand{\HfivepMinStudy}{fungal colonies}
+\newcommand{\HfivepMin}{-0.07}
+\newcommand{\HfivepRest}{-0.05}
+\newcommand{\HfivepNDown}{5}
 \newcommand{\HfivepEst}{-0.04}
 \newcommand{\HfivepLo}{-0.06}
 \newcommand{\HfivepHi}{-0.02}
@@ -62,7 +91,11 @@
 \newcommand{\HfourVerdict}{held}
 \newcommand{\HfivepVerdict}{held}
 \newcommand{\HfourMixedP}{$p = 0.279$}
-\newcommand{\HfivepMixedP}{$p = 0.570$}
+\newcommand{\HfourMixedPLo}{0.28}
+\newcommand{\HfourMixedPHi}{0.28}
+\newcommand{\HfivepMixedP}{$p = 0.118$}
+\newcommand{\HfivepMixedPLo}{0.12}
+\newcommand{\HfivepMixedPHi}{0.22}
 \newcommand{\StudiesEasy}{soybean canopy UAV (0.74), colony counting (0.72) and fungal colonies (0.70)}
 \newcommand{\StudiesHard}{root anatomy (0.23), leaf lesions (0.31) and soil roots (0.34)}
 \newcommand{\EasyBestLo}{0.84}
@@ -71,9 +104,74 @@
 \newcommand{\TzeroPhotoPct}{41}
 \newcommand{\TzeroInventedPct}{8}
 \newcommand{\ToneMapPct}{96}
+\newcommand{\TonePairMapPct}{95}
 \newcommand{\TzeroPhotoWorst}{Qwen-Image-Edit}
 \newcommand{\TzeroPhotoWorstN}{42}
 \newcommand{\TzeroN}{50}
 \newcommand{\TzeroAllMap}{GPT Image 2}
+\newcommand{\TomatoMerged}{0.21}
+\newcommand{\TomatoFruitOnly}{0.86}
+\newcommand{\TomatoStandard}{0.23}
+\newcommand{\GapMin}{7}
+\newcommand{\GapMax}{19}
+\newcommand{\PubBehind}{five}
+\newcommand{\PubAhead}{two}
+\newcommand{\PubN}{seven}
+\newcommand{\PubSamTheirs}{0.91}
+\newcommand{\PubSamOurs}{0.88}
+\newcommand{\RelVeinTheirs}{0.83}
+\newcommand{\RelVeinOurs}{0.64}
+\newcommand{\RelVeinWins}{10}
+\newcommand{\RelFungalTheirs}{0.95}
+\newcommand{\RelFungalOurs}{0.84}
+\newcommand{\RelFungalWins}{9}
+\newcommand{\HoneBestNRetryZero}{4}
+\newcommand{\RepeatAbs}{0.10}
+\newcommand{\SeedN}{13}
 \newcommand{\OSFURL}{\url{https://osf.io/a372c}}
-\newcommand{\SpentUSD}{93.44}
+\newcommand{\ProgYear}{0.26}
+\newcommand{\ProgLo}{0.24}
+\newcommand{\ProgHi}{0.29}
+\newcommand{\ProgR}{0.90}
+\newcommand{\ProgNModels}{12}
+\newcommand{\ProgNImages}{50}
+\newcommand{\NImproved}{48}
+\newcommand{\NPairsLS}{50}
+\newcommand{\Declined}{ByteDance on leaf lesions and Alibaba on leaf veins}
+\newcommand{\GainEasy}{0.49}
+\newcommand{\GainHard}{0.17}
+\newcommand{\GainMax}{0.59}
+\newcommand{\GainMaxStudy}{colony counting}
+\newcommand{\GainMin}{0.15}
+\newcommand{\GainMinStudy}{leaf lesions}
+\newcommand{\GainRho}{0.93}
+\newcommand{\VarStudy}{44}
+\newcommand{\VarImage}{22}
+\newcommand{\VarStudyImage}{66}
+\newcommand{\VarModel}{6}
+\newcommand{\VarModelStudy}{8}
+\newcommand{\CrossR}{0.47}
+\newcommand{\BoTN}{90}
+\newcommand{\BoTNModels}{9}
+\newcommand{\BoTFirst}{0.53}
+\newcommand{\BoTBest}{0.59}
+\newcommand{\BoTNbFirst}{0.66}
+\newcommand{\BoTNbBest}{0.71}
+\newcommand{\BestSingle}{0.60}
+\newcommand{\BestPerImage}{0.66}
+\newcommand{\BreadthTop}{GPT Image 2.6 Sunburst, HY-Image 3.5 (preview) and Muse Image 2}
+\newcommand{\BreadthTopN}{8}
+\newcommand{\BreadthTopShown}{2--3}
+\newcommand{\MCSeeds}{100}
+\newcommand{\MCModel}{MiniMax H3}
+\newcommand{\MCModelPct}{75}
+\newcommand{\MCHoldPct}{0}
+\newcommand{\SignFourP}{$p = 0.024$}
+\newcommand{\SignFiveP}{$p = 0.008$}
+\newcommand{\SignFourHolmP}{$p = 0.024$}
+\newcommand{\SignFiveHolmP}{$p = 0.015$}
+\newcommand{\JpegPngN}{900}
+\newcommand{\JpegPngMeanAbs}{0.003}
+\newcommand{\DoseAttained}{18}
+\newcommand{\DoseN}{18}
+\newcommand{\SpentUSD}{93.91}

@@ -38,17 +38,21 @@ def load(experiment: str) -> pd.DataFrame:
 
 
 def family_a(e1: pd.DataFrame, e2: pd.DataFrame, n_boot: int = C.N_BOOT, cluster_col: str | None = None,
-             drop_labs: tuple = (), valid_only: bool = False, gated: bool = False) -> dict:
+             drop_labs: tuple = (), valid_only: bool = False, gated: bool = False, zero: set = frozenset(),
+             h1_too: bool = True) -> dict:
     """gated=True: the pre-registered sensitivity analysis of CHANGELOG 55, outputs the validity rule does not call
-    a label map score 0 (the v1.1 design before the change)."""
+    a label map score 0 (the v1.1 design before the change). zero: (model, study, image) keys whose first call
+    returned an error and was retried; they score 0 here (CHANGELOG 61)."""
     a = e1[e1["draw"] == 1].copy()
     a["y"] = primary(a)
+    if zero:
+        a.loc[[k in zero for k in zip(a["model"], a["study"], a["image_id"].astype(str))], "y"] = 0.0
     if gated:
         a.loc[~a["valid"].astype(bool), "y"] = 0.0
     if valid_only:
         a = a[a["valid"].astype(bool)]
     models = [m for m in T1 if BY_TAG[m].lab not in drop_labs]
-    h1 = S.h1_maxt(a[a["model"].isin(models)], models, n_boot=n_boot, cluster_col=cluster_col)
+    h1 = S.h1_maxt(a[a["model"].isin(models)], models, n_boot=n_boot, cluster_col=cluster_col) if h1_too else None
     t0ids = set(zip(e2["study"], e2["image_id"]))
     b2 = e2.assign(y=primary(e2))
     if gated:
@@ -57,6 +61,8 @@ def family_a(e1: pd.DataFrame, e2: pd.DataFrame, n_boot: int = C.N_BOOT, cluster
     if valid_only:
         b = b[b["valid"].astype(bool)]
     h2 = S.h2_emergence(b, PAIRS_T0_T1, n_boot=n_boot, drop_labs=drop_labs, cluster_col=cluster_col)
+    if h1 is None:
+        return {"H2": h2}
     hol = S.holm({"H1": h1["p"], "H2": h2["p"]})
     return {"H1": {k: v for k, v in h1.items() if k != "table"}, "H1_table": h1["table"], "H2": h2, "holm": hol}
 
@@ -95,6 +101,27 @@ def family_b(e1: pd.DataFrame) -> dict:
         per_model[m] = {"H3a": S.h3(gi, "thick_p10")["rho"], "H3b": S.h3(gi, "bhatt")["rho"]}
     out["per_model"] = per_model
     return out
+
+
+def retried_errors() -> set:
+    """(model, study, image) of Experiment 1 calls that returned a non-transport error (4xx) and were retried."""
+    from ..release import parse_label
+    f, out = C.RUNS / "retries.jsonl", set()
+    for r in map(json.loads, f.read_text().splitlines()) if f.is_file() else ():
+        exp, study, iid, _ = parse_label(r["label"])
+        if exp == "exp1" and "HTTP 4" in r["previous_error"]:
+            out.add((r["model"], study, iid))
+    return out
+
+
+def family_a_many(e1: pd.DataFrame, e2: pd.DataFrame, n_boot: int, jobs: dict[str, dict]) -> dict:
+    """family_a once per named set of options, in parallel. Every call seeds its own generators, so the results
+    do not depend on the number of workers."""
+    import os
+    from concurrent.futures import ProcessPoolExecutor
+    with ProcessPoolExecutor(max_workers=max(1, min(len(jobs), (os.cpu_count() or 2) - 2))) as ex:
+        fut = {k: ex.submit(family_a, e1, e2, n_boot, **kw) for k, kw in jobs.items()}
+        return {k: f.result() for k, f in fut.items()}
 
 
 def paired_diffs(treated: pd.DataFrame, control: pd.DataFrame, models: list[str]) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -191,13 +218,12 @@ def run_all(n_boot: int = C.N_BOOT, out_dir=None) -> dict:
         A = family_a(e1, e2, n_boot)
         A["H1_table"].to_csv(out_dir / "h1_lower_bounds.csv", index=False)
         res["family_A"] = {k: v for k, v in A.items() if k != "H1_table"}
-        res["family_A_sensitivity"] = {
-            "without_OpenAI": strip(family_a(e1, e2, n_boot, drop_labs=("OpenAI",))),
-            "without_ByteDance": strip(family_a(e1, e2, n_boot, drop_labs=("ByteDance",))),
-            "valid_only": strip(family_a(e1, e2, n_boot, valid_only=True)),
-            "gated": strip(family_a(e1, e2, n_boot, gated=True)),
-            "cluster_bootstrap": strip(family_a(e1, e2, n_boot, cluster_col="cluster")),
-        }
+        jobs = {"without_OpenAI": {"drop_labs": ("OpenAI",)}, "without_ByteDance": {"drop_labs": ("ByteDance",)},
+                "valid_only": {"valid_only": True}, "gated": {"gated": True},
+                "cluster_bootstrap": {"cluster_col": "cluster"}}
+        if retried_errors():
+            jobs["retried_zero"] = {"zero": retried_errors()}
+        res["family_A_sensitivity"] = {k: strip(v) for k, v in family_a_many(e1, e2, n_boot, jobs).items()}
     if len(e1):
         B = family_b(e1)
         res["family_B"] = jsonable(B)
@@ -314,15 +340,17 @@ def stretch_summary(e1: pd.DataFrame) -> dict:
 
 
 def illustrative_summary() -> dict:
-    """§9.4: per variant and model, the share of valid outputs and the merge-back gap (variant score merged to
+    """§9.4: per variant and model, the colony-type agreement and the merge-back gap (variant score merged to
     the dataset classes minus the standard prompt's score on the same image). Descriptive."""
     il = load("illustrative")
     if not len(il):
         return {}
     out = {}
     for (v, t), g in il[il["variant"] != "standard"].groupby(["variant", "model"]):
-        out[f"{v}/{t}"] = {"n": int(len(g)), "valid_share": float(g["valid"].astype(bool).mean())
-                           if "valid" in g else None,
+        # the validity rule is calibrated on the benchmark palettes only, so it is not applied to finer palettes;
+        # a missing value must stay missing (NaN casts to True)
+        out[f"{v}/{t}"] = {"n": int(len(g)),
+                           "type_agreement": _summ(g["type_agreement"]) if "type_agreement" in g else None,
                            "merge_back_gap": _summ(g["merge_back_gap"]) if "merge_back_gap" in g else None}
     return out
 
@@ -332,8 +360,8 @@ def secondary(e1: pd.DataFrame, e2: pd.DataFrame, n_boot: int) -> dict:
            "route_differences": route_differences(), "seed_reproducibility": seed_reproducibility(),
            "stretch": stretch_summary(e1), "illustrative": illustrative_summary()}
     if len(e1) and len(e2):  # H2 leave-one-lab-out (each T0 lab dropped in turn)
-        out["H2_leave_one_lab_out"] = {lab: family_a(e1, e2, n_boot, drop_labs=(lab,))["H2"]
-                                       for lab in PAIRS_T0_T1}
+        out["H2_leave_one_lab_out"] = {lab: v["H2"] for lab, v in family_a_many(
+            e1, e2, n_boot, {lab: {"drop_labs": (lab,), "h1_too": False} for lab in PAIRS_T0_T1}).items()}
     if len(e1) and len(e2) and "out_aspect_mismatch" in e1:
         ok = lambda d: d[~d["out_aspect_mismatch"].fillna(False).astype(bool)]  # noqa: E731
         out["aspect_compliant_only"] = strip(family_a(ok(e1), ok(e2), n_boot))

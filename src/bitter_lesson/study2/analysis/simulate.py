@@ -47,7 +47,9 @@ def default_means(rng, level=0.55, spread=0.15) -> dict:
 
 
 def h1_size(n_sim: int = 200, n_boot: int = 400, seed: int = 1, sel: dict | None = None) -> dict:
-    """Worst case under H1's null: every non-anchor model sits exactly at the margin (Delta = 0) in every study."""
+    """Size of H1 under one null configuration: every non-anchor model sits exactly at the margin (Delta = 0) in every
+    study. This is not shown to be the least favourable null; a configuration with one model clearly qualifying and
+    the others just short of five studies may reject more often."""
     rng = np.random.default_rng(seed)
     st = structure(sel)
     rej = 0

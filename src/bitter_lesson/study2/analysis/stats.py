@@ -116,31 +116,37 @@ def h2_emergence(df: pd.DataFrame, pairs: dict[str, tuple[str, str]], n_boot: in
     labs = [l for l in pairs if l not in drop_labs]
 
     def stat(sub):
-        vals = []
+        lab_means = []   # studies averaged within each lab first, so a lab with gaps keeps its full weight
         for l in labs:
             t0, t1 = pairs[l]
+            vals = []
             for s in studies:
                 w = sub[s]
                 if t0 in w and t1 in w:
                     d = (w[t1] - w[t0]).dropna()  # sensitivity subsets (valid / aspect-compliant) leave gaps
                     if len(d):
                         vals.append(d.mean())
-        return float(np.mean(vals)) if vals else np.nan
+            if vals:
+                lab_means.append(np.mean(vals))
+        return float(np.mean(lab_means)) if lab_means else np.nan
 
     D = stat(W)
     reps = np.array([stat({s: W[s].loc[idx[s]] for s in studies}) for idx in unit_bootstrap_indices(df, n_boot, seed, cluster_col)])
     reps = reps[np.isfinite(reps)]
     p = float((1 + ((reps - D) >= D).sum()) / (len(reps) + 1)) if np.isfinite(D) and len(reps) else 1.0
-    by_lab, levels = {}, {}
+    by_lab, levels, n_pairs, n_cells = {}, {}, {}, {}
     for l in labs:
         t0, t1 = pairs[l]
-        both = [s for s in studies if t0 in W[s] and t1 in W[s]]
-        by_lab[l] = float(np.mean([(W[s][t1] - W[s][t0]).mean() for s in both]))
+        # only images where both models have a score, and only studies with at least one such image
+        both = [w for w in (W[s][[t0, t1]].dropna() for s in studies if t0 in W[s] and t1 in W[s]) if len(w)]
+        n_pairs[l], n_cells[l] = int(sum(len(w) for w in both)), len(both)
+        by_lab[l] = float(np.mean([(w[t1] - w[t0]).mean() for w in both])) if both else np.nan
         # equal-weight study means of each model on the paired (positions 1-5) images, for Figure 3
-        levels[l] = {"t0": float(np.mean([W[s][t0].mean() for s in both])),
-                     "t1": float(np.mean([W[s][t1].mean() for s in both]))}
+        levels[l] = {t: float(np.mean([w[m].mean() for w in both])) if both else np.nan
+                     for t, m in (("t0", t0), ("t1", t1))}
     ci = [float(np.quantile(reps, 0.025)), float(np.quantile(reps, 0.975))] if len(reps) else [np.nan, np.nan]
-    return {"estimate": D, "ci95": ci, "p": p, "by_lab": by_lab, "levels": levels, "n_boot_finite": int(len(reps))}
+    return {"estimate": D, "ci95": ci, "p": p, "by_lab": by_lab, "levels": levels, "n_pairs": n_pairs,
+            "n_lab_studies": n_cells, "n_boot_finite": int(len(reps))}
 
 
 # ------------------------------------------------------------------ H3 meta-analysis
@@ -265,11 +271,28 @@ def mixed_model(long: pd.DataFrame) -> dict:
           "model_t": "0 + C(model):treated", "parent": "0 + C(parent)"}
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
-        fit = smf.mixedlm("y ~ treated", d, groups="g", vc_formula=vc, re_formula="0").fit(reml=True)
-    b, se = float(fit.params["treated"]), float(fit.bse["treated"])
+        md = smf.mixedlm("y ~ treated", d, groups="g", vc_formula=vc, re_formula="0")
+        # The standard error can depend on where the optimiser stops, so fit with several and keep the converged
+        # fit with the highest likelihood; every fit is reported (CHANGELOG 63).
+        fits = {}
+        for m in ("bfgs", "lbfgs", "powell", "cg"):
+            try:
+                fits[m] = md.fit(reml=True, method=m)
+            except Exception:  # noqa: BLE001
+                continue
+    if not fits:
+        return {"converged": False, "p_two_sided": None, "fits": {}}
     k = d["study"].nunique()
-    return {"estimate": b, "se": se, "df": k - 1, "p_two_sided": float(2 * stats.t.sf(abs(b / se), k - 1)),
-            "variance_components": {n: float(v) for n, v in zip(vc, fit.vcomp)}, "converged": bool(fit.converged)}
+    pval = lambda f: float(2 * stats.t.sf(abs(f.params["treated"] / f.bse["treated"]), k - 1))  # noqa: E731
+    ok = {m: f for m, f in fits.items() if f.converged and np.isfinite(f.bse["treated"])} or fits
+    best = max(ok, key=lambda m: ok[m].llf)
+    fit = fits[best]
+    b, se = float(fit.params["treated"]), float(fit.bse["treated"])
+    return {"estimate": b, "se": se, "df": k - 1, "p_two_sided": pval(fit), "optimizer": best,
+            "variance_components": {n: float(v) for n, v in zip(fit.model.exog_vc.names, fit.vcomp)},
+            "converged": bool(fit.converged),
+            "fits": {m: {"converged": bool(f.converged), "llf": float(f.llf), "se": float(f.bse["treated"]),
+                         "p_two_sided": pval(f)} for m, f in fits.items()}}
 
 
 def cluster_ci(values: pd.DataFrame, n_boot: int = 2000, seed: int = CFG.SEED_BOOT + 6) -> tuple[float, float, float]:
