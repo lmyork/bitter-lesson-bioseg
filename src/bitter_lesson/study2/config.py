@@ -77,7 +77,7 @@ ALIGN_MIN_SKILL = 0.2                # alignment is judged only where the shift-
 ALIGN_MIN_GAIN = 0.05                # misaligned: best shift > TOL_OUT_PX and it recovers >= this much skill
 
 # ------------------------------------------------------------------ budget
-BUDGET_CAP_USD = 100.0
+BUDGET_CAP_USD = 110.0                # $100 registered; raised by the author for the anatomy rerun (CHANGELOG 73)
 PROVIDER_CAPS_USD = {"fal": 50.0, "openrouter": 70.0}  # fal: ~$43 expected (CHANGELOG 49); OpenRouter: the dedicated key's $70 limit (CHANGELOG 45)
 # OpenRouter key: the dedicated benchmark key if set, else the general key (never logged or written)
 OPENROUTER_KEY_VARS = ("OPENROUTER_BENCH_KEY", "OPENROUTER_API_KEY")
@@ -107,7 +107,7 @@ STUDIES: tuple[StudyDef, ...] = (
     StudyDef(2, "rosettes", "Rosette leaves (ALED)", "instance", "sbd", "count_error", "instance interiors"),
     StudyDef(3, "cells", "Epidermal cells (StomataQuant S2)", "instance", "f1_050", "count_error", "instance interiors",
              caps=(("cluster", ((10, 2), (20, 3))),)),
-    StudyDef(4, "lesions", "Leaf lesions (PlantSeg)", "binary", "iou", "area_bias", "lesion", zoom=True, separation=True),
+    StudyDef(4, "lesions", "Disease lesions (PlantSeg)", "binary", "iou", "area_bias", "lesion", zoom=True, separation=True),
     StudyDef(5, "anatomy", "Root anatomy (Zenodo 17726414)", "semantic", "miou", "aerenchyma_area_bias",
              "tissue union", zoom=True),
     StudyDef(6, "prmi", "Soil roots (PRMI)", "binary", "iou", "area_bias", "root", zoom=True, separation=True),

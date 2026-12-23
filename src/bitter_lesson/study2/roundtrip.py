@@ -30,7 +30,7 @@ def instance_borders(inst: np.ndarray) -> np.ndarray:
 
 
 def colour_instances(inst: np.ndarray, palette: np.ndarray = VIVID) -> np.ndarray:
-    """Greedy graph colouring so touching instances differ; 1-px black lines where instances touch."""
+    """Greedy graph colouring: touching instances differ and colours vary; 1-px black lines where instances touch."""
     from scipy import ndimage
     n = int(inst.max())
     out = np.zeros((*inst.shape, 3), np.uint8)
@@ -45,7 +45,9 @@ def colour_instances(inst: np.ndarray, palette: np.ndarray = VIVID) -> np.ndarra
     col = {}
     for i in sorted(adj, key=lambda k: -len(adj[k])):
         used = {col[j] for j in adj[i] if j in col}
-        col[i] = next(c for c in range(len(palette) + 1) if c not in used) % len(palette)
+        # start from a different colour for each instance, so instances that do not touch differ too (CHANGELOG 74)
+        turn = [(i - 1 + c) % len(palette) for c in range(len(palette))]
+        col[i] = next((c for c in turn if c not in used), turn[0])
     lut = np.zeros((n + 1, 3), np.uint8)
     for i, c in col.items():
         lut[i] = palette[c]

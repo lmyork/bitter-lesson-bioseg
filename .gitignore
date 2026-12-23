@@ -53,5 +53,6 @@ manuscript-study2/main-simulated.pdf
 /site/
 output/study2/
 runs/study2/superseded_calls/
+runs/study2/replaced_calls/
 manuscript-study2/figures/
 manuscript-study2/*.pdf

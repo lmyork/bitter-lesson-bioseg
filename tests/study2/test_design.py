@@ -421,3 +421,43 @@ def test_sparse_correct_map_is_not_empty():
          "n_colours_95": 1}
     assert classify(f, 3.4e-4, task="binary") == "valid"
     assert classify(f, 0.0, task="binary") == "empty"
+
+
+def test_figures_refuse_text_too_small_to_print(tmp_path):
+    """Figures are drawn at printed size; save() stops on small text or a figure wider than the page (CHANGELOG 70)."""
+    from bitter_lesson.study2.analysis import figures as F
+    for width, size, ok in ((F.TEXT_W, F.MIN_PT, True), (F.TEXT_W, F.MIN_PT - 1, False), (F.TEXT_W + 2, 9, False)):
+        fig = F.plt.figure(figsize=(width, 1))
+        fig.text(0.5, 0.5, "label", fontsize=size)
+        if ok:
+            F.save(fig, tmp_path / "f.png")
+        else:
+            with pytest.raises(ValueError):
+                F.save(fig, tmp_path / "f.png")
+
+
+def test_corrected_anatomy_prompt_and_pilot_text():
+    from bitter_lesson.study2 import prompts as P
+    from bitter_lesson.study2 import runner as R
+    text, sha, version = P.build("anatomy")
+    old, old_sha, old_version = P.build("anatomy", registered=True)
+    assert text == (C.ROOT / "prereg" / "anatomy_corrected_prompt.txt").read_text() and (version, old_version) == (2, 1)
+    assert "leave every cell wall" in text and "wall" not in old
+    frozen = json.loads((C.ROOT / "prereg" / "MANIFEST.json").read_text())["prompts"]
+    assert old_sha == frozen["anatomy"]["sha256"]
+    # no other registered text changed
+    assert all(P.build(k)[1] == v["sha256"] for k, v in frozen.items() if k != "anatomy")
+    j = lambda e: R.Job(e, "anatomy", "x", "base", "nb3")  # noqa: E731
+    assert R._prompt_for(j("exp1")) == text and R._prompt_for(j("preflight")) == old
+
+
+def test_separate_instances_get_different_colours():
+    from bitter_lesson.study2.roundtrip import colour_instances
+    inst = np.zeros((40, 60), np.int32)
+    for k in range(6):                                      # six cells, none touching
+        inst[5:35, 2 + 10 * k:9 + 10 * k] = k + 1
+    out = colour_instances(inst)
+    assert len({tuple(out[20, 5 + 10 * k]) for k in range(6)}) == 6
+    inst[5:35, 9:12] = 1                                    # now 1 and 2 touch
+    out = colour_instances(inst)
+    assert tuple(out[20, 5]) != tuple(out[20, 15])

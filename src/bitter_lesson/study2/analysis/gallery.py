@@ -17,6 +17,7 @@ import pandas as pd
 
 from .. import config as C
 from ..models import BY_TAG, PAIRS_T0_T1
+from .figures import COL_W, INK, INK2, TEXT_W, save  # noqa: F401
 
 STUDY_LABEL = {s.key: s.title.split(" (")[0] for s in C.STUDIES}
 
@@ -48,32 +49,38 @@ def _input_and_reference(study: str, iid: str) -> tuple[np.ndarray, np.ndarray]:
     return inp, ref_img
 
 
+def _short(key: str) -> str:
+    """Study label broken over two lines for narrow columns."""
+    return STUDY_LABEL[key].replace(" ", "\n", 1)
+
+
 def overview(path) -> bool:
-    """Figure 1: position-1 image of every study and its reference."""
+    """Figure 1: position-1 image of every study with its reference below, five studies to a row."""
     sel = _selection()
     keys = [s.key for s in C.STUDIES if s.key in sel and sel[s.key]["sequence"]]
     if not keys:
         return False
-    fig, axes = plt.subplots(2, len(keys), figsize=(1.75 * len(keys), 3.9), dpi=200)
+    nc, nb = 5, int(np.ceil(len(keys) / 5))
+    fig = plt.figure(figsize=(TEXT_W, 2.62 * nb))
+    H, x0, gap = 2.62 * nb, 0.2, 0.06
+    w = (TEXT_W - x0 - gap * (nc - 1)) / nc
+    h = 1.17
     for j, k in enumerate(keys):
-        for a in axes[:, j]:
-            a.axis("off")
-        axes[0, j].set_title(STUDY_LABEL[k], fontsize=6.5)
+        r, c = divmod(j, nc)
+        x, top = x0 + c * (w + gap), H - r * 2.62
+        fig.text((x + w / 2) / TEXT_W, (top - 0.13) / H, STUDY_LABEL[k], ha="center", va="center", fontsize=8.5)
         try:
-            inp, ref = _input_and_reference(k, sel[k]["sequence"][0]["image_id"])
+            tiles = _input_and_reference(k, sel[k]["sequence"][0]["image_id"])
         except FileNotFoundError:
-            axes[0, j].text(0.5, 0.5, "not prepared", ha="center", va="center", fontsize=6, color="#6b6b6b",
-                            transform=axes[0, j].transAxes)
             continue
-        axes[0, j].imshow(_rgb(inp))
-        axes[1, j].imshow(_rgb(ref))
-    axes[0, 0].text(-0.08, 0.5, "input", transform=axes[0, 0].transAxes, rotation=90, va="center", ha="right",
-                    fontsize=7)
-    axes[1, 0].text(-0.08, 0.5, "reference", transform=axes[1, 0].transAxes, rotation=90, va="center", ha="right",
-                    fontsize=7)
-    fig.tight_layout(pad=0.3)
-    fig.savefig(path)
-    plt.close(fig)
+        for i, img in enumerate(tiles):
+            ax = fig.add_axes((x / TEXT_W, (top - 0.24 - (i + 1) * h - i * 0.04) / H, w / TEXT_W, h / H))
+            ax.axis("off")
+            ax.imshow(_rgb(img))
+            if c == 0:
+                fig.text(0.08 / TEXT_W, (top - 0.24 - (i + 0.5) * h - i * 0.04) / H, ("input", "reference")[i],
+                         rotation=90, ha="center", va="center", fontsize=8)
+    save(fig, path)
     return True
 
 
@@ -87,6 +94,11 @@ def _output(model: str, study: str, iid: str, arm: str = "base", draw: int = 1) 
                 and rp.with_suffix(".out").is_file():
             return cv2.imdecode(np.frombuffer(rp.with_suffix(".out").read_bytes(), np.uint8), cv2.IMREAD_COLOR)
     return None
+
+
+def _wrap(name: str, width: int = 13) -> str:
+    import textwrap
+    return "\n".join(textwrap.wrap(name, width))
 
 
 def what_changed(e1: pd.DataFrame, e2: pd.DataFrame, path) -> bool:
@@ -103,61 +115,134 @@ def what_changed(e1: pd.DataFrame, e2: pd.DataFrame, path) -> bool:
     labs = list(PAIRS_T0_T1)
     rows = 2 + 2 * len(labs)
     keys = [s.key for s in C.STUDIES if s.key in picks]
-    fig, axes = plt.subplots(rows, len(keys), figsize=(1.45 * len(keys), 1.45 * rows), dpi=170)
+    fig, axes = plt.subplots(rows, len(keys), figsize=(TEXT_W, 8.6),
+                             gridspec_kw={"left": 0.135, "right": 0.998, "top": 0.955, "bottom": 0.002,
+                                          "wspace": 0.04, "hspace": 0.04})
     for j, k in enumerate(keys):
         inp, ref = _input_and_reference(k, picks[k])
         tiles = [("input", inp), ("reference", ref)]
         for lab in labs:
             for t in PAIRS_T0_T1[lab]:
-                tiles.append((BY_TAG[t].name, _output(t, k, picks[k])))
+                tiles.append((_wrap(BY_TAG[t].name), _output(t, k, picks[k])))
         for i, (name, img) in enumerate(tiles):
             ax = axes[i, j]
             ax.axis("off")
             if img is not None:
                 ax.imshow(_rgb(img))
             if j == 0:
-                ax.text(-0.06, 0.5, name, transform=ax.transAxes, rotation=90, va="center", ha="right", fontsize=5)
-        axes[0, j].set_title(STUDY_LABEL[k], fontsize=6)
-    fig.tight_layout(pad=0.2)
-    fig.savefig(path)
-    plt.close(fig)
+                ax.text(-0.06, 0.5, name, transform=ax.transAxes, va="center", ha="right", fontsize=7.5)
+        bb = axes[0, j].get_subplotspec().get_position(fig)
+        fig.text((bb.x0 + bb.x1) / 2, 0.962, _short(k), fontsize=7.5, ha="center", va="bottom")
+    save(fig, path, 250)
     return True
 
 
-def failures(e1: pd.DataFrame, path, per_type: int = 3) -> bool:
-    """Figure 7: examples of each failure mode (invalid types, misaligned, invented structure)."""
-    if not len(e1):
-        return False
-    d = e1[e1["draw"] == 1]
-    groups = []
-    for t in ("photo", "invented", "empty", "refusal"):
-        g = d[d.get("invalid_type", pd.Series(dtype=str)) == t].head(per_type)
-        if len(g):
-            groups.append((t, g))
-    if "shift_grid_px" in d:
-        g = d[d["shift_grid_px"] > C.TOL_OUT_PX].sort_values("shift_grid_px", ascending=False).head(per_type)
-        if len(g):
-            groups.append(("misaligned", g))
-    tiles = []
-    for t, g in groups:
-        for r in g.itertuples():
-            img = _output(r.model, r.study, r.image_id)
-            if img is not None:
-                tiles.append((f"{t}: {BY_TAG[r.model].name if r.model in BY_TAG else r.model}, {STUDY_LABEL[r.study]}",
-                              img))
-    if not tiles:
-        return False
-    cols = per_type
-    rws = int(np.ceil(len(tiles) / cols))
-    fig, axes = plt.subplots(rws, cols, figsize=(2.3 * cols, 2.3 * rws), dpi=170, squeeze=False)
-    for ax in axes.flat:
-        ax.axis("off")
-    for ax, (name, img) in zip(axes.flat, tiles):
-        ax.imshow(_rgb(img))
-        ax.set_title(name, fontsize=5.5)
-    fig.tight_layout(pad=0.3)
-    fig.savefig(path)
-    plt.close(fig)
+# Figure 7 examples (CHANGELOG 70), picked by eye so that each shows its failure plainly; the first outputs the
+# validity rule had flagged included shaded label maps it had misread. (experiment, model, study, image, title, note)
+FAILURES = (
+    ("exp2", "qwen1", "wheat", "Arvalis/ARVALIS_ (10).png", "Photo returned", "almost unchanged; one blue line added"),
+    ("exp2", "nb1", "lesions", "banana_anthracnose_Google_0227.jpg", "Photo painted on", "colour added, background kept"),
+    ("exp2", "kontext", "cells", "fsq_0054", "Scene invented", "none of these cells are in the photo"),
+    ("exp1", "muse2", "lesions", "wheat_head_scab_Baidu_0185.jpg", "Nothing drawn", "diseased heads missed, map left black"),
+    ("exp2", "kontext", "scs", "SCS_SHD_019", "Wrong colour", "rows found, but green instead of magenta"),
+    ("exp1", "mai27", "scs", "SCS_SHD_019", "Shifted", "right shapes, moved up; white: true outline"),
+)
+
+
+def _panel_rows(fig_w: float, blocks: list[dict], tile_max: float, path, heads: tuple[str, ...], dpi: int = 300) -> None:
+    """Blocks two to a row; each a title, up to three tiles under column heads, and a key or note below."""
+    gap, tg = 0.22, 0.05
+    bw = (fig_w - gap) / 2
+    tw = (bw - 2 * tg) / 3
+    rows = [blocks[i:i + 2] for i in range(0, len(blocks), 2)]
+    title_h, line_h, head_h = 0.2, 0.15, 0.17
+
+    def key_lines(b):
+        """Greedy layout of the colour key into lines of (x, colour, text)."""
+        lines, x = [[]], 0.0
+        for n, c in b.get("key", ()):
+            w = 0.14 + 0.058 * len(n) + 0.1
+            if x + w > bw and lines[-1]:
+                lines.append([])
+                x = 0.0
+            lines[-1].append((x, c, n))
+            x += w
+        return lines if b.get("key") else []
+
+    def tile_h(b):
+        return min(tile_max, max(im.shape[0] / im.shape[1] for im in b["tiles"] if im is not None) * tw)
+
+    hs = [title_h + max(tile_h(b) for b in r) + 0.05 + line_h * max(max(len(key_lines(b)), 1) for b in r) + 0.1
+          for r in rows]
+    H = head_h + sum(hs)
+    fig = plt.figure(figsize=(fig_w, H))
+    y = H
+    for i in (0, 1):
+        for c, n in enumerate(heads):
+            fig.text((i * (bw + gap) + c * (tw + tg) + tw / 2) / fig_w, (H - 0.09) / H, n, ha="center", va="center",
+                     fontsize=8, color=INK2)
+    y -= head_h
+    for r, h in zip(rows, hs):
+        th = max(tile_h(b) for b in r)
+        for i, b in enumerate(r):
+            x = i * (bw + gap)
+            sp, _, rest = b["title"].rpartition("|")          # "species|rest": the species name in italics
+            kw = {"fontsize": 8.5, "fontweight": "bold", "va": "center"}
+            tx = x / fig_w
+            if sp:
+                it = fig.text(tx, (y - title_h / 2) / H, sp, style="italic", **kw)
+                tx = it.get_window_extent(fig.canvas.get_renderer()).x1 / fig.bbox.width
+            fig.text(tx, (y - title_h / 2) / H, rest, **kw)
+            if b.get("side"):
+                fig.text((x + bw) / fig_w, (y - title_h / 2) / H, b["side"], fontsize=7.5, va="center", ha="right",
+                         color=INK2)
+            for c, im in enumerate(b["tiles"]):
+                if im is None:
+                    continue
+                ax = fig.add_axes(((x + c * (tw + tg)) / fig_w, (y - title_h - th) / H, tw / fig_w, th / H))
+                ax.axis("off")
+                ax.imshow(im, interpolation="antialiased")
+                ax.set_anchor("N")
+                if c == 2 and b.get("outline") is not None:
+                    ax.contour(b["outline"], levels=[0.5], colors="white", linewidths=0.7)
+            y0 = y - title_h - th - 0.05
+            for li, line in enumerate(key_lines(b)):
+                yy = y0 - line_h * (li + 0.5)
+                for kx, col, n in line:
+                    fig.add_artist(plt.Rectangle(((x + kx) / fig_w, (yy - 0.045) / H), 0.09 / fig_w, 0.09 / H,
+                                                 transform=fig.transFigure, color=[v / 255 for v in col]))
+                    fig.text((x + kx + 0.13) / fig_w, yy / H, n, fontsize=7.5, va="center")
+            if b.get("note"):
+                fig.text(x / fig_w, (y0 - line_h / 2) / H, b["note"], fontsize=7.5, va="center")
+        y -= h
+    save(fig, path, dpi)
+
+
+def _content(img: np.ndarray, m: dict) -> np.ndarray:
+    """The image area of a canvas-shaped picture, without the padding."""
+    x0, y0, x1, y1 = m["box"]
+    sx, sy = img.shape[1] / m["canvas_w"], img.shape[0] / m["canvas_h"]
+    return img[int(y0 * sy):int(round(y1 * sy)), int(x0 * sx):int(round(x1 * sx))]
+
+
+def failures(path) -> bool:
+    """Figure 7: one plain example of each failure mode, as photo, correct answer and what the model returned."""
+    from ..pool import item_dir
+    blocks = []
+    for exp, model, study, iid, title, note in FAILURES:
+        out = _output(model, study, iid)
+        if out is None:
+            return False
+        m = json.loads((item_dir(study, iid) / "item.json").read_text())["mapping"]
+        inp, ref = (_content(x, m) for x in _input_and_reference(study, iid))
+        out = _content(out, m)
+        b = {"title": title, "side": BY_TAG[model].name, "note": f"{STUDY_LABEL[study]}: {note}",
+             "tiles": [_rgb(inp), _rgb(ref), _rgb(out)]}
+        if title == "Shifted":
+            b["outline"] = cv2.resize((ref.max(2) > 127).astype(np.uint8), out.shape[1::-1],
+                                      interpolation=cv2.INTER_NEAREST)
+        blocks.append(b)
+    _panel_rows(TEXT_W, blocks, 1.1, path, ("photo", "correct answer", "model's output"))
     return True
 
 
@@ -177,46 +262,34 @@ def _beyond_tiles(p: dict) -> list:
     return out
 
 
-def _beyond_key(ax, title: str, variant: str, y0: float = 0.62) -> None:
+def _beyond_block(p: dict, title: str, side: str = "") -> dict:
     from ..illustrative import ALL_VARIANTS, SHORT
-    ax.text(0, 0.95, title, fontsize=8, fontweight="bold", va="top", transform=ax.transAxes)
-    for j, (n, (_, c)) in enumerate(zip(SHORT[variant][1], ALL_VARIANTS[variant].palette[1:])):
-        y = y0 - 0.125 * j
-        ax.add_patch(plt.Rectangle((0, y - 0.04), 0.08, 0.08, transform=ax.transAxes, color=[x / 255 for x in c]))
-        ax.text(0.12, y, n, fontsize=7, va="center", transform=ax.transAxes)
+    v = p["variant"]
+    return {"title": title, "side": side, "tiles": _beyond_tiles(p),
+            "key": [(n, c) for n, (_, c) in zip(SHORT[v][1], ALL_VARIANTS[v].palette[1:])]}
 
 
 def beyond_labels(path) -> bool:
-    """Figure S1 (§9.4): every finer-label output of the set fixed in advance."""
+    """Figure S3 (§9.4): every finer-label output of the set fixed in advance."""
     from ..illustrative import SHORT, VARIANTS, panels
     ps = panels("fixed")
     if not ps:
         return False
-    keys = [k for k in VARIANTS if any(p["variant"] == k for p in ps)]
-    fig, axes = plt.subplots(len(keys), 7, figsize=(11.2, 1.62 * len(keys)), dpi=200,
-                             gridspec_kw={"width_ratios": [0.95] + [1] * 6})
-    for a in axes.ravel():
-        a.axis("off")
-    for i, k in enumerate(keys):
-        _beyond_key(axes[i, 0], SHORT[k][0].replace(", one example given", ",\none example given")
-                    .replace("Lesion and healthy", "Lesion and\nhealthy"), k)
-        for b, p in enumerate([p for p in ps if p["variant"] == k][:2]):
-            for c, img in enumerate(_beyond_tiles(p)):
-                if img is not None and (c == 2 or k != "colony_types_oneshot"):   # same plates as the row above
-                    axes[i, 1 + 3 * b + c].imshow(img)
-    for b in range(2):
-        for c, n in enumerate(("input", "standard labels", "finer labels")):
-            axes[0, 1 + 3 * b + c].set_title(n, fontsize=8)
-    fig.tight_layout(pad=0.4)
-    fig.savefig(path)
-    plt.close(fig)
+    blocks = []
+    for k in VARIANTS:
+        for n, p in enumerate([p for p in ps if p["variant"] == k][:2]):
+            b = _beyond_block(p, SHORT[k][0])
+            if k == "colony_types_oneshot":          # same plates as the row above
+                b["tiles"] = [None, None, b["tiles"][2]]
+            blocks.append(b)
+    _panel_rows(TEXT_W, blocks, 1.0, path, ("photo", "standard labels", "finer labels"), 250)
     return True
 
 
-CHOSEN_TITLES = {"tomato_late_blight_google_0221.jpg": "Tomato:\ndisease by organ",
-                 "Peanut_T032_L104_2017.07.13_105501_EED_DPI120.jpg": "Peanut:\nroot orders",
-                 "2024-12-28__23_FG_N-100_4_MV.003": "$\\bf{\\it{F.\\ graminearum}}$:\ncolony zones",
-                 "2024-12-30__30_LE_N-100_3_MV.003": "$\\bf{\\it{L.\\ elongata}}$:\ncolony zones"}
+CHOSEN_TITLES = {"tomato_late_blight_google_0221.jpg": "Tomato: disease by organ",
+                 "Peanut_T032_L104_2017.07.13_105501_EED_DPI120.jpg": "Peanut: root orders",
+                 "2024-12-28__23_FG_N-100_4_MV.003": "Fusarium graminearum|: colony zones",
+                 "2024-12-30__30_LE_N-100_3_MV.003": "Linnemannia elongata|: colony zones"}
 
 
 def beyond_chosen(path) -> bool:
@@ -227,23 +300,9 @@ def beyond_chosen(path) -> bool:
         return False
     first = lambda k: next(p for p in fx if p["variant"] == k)  # noqa: E731
     ps = [(p, CHOSEN_TITLES[p["image_id"]]) for p in ch] + [
-        (first("wheat_awns"), "Wheat:\nawns and spike"), (first("colony_types"), "Mixed plate:\ntwo colony types")]
-    fig, axes = plt.subplots(3, 8, figsize=(11.6, 4.75), dpi=220, gridspec_kw={"width_ratios": [0.95, 1, 1, 1] * 2})
-    for a in axes.ravel():
-        a.axis("off")
-    for n, (p, title) in enumerate(ps):
-        i, o = n // 2, 4 * (n % 2)
-        _beyond_key(axes[i, o], title, p["variant"], 0.60)
-        for c, img in enumerate(_beyond_tiles(p)):
-            if img is not None:
-                axes[i, o + 1 + c].imshow(img)
-                axes[i, o + 1 + c].set_anchor("N")
-    for b in (0, 4):
-        for c, n in enumerate(("input", "standard labels", "finer labels")):
-            axes[0, b + 1 + c].set_title(n, fontsize=8)
-    fig.tight_layout(pad=0.4)
-    fig.savefig(path)
-    plt.close(fig)
+        (first("wheat_awns"), "Wheat: awns and spike"), (first("colony_types"), "Mixed plate: two colony types")]
+    _panel_rows(TEXT_W, [_beyond_block(p, title) for p, title in ps], 1.12, path,
+                ("photo", "standard labels", "finer labels"))
     return True
 
 
@@ -258,7 +317,7 @@ def all_gallery(fig_dir=None) -> list[str]:
     e2 = pd.read_csv(sc / "exp2.csv", dtype={"image_id": str}) if (sc / "exp2.csv").is_file() else pd.DataFrame()
     if what_changed(e1, e2, fig_dir / "fig4_what_changed.png"):
         made.append("fig4_what_changed.png")
-    if failures(e1, fig_dir / "fig7_failures.png"):
+    if failures(fig_dir / "fig7_failures.png"):
         made.append("fig7_failures.png")
     if beyond_chosen(fig_dir / "fig8_beyond.png"):
         made.append("fig8_beyond.png")

@@ -674,7 +674,7 @@
       h("h2", {}, "Tiers and intervals"),
       h("p", {}, "With ten images per study, small differences are uncertain. Every score has a 95% interval from resampling the images, and models whose rank intervals overlap share a tier."),
       h("h2", {}, "Pre-registration"),
-      h("p", {}, "The images, prompts, scoring code and analysis were frozen and registered before any benchmark call", B.osf ? [" (", h("a", { href: B.osf }, "OSF registration"), ")"] : null, ". Every later change is logged with its reason. Three calls that returned an error were retried once; their outputs carry a \"retry\" tag."),
+      h("p", {}, "The images, prompts, scoring code and analysis were frozen and registered before any benchmark call", B.osf ? [" (", h("a", { href: B.osf }, "OSF registration"), ")"] : null, ". Every later change is logged with its reason. Calls that returned an error were retried once; their outputs carry a \"retry\" tag. Root anatomy was run again after we found that the registered prompt did not tell the models that cell walls count as background; only the corrected results are shown here, and the paper's supplement gives both."),
       h("h2", {}, "Caveats"),
       h("ul", {}, h("li", {}, "Images come from public datasets, so models may have seen them in training."), h("li", {}, "Hosted models bundle the model, the provider and the image codec; results describe the system as called."),
         h("li", {}, "Prices are as billed, or the list price where the provider reported none, and change often."), h("li", {}, "The prompts were developed with Nano Banana 3, which may favour it."), h("li", {}, "The same model can score quite differently on a second try, so do not read much into one image.")),

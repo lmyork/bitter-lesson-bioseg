@@ -38,12 +38,50 @@ DEFINITIONS = {
 }
 
 
+# Study texts that replaced a registered one after the freeze (CHANGELOG 72-73): (version, text). The registered
+# anatomy text above never said that the reference colours only cell interiors and leaves the walls as background.
+# The pilot (pre-flight, cross-provider check) ran with the registered text and keeps it.
+REVISED = {
+    "anatomy": (2, "\n".join((
+        "This is a stained cross-section of a cereal root, showing individual cells and their walls. Label at"
+        " the level of cells: fill only the inside (lumen) of each cell with the colour of its tissue, and "
+        "leave every cell wall and every gap between cells black, so that neighbouring cells stay separate. "
+        "The bright lines in the photo are cell walls and must be black in the map, at their full thickness: "
+        "where walls are thick and bright, the coloured cell interiors are small dots with wide black between"
+        " them.",
+        "Some images are close-ups in which the outer edge of the root is not visible. Then the large bright "
+        "ring is the edge of the stele, not the epidermis: everything inside it belongs to the stele, the "
+        "cells outside it are cortex, and epidermis and sclerenchyma are not used unless they are really in "
+        "view.",
+        "Tissues, from the outside in:",
+        "- epidermis: only the single outermost row of cells.",
+        "- sclerenchyma: the few layers of small, thick-walled cells directly under the epidermis. This band "
+        "is often the brightest part of the outer root. It is not epidermis.",
+        "- cortex: all the larger, thin-walled cells between the sclerenchyma and the endodermis. Large, "
+        "round, intact cells are cortex, however dark they look.",
+        "- aerenchyma: only large, irregular holes in the cortex where several neighbouring cells have broken"
+        " down. Many sections have none; if there are none, do not use this colour.",
+        "- endodermis: the thin, dark layer lying directly against the outside of the bright stele edge, "
+        "between that edge and the cortex. Paint it as one solid, unbroken line, one narrow cell wide, "
+        "covering its walls too. It is the only tissue painted as a solid line.",
+        "- metaxylem: only the largest round openings in the stele, arranged in one ring.",
+        "- vascular bundle: the small, separate groups of openings in a ring between the metaxylem and the "
+        "endodermis, much smaller than the metaxylem. Paint them as small separate spots, never as a "
+        "continuous band.",
+        "- stele tissue: every other cell inside the endodermis, both in the centre and in the bright, thick-"
+        "walled tissue around and between the metaxylem vessels.",
+        "Outside the section is background.",
+    ))),
+}
+
+
 def _rgb(c) -> str:
     return f"RGB {c[0]}, {c[1]}, {c[2]}"
 
 
-def build(study: str) -> tuple[str, str, int]:
-    """Prompt text for a study; returns (text, sha256, template version)."""
+def build(study: str, registered: bool = False) -> tuple[str, str, int]:
+    """Prompt text for a study; returns (text, sha256, version). registered=True gives the text frozen before the
+    benchmark, where a study's text was revised later."""
     a = get(study) if study != "colonies" else get(study, allow_demo=True)
     t = a.task
     lines = []
@@ -65,11 +103,15 @@ def build(study: str) -> tuple[str, str, int]:
                      f"blob in pure {_rgb(col)}, matching its position and size. Keep touching colonies apart with a "
                      f"thin black gap. Colonies of every kind are painted the same colour. The plate, agar, rim, labels "
                      f"and everything else are background.")
-    if study in DEFINITIONS:
+    version = VERSION[t]
+    if study in REVISED and not registered:
+        version, text = REVISED[study]
+        lines.append(text)
+    elif study in DEFINITIONS:
         lines.append(DEFINITIONS[study])
     lines.append(COMMON)
     text = "\n".join(lines)
-    return text, hashlib.sha256(text.encode()).hexdigest(), VERSION[t]
+    return text, hashlib.sha256(text.encode()).hexdigest(), version
 
 
 def all_prompts() -> dict[str, dict]:

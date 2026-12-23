@@ -32,7 +32,7 @@ STUDY_BLURB = {
     "wheat": "Field photos of wheat canopies. Colour every pixel as head, stem, leaf or background.",
     "rosettes": "Top-down photos of Arabidopsis rosettes. Give every leaf its own colour.",
     "cells": "Microscope images of leaf epidermis. Give every pavement cell and stoma its own colour.",
-    "lesions": "Photos of diseased leaves. Mark the lesions against healthy tissue and background.",
+    "lesions": "Photos of diseased plants. Mark the lesions against healthy tissue and background.",
     "anatomy": "Microscope cross-sections of pearl millet and sorghum roots. Colour nine tissue types.",
     "prmi": "Minirhizotron images of roots growing in soil. Mark root against soil.",
     "veins": "Cleared leaves of many tree species. Trace the vein network inside the annotated region.",

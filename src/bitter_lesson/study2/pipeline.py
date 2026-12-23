@@ -184,6 +184,9 @@ def analyse_all(n_boot: int = C.N_BOOT, products: bool = True) -> None:
     index.build()                                    # output/study2/outputs.csv, one row per output
     from .analysis import exploratory
     exploratory.run()                                # exploratory analyses and figures (CHANGELOG 69)
+    from . import replaced
+    if replaced.ARCHIVE.is_dir():
+        replaced.compare()                           # root anatomy with the registered prompt (CHANGELOG 73)
     if products:
         finish()
 

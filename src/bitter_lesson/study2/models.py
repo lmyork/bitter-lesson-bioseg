@@ -186,9 +186,10 @@ def body(m: Model, prompt: str, image_uri: str, aspect: str, seed: int | None, e
 _apply_pilot_files()
 
 
-# Release months of the current models that have an earliest counterpart (public announcements, checked
-# 2026-12-21; CHANGELOG 67). Other models carry their month in `Model.release` where it is known.
-RELEASED = {"nb3": "2026-12", "gpt26s": "2026-11", "seedream55": "2026-11", "flux31": "2026-12", "qwen3": "2026-07"}
+# Release months of the current models (public announcements, checked 2026-12-21 and 2026-12-22; CHANGELOG 67, 74).
+# MAI Image 2.7 and HY-Image 3.5 are dated by their public preview. Other models carry their month in `Model.release`.
+RELEASED = {"nb3": "2026-12", "gpt26s": "2026-11", "seedream55": "2026-11", "flux31": "2026-12", "qwen3": "2026-07",
+            "grok2": "2026-08", "hy35": "2026-09", "mai27": "2026-10", "minimax3": "2026-11", "muse2": "2026-12"}
 
 
 def release_month(tag: str) -> str | None:

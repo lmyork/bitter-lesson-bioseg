@@ -128,11 +128,15 @@ def _model_for(j: Job):
     return ORIGINAL[j.model] if j.experiment in PILOT else None
 
 
+def _prompt_for(j: Job) -> str:
+    """The pilot ran, and is re-scored, with the registered text; the benchmark uses the current one (CHANGELOG 73)."""
+    return build_prompt(j.study, registered=j.experiment in PILOT)[0]
+
+
 def run(experiments: list[str], client: Client, workers: int = 6, log=print, models: list[str] | None = None) -> dict:
     sel = load_selection()
     jobs = [j for e in experiments for j in jobs_for(e, sel) if not models or j.model in models]
     blocks = schedule(jobs)
-    prompts = {k: build_prompt(k)[0] for k in sel["studies"]}
     stop = threading.Event()
     done = {"ok": 0, "failed": 0, "cached": 0}
 
@@ -141,7 +145,7 @@ def run(experiments: list[str], client: Client, workers: int = 6, log=print, mod
             return
         rec, _, png = load_prepared(j.study, j.image_id, j.arm)
         try:
-            r = client.call(j.model, prompts[j.study], png, rec["mapping"]["aspect"], j.draw,
+            r = client.call(j.model, _prompt_for(j), png, rec["mapping"]["aspect"], j.draw,
                             label=f"{j.experiment}/{j.study}/{j.image_id}/{j.arm}", model=_model_for(j))
         except BudgetExceeded as e:
             log(f"BUDGET STOP: {e}")
@@ -177,14 +181,13 @@ def score_experiment(experiment: str, client: Client, out_csv=None, jpeg_rescore
     """Score every job of an experiment from the call cache (no new calls)."""
     sel = load_selection()
     pos = {(k, r["image_id"]): r for k, s in sel["studies"].items() for r in s["sequence"] + s["dev"] + s["reserves"]}
-    prompts = {k: build_prompt(k)[0] for k in sel["studies"]}
     rows = []
     for j in jobs_for(experiment, sel):
         rec, ref, png = load_prepared(j.study, j.image_id, j.arm)
         base_rec = json.loads((item_dir(j.study, j.image_id, "base") / "item.json").read_text())
         m = Mapping.from_dict(rec["mapping"])
         cached = Client(client.keys, client.ledger, client.out_root, client.drops, dry=True)
-        r = cached.call(j.model, prompts[j.study], png, m.aspect, j.draw, model=_model_for(j))
+        r = cached.call(j.model, _prompt_for(j), png, m.aspect, j.draw, model=_model_for(j))
         if not r.record.get("ok") and r.record.get("error") == "dry run":
             continue  # not run
         data = r.data
@@ -211,12 +214,11 @@ def missing_jobs(experiment: str, sel: dict | None = None) -> list[Job]:
     """Planned jobs with no cached record (neither an output nor a recorded model failure). Analysis and
     publication refuse to run while any remain; a rerun of `run` fills them (cached calls are free)."""
     sel = sel or load_selection()
-    prompts = {k: build_prompt(k)[0] for k in sel["studies"]}
     dry = Client({}, None, dry=True)
     out = []
     for j in jobs_for(experiment, sel):
         rec, _, png = load_prepared(j.study, j.image_id, j.arm)
-        r = dry.call(j.model, prompts[j.study], png, rec["mapping"]["aspect"], j.draw, model=_model_for(j))
+        r = dry.call(j.model, _prompt_for(j), png, rec["mapping"]["aspect"], j.draw, model=_model_for(j))
         if r.record.get("error") == "dry run":
             out.append(j)
     return out

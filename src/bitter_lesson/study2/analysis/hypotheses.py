@@ -104,12 +104,14 @@ def family_b(e1: pd.DataFrame) -> dict:
 
 
 def retried_errors() -> set:
-    """(model, study, image) of Experiment 1 calls that returned a non-transport error (4xx) and were retried."""
+    """(model, study, image) of Experiment 1 calls that returned a non-transport error (4xx) and were retried. A call
+    whose output is no longer in the benchmark (the registered anatomy prompt, CHANGELOG 73) is left out."""
     from ..release import parse_label
     f, out = C.RUNS / "retries.jsonl", set()
     for r in map(json.loads, f.read_text().splitlines()) if f.is_file() else ():
         exp, study, iid, _ = parse_label(r["label"])
-        if exp == "exp1" and "HTTP 4" in r["previous_error"]:
+        kept = (C.RUNS / "calls" / r["model"] / r["cache_key"][:2] / f"{r['cache_key']}.json").is_file()
+        if kept and exp == "exp1" and "HTTP 4" in r["previous_error"]:
             out.add((r["model"], study, iid))
     return out
 

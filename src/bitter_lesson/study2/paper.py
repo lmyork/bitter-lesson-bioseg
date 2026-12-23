@@ -24,9 +24,16 @@ def _tex(s) -> str:
     return re.sub(r"([&%$#_{}])", r"\\\1", str(s)).replace("§", r"\S")
 
 
+def _minus(s: str) -> str:
+    """A true minus sign, in text or math."""
+    return s.replace("-", r"\ensuremath{-}")
+
+
 def _n(x, d=2) -> str:
     try:
-        return PENDING if x is None or pd.isna(x) else f"{float(x) + 0.0:.{d}f}".replace("-0." + "0" * d, "0." + "0" * d)
+        if x is None or pd.isna(x):
+            return PENDING
+        return _minus(f"{float(x) + 0.0:.{d}f}".replace("-0." + "0" * d, "0." + "0" * d))
     except (TypeError, ValueError):
         return PENDING
 
@@ -83,9 +90,9 @@ def numbers(res: dict, card: pd.DataFrame, simulated: bool) -> dict[str, str]:
         pass
     try:  # held-out by-eye agreement of the validity rule (CHANGELOG 53)
         ea = json.loads((C.OUT / "calibration" / "eye_agreement.json").read_text())
-        n["EyeAgreement"] = f"{100 * ea['agreement']:.0f}\\%"
+        n["EyeAgreement"], n["EyeN"] = f"{100 * ea['agreement']:.0f}\\%", str(ea["n"])
     except Exception:  # noqa: BLE001
-        n["EyeAgreement"] = PENDING
+        n["EyeAgreement"] = n["EyeN"] = PENDING
     n.setdefault("FloorMaxRaw", PENDING)
     n.setdefault("FloorMaxStudy", PENDING)
     n["HoneP"] = _p(h1.get("p"))
@@ -121,8 +128,8 @@ def numbers(res: dict, card: pd.DataFrame, simulated: bool) -> dict[str, str]:
         if ps:
             hi, lo = max(ps, key=ps.get), min(ps, key=ps.get)
             rest = [v for s, v in ps.items() if s != hi]
-            n.update({f"{tag}MaxStudy": _study(hi), f"{tag}Max": f"{ps[hi]:+.2f}", f"{tag}MinStudy": _study(lo),
-                      f"{tag}Min": f"{ps[lo]:+.2f}", f"{tag}Rest": _n(sum(rest) / len(rest)),
+            n.update({f"{tag}MaxStudy": _study(hi), f"{tag}Max": _minus(f"{ps[hi]:+.2f}"), f"{tag}MinStudy": _study(lo),
+                      f"{tag}Min": _minus(f"{ps[lo]:+.2f}"), f"{tag}Rest": _n(sum(rest) / len(rest)),
                       f"{tag}NDown": str(sum(v < 0 for v in ps.values()))})
         c = h.get("ci95") or [None, None]
         n.update({f"{tag}Est": _n(h.get("estimate")), f"{tag}Lo": _n(c[0]), f"{tag}Hi": _n(c[1]),
@@ -175,15 +182,21 @@ def _results_text(res: dict, h1: dict, B: dict, Cc: dict) -> dict[str, str]:
         pv = [f["p_two_sided"] for f in (mm.get("fits") or {}).values() if f.get("converged")]
         n[tag + "Lo"], n[tag + "Hi"] = (_n(min(pv)), _n(max(pv))) if pv else (PENDING, PENDING)
     try:
-        mbs = pd.read_csv(C.OUT / "analysis" / "model_by_study.csv")
-        m = mbs[mbs["model"].isin(T1)].groupby("study")["mean"].mean().sort_values()
+        # on the skill scale: raw scores cannot be compared across studies (CHANGELOG 71)
+        bs = pd.read_csv(C.OUT / "analysis" / "bench_scores.csv", usecols=["study", "model", "overall"])
+        mbs = bs[bs["model"].isin(T1)].groupby(["model", "study"], as_index=False)["overall"].mean()
+        m = mbs.groupby("study")["overall"].mean().sort_values()
         fmt = lambda ss: _names_plain([f"{_study(k)} ({m[k]:.2f})" for k in ss])
         n["StudiesEasy"] = fmt(list(m.index[::-1][:3]))
         n["StudiesHard"] = fmt(list(m.index[:3]))
-        bm = mbs[mbs["model"].isin(T1)].groupby("study")["mean"].max()[list(m.index[::-1][:3])]
+        n["StudiesUsable"] = fmt(list(m.index[::-1][:5]))
+        n["StudyHardest"], n["HardestSkill"] = _study(m.index[0]), f"{m.iloc[0]:.2f}"
+        n["AnatomySkill"] = f"{m['anatomy']:.2f}"
+        bm = mbs.groupby("study")["overall"].max()[list(m.index[::-1][:5])]
         n.update(EasyBestLo=f"{bm.min():.2f}", EasyBestHi=f"{bm.max():.2f}")
     except Exception:  # noqa: BLE001
-        n.update(StudiesEasy=PENDING, StudiesHard=PENDING, EasyBestLo=PENDING, EasyBestHi=PENDING)
+        n.update(StudiesEasy=PENDING, StudiesHard=PENDING, EasyBestLo=PENDING, EasyBestHi=PENDING, StudiesUsable=PENDING,
+                 StudyHardest=PENDING, HardestSkill=PENDING, AnatomySkill=PENDING)
     try:  # what the earliest models returned (Experiment 2, base arm), from the per-output tracking file
         o = pd.read_csv(C.OUT / "outputs.csv", low_memory=False, usecols=["experiment", "model", "arm",
                                                                          "output_type"])
@@ -209,7 +222,6 @@ def _results_text(res: dict, h1: dict, B: dict, Cc: dict) -> dict[str, str]:
                   "TzeroPhotoWorstN", "TzeroN", "TzeroAllMap"):
             n[k] = PENDING
     sec = res.get("secondary") or {}
-    rz = (((res.get("family_A_sensitivity") or {}).get("retried_zero") or {}).get("H1") or {}).get("n_studies_positive")
     cs = C.OUT / "scores" / "illustrative_chosen.csv"
     cs = pd.read_csv(cs) if cs.is_file() else pd.DataFrame(columns=["variant"])
     tom, sts = cs[cs["variant"] == "organ_lesions"], cs[(cs["variant"] == "standard")]
@@ -229,7 +241,24 @@ def _results_text(res: dict, h1: dict, B: dict, Cc: dict) -> dict[str, str]:
             g = d[d["study"] == k]
             n[f"Rel{nm}Theirs"], n[f"Rel{nm}Ours"] = _n(g["released_iou"].mean()), _n(g["nb3_iou"].mean())
             n[f"Rel{nm}Wins"] = str(int((g["released_iou"] > g["nb3_iou"]).sum()))
-    n["HoneBestNRetryZero"] = str(max(rz.values())) if rz else PENDING
+    rd = [v["score_diff_twin_minus_chosen"] for v in (sec.get("route_differences") or {}).values()]
+    rn = sum(v["n"] for v in rd)
+    n["RouteAbs"] = _n(sum(v["n"] * v["mean_abs"] for v in rd) / rn) if rn else PENDING
+    n["NRoutes"] = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"][len(rd)] if rd else PENDING
+    for key, tag in (("H3a", "PartFga"), ("H3b", "PartFgb")):
+        h = (B.get("partial_fg_pct") or {}).get(key) or {}
+        c = h.get("ci_rho") or [None, None]
+        n.update({f"{tag}Rho": _n(h.get("rho")), f"{tag}Lo": _n(c[0]), f"{tag}Hi": _n(c[1])})
+    p2 = {k: min(1.0, 2 * B[k]["p_one_sided"]) for k in ("H3a", "H3b") if (B.get(k) or {}).get("p_one_sided") is not None}
+    if len(p2) == 2:
+        from .analysis.stats import holm
+        n["HthreebTwoSided"] = _p(holm(p2)["H3b"]["p_holm"])
+    else:
+        n["HthreebTwoSided"] = PENDING
+    bl = ((res.get("family_A") or {}).get("H2") or {}).get("by_lab") or {}
+    n["HtwoLabLo"], n["HtwoLabHi"] = (_n(min(bl.values())), _n(max(bl.values()))) if bl else (PENDING, PENDING)
+    n["HtwoImages"] = str(max((((res.get("family_A") or {}).get("H2") or {}).get("n_pairs") or {0: 0}).values()) or PENDING)
+    n.update(_replaced_text(res))
     n["RepeatAbs"] = _n(((sec.get("repeatability") or {}).get("all") or {}).get("mean_abs"))
     sd = [v.get("same_seed_identical_bytes") for v in (sec.get("seed_reproducibility") or {}).values()]
     n["SeedN"] = str(len(sd)) if sd and not any(sd) else PENDING
@@ -238,8 +267,76 @@ def _results_text(res: dict, h1: dict, B: dict, Cc: dict) -> dict[str, str]:
     return n
 
 
-EXPLORATORY_KEYS = ("ProgYear ProgLo ProgHi ProgR ProgNModels ProgNImages NImproved NPairsLS Declined GainEasy GainHard "
-                    "GainMax GainMaxStudy GainMin GainMinStudy GainRho VarStudy VarImage VarStudyImage VarModel "
+def _replaced_text(res: dict) -> dict[str, str]:
+    """Macros on the root anatomy results of the registered prompt (replaced.py, CHANGELOG 73)."""
+    keys = ("AnatOld AnatNew AnatGain AnatGainLo AnatGainHi AnatNUp AnatOldSkill AnatNewSkill AnatTzeroOld AnatTzeroNew "
+            "AnatNArchived AnatWallPct AnatNMoreNb").split()
+    n = dict.fromkeys(keys, PENDING)
+    f = C.OUT / "analysis" / "anatomy_prompt.json"
+    if not f.is_file():
+        return n
+    x = json.loads(f.read_text())
+    al = {r["experiment"]: r for r in x["rows"] if r["model"] == "all"}
+    a, z = al["exp1"], al["exp2"]
+    up = sum(r["change"] > 0 for r in x["rows"] if r["experiment"] == "exp1" and r["model"] != "all")
+    n.update(AnatOld=_n(a["old"]), AnatNew=_n(a["new"]), AnatGain=_n(a["change"]), AnatGainLo=_n(a["lo"]), AnatGainHi=_n(a["hi"]),
+             AnatNUp=str(up), AnatOldSkill=_n(a["old_skill"]), AnatNewSkill=_n(a["new_skill"]), AnatTzeroOld=_n(z["old"]),
+             AnatTzeroNew=_n(z["new"]), AnatNArchived=str(x["n_archived"]),
+             AnatWallPct=f"{100 * x['wall_share']:.0f}")
+    e1 = {r["model"]: r["change"] for r in x["rows"] if r["experiment"] == "exp1" and r["model"] != "all"}
+    n["AnatNMoreNb"] = ["none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"][
+        sum(round(v, 2) > round(e1["nb3"], 2) for m, v in e1.items() if m != "nb3")]   # as printed in the table
+    return n
+
+
+def anatomy_prompt_table() -> str:
+    """Supplement: root anatomy with the registered and the corrected prompt, per model."""
+    from .models import BY_TAG, MODELS
+    f = C.OUT / "analysis" / "anatomy_prompt.json"
+    if not f.is_file():
+        return r"\textit{Pending.}" + "\n"
+    x = {(r["experiment"], r["model"]): r for r in json.loads(f.read_text())["rows"]}
+    line = lambda nm, r: (f"{nm} & {_n(r['old'])} & {_n(r['new'])} & {_n(r['change'])} & {_n(r['lo'])} to {_n(r['hi'])}" + r"\\")  # noqa: E731
+    L = [r"\begin{tabular}{@{}lrrrl@{}}", r"\toprule", r"Model & Registered & Corrected & Change & 95\% CI" + r"\\"]
+    for e, title in (("exp1", "Current models, ten images"), ("exp2", "Earliest models, five images"),
+                     ("refs", "Open-weight references, ten images")):
+        L += [r"\midrule", r"\multicolumn{5}{@{}l}{\textit{" + title + "}}" + r"\\"]
+        L += [line(_tex(BY_TAG[m.tag].name), x[(e, m.tag)]) for m in MODELS if (e, m.tag) in x]
+        L.append(line("Mean", x[(e, "all")]))
+    return "\n".join(L + [r"\bottomrule", r"\end{tabular}"]) + "\n"
+
+
+def before_after_table(res: dict, card: pd.DataFrame) -> str:
+    """Supplement: the main results with the root anatomy outputs of the registered and the corrected prompt."""
+    from .models import BY_TAG
+    f = C.PREREG / "registered_prompt_results.json"
+    if not f.is_file() or not res or not len(card):
+        return r"\textit{Pending.}" + "\n"
+    b, A, B, K = json.loads(f.read_text()), res["family_A"], res["family_B"], res["family_C"]
+    v = lambda ok: "held" if ok else "did not hold"  # noqa: E731
+    iv = lambda e, c: f"{_n(e)} ({_n(c[0])} to {_n(c[1])})"  # noqa: E731
+    h1 = lambda h: f"{v(h['holds'])}; best {max(h['n_studies_positive'].values())} of {len(C.STUDIES)} studies"  # noqa: E731
+    rows = [("H1, breadth", h1(b["H1"]), h1(A["H1"])),
+            ("H2, current minus earliest", iv(b["H2"]["estimate"], b["H2"]["ci95"]) + f", {v(b['holm_A']['H2']['reject'])}",
+             iv(A["H2"]["estimate"], A["H2"]["ci95"]) + f", {v(A['holm']['H2']['reject'])}")]
+    for k, nm in (("H3a", "H3a, target fineness ($\\rho$)"), ("H3b", "H3b, colour separation ($\\rho$)")):
+        rows.append((nm, iv(b[k]["rho"], b[k]["ci_rho"]) + f", {v(b['holm_B'][k]['reject'])}",
+                     iv(B[k]["rho"], B[k]["ci_rho"]) + f", {v(B['holm'][k]['reject'])}"))
+    for k, nm in (("H4", "H4, zoom"), ("H5p", "H5$'$, noise")):
+        rows.append((nm, iv(b[k]["estimate"], b[k]["ci95"]) + f", {v(b['holm_C'][k]['reject'])}",
+                     iv(K[k]["estimate"], K[k]["ci95"]) + f", {v(K['holm'][k]['reject'])}"))
+    new = dict(zip(card["model"], card["overall"]))
+    top = lambda d: ", ".join(f"{_tex(BY_TAG[m].name)} {_n(d[m])}" for m in sorted((m for m in d if m in BY_TAG), key=d.get, reverse=True)[:3])  # noqa: E731
+    rows.append(("Highest overall skill", top(b["overall_skill"]), top(new)))
+    return "\n".join([r"\begin{tabular}{@{}lp{0.36\linewidth}p{0.36\linewidth}@{}}", r"\toprule",
+                      r"Result & Registered prompt & Corrected prompt" + r"\\", r"\midrule",
+                      *[" & ".join(r) + r"\\" for r in rows], r"\bottomrule", r"\end{tabular}"]) + "\n"
+
+
+EXPLORATORY_KEYS = ("ProgYear ProgLo ProgHi ProgR ProgNModels ProgNImages NImproved NPairsLS Declined ProgOlsLo ProgOlsHi "
+                    "ProgLabLo ProgLabHi ProgLooLo ProgLooHi HtwoSkill GainMax GainMaxStudy GainMin GainMinStudy GainTop GainBottom GainStartRho GainStartP "
+                    "ProgClLo ProgClHi ProgNLabs GainMaxCI GainMinCI VeinBelow VeinN VeinTol MPLo MPHi ColonyStart NImprovedSkill BelowFloor BelowFloorN BelowFloorLo BelowFloorHi AboveCeil PhotoUnchanged "
+                    "SeedSame SeedNear SeedNearMax InflLo InflHi InflMean BoTNImages VarRest VarStudy VarImage VarStudyImage VarModel "
                     "VarModelStudy CrossR BoTN BoTNModels BoTFirst BoTBest BoTNbFirst BoTNbBest BestSingle BestPerImage "
                     "BreadthTop BreadthTopN BreadthTopShown MCSeeds MCModel MCModelPct MCHoldPct SignFourP SignFiveP "
                     "SignFourHolmP SignFiveHolmP JpegPngN JpegPngMeanAbs DoseAttained DoseN").split()
@@ -261,15 +358,40 @@ def _exploratory_text(res: dict, simulated: bool) -> dict[str, str]:
     dec = [d.split("/") for d in x["declined"]]
     n["Declined"] = _names_plain([f"{_tex(lab)} on {_study(s)}" for lab, s in dec]) if dec else "none"
     g = x["gains"]
-    n.update(GainEasy=_n(g["easy_mean"]), GainHard=_n(g["hard_mean"]), GainMax=_n(g["max"]),
-             GainMaxStudy=_study(g["max_study"]), GainMin=_n(g["min"]), GainMinStudy=_study(g["min_study"]),
-             GainRho=_n(g["spearman_gain_vs_level"]))
+    gci = x["gain_ci"]
+    rng = lambda k: f"{_n(gci[k][0])} to {_n(gci[k][1])}"  # noqa: E731
+    lst = lambda ks: _names_plain([f"{_study(k)} ({_n(g['per_study'][k])}, {rng(k)})" for k in ks])  # noqa: E731
+    u = x["usable"]
+    n.update(ProgClLo=_n(pr["ci95_labs"][0]), ProgClHi=_n(pr["ci95_labs"][1]), ProgNLabs=str(pr["n_labs"]),
+             GainMaxCI=rng(g["top"][0]), GainMinCI=rng(g["bottom"][0]), VeinBelow=str(u["vein_below_floor"]),
+             VeinN=str(u["vein_n"]), VeinTol=_n(u["vein_tol_f1_nb3"]), MPLo=_n(u["mp_min"], 1), MPHi=_n(u["mp_max"], 1))
+    n.update(ProgOlsLo=_n(pr["ci95_models"][0]), ProgOlsHi=_n(pr["ci95_models"][1]),
+             ProgLabLo=_n(min(pr["lab_rate"].values())), ProgLabHi=_n(max(pr["lab_rate"].values())),
+             ProgLooLo=_n(pr["leave_one_lab_out"][0]), ProgLooHi=_n(pr["leave_one_lab_out"][1]),
+             HtwoSkill=_n(g["mean_skill_change"]), GainTop=lst(g["top"]), GainBottom=lst(g["bottom"]),
+             GainStartRho=_n(g["spearman_gain_vs_start"]), GainStartP=_p(g["p_gain_vs_start"]),
+             GainMax=_n(max(g["per_study"].values())), GainMaxStudy=_study(g["top"][0]),
+             GainMin=_n(min(g["per_study"].values())), GainMinStudy=_study(g["bottom"][0]),
+             ColonyStart=_n(g["start"]["colonies"]), NImprovedSkill=str(g["n_improved_skill"]))
+    fc = x["floor_ceiling"]
+    n.update(BelowFloor=str(fc["below_floor"]), BelowFloorN=f"{fc['n']:,}", BelowFloorLo=pct(fc["below_floor_min"]),
+             BelowFloorHi=pct(fc["below_floor_max"]), AboveCeil="none" if not fc["above_ceiling"] else str(fc["above_ceiling"]),
+             PhotoUnchanged=_n(fc.get("unchanged_photo_skill")))
+    sp = {t: v["same_seed"] for t, v in x["seed_pixels"].items() if v.get("same_seed") is not None}
+    near = {t: v for t, v in sp.items() if 0 < v < 0.5 * (x["seed_pixels"][t].get("new_seed") or 0) and v < 5}
+    n.update(SeedSame=_tex(_names(sorted(t for t, v in sp.items() if v == 0))), SeedNear=_tex(_names(sorted(near))),
+             SeedNearMax=_n(max(near.values()), 1) if near else PENDING)
+    sim = C.OUT / "checks" / "simulations.json"
+    if sim.is_file():
+        inf = [r["inflation"] for r in json.loads(sim.read_text()).get("h3_inflation", [])]
+        if inf:
+            n.update(InflLo=_n(min(inf)), InflHi=_n(max(inf)), InflMean=_n(sum(inf) / len(inf)))
     v = x["variance"]
     n.update(VarStudy=pct(v["study"]), VarImage=pct(v["image_within_study"]),
              VarStudyImage=pct(v["study"] + v["image_within_study"]), VarModel=pct(v["model"]),
-             VarModelStudy=pct(v["model_x_study"]), CrossR=_n(v["cross_model_image_r"]))
+             VarModelStudy=pct(v["model_x_study"]), VarRest=pct(v["remainder"]), CrossR=_n(v["cross_model_image_r"]))
     b = x["best_of_two"]
-    n.update(BoTN=str(b["n"]), BoTNModels=str(b["n_models"]), BoTFirst=_n(b["first"]), BoTBest=_n(b["best"]),
+    n.update(BoTN=str(b["n"]), BoTNImages=str(b["n_images"]), BoTNModels=str(b["n_models"]), BoTFirst=_n(b["first"]), BoTBest=_n(b["best"]),
              BoTNbFirst=_n(b["nb3_first"]), BoTNbBest=_n(b["nb3_best"]), BestSingle=_n(b["best_single_model"]),
              BestPerImage=_n(b["best_model_per_image"]))
     br = x["breadth"]
@@ -487,6 +609,8 @@ def build(simulated: bool = False) -> str:
     (MS / "table_models.tex").write_text(models_table())
     (MS / "table_deviations.tex").write_text(deviations_table())
     (MS / "table_secondary.tex").write_text(secondary_table(res))
+    (MS / "table_anatomy_prompt.tex").write_text(anatomy_prompt_table())
+    (MS / "table_before_after.tex").write_text(before_after_table({} if simulated else res, card))
     if not simulated:
         (MS / "table_published.tex").write_text(published_table())
     (MS / "table_illustrative.tex").write_text(illustrative_table(res))

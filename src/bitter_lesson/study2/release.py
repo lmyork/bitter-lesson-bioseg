@@ -11,13 +11,14 @@ Hugging Face dataset repository:
   references/<study>/<id>__<arm>.png     labels: 8-bit class index (semantic, binary, thin) or 16-bit instance
                                          id (instance); colonies: references/<study>/<id>__<arm>.json (boxes)
   references/<study>/<id>__<arm>_roi.png scored region, where the dataset defines one
-  prompts/<study>.txt  the frozen prompt per study
+  prompts/<study>.txt  the prompt per study (anatomy_registered.txt: the one it replaced)
   outputs/<model>/<study>/<id>__<arm>__d<draw>.<png|jpg|webp>   raw model output bytes, unmodified
   outputs.csv          one row per output: ids, call metadata, file path and SHA-256, validity, primary score
                        (as scored and as decoded), floor, ceiling and skill (index.py)
   calls.csv            every call: experiment, model, provider, endpoint, settings, seed, cost, latency,
                        version string, returned format and size, error (no keys are ever recorded)
   superseded_calls/, retries.jsonl   the first attempt of every retried call, its error and why it was retried
+  replaced_calls/      root anatomy outputs of the registered prompt, replaced by the corrected prompt's (CHANGELOG 73)
   scores/, anchors/, analysis/   every score, anchor and analysis table
   MANIFEST.sha256      checksum of every file
 
@@ -197,7 +198,9 @@ def replay(out, sel_path=None) -> Path:
         shutil.copytree(C.RUNS / "calls", r / "runs" / "study2" / "calls", dirs_exist_ok=True)
     if (C.RUNS / "retries.jsonl").is_file():   # the retried-error sensitivity (CHANGELOG 61) reads it
         shutil.copy(C.RUNS / "retries.jsonl", r / "runs" / "study2" / "retries.jsonl")
-    for f in ("routes.json", "pilot_prices.json", "validity.json"):
+    if (C.RUNS / "replaced_calls").is_dir():
+        shutil.copytree(C.RUNS / "replaced_calls", r / "runs" / "study2" / "replaced_calls", dirs_exist_ok=True)
+    for f in ("routes.json", "pilot_prices.json", "validity.json", "registered_prompt_results.json"):
         if (C.PREREG / f).is_file():
             (r / "prereg").mkdir(parents=True, exist_ok=True)
             shutil.copy(C.PREREG / f, r / "prereg" / f)
@@ -271,7 +274,8 @@ in `MANIFEST.sha256`.
 instance id where the study is an instance task) at native resolution; colony references are JSON boxes. Model
 outputs are the unmodified bytes each provider returned (PNG unless the model returned another format; the format
 is in `calls.csv`). `calls.csv` holds the final record of each call; the first attempts of retried calls are in
-`superseded_calls/` with the reasons in `retries.jsonl`. `items.csv` maps each native reference onto the sent canvas (`mapping`: canvas size, content
+`superseded_calls/` with the reasons in `retries.jsonl`. Root anatomy was run again with a corrected prompt after the
+registered one was found not to say that cell walls are background; the first outputs are in `replaced_calls/`. `items.csv` maps each native reference onto the sent canvas (`mapping`: canvas size, content
 box, reference box, aspect).
 
 **How it was made.** Images were drawn from the test split of each source by a pre-registered balanced draw
@@ -317,22 +321,26 @@ def build(out_dir=None, version: str = "v1") -> str:
         ix.to_csv(out / "outputs.csv", index=False)
     if (C.RUNS / "superseded_calls").is_dir():
         shutil.copytree(C.RUNS / "superseded_calls", out / "superseded_calls")
+    if (C.RUNS / "replaced_calls").is_dir():
+        shutil.copytree(C.RUNS / "replaced_calls", out / "replaced_calls")
     if (C.RUNS / "retries.jsonl").is_file():
         (out / "retries.jsonl").write_text((C.RUNS / "retries.jsonl").read_text().replace("runs/study2/", ""))
-    from .prompts import build as build_prompt
+    from .prompts import REVISED, build as build_prompt
     (out / "prompts").mkdir()
     for s in C.STUDIES:
         try:
             (out / "prompts" / f"{s.key}.txt").write_text(build_prompt(s.key)[0])
         except Exception as e:  # noqa: BLE001
             (out / "prompts" / f"{s.key}.txt").write_text(f"(prompt unavailable: {e})")
+    for k in REVISED:                                # the text frozen before the benchmark, for the record
+        (out / "prompts" / f"{k}_registered.txt").write_text(build_prompt(k, registered=True)[0])
     (out / "legend.json").write_text(json.dumps(legend(), indent=1))
     for sub in ("scores", "anchors", "analysis", "calibration", "checks", "roundtrip", "figures"):
         if (C.OUT / sub).is_dir():
             shutil.copytree(C.OUT / sub, out / sub)
     (out / "prereg").mkdir(exist_ok=True)
     for f in ("routes.json", "pilot_prices.json", "validity.json", "MANIFEST.json", "OSF.txt", "CHANGELOG.md",
-              "eye_check.md", "eye_check.csv", "eye_check_dev.csv"):
+              "eye_check.md", "eye_check.csv", "eye_check_dev.csv", "registered_prompt_results.json"):
         if (C.PREREG / f).is_file():
             shutil.copy(C.PREREG / f, out / "prereg" / f)
     for f in (C.SELECTION, C.DATA / "illustrative_plan.json", C.ROOT / "docs" / "study-design-v1.1.md",

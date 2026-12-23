@@ -2,9 +2,16 @@
 registered score, test or verdict. They answer questions the registered tests leave open:
 
 progress        skill against release month for every model with a known month, on the paired images
-                (positions 1-5), with an image-bootstrap interval for the slope
-paired_changes  current minus earliest model per lab and study (primary score, as in H2)
-gains           where the gain from earliest to current landed: the registered easy and hard studies
+                (positions 1-5), with an image-bootstrap interval for the slope, a wider one that treats the models
+                as the sample, and the rate within each lab (CHANGELOG 71)
+paired_changes  current minus earliest model per lab and study (primary score, as in H2, and skill)
+gain_intervals  image-bootstrap interval of each study's gain (CHANGELOG 74)
+usable          leaf veins on a tolerant score, and the size of the returned images (CHANGELOG 74)
+gains           where the gain from earliest to current landed, on the skill scale, and whether the earliest models'
+                level predicts it. Current level is not used as a predictor: it contains the gain (CHANGELOG 71)
+floor_ceiling   current-model outputs below the constant-answer floor or above the ceiling, and the skill of a photo
+                returned unchanged
+seed_pixels     seed check on decoded pixels: files can differ while the images are identical
 variance        how much of the score is the study, the image and the model (balanced sums of squares, exp1)
 best_of_two     a second draw per image and keeping the better one; picking the best current model per image
 breadth         studies where each model reached the H1 margin on average, against those its simultaneous lower
@@ -25,12 +32,14 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from matplotlib.transforms import ScaledTranslation
+from scipy import stats as st
 
 from .. import config as C
 from ..models import BY_TAG, PAIRS_T0_T1, T1, T1_NO_GROK, release_month
 from . import hypotheses as H
 from . import stats as S
-from .figures import GRID, INK, INK2, SERIES, STUDY_LABEL, _style
+from .figures import GRID, INK, INK2, SERIES, STUDY_LABEL, TEXT_W, _style, save
 
 SEED = 20261222
 
@@ -71,7 +80,21 @@ def progress(o: pd.DataFrame, n_boot: int = 2000) -> dict:
     for _ in range(n_boot):
         rs = np.vstack([g[rng.integers(0, len(g), len(g))] for g in groups])
         reps.append(fit(np.nanmean(rs, axis=0))[0])
+    mean = W.mean().to_numpy()
+    ls = st.linregress(x, mean)                          # the models, not the images, as the sample
+    half = float(st.t.ppf(.975, len(x) - 2) * ls.stderr)
+    labs = np.array([BY_TAG[t].lab for t in tags])
+    loo = [float(np.polyfit(x[labs != lab], mean[labs != lab], 1)[0]) for lab in sorted(set(labs))]
+    # labs, not models, as the independent units: cluster-robust interval with t(labs - 1)
+    xc, e, G, n = x - x.mean(), mean - ls.intercept - ls.slope * x, len(set(labs)), len(x)
+    meat = sum(float(xc[labs == lab] @ e[labs == lab]) ** 2 for lab in set(labs))
+    half_lab = float(st.t.ppf(.975, G - 1) * np.sqrt(meat / (xc @ xc) ** 2 * G / (G - 1) * (n - 1) / (n - 2)))
+    at = dict(zip(tags, zip(x, mean)))
+    lab_rate = {lab: float((at[b][1] - at[a][1]) / (at[b][0] - at[a][0])) for lab, (a, b) in PAIRS_T0_T1.items()
+                if a in at and b in at}
     return {"slope_per_year": est, "ci95": [float(np.quantile(reps, .025)), float(np.quantile(reps, .975))],
+            "ci95_models": [est - half, est + half],
+            "ci95_labs": [est - half_lab, est + half_lab], "n_labs": G, "leave_one_lab_out": [min(loo), max(loo)], "lab_rate": lab_rate,
             "pearson_r": r, "n_models": len(tags), "n_images": int(len(W)),
             "models": {t: {"month": release_month(t), "skill": float(W[t].mean()), "gen": BY_TAG[t].gen,
                            "lab": BY_TAG[t].lab} for t in tags}}
@@ -86,22 +109,105 @@ def paired_changes(o: pd.DataFrame) -> pd.DataFrame:
     for lab, (t0, t1) in PAIRS_T0_T1.items():
         a = d[d["model"] == t0].set_index("item_uid")
         b = d[d["model"] == t1].set_index("item_uid")
-        j = a[["study", "y"]].join(b[["y"]], rsuffix="_1", how="inner")
+        j = a[["study", "y", "skill"]].join(b[["y", "skill"]], rsuffix="_1", how="inner")
         for s, g in j.groupby("study"):
             rows.append({"lab": lab, "study": s, "t0": float(g["y"].mean()), "t1": float(g["y_1"].mean()),
-                         "change": float((g["y_1"] - g["y"]).mean()), "n": int(len(g))})
+                         "change": float((g["y_1"] - g["y"]).mean()), "skill_t0": float(g["skill"].mean()),
+                         "skill_change": float((g["skill_1"] - g["skill"]).mean()), "n": int(len(g))})
     return pd.DataFrame(rows)
 
 
+def gain_intervals(o: pd.DataFrame, n_boot: int = 10000) -> dict:
+    """95% image-bootstrap interval of each study's gain in skill, averaged over the labs (five images a study)."""
+    d = _first(o, ["exp1", "exp2"])
+    d = d[d["item_uid"].isin(set(d.loc[d["experiment"] == "exp2", "item_uid"]))]
+    W = d.pivot_table(index=["study", "item_uid"], columns="model", values="skill")
+    g = sum(W[b] - W[a] for a, b in PAIRS_T0_T1.values()) / len(PAIRS_T0_T1)
+    rng = np.random.default_rng(SEED)
+    out = {}
+    for s, v in g.groupby(level="study"):
+        v = v.to_numpy()
+        b = v[rng.integers(0, len(v), (n_boot, len(v)))].mean(1)
+        out[s] = [float(np.quantile(b, .025)), float(np.quantile(b, .975))]
+    return out
+
+
+def usable(o: pd.DataFrame) -> dict:
+    """What the skill scale hides for leaf veins: outputs under the floor and the boundary-tolerant score; and the
+    size of the returned images."""
+    e = H.load("exp1")
+    v = e[(e["study"] == "veins") & e["model"].isin(T1)]
+    d = _first(o, ["exp1"])
+    vv = d[(d["study"] == "veins") & d["model"].isin(T1)]
+    r = o[o["experiment"].isin(["exp1", "exp2", "refs"])]
+    mp = (r["returned_w"] * r["returned_h"] / 1e6).dropna()
+    return {"vein_below_floor": int((vv["y"] < vv["primary_floor"]).sum()), "vein_n": int(len(vv)),
+            "vein_tol_f1_nb3": float(v[v["model"] == "nb3"]["tol_f1"].mean()),
+            "vein_iou_nb3": float(v[v["model"] == "nb3"]["iou"].mean()),
+            "mp_min": float(mp.min()), "mp_max": float(mp.max())}
+
+
 def gains(pc: pd.DataFrame) -> dict:
-    by = pc.groupby("study")["change"].mean()
-    mbs = pd.read_csv(C.OUT / "analysis" / "model_by_study.csv")
-    m = mbs[mbs["model"].isin(T1)].groupby("study")["mean"].mean().sort_values()   # as StudiesEasy / StudiesHard
-    easy, hard = list(m.index[::-1][:3]), list(m.index[:3])
-    rho = float(pd.Series(by).corr(m.reindex(by.index), method="spearman"))
-    return {"per_study": by.to_dict(), "easy": easy, "hard": hard, "easy_mean": float(by[easy].mean()),
-            "hard_mean": float(by[hard].mean()), "max_study": by.idxmax(), "max": float(by.max()),
-            "min_study": by.idxmin(), "min": float(by.min()), "spearman_gain_vs_level": rho}
+    g = pc.groupby("study")[["skill_t0", "skill_change", "change"]].mean()
+    by = g["skill_change"].sort_values(ascending=False)
+    r = st.spearmanr(g["skill_t0"], g["skill_change"])
+    return {"per_study": by.to_dict(), "start": g["skill_t0"].to_dict(), "mean_skill_change": float(by.mean()),
+            "top": list(by.index[:3]), "bottom": list(by.index[::-1][:3]),
+            "spearman_gain_vs_start": float(r.statistic), "p_gain_vs_start": float(r.pvalue),
+            "n_improved_skill": int((pc["skill_change"] > 0).sum())}
+
+
+# ------------------------------------------------------------------ the ends of the skill scale
+def floor_ceiling(o: pd.DataFrame) -> dict:
+    d = _first(o, ["exp1"])
+    d = d[d["model"].isin(T1)]
+    below = d["y"] < d["primary_floor"]
+    per = below.groupby(d["model"]).mean()
+    out = {"n": int(len(d)), "below_floor": int(below.sum()), "below_floor_min": float(per.min()),
+           "below_floor_max": float(per.max()), "above_ceiling": int((d["y"] > d["primary_ceil"] + 1e-9).sum())}
+    from ..benchmark import load_anchors
+    from ..evaluate import evaluate
+    from ..pool import item_dir, load_prepared
+    from ..prepare import Mapping
+    an = load_anchors()
+    an = an[an["arm"] == "base"].set_index(["study", "image_id"])
+    sk = []
+    for s, i in d[["study", "image_id"]].drop_duplicates().itertuples(index=False):
+        if not (item_dir(s, i) / "item.json").is_file():        # a replay without the prepared images
+            return out
+        rec, ref, png = load_prepared(s, i, "base")
+        hw = tuple(json.loads((item_dir(s, i) / "item.json").read_text())["native_hw"])
+        row = evaluate(s, png, Mapping.from_dict(rec["mapping"]), ref, png, hw)
+        v = row.get(C.STUDY[s].primary)
+        v = 0.0 if v is None or pd.isna(v) else float(v)
+        a = an.loc[(s, i)]
+        sk.append(min(1.0, max(0.0, (v - a["primary_floor"]) / (a["primary_ceil"] - a["primary_floor"]))))
+    out["unchanged_photo_skill"], out["unchanged_photo_n"] = float(np.mean(sk)), len(sk)
+    return out
+
+
+def seed_pixels(o: pd.DataFrame) -> dict:
+    """Mean absolute pixel difference between the two pilot calls that shared a seed, and between two seeds."""
+    from PIL import Image
+
+    def px(f):
+        with Image.open(C.ROOT / f) as im:
+            return np.asarray(im.convert("RGB")).astype(int)
+
+    out = {}
+    pf = o[(o["experiment"] == "preflight") & (o["draw"] == 1) & (o["arm"] == "base")]
+    for t, g in o[o["experiment"] == "seedcheck"].groupby("model"):
+        a = pf[(pf["model"] == t) & pf["item_uid"].isin(g["item_uid"])]
+        r = {}
+        for k, dr in (("same_seed", 1001), ("new_seed", 2)):
+            b = g[g["draw"] == dr]
+            if not (len(a) and len(b)) or not all((C.ROOT / f).is_file() for f in (a.output_file.iloc[0], b.output_file.iloc[0])):
+                continue
+            u, w = px(a.output_file.iloc[0]), px(b.output_file.iloc[0])
+            r[k] = float(np.abs(u - w).mean()) if u.shape == w.shape else None
+        if r:
+            out[t] = r
+    return out
 
 
 # ------------------------------------------------------------------ variance
@@ -135,7 +241,7 @@ def best_of_two(o: pd.DataFrame) -> dict:
     m = d2[["item_uid", "model", "skill2"]].merge(d1[["item_uid", "model", "skill"]], on=["item_uid", "model"])
     P = d1[d1["model"].isin(T1)].pivot_table(index="item_uid", columns="model", values="skill")
     nb3 = m[m["model"] == "nb3"]
-    return {"n": int(len(m)), "n_models": int(m["model"].nunique()), "first": float(m["skill"].mean()),
+    return {"n": int(len(m)), "n_images": int(m["item_uid"].nunique()), "n_models": int(m["model"].nunique()), "first": float(m["skill"].mean()),
             "second": float(m["skill2"].mean()), "best": float(np.maximum(m["skill"], m["skill2"]).mean()),
             "nb3_first": float(nb3["skill"].mean()), "nb3_best": float(np.maximum(nb3["skill"], nb3["skill2"]).mean()),
             "best_single_model": float(P.mean().max()), "best_model_per_image": float(P.max(axis=1).mean())}
@@ -245,15 +351,18 @@ def jpeg_png_only(o: pd.DataFrame) -> dict:
 # ------------------------------------------------------------------ figures
 LAB_COLOUR = {lab: SERIES[i % len(SERIES)] for i, lab in enumerate(PAIRS_T0_T1)}
 # label placement where points crowd (points per tag: dx, dy in points, alignment)
-LABEL_OFFSET = {"gpt26s": (-6, 7, "right"), "seedream55": (-6, -6, "right"), "kontext": (0, 10, "center"),
-                "kontext_dev": (-4, -11, "center"), "qwen1": (7, -5, "left"), "nb1": (6, 0, "left"),
-                "seedream4": (6, 3, "left"), "nb3": (-6, 5, "right"), "flux31": (-6, 6, "right")}
+LABEL_OFFSET = {"kontext": (-14, 11, "left"), "kontext_dev": (8, -11, "right"), "qwen1": (7, -5, "left"), "nb1": (7, -5, "left"),
+                "seedream4": (-6, 7, "right"), "nb3": (6, 3, "left"), "flux31": (6, 0, "left"), "gpt2": (-4, 9, "right"),
+                "qwen3": (7, -7, "left"), "grok2": (-6, 6, "right"), "hy35": (-6, 7, "right"), "mai27": (0, 9, "center")}
+LABEL_COLUMN = ("muse2", "gpt26s", "seedream55", "minimax3")  # crowded late-2026 models: names in a column with leaders
 
 
 def fig_progress(pr: dict, path) -> None:
-    fig, ax = plt.subplots(figsize=(5.2, 3.6), dpi=200)
+    fig, ax = plt.subplots(figsize=(TEXT_W, 3.7))
     ms = pr["models"]
     x = lambda t: _ordinal(ms[t]["month"]) / 12.0  # noqa: E731
+    # two current models share a month and a score: draw them side by side, 3 pt either way
+    shift = lambda t: ScaledTranslation({"gpt26s": 3, "seedream55": -3}.get(t, 0) / 72, 0, fig.dpi_scale_trans)  # noqa: E731
     for lab, (t0, t1) in PAIRS_T0_T1.items():
         if t0 in ms and t1 in ms:
             ax.plot([x(t0), x(t1)], [ms[t0]["skill"], ms[t1]["skill"]], color=LAB_COLOUR[lab], lw=1.4, alpha=.8)
@@ -261,10 +370,17 @@ def fig_progress(pr: dict, path) -> None:
         col = LAB_COLOUR.get(v["lab"], INK2)
         mk = {"T0": "o", "T1": "o", "R": "s"}.get(v["gen"], "o")
         ax.scatter(x(t), v["skill"], s=34, marker=mk, color=col if v["gen"] != "T0" else "white",
-                   edgecolor=col, lw=1.5, zorder=3)
+                   edgecolor=col, lw=1.5, zorder=3, transform=ax.transData + shift(t))
+        if t in LABEL_COLUMN:
+            ax.annotate(BY_TAG[t].name, (x(t), v["skill"]), xycoords=ax.transData + shift(t),
+                        xytext=(max(map(x, ms)) + .1, .575 - .035 * LABEL_COLUMN.index(t)), textcoords="data", fontsize=7.5,
+                        color=INK, ha="left", va="center", zorder=2.5,
+                        arrowprops={"arrowstyle": "-", "color": INK2, "lw": .6, "shrinkA": 1, "shrinkB": 3})
+            continue
         dx, dy, ha = LABEL_OFFSET.get(t, (5, 2, "left"))
-        ax.annotate(BY_TAG[t].name, (x(t), v["skill"]), xytext=(dx, dy), textcoords="offset points", fontsize=6.2,
-                    color=INK, ha=ha, va="center")
+        ax.annotate(BY_TAG[t].name, (x(t), v["skill"]), xytext=(dx, dy), textcoords="offset points", fontsize=7.5,
+                    color=INK, ha=ha, va="center", zorder=2.5,
+                    bbox={"facecolor": "white", "edgecolor": "none", "alpha": .85, "pad": .6})
     xs = np.array([x(t) for t in ms])
     b = np.polyfit(xs, [v["skill"] for v in ms.values()], 1)
     gx = np.linspace(xs.min() - .05, xs.max() + .05, 2)
@@ -273,38 +389,34 @@ def fig_progress(pr: dict, path) -> None:
     ticks = [y + q / 12 for y in yrs for q in (0, 6) if xs.min() - .1 <= y + q / 12 <= xs.max() + .1]
     ax.set_xticks(ticks, [f"{int(t)}-{'01' if abs(t % 1) < 1e-6 else '07'}" for t in ticks])
     ax.set_ylim(0, 0.75)
+    ax.set_xlim(xs.min() - 0.27, xs.max() + 0.47)
     ax.set_ylabel("overall skill (paired images)", color=INK)
     ax.set_xlabel("release month", color=INK)
-    ax.set_title(f"+{pr['slope_per_year']:.2f} skill per year (95% CI {pr['ci95'][0]:.2f} to {pr['ci95'][1]:.2f}), "
-                 f"r = {pr['pearson_r']:.2f}", fontsize=8, color=INK, loc="left")
+    ax.set_title(f"+{pr['slope_per_year']:.2f} skill per year (95% CI over models "
+                 f"{pr['ci95_models'][0]:.2f} to {pr['ci95_models'][1]:.2f}), r = {pr['pearson_r']:.2f}", color=INK)
     _style(ax)
     ax.grid(axis="x", color=GRID, lw=0.4)
     fig.tight_layout()
-    fig.savefig(path)
-    plt.close(fig)
+    save(fig, path)
 
 
 def fig_paired(pc: pd.DataFrame, gn: dict, path) -> None:
     order = sorted(gn["per_study"], key=gn["per_study"].get, reverse=True)
-    M = pc.pivot(index="lab", columns="study", values="change").reindex(columns=order).reindex(list(PAIRS_T0_T1))
+    M = pc.pivot(index="lab", columns="study", values="skill_change").reindex(columns=order).reindex(list(PAIRS_T0_T1))
     lim = float(np.nanmax(np.abs(M.to_numpy())))
-    fig, ax = plt.subplots(figsize=(7.0, 2.5), dpi=200)
+    fig, ax = plt.subplots(figsize=(TEXT_W, 2.7))
     im = ax.imshow(M.to_numpy(), cmap="RdBu", vmin=-lim, vmax=lim, aspect="auto")
     for (i, j), v in np.ndenumerate(M.to_numpy()):
-        ax.text(j, i, f"{v:+.2f}", ha="center", va="center", fontsize=6.5,
+        ax.text(j, i, f"{v:+.2f}".replace("-", "\u2212"), ha="center", va="center", fontsize=8,
                 color="white" if abs(v) > .6 * lim else INK)
-    ax.set_xticks(range(len(order)), [STUDY_LABEL[s] for s in order], rotation=30, ha="right", fontsize=7)
-    ax.set_yticks(range(len(M.index)), M.index, fontsize=7)
-    for s in gn["hard"]:
-        ax.get_xticklabels()[order.index(s)].set_fontweight("bold")
+    ax.set_xticks(range(len(order)), [STUDY_LABEL[s] for s in order], rotation=30, ha="right", rotation_mode="anchor")
+    ax.set_yticks(range(len(M.index)), M.index)
     cb = fig.colorbar(im, ax=ax, fraction=.025, pad=.01)
-    cb.ax.tick_params(labelsize=6)
-    cb.set_label("current - earliest", fontsize=7)
+    cb.set_label("change in skill")
     for sp in ax.spines.values():
         sp.set_visible(False)
     fig.tight_layout()
-    fig.savefig(path)
-    plt.close(fig)
+    save(fig, path)
 
 
 def run(out_dir=None, n_seeds: int = 100) -> dict:
@@ -316,7 +428,9 @@ def run(out_dir=None, n_seeds: int = 100) -> dict:
     res = {"progress": progress(o), "paired_changes": pc.to_dict(orient="records"),
            "n_improved": int((pc["change"] > 0).sum()), "n_pairs": int(len(pc)),
            "declined": [f"{r.lab}/{r.study}" for r in pc.itertuples() if r.change <= 0],
-           "gains": gains(pc), "variance": variance(o), "best_of_two": best_of_two(o), "breadth": breadth(),
+           "gains": gains(pc), "floor_ceiling": floor_ceiling(o), "seed_pixels": seed_pixels(o),
+           "gain_ci": gain_intervals(o), "usable": usable(o),
+           "variance": variance(o), "best_of_two": best_of_two(o), "breadth": breadth(),
            "h1_monte_carlo": h1_monte_carlo(n_seeds), "signflip": signflip(), "jpeg_png_only": jpeg_png_only(o)}
     (out_dir / "exploratory.json").write_text(json.dumps(H.jsonable(res), indent=1))
     figs = C.OUT / "figures"
