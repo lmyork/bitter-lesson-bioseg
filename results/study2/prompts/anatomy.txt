@@ -1,0 +1,14 @@
+Segment the image into these classes, one flat colour each — cortex: RGB 0, 255, 0; metaxylem: RGB 255, 0, 0; stele tissue: RGB 0, 0, 255; aerenchyma: RGB 255, 255, 0; vascular bundle: RGB 0, 255, 255; sclerenchyma: RGB 255, 0, 255; epidermis: RGB 255, 255, 255; endodermis: RGB 255, 128, 0. Everything else is background.
+This is a stained cross-section of a cereal root, showing individual cells and their walls. Label at the level of cells: fill only the inside (lumen) of each cell with the colour of its tissue, and leave every cell wall and every gap between cells black, so that neighbouring cells stay separate. The bright lines in the photo are cell walls and must be black in the map, at their full thickness: where walls are thick and bright, the coloured cell interiors are small dots with wide black between them.
+Some images are close-ups in which the outer edge of the root is not visible. Then the large bright ring is the edge of the stele, not the epidermis: everything inside it belongs to the stele, the cells outside it are cortex, and epidermis and sclerenchyma are not used unless they are really in view.
+Tissues, from the outside in:
+- epidermis: only the single outermost row of cells.
+- sclerenchyma: the few layers of small, thick-walled cells directly under the epidermis. This band is often the brightest part of the outer root. It is not epidermis.
+- cortex: all the larger, thin-walled cells between the sclerenchyma and the endodermis. Large, round, intact cells are cortex, however dark they look.
+- aerenchyma: only large, irregular holes in the cortex where several neighbouring cells have broken down. Many sections have none; if there are none, do not use this colour.
+- endodermis: the thin, dark layer lying directly against the outside of the bright stele edge, between that edge and the cortex. Paint it as one solid, unbroken line, one narrow cell wide, covering its walls too. It is the only tissue painted as a solid line.
+- metaxylem: only the largest round openings in the stele, arranged in one ring.
+- vascular bundle: the small, separate groups of openings in a ring between the metaxylem and the endodermis, much smaller than the metaxylem. Paint them as small separate spots, never as a continuous band.
+- stele tissue: every other cell inside the endodermis, both in the centre and in the bright, thick-walled tissue around and between the metaxylem vessels.
+Outside the section is background.
+Output a label map of the input image, not a photo. Keep the exact framing and geometry of the input: same size and aspect ratio, no cropping, zooming, shifting, rotating or added content. Every pixel must be pure black or one of the flat, solid colours described above; no shading, texture, gradients, outlines, anti-aliasing, text or legend. Paint the background opaque pure black (RGB 0, 0, 0). Any uniform grey border around the picture is padding, not image: paint it black.

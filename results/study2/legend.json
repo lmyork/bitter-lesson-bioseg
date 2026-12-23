@@ -1,0 +1,295 @@
+{
+ "wheat": {
+  "task": "semantic",
+  "classes": [
+   {
+    "index": 0,
+    "name": "background",
+    "rgb": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "index": 1,
+    "name": "wheat head (spike)",
+    "rgb": [
+     255,
+     255,
+     0
+    ]
+   },
+   {
+    "index": 2,
+    "name": "stem",
+    "rgb": [
+     0,
+     0,
+     255
+    ]
+   },
+   {
+    "index": 3,
+    "name": "leaf",
+    "rgb": [
+     0,
+     255,
+     0
+    ]
+   }
+  ]
+ },
+ "rosettes": {
+  "task": "instance",
+  "classes": [
+   {
+    "index": 0,
+    "name": "background",
+    "rgb": [
+     0,
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "cells": {
+  "task": "instance",
+  "classes": [
+   {
+    "index": 0,
+    "name": "background",
+    "rgb": [
+     0,
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "lesions": {
+  "task": "binary",
+  "classes": [
+   {
+    "index": 0,
+    "name": "background",
+    "rgb": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "index": 1,
+    "name": "disease lesion",
+    "rgb": [
+     255,
+     0,
+     255
+    ]
+   }
+  ]
+ },
+ "anatomy": {
+  "task": "semantic",
+  "classes": [
+   {
+    "index": 0,
+    "name": "background",
+    "rgb": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "index": 1,
+    "name": "cortex",
+    "rgb": [
+     0,
+     255,
+     0
+    ]
+   },
+   {
+    "index": 2,
+    "name": "metaxylem",
+    "rgb": [
+     255,
+     0,
+     0
+    ]
+   },
+   {
+    "index": 3,
+    "name": "stele tissue",
+    "rgb": [
+     0,
+     0,
+     255
+    ]
+   },
+   {
+    "index": 4,
+    "name": "aerenchyma",
+    "rgb": [
+     255,
+     255,
+     0
+    ]
+   },
+   {
+    "index": 5,
+    "name": "vascular bundle",
+    "rgb": [
+     0,
+     255,
+     255
+    ]
+   },
+   {
+    "index": 6,
+    "name": "sclerenchyma",
+    "rgb": [
+     255,
+     0,
+     255
+    ]
+   },
+   {
+    "index": 7,
+    "name": "epidermis",
+    "rgb": [
+     255,
+     255,
+     255
+    ]
+   },
+   {
+    "index": 8,
+    "name": "endodermis",
+    "rgb": [
+     255,
+     128,
+     0
+    ]
+   }
+  ]
+ },
+ "prmi": {
+  "task": "binary",
+  "classes": [
+   {
+    "index": 0,
+    "name": "background",
+    "rgb": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "index": 1,
+    "name": "root",
+    "rgb": [
+     255,
+     0,
+     255
+    ]
+   }
+  ]
+ },
+ "veins": {
+  "task": "thin",
+  "classes": [
+   {
+    "index": 0,
+    "name": "background",
+    "rgb": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "index": 1,
+    "name": "leaf vein",
+    "rgb": [
+     255,
+     0,
+     255
+    ]
+   }
+  ]
+ },
+ "colonies": {
+  "task": "colony",
+  "classes": [
+   {
+    "index": 0,
+    "name": "background",
+    "rgb": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "index": 1,
+    "name": "colony",
+    "rgb": [
+     255,
+     0,
+     255
+    ]
+   }
+  ]
+ },
+ "scs": {
+  "task": "binary",
+  "classes": [
+   {
+    "index": 0,
+    "name": "background",
+    "rgb": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "index": 1,
+    "name": "soybean canopy",
+    "rgb": [
+     255,
+     0,
+     255
+    ]
+   }
+  ]
+ },
+ "fungal": {
+  "task": "binary",
+  "classes": [
+   {
+    "index": 0,
+    "name": "background",
+    "rgb": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "index": 1,
+    "name": "fungal colony",
+    "rgb": [
+     255,
+     0,
+     255
+    ]
+   }
+  ]
+ }
+}

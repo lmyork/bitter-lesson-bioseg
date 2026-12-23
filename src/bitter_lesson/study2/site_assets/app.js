@@ -683,7 +683,7 @@
         B.has_paper ? h("li", {}, h("a", { href: "paper.pdf" }, "Preprint (PDF)")) : null,
         h("li", {}, h("a", { href: "data/outputs.csv" }, "outputs.csv"), ": one row per model output, with scores and output type"),
         h("li", {}, h("a", { href: "data/scorecard.csv" }, "scorecard.csv"), ", ", h("a", { href: "data/model_by_study.csv" }, "model_by_study.csv"), ", ", h("a", { href: "data/generations.csv" }, "generations.csv"), ", ", h("a", { href: "data/pairwise.csv" }, "pairwise.csv"), ", ", h("a", { href: "data/ranks.csv" }, "ranks.csv")),
-        h("li", {}, "The full data release (inputs, references, raw outputs and call records) and the code are linked from the paper. Images keep their source licences; the leaf-lesion (PlantSeg) and colony (AGAR) images are CC BY-NC 4.0.")),
+        h("li", {}, "The images with references, the raw model outputs, and the code with all tables are three separate archives, linked from the paper. Images keep their source licences; the leaf-lesion images (PlantSeg) are CC BY-NC 4.0 and the colony images (AGAR, NeuroSYS) CC BY-NC 2.0.")),
       h("h2", {}, "Scoring a new model"),
       h("p", {}, "Add the model to the code's model list as a reference, run it on the frozen images, and rescore. It lands on the same scale and anchors as every model here."),
       h("pre", {}, ".venv/bin/python -I scripts/28_study2.py run refs --models NEWTAG --yes\nmake rescore site"));

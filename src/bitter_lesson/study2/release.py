@@ -47,7 +47,7 @@ SOURCES = {
     "prmi": ("PRMI minirhizotron images", "CC0 1.0", "https://zenodo.org/records/5974905"),
     "veins": ("LeafVeinCNN images", "CC BY 4.0", "https://zenodo.org/records/4008614"),
     "colonies": ("AGAR (Annotated Germs for Automated Recognition), public demo set (AGAR_representative)",
-                 "CC BY-NC 4.0", "https://agar.neurosys.com/"),
+                 "CC BY-NC 2.0", "https://agar.neurosys.com/"),
     "scs": ("Soybean Canopy Segmentation (SCS)", "CC BY 4.0", "https://zenodo.org/records/22233849"),
     "fungal": ("MicroVision MV003", "CC BY 4.0", "https://zenodo.org/records/18611664"),
 }
@@ -296,8 +296,10 @@ to span variation, so means describe this benchmark set, not the source datasets
 |---|---|---|---|
 {lic}
 
-Images and references keep the licence of their source; two sources are non-commercial (CC BY-NC 4.0), so the
-release as a whole may not be used commercially. Model outputs, scores and tables: CC BY 4.0. Code: MIT.
+Images and references keep the licence of their source; two sources are non-commercial (PlantSeg, CC BY-NC
+4.0; AGAR, CC BY-NC 2.0), so the release as a whole may not be used commercially. Images were cropped, padded and
+resized. Scores, tables and model outputs: CC BY 4.0, except outputs for the lesion and colony studies, which can
+reproduce the photograph and so stay under its licence. Code: MIT.
 """
 
 
