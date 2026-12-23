@@ -1,4 +1,4 @@
-"""Image figures (design §11): Figure 1 (one input and its reference per study), Figure 4 (earliest and current
+"""Image figures (design §11): Figure 1 (a typical result of the best model per study), Figure 4 (earliest and current
 model per lab on the median image of each study) and Figure 7 (failure modes). Images are shown as sent and as
 returned; the reference is painted with the study's palette by the same code that paints perfect answers.
 Figures 4 and 7 need real outputs in the call cache and are skipped otherwise."""
@@ -32,7 +32,12 @@ def _rgb(bgr: np.ndarray) -> np.ndarray:
     return cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
 
 
-def _input_and_reference(study: str, iid: str) -> tuple[np.ndarray, np.ndarray]:
+UNSCORED = (110, 110, 110)           # grey over the part of a reference nobody annotated
+
+
+def _input_and_reference(study: str, iid: str, mark_unscored: bool = True) -> tuple[np.ndarray, np.ndarray]:
+    """The picture as sent and its painted reference. Where the source annotated only part of a picture (leaf veins),
+    the rest of the reference is grey: it is not scored."""
     from ..evaluate import slice_ref
     from ..pool import item_dir, load_prepared
     from ..prepare import Mapping
@@ -46,6 +51,10 @@ def _input_and_reference(study: str, iid: str) -> tuple[np.ndarray, np.ndarray]:
     inp = cv2.imdecode(np.frombuffer(png, np.uint8), cv2.IMREAD_COLOR)
     ref_img = cv2.imdecode(np.frombuffer(oracle_bytes(study, sref, m, default_grid("standard", m.aspect)), np.uint8),
                            cv2.IMREAD_COLOR)
+    if mark_unscored and "roi" in sref:
+        area = _content(ref_img, rec["mapping"])  # a view: painting it changes ref_img
+        roi = cv2.resize((np.asarray(sref["roi"]) > 0).astype(np.uint8), area.shape[1::-1], interpolation=cv2.INTER_NEAREST_EXACT)
+        area[roi == 0] = UNSCORED
     return inp, ref_img
 
 
@@ -54,34 +63,61 @@ def _short(key: str) -> str:
     return STUDY_LABEL[key].replace(" ", "\n", 1)
 
 
-def overview(path) -> bool:
-    """Figure 1: position-1 image of every study with its reference below, five studies to a row."""
-    sel = _selection()
-    keys = [s.key for s in C.STUDIES if s.key in sel and sel[s.key]["sequence"]]
-    if not keys:
+OVERVIEW_MODEL = "nb3"               # highest overall skill
+METRIC = {"wheat": "mIoU", "rosettes": "SBD", "cells": "F1", "lesions": "IoU", "anatomy": "mIoU", "prmi": "IoU",
+          "veins": "IoU", "colonies": "F1", "scs": "IoU", "fungal": "IoU"}
+
+
+def overview(path, e1: pd.DataFrame) -> bool:
+    """Figure 1: photo, reference and the best model's output for every study, five studies to a row, ordered by the
+    model's mean skill. The image is its typical one: the fifth best of its ten by score (first draws)."""
+    d = _skills(e1)
+    if d is None:
         return False
-    nc, nb = 5, int(np.ceil(len(keys) / 5))
-    fig = plt.figure(figsize=(TEXT_W, 2.62 * nb))
-    H, x0, gap = 2.62 * nb, 0.2, 0.06
-    w = (TEXT_W - x0 - gap * (nc - 1)) / nc
-    h = 1.17
-    for j, k in enumerate(keys):
-        r, c = divmod(j, nc)
-        x, top = x0 + c * (w + gap), H - r * 2.62
-        fig.text((x + w / 2) / TEXT_W, (top - 0.13) / H, STUDY_LABEL[k], ha="center", va="center", fontsize=8.5)
-        try:
-            tiles = _input_and_reference(k, sel[k]["sequence"][0]["image_id"])
-        except FileNotFoundError:
-            continue
-        for i, img in enumerate(tiles):
-            ax = fig.add_axes((x / TEXT_W, (top - 0.24 - (i + 1) * h - i * 0.04) / H, w / TEXT_W, h / H))
-            ax.axis("off")
-            ax.imshow(_rgb(img))
+    d = d[(d["model"] == OVERVIEW_MODEL) & (d["draw"] == 1)]
+    order = d.groupby("study")["skill"].mean().sort_values(ascending=False).index
+    nc, rows, h, tg, head, foot = 5, ("photo", "correct answer", BY_TAG[OVERVIEW_MODEL].name), 1.05, 0.04, 0.24, 0.22
+    x0, gap = 0.2, 0.06
+    w, bh = (TEXT_W - x0 - gap * (nc - 1)) / nc, head + 3 * h + 2 * tg + foot
+    H = bh * 2
+    fig = plt.figure(figsize=(TEXT_W, H))
+    for n, k in enumerate(order):
+        r, c = divmod(n, nc)
+        g = d[d["study"] == k].sort_values(["score", "image_id"], ascending=False)
+        row = g.iloc[4]
+        x, top = x0 + c * (w + gap), H - r * bh
+        m = _mapping(k, row["image_id"])
+        inp, ref = _input_and_reference(k, row["image_id"])
+        fig.text((x + w / 2) / TEXT_W, (top - 0.12) / H, STUDY_LABEL[k], ha="center", va="center", fontsize=8.5,
+                 fontweight="bold")
+        for i, img in enumerate((inp, ref, _output(OVERVIEW_MODEL, k, row["image_id"]))):
+            y = top - head - (i + 1) * h - i * tg
             if c == 0:
-                fig.text(0.08 / TEXT_W, (top - 0.24 - (i + 0.5) * h - i * 0.04) / H, ("input", "reference")[i],
-                         rotation=90, ha="center", va="center", fontsize=8)
+                fig.text(0.08 / TEXT_W, (y + h / 2) / H, rows[i], rotation=90, ha="center", va="center", fontsize=8)
+            if img is None:
+                return False
+            ax = fig.add_axes((x / TEXT_W, y / H, w / TEXT_W, h / H))
+            ax.axis("off")
+            ax.imshow(_rgb(_content(img, m)), interpolation="antialiased")
+        fig.text((x + w / 2) / TEXT_W, (top - head - 3 * h - 2 * tg - 0.09) / H, f"{METRIC[k]} {row['score']:.2f}",
+                 ha="center", va="center", fontsize=8, color=INK2)
     save(fig, path)
     return True
+
+
+def _mapping(study: str, iid: str) -> dict:
+    from ..pool import item_dir
+    return json.loads((item_dir(study, iid) / "item.json").read_text())["mapping"]
+
+
+def _skills(e1: pd.DataFrame) -> pd.DataFrame | None:
+    """Experiment 1 with the score as decoded and its skill, per output."""
+    f = C.OUT / "outputs.csv"
+    if not (len(e1) and f.is_file()):
+        return None
+    o = pd.read_csv(f, dtype={"image_id": str}, low_memory=False)
+    o = o[(o["experiment"] == "exp1") & (o["arm"] == "base")]
+    return o[["model", "study", "image_id", "draw"]].assign(score=o["primary_decoded"], skill=o["skill_decoded"])
 
 
 def _output(model: str, study: str, iid: str, arm: str = "base", draw: int = 1) -> np.ndarray | None:
@@ -310,11 +346,11 @@ def all_gallery(fig_dir=None) -> list[str]:
     fig_dir = fig_dir or (C.OUT / "figures")
     fig_dir.mkdir(parents=True, exist_ok=True)
     made = []
-    if overview(fig_dir / "fig1_overview.png"):
-        made.append("fig1_overview.png")
     sc = C.OUT / "scores"
     e1 = pd.read_csv(sc / "exp1.csv", dtype={"image_id": str}) if (sc / "exp1.csv").is_file() else pd.DataFrame()
     e2 = pd.read_csv(sc / "exp2.csv", dtype={"image_id": str}) if (sc / "exp2.csv").is_file() else pd.DataFrame()
+    if overview(fig_dir / "fig1_overview.png", e1):
+        made.append("fig1_overview.png")
     if what_changed(e1, e2, fig_dir / "fig4_what_changed.png"):
         made.append("fig4_what_changed.png")
     if failures(fig_dir / "fig7_failures.png"):

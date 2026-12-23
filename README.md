@@ -1,4 +1,33 @@
-# The Bitter Lesson for Plant Image Segmentation
+# The Bitter Lesson Is Pretty Sweet
+
+Code, tests and result tables for *The Bitter Lesson Is Pretty Sweet: General-purpose AI image generators
+for zero-shot plant and microbe image segmentation* (Larry M. York): a pre-registered benchmark of 17 image generators
+on ten plant and microbe datasets.
+
+| What | Where |
+|---|---|
+| Result tables (every call, output and score) | [`results/study2/`](results/study2/README.md) |
+| Benchmark code and tests | `src/bitter_lesson/study2/`, `tests/study2/` |
+| Pre-registration and every change since | [OSF](https://osf.io/a372c), [`prereg/CHANGELOG.md`](prereg/CHANGELOG.md) |
+| Paper source | `manuscript-study2/` |
+| Images with references | [10.5281/zenodo.25576531](https://doi.org/10.5281/zenodo.25576531) |
+| Raw model outputs | [10.5281/zenodo.25576541](https://doi.org/10.5281/zenodo.25576541) |
+
+Run the tests with `uv run pytest tests/study2 -q`. The `Makefile` lists the benchmark steps. Scoring from
+scratch also needs the source datasets, which the code downloads or links to.
+
+Code is MIT and tables are CC BY 4.0. Images keep the licences of their sources.
+
+> **The image and model output archives are shared for non-commercial, academic purposes.** The AGAR colony plates
+> (NeuroSYS, CC BY-NC 2.0) and the PlantSeg lesion images (CC BY-NC 4.0) may not be used commercially, and neither may
+> model outputs made from them.
+
+---
+
+# Preliminary study: one model on seven plant datasets
+
+This earlier work is summarised in the paper's supplement ([`results/preliminary/`](results/preliminary/README.md)). The
+rest of this page describes it.
 
 A reproducible, **7-domain multi-scale benchmark** (`n = 68` held-out test images spanning micrometer plant-cell microscopy to meter-scale field canopies) evaluating general-purpose frontier image generation (`google/gemini-nano-banana-3`)—both **zero-shot** and **2-shot**—against published specialist supervised baselines (**U-Net**, **SegFormer**, **DeepLabV3+**, **SAN**, **SegNeXt**, **Edge-CNN**).
 
@@ -9,7 +38,7 @@ Everything is driven from a single machine-readable registry ([`datasets.xml`](d
 ## Repository Structure
 
 ```text
-bitter-lesson-plant-seg/
+bitter-lesson-bioseg/
 ├── datasets.xml                   # Authoritative registry: URLs, DOIs, licenses, palettes, prompts, baselines
 ├── pyproject.toml                 # Installable Python package definition (src layout)
 ├── requirements.txt               # Core dependencies (numpy, opencv-python, scipy, pillow, matplotlib)

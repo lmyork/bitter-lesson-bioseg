@@ -423,3 +423,33 @@ or where the implementation deviates from its wording. They are part of the regi
 76. **Data archives cited** (`manuscript-study2/main.tex`, `scripts/32_zenodo_drafts.py`).
     - **Change:** the paper cites the image set and the model outputs by their Zenodo DOIs in the methods, the data and code availability section and the reference list; the code archive is cited in the same places and its DOI is still to come. A script makes the two Zenodo drafts and uploads the files; it does not publish them.
     - No image, score or test changes.
+
+77. **New title; the preliminary study moved into the supplement** (`manuscript-study2/main.tex`, `src/bitter_lesson/study2/paper.py`, `scripts/30_benchmark_images.py`, `scripts/31_outputs_and_tables.py`, `README.md`).
+    - **Why:** the preliminary study ("paper 1" in the design) will not be published on its own, so the paper can no longer cite it. The design already planned a summary of it in the supplement (S7).
+    - **Data archives:** the preliminary images (80) and outputs (110) are added to the two archives, in folders of their own. The *Populus* scans come from Zenodo record 7908197 (GPL-2.0).
+    - **Change:** the paper is retitled; the citation is replaced by a supplementary note, a table and a figure on the preliminary study, generated from `results/preliminary/`. The introduction and discussion say what "bitter" and "sweet" mean here. The repository is renamed `bitter-lesson-bioseg`.
+    - No image, score or test changes.
+
+78. **Figure 1 shows typical results** (`src/bitter_lesson/study2/analysis/gallery.py`, `manuscript-study2/main.tex`).
+    - **Change:** Figure 1 showed one input and reference per study; it now adds the output of the highest-scoring model (Nano Banana 3), on the image with its fifth-best score of ten, and moves to page 2.
+    - No image, score or test changes.
+
+79. **Coding agents acknowledged** (`manuscript-study2/main.tex`).
+    - **Change:** an Acknowledgements section states the use of coding agents from Anthropic, OpenAI and Google, and that two of these companies make models tested here.
+
+80. **Unannotated area of the leaf-vein references shown in grey** (`src/bitter_lesson/study2/analysis/gallery.py`, `src/bitter_lesson/study2/site.py`, `manuscript-study2/main.tex`).
+    - **Why:** the vein references cover only a traced region. Scoring has always been limited to it, but the figures painted the rest black, as if the correct answer there were "no veins".
+    - **Change:** the figures paint that area grey and the captions say it is not scored. No score changes.
+
+81. **Leaf-vein and lesion prompts kept, and why** (`manuscript-study2/main.tex`).
+    - **Decision (author, after the results were seen):** both prompts fit their references imperfectly, but the study set out to show basic competence from one plain prompt per task, not to find the best prompting strategy. The root anatomy prompt was judged the more serious problem, so only that study was rerun.
+    - **Change:** the paper says this in the methods and limits, and encourages others to explore prompting strategies. No prompt, output or score changes.
+
+82. **Thin structures also shown with a tolerant F1; prompting ideas listed** (`src/bitter_lesson/study2/paper.py`, `manuscript-study2/main.tex`).
+    - **Added (exploratory):** a supplementary table with IoU and tolerant F1 for leaf veins and soil roots, all current and open-weight models, and a map painted entirely as target. IoU stays the primary score.
+    - **Corrected:** the text said this F1 forgives two pixels; the registered tolerance is three pixels on the 1024-pixel grid. The score itself was right.
+    - **Added:** a discussion paragraph listing prompting ideas to test. No score or test changes.
+
+83. **Introduction and discussion set the study in functional phenomics** (`manuscript-study2/main.tex`).
+    - **Added:** what functional phenomics is, why images and segmentation matter to it, and a discussion paragraph on what this means for science, breeding and agriculture, including that trait recovery (genotype differences, heritability, loci) was not tested. Six papers are newly cited or cited in new places.
+    - No score, test or analysis changes.

@@ -259,6 +259,8 @@ def _results_text(res: dict, h1: dict, B: dict, Cc: dict) -> dict[str, str]:
     n["HtwoLabLo"], n["HtwoLabHi"] = (_n(min(bl.values())), _n(max(bl.values()))) if bl else (PENDING, PENDING)
     n["HtwoImages"] = str(max((((res.get("family_A") or {}).get("H2") or {}).get("n_pairs") or {0: 0}).values()) or PENDING)
     n.update(_replaced_text(res))
+    n.update(_preliminary_text())
+    n.update(_thin_text())
     n["RepeatAbs"] = _n(((sec.get("repeatability") or {}).get("all") or {}).get("mean_abs"))
     sd = [v.get("same_seed_identical_bytes") for v in (sec.get("seed_reproducibility") or {}).values()]
     n["SeedN"] = str(len(sd)) if sd and not any(sd) else PENDING
@@ -287,6 +289,115 @@ def _replaced_text(res: dict) -> dict[str, str]:
     n["AnatNMoreNb"] = ["none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"][
         sum(round(v, 2) > round(e1["nb3"], 2) for m, v in e1.items() if m != "nb3")]   # as printed in the table
     return n
+
+
+PRELIM = C.ROOT / "results" / "preliminary"
+
+
+def _preliminary() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    d = pd.read_csv(PRELIM / "images.csv")
+    return d[d["arm"] == "zero_shot"], pd.read_csv(PRELIM / "traits.csv"), pd.read_csv(PRELIM / "trait_summary.csv")
+
+
+def _preliminary_text() -> dict[str, str]:
+    """Macros on the preliminary study (supplementary note; CHANGELOG 77)."""
+    d, tr, ts = _preliminary()
+    t = ts.set_index(["domain", "trait"])
+    cells = tr[(tr["domain"] == "plant_cells") & (tr["trait"] == "count")]
+    f = tr.loc[(tr["domain"] == "plant_cells") & (tr["trait"] == "foreground_pct"), "reference"] / 100
+    veins = t.loc[("populus_veins", "components")]
+    return {"PrelimN": str(len(d)), "PrelimLeafMAE": _n(t.loc[("arabidopsis_aled", "count"), "mae"], 1),
+            "PrelimCellPred": f"{cells['prediction'].sum():.0f}", "PrelimCellRef": f"{cells['reference'].sum():.0f}",
+            "PrelimVeinPred": f"{veins['pred']:.0f}", "PrelimVeinRef": f"{veins['ref']:.0f}",
+            "PrelimCellDice": _n(d.loc[d["dataset_id"] == "plant_cells", "secondary_boundary_or_fg"].mean()),
+            "PrelimCellAll": _n((2 * f / (1 + f)).mean())}
+
+
+def preliminary_table() -> str:
+    """Supplement: score and one measurement per data set of the preliminary study."""
+    d, _, ts = _preliminary()
+    t = ts.set_index(["domain", "trait"])
+    rows = [("arabidopsis_aled", r"\textit{Arabidopsis} rosettes", "SBD", "count", "leaves", 1),
+            ("wheat_gwfss", "Wheat heads", "IoU", "foreground_pct", r"head area (\%)", 1),
+            ("plant_cells", "Epidermal cells", "SBD", "count", "cells", 1),
+            ("plantseg_disease", "Disease lesions", "IoU", "foreground_pct", r"lesion area (\%)", 1),
+            ("root_anatomy", "Root anatomy", "mIoU", "stele_pct", r"stele share (\%)", 1),
+            ("roots_prmi", "Soil roots", "IoU", "foreground_pct", r"root area (\%)", 1),
+            ("populus_veins", r"\textit{Populus} leaf veins", "IoU", "components", "separate vein pieces", 0)]
+    L = [r"\begin{tabular}{@{}lrlllrr@{}}", r"\toprule",
+         r"Data set & Images & Metric & Mean score (range) & Measurement & Reference & Model" + r"\\", r"\midrule"]
+    for k, nm, met, trait, what, dec in rows:
+        s, m = d.loc[d["dataset_id"] == k, "primary_score"], t.loc[(k, trait)]
+        L.append(f"{nm} & {len(s)} & {met} & {_n(s.mean())} ({_n(s.min())}--{_n(s.max())}) & {what} & "
+                 f"{_n(m['ref'], dec)} & {_n(m['pred'], dec)}" + r"\\")
+    return "\n".join(L + [r"\bottomrule", r"\end{tabular}"]) + "\n"
+
+
+def preliminary_figure(fd: Path) -> None:
+    """The preliminary study's overview plate, without its key (the caption gives it)."""
+    src = C.ROOT / "preprint_stats" / "report" / "overview.pdf"
+    if not (src.is_file() and shutil.which("pdftoppm")):
+        return
+    import cv2
+    out = fd / "figS2_preliminary.png"
+    subprocess.run(["pdftoppm", "-r", "300", "-png", "-singlefile", str(src), str(out.with_suffix(""))], check=True)
+    im = cv2.imread(str(out))
+    h, w = im.shape[:2]
+    im[int(.765 * h):, int(.515 * w):] = 255
+    cv2.imwrite(str(out), im)
+
+
+THIN = ("veins", "prmi")
+
+
+def _thin() -> tuple[pd.DataFrame, dict]:
+    """IoU and tolerant F1 (3 px on the 1024 grid) on the two thin-structure studies: means over the ten images per
+    model, and the same two scores for a map painted entirely as target (CHANGELOG 82)."""
+    import numpy as np
+
+    from .models import T1, REFS
+    from .pool import load_prepared
+    from .scoring import iou, tolerant_f1
+    d = pd.concat([pd.read_csv(C.OUT / "scores" / f, dtype={"image_id": str}, low_memory=False)
+                   for f in ("exp1.csv", "refs.csv")])
+    d = d[d["study"].isin(THIN) & (d["arm"] == "base") & (d["draw"] == 1) & d["model"].isin(list(T1) + list(REFS))]
+    if not (d.groupby(["model", "study"])["image_id"].nunique() == 10).all():
+        raise ValueError("thin-structure table: every model needs ten images per study")
+    flat = {}
+    for s in THIN:
+        v = []
+        for iid, tol in d[d["study"] == s].groupby("image_id")["tol_ref_px"].first().items():
+            ref = load_prepared(s, iid, "base")[1]
+            g = np.asarray(ref["labels"]) > 0
+            roi = np.asarray(ref["roi"]) > 0 if "roi" in ref else np.ones_like(g)
+            v.append((iou(roi, g & roi), tolerant_f1(roi, g & roi, int(tol))))
+        flat[s] = tuple(np.mean(v, axis=0))
+    return d.groupby(["model", "study"])[["iou", "tol_f1"]].mean().unstack("study"), flat
+
+
+def thin_table() -> str:
+    """Supplement: does the choice of IoU for thin structures decide the ranking?"""
+    from .models import BY_TAG, T1
+    m, flat = _thin()
+    cols = [(k, s) for s in THIN for k in ("iou", "tol_f1")]
+    line = lambda nm, v: nm + " & " + " & ".join(_n(x) for x in v) + r"\\"  # noqa: E731
+    L = [r"\begin{tabular}{@{}lrrrr@{}}", r"\toprule", r"& \multicolumn{2}{c}{Leaf veins} & \multicolumn{2}{c}{Soil roots}\\",
+         r"Model & IoU & Tolerant F1 & IoU & Tolerant F1\\", r"\midrule"]
+    m = m.sort_values(("iou", "veins"), ascending=False)
+    for cur in (True, False):
+        L += [line(_tex(BY_TAG[k].name), [m.loc[k, c] for c in cols]) for k in m.index if (k in T1) == cur]
+        L.append(r"\midrule")
+    L.append(line("Everything painted as target", [*flat["veins"], *flat["prmi"]]))
+    return "\n".join(L + [r"\bottomrule", r"\end{tabular}"]) + "\n"
+
+
+def _thin_text() -> dict[str, str]:
+    """Macros on the thin-structure scores (CHANGELOG 82)."""
+    from .models import T1
+    m, _ = _thin()
+    m = m[m.index.isin(list(T1))]
+    rho = {s: m[("iou", s)].corr(m[("tol_f1", s)], method="spearman") for s in THIN}
+    return {"ThinRhoVeins": _n(rho["veins"]), "ThinRhoRoots": _n(rho["prmi"])}
 
 
 def anatomy_prompt_table() -> str:
@@ -610,6 +721,8 @@ def build(simulated: bool = False) -> str:
     (MS / "table_deviations.tex").write_text(deviations_table())
     (MS / "table_secondary.tex").write_text(secondary_table(res))
     (MS / "table_anatomy_prompt.tex").write_text(anatomy_prompt_table())
+    (MS / "table_thin.tex").write_text(thin_table())
+    (MS / "table_preliminary.tex").write_text(preliminary_table())
     (MS / "table_before_after.tex").write_text(before_after_table({} if simulated else res, card))
     if not simulated:
         (MS / "table_published.tex").write_text(published_table())
@@ -618,6 +731,7 @@ def build(simulated: bool = False) -> str:
     fd.mkdir(exist_ok=True)
     for p in figs.glob("*.png") if figs.is_dir() else []:
         shutil.copy(p, fd / p.name)
+    preliminary_figure(fd)
     tect = shutil.which("tectonic") or ("/tmp/tectonic-bin/tectonic" if Path("/tmp/tectonic-bin/tectonic").is_file()
                                         else None)
     if tect and (MS / "main.tex").is_file():

@@ -116,7 +116,7 @@ def _item_images(study: str, iid: str, uid: str, cache: Path) -> dict:
     box, canvas = m["box"], (m["canvas_w"], m["canvas_h"])
     d = cache / "items" / uid
     if not (d / "ref.webp").is_file():
-        inp, ref = _input_and_reference(study, iid)
+        inp, ref = _input_and_reference(study, iid, mark_unscored=False)
         ci = _crop(inp, box, canvas)
         _encode(ci, d / "input.webp", LONG_SIDE)
         _encode(ci, d / "thumb.webp", THUMB_SIDE)

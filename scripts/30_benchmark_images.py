@@ -1,5 +1,6 @@
-"""Package of every image sent to a model: the 100 main images (positions 1-10 of each study, which every current model
-saw) and, under extra/, those used only in the pilot or the finer-label examples. With references, source licences and
+"""Package of every image sent to a model in the benchmark: the 100 main images (positions 1-10 of each study, which every current model
+saw) and, under extra/, those used only in the pilot or the finer-label examples; and, under preliminary/, the
+images of the preliminary study. With references, source licences and
 citations. Reads release/v1 (run `scripts/28_study2.py pipeline finish` first); writes release/benchmark-images-v1.zip.
 
     uv run python scripts/30_benchmark_images.py"""
@@ -32,7 +33,13 @@ CITE = {"wheat": ("wheatdata", "wheat"), "rosettes": ("aleddata", "bell2019"), "
 URL = {"CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
        "CC BY-NC 4.0": "https://creativecommons.org/licenses/by-nc/4.0/",
        "CC BY-NC 2.0": "https://creativecommons.org/licenses/by-nc/2.0/",
-       "CC0 1.0": "https://creativecommons.org/publicdomain/zero/1.0/"}
+       "CC0 1.0": "https://creativecommons.org/publicdomain/zero/1.0/",
+       "GPL-2.0": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html"}
+POPULUS = ("Supporting information for Few-Shot Learning Enables Population-Scale Analysis of Leaf Traits in Populus "
+           "trichocarpa", "GPL-2.0", "https://zenodo.org/records/7908197")
+PRELIM = {"wheat_gwfss": "wheat", "arabidopsis_aled": "rosettes", "plant_cells": "cells", "plantseg_disease": "lesions",
+          "root_anatomy": "anatomy", "roots_prmi": "prmi", "populus_veins": None}    # data set -> benchmark study
+GPL = Path("/usr/share/common-licenses/GPL-2")
 
 
 def sha(b: bytes) -> str:
@@ -91,6 +98,34 @@ def add(base: str, k: str, iid: str, num: int) -> tuple[dict, list]:
     return row, [_tile(img), _tile(ci)]
 
 
+def preliminary() -> int:
+    """Images, references and coloured references of the preliminary study, as prepared for it."""
+    rows = []
+    for ds, k in PRELIM.items():
+        src, base = SOURCES[k] if k else POPULUS, C.ROOT / "data" / "prepared" / ds
+        for rec in json.loads((base / "manifest.json").read_text())["records"]:
+            ref = next(rec[c] for c in ("mask_cls_path", "mask_inst_path", "mask_bin_path", "vein_mask_path") if c in rec)
+            row = {"data_set": ds, "image_id": rec["stem"],
+                   "role": "scored" if rec["role"] == "test" else "worked example only"}
+            for col, p in (("image", rec["image_path"]), ("reference", ref), ("reference_colour", rec["mask_vis_path"])):
+                q = OUT / "preliminary" / {"image": "images", "reference": "references"}.get(col, "references_colour") / ds
+                q.mkdir(parents=True, exist_ok=True)
+                shutil.copy(base / p, q / Path(p).name)
+                row[col] = str((q / Path(p).name).relative_to(OUT))
+            skip = {"stem", "role", "width", "height"} | {c for c in rec if c.endswith("_path")}
+            h, w = cv2.imread(str(base / rec["image_path"])).shape[:2]
+            rows.append(row | {"width": w, "height": h,
+                               "details": json.dumps({c: v for c, v in rec.items() if c not in skip}),
+                               "source": src[0], "licence": src[1], "licence_url": URL[src[1]], "source_url": src[2],
+                               "sha256": sha((base / rec["image_path"]).read_bytes())})
+    assert sum(r["role"] == "scored" for r in rows) == 68 and len(rows) == 80
+    with open(OUT / "preliminary" / "images.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+    return len(rows)
+
+
 def main() -> None:
     shutil.rmtree(OUT, ignore_errors=True)
     sel = load_selection()["studies"]
@@ -120,9 +155,11 @@ def main() -> None:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)
+    n_pre = preliminary()
+    (OUT / "GPL-2.0.txt").write_bytes(GPL.read_bytes())
     (OUT / "legend.json").write_text(json.dumps(legend(), indent=1))
     bib = (C.ROOT / "manuscript-study2" / "references.bib").read_text()
-    ent = {e: re.search(r"@\w+\{" + e + r",.*?\n\}\n", bib, re.S).group(0) for v in CITE.values() for e in v}
+    ent = {e: re.search(r"@\w+\{" + e + r",.*?\n\}\n", bib, re.S).group(0) for v in [*CITE.values(), ("populusdata", "lagergren2023")] for e in v}
     (OUT / "CITATIONS.bib").write_text("\n".join(ent.values()))
     (OUT / "LICENSES.md").write_text(licences(ent))
     (OUT / "README.md").write_text(README)
@@ -132,7 +169,7 @@ def main() -> None:
     with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as zf:
         for p in sorted(p for p in OUT.rglob("*") if p.is_file()):
             zf.write(p, f"{NAME}/{p.relative_to(OUT)}")
-    print(z, round(z.stat().st_size / 1e6, 1), "MB", len(rows), "images")
+    print(z, round(z.stat().st_size / 1e6, 1), "MB", len(rows), "images +", n_pre, "preliminary")
 
 
 def _tile(img: np.ndarray, side: int = 200) -> np.ndarray:
@@ -153,10 +190,13 @@ def _field(e: str, k: str) -> str:
 
 def licences(ent: dict) -> str:
     out = ["# Source licences and citations\n",
+           "**Shared for non-commercial, academic purposes.** The AGAR colony plates (CC BY-NC 2.0) and the PlantSeg "
+           "lesion images (CC BY-NC 4.0) may not be used commercially, so neither may the collection as a whole.\n",
            "Each image and its reference keep the licence of their source. Cite the sources you use "
            "(`CITATIONS.bib`).\n",
-           "**Changes made to every image:** cropped by a fixed rule where needed, padded with grey, resized to a "
-           "1024-pixel long side and saved as PNG. References are converted to one label format. No source endorses "
+           "**Changes made to the images:** cropped by a fixed rule where needed, padded with grey, resized to a "
+           "1024-pixel long side and saved as PNG. References are converted to one label format. The images in `preliminary/` were "
+           "cropped or resized for that study, as `preliminary/images.csv` records. No source endorses "
            "this package.\n"]
     for s in C.STUDIES:
         name, lic, url = SOURCES[s.key]
@@ -169,18 +209,32 @@ def licences(ent: dict) -> str:
         if s.key == "colonies":
             out.append("- Images by NeuroSYS, used with their agreement.")
         out.append("")
+    name, lic, url = POPULUS
+    out.append(f"## Populus leaf veins (`preliminary/`, `populus_veins`)\n\n- Source: {name}, {url}\n"
+               f"- Licence: [{lic}]({URL[lic]}); a copy is in `GPL-2.0.txt`")
+    for e in ("populusdata", "lagergren2023"):
+        out.append(f"- Cite: {_field(ent[e], 'author').replace(' and ', '; ')} ({_field(ent[e], 'year')}). "
+                   f"{_field(ent[e], 'title')}. https://doi.org/{_field(ent[e], 'doi')}")
+    out.append("- The files are unchanged copies.\n")
     return "\n".join(out)
 
 
-README = """# 120 plant and microbe images with reference segmentations
+README = """# Plant and microbe images with reference segmentations from ten public datasets for the bitter lesson
 
-The images used in "General image generators are learning to segment plants and microbes, but unevenly across tasks"
-(Larry M. York), from ten public datasets:
+> **Shared for non-commercial, academic purposes.** This collection as a whole may not be used commercially. The colony
+> plates (AGAR, by NeuroSYS, CC BY-NC 2.0) and the disease lesion images (PlantSeg, CC BY-NC 4.0) are non-commercial.
+> Every image keeps the licence of its source: see `LICENSES.md` and the `licence` column of `images.csv`.
+
+The images used in "The Bitter Lesson Is Pretty Sweet: General-purpose AI image generators
+for zero-shot plant and microbe image segmentation" (Larry M. York), from ten public datasets, plus one used only in the preliminary study:
 
 - **100 main images**, ten per dataset. Every current model in the paper was run on these, and all benchmark results
   come from them.
 - **20 extra images** in `extra/`, used only in the pilot or for the examples of finer labels. Do not mix them into
   benchmark scores.
+- **80 images of the preliminary study** in `preliminary/`, an earlier test of Nano Banana 3 on seven plant data sets: 68
+  scored and 12 used only as worked examples. They were picked by hand, so do not mix them in either. The *Populus*
+  scans are the full originals; the model was sent the leaf area, cropped and padded.
 
 - `overview.jpg`: every image above its reference, one pair of rows per study
 - `images/<study>/`: the exact PNG each model received
@@ -197,9 +251,9 @@ The images used in "General image generators are learning to segment plants and 
 ## Licence
 
 This is a collection: **each image keeps its source's licence** (`LICENSES.md`). Seven sources are CC BY 4.0, one is
-CC0. Disease lesions (`lesions`, CC BY-NC 4.0) and colony counting (`colonies`, CC BY-NC 2.0) may not be used
-commercially, so neither may the package as a whole. For commercial use, leave out those two folders, here and in
-`extra/`.
+CC0, and the *Populus* scans in `preliminary/` are GPL-2.0. Disease lesions (`lesions`, CC BY-NC 4.0) and colony counting (`colonies`, CC BY-NC 2.0) may not be used
+commercially, so neither may the package as a whole. For commercial use, leave out those two sources everywhere:
+`lesions` and `colonies`, also in `extra/`, and `plantseg_disease` in `preliminary/`.
 
 If you use the images, cite the original datasets as well as this collection.
 """

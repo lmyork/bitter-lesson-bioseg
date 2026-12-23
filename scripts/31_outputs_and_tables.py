@@ -48,6 +48,25 @@ def replaced() -> list[tuple[Path, dict]]:
     return out
 
 
+def preliminary() -> tuple[dict, dict]:
+    """Files and tables of the preliminary study's 110 calls."""
+    c = pd.read_csv(C.ROOT / "results" / "preliminary" / "calls.csv")
+    req = json.loads((C.ROOT / "preprint_stats" / "report" / "requests.json").read_text())
+    assert len(c) == 110 and set(c["sha256"]) == set(req)
+    files, sums = {}, {}
+    names = []
+    for p, h in zip(c["path"], c["sha256"]):
+        assert sha(C.ROOT / p) == h, p
+        names.append("preliminary/" + p.removeprefix("output/"))
+        files[names[-1]], sums[names[-1]] = C.ROOT / p, h
+    t = c.drop(columns=["path"])
+    t.insert(0, "output_file", names)
+    text = {"preliminary/calls.csv": t.to_csv(index=False),
+            "preliminary/scores.csv": (C.ROOT / "results" / "preliminary" / "images.csv").read_text(),
+            "preliminary/requests.json": json.dumps(req, indent=1)}
+    return files | {"_sums": sums}, text
+
+
 def outputs_zip() -> None:
     o = pd.read_csv(V1 / "outputs.csv", low_memory=False)
     rep = replaced()
@@ -63,8 +82,11 @@ def outputs_zip() -> None:
         sums[r["output_file"]] = sha(p)
         assert sums[r["output_file"]] == r["output_sha256"], r["output_file"]
         files[r["output_file"]] = p
+    pre, pre_text = preliminary()
+    sums |= pre.pop("_sums")
     bib = (C.ROOT / "manuscript-study2" / "references.bib").read_text()
-    ent = {e: re.search(r"@\w+\{" + e + r",.*?\n\}\n", bib, re.S).group(0) for v in MI.CITE.values() for e in v}
+    ent = {e: re.search(r"@\w+\{" + e + r",.*?\n\}\n", bib, re.S).group(0) 
+           for v in [*MI.CITE.values(), ("populusdata", "lagergren2023")] for e in v}
     lic = MI.licences(ent).split("## ", 1)[1]
     text = {
         "README.md": README.format(n=len(files) - len(rep), r=len(rep), m=o.loc[o.output_file.notna(), "model"].nunique()),
@@ -72,18 +94,21 @@ def outputs_zip() -> None:
         "CITATIONS.bib": "\n".join(ent.values()),
         "outputs.csv": (V1 / "outputs.csv").read_text(),
         "legend.json": (V1 / "legend.json").read_text(),
-        "replaced_root_anatomy.csv": pd.DataFrame([r for _, r in rep]).to_csv(index=False)}
+        "replaced_root_anatomy.csv": pd.DataFrame([r for _, r in rep]).to_csv(index=False),
+        "GPL-2.0.txt": MI.GPL.read_text(), **pre_text}
     for p in sorted((V1 / "prompts").glob("*.txt")):
         text[f"prompts/{p.name}"] = p.read_text()
     sums |= {k: hashlib.sha256(v.encode()).hexdigest() for k, v in text.items()}
     text["SHA256SUMS"] = "".join(f"{h}  {f}\n" for f, h in sorted(sums.items()))
+    n_out = len(files) - len(rep)
+    files |= pre
     z = C.ROOT / "release" / f"{NAME}.zip"
     with zipfile.ZipFile(z, "w") as zf:
         for k, v in text.items():
             zf.writestr(f"{NAME}/{k}", v, zipfile.ZIP_DEFLATED)
         for f, p in sorted(files.items()):
             zf.write(p, f"{NAME}/{f}", zipfile.ZIP_STORED)     # already compressed images
-    print(z, f"{z.stat().st_size / 1e9:.2f} GB", len(files) - len(rep), "outputs +", len(rep), "replaced")
+    print(z, f"{z.stat().st_size / 1e9:.2f} GB", n_out, "outputs +", len(rep), "replaced +", len(pre), "preliminary")
 
 
 def tables() -> None:
@@ -102,18 +127,26 @@ def tables() -> None:
 
 LIC = """# Licence
 
+**Shared for non-commercial, academic purposes.**
+
 The model outputs are released under CC BY 4.0, with one exception: outputs for the disease lesion (`lesions`) and
 colony counting (`colonies`) studies can reproduce the source photograph, so they stay under that photograph's
-non-commercial licence. The set as a whole may therefore not be used commercially.
+non-commercial licence; this includes `plantseg_disease` in `preliminary/`. The set as a whole may therefore not be used
+commercially. Outputs for the *Populus* scans (`populus_veins` in `preliminary/`) are GPL-2.0, like the scans.
 
 Other outputs can also reproduce a source photograph; credit its authors as listed below.
 
 """
 
-README = """# Raw outputs of image generation models asked to segment plant and microbe images
+README = """# Raw outputs of image generation models asked to segment plant and microbe images for the bitter lesson
 
-{n} raw outputs of {m} model and provider combinations, from "General image generators are learning to segment plants
-and microbes, but unevenly across tasks" (Larry M. York). Each model was sent an image and a prompt and asked to draw a
+> **Shared for non-commercial, academic purposes.** This collection as a whole may not be used commercially. Outputs in
+> the `colonies` folders (made from AGAR plates, by NeuroSYS, CC BY-NC 2.0) and the `lesions` and `plantseg_disease`
+> folders (made from PlantSeg images, CC BY-NC 4.0) can reproduce the source photograph and stay non-commercial.
+> See `LICENSES.md`.
+
+{n} raw outputs of {m} model and provider combinations, from "The Bitter Lesson Is Pretty Sweet: General-purpose AI image generators
+for zero-shot plant and microbe image segmentation" (Larry M. York). Each model was sent an image and a prompt and asked to draw a
 colour-coded label map. Files are the bytes the provider returned, unmodified.
 
 - `outputs/<model>/<study>/<image>__<arm>__d<draw>__<key>.<ext>`: the outputs
@@ -121,6 +154,8 @@ colour-coded label map. Files are the bytes the provider returned, unmodified.
   Calls that failed have an error and no file
 - `replaced_root_anatomy/`, `replaced_root_anatomy.csv`: {r} root anatomy outputs from the first prompt, which did not
   say that cell walls are background. They are not used in the results
+- `preliminary/`: 110 outputs of Nano Banana 3 from the earlier preliminary study, with their calls, exact requests and
+  scores. They are not used in the benchmark results
 - `prompts/`: the prompt for each study
 - `legend.json`: class numbers and colours
 - `LICENSES.md`, `CITATIONS.bib`: licence, and credit for the source images

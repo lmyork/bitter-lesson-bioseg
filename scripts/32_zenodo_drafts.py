@@ -20,8 +20,8 @@ API = "https://zenodo.org/api"
 CREATOR = {"person_or_org": {"type": "personal", "family_name": "York", "given_name": "Larry M.",
                              "identifiers": [{"scheme": "orcid", "identifier": "0000-0002-1995-9479"}]},
            "affiliations": [{"name": "AgenticForge Labs, LLC"}]}
-SETS = {"images": ("benchmark-images-v1.zip", ["cc-by-4.0", "cc-by-nc-4.0", "cc-by-nc-2.0", "cc0-1.0"]),
-        "outputs": ("model-outputs-v1.zip", ["cc-by-4.0", "cc-by-nc-4.0", "cc-by-nc-2.0"])}
+SETS = {"images": ("benchmark-images-v1.zip", ["cc-by-4.0", "cc-by-nc-4.0", "cc-by-nc-2.0", "cc0-1.0", "gpl-2.0-only"]),
+        "outputs": ("model-outputs-v1.zip", ["cc-by-4.0", "cc-by-nc-4.0", "cc-by-nc-2.0", "gpl-2.0-only"])}
 
 
 def to_html(md: str) -> str:
@@ -111,12 +111,13 @@ def main(token: str) -> None:
     for k, (name, _) in SETS.items():
         i, p = state[k]["id"], REL / name
         have = {e["key"]: e for e in call("GET", f"/records/{i}/draft/files").get("entries", [])}
-        if have.get(name, {}).get("status") != "completed":     # once the file is up, edits on zenodo.org are kept
+        want = "md5:" + md5(p)
+        new = have.get(name, {}).get("checksum") != want or have[name].get("status") != "completed"
+        if new:                             # once this version of the file is up, edits on zenodo.org are kept
             cur = call("GET", f"/records/{i}/draft")
             r = call("PUT", f"/records/{i}/draft", json=body(k, dois) | {"pids": cur["pids"]})
             print(k, "metadata errors:", r.get("errors") or "none", flush=True)
-        want = "md5:" + md5(p)
-        if have.get(name, {}).get("checksum") != want or have[name].get("status") != "completed":
+        if new:
             for attempt in range(1, 6):
                 if name in {e["key"] for e in call("GET", f"/records/{i}/draft/files").get("entries", [])}:
                     call("DELETE", f"/records/{i}/draft/files/{name}", ok=(200, 204))
