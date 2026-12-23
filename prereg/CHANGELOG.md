@@ -419,3 +419,7 @@ or where the implementation deviates from its wording. They are part of the regi
     - **Citations:** missing authors added for the AGAR paper, SCS and the fungal colony data set, from the source records.
     - **Disclosure and deposit:** the paper states that the author is a co-author of the fungal colony data set, and names three archives in place of one data release: the 100 main images and the 20 used only in the pilot or finer-label examples, with references; the raw model outputs, and the code with all tables (`scripts/31_outputs_and_tables.py`).
     - No image, score or test changes.
+
+76. **Data archives cited** (`manuscript-study2/main.tex`, `scripts/32_zenodo_drafts.py`).
+    - **Change:** the paper cites the image set and the model outputs by their Zenodo DOIs in the methods, the data and code availability section and the reference list; the code archive is cited in the same places and its DOI is still to come. A script makes the two Zenodo drafts and uploads the files; it does not publish them.
+    - No image, score or test changes.

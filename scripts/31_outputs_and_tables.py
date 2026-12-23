@@ -129,8 +129,8 @@ colour-coded label map. Files are the bytes the provider returned, unmodified.
 A model name ending in `_or` or `_fal` is the same model through a second provider, used only in the pilot. The arm
 `base` is the standard image; the others are the zoom, stretch and noise experiments.
 
-The input images and references are a separate data set ("120 plant and microbe images with reference segmentations
-from ten public datasets"), matched by `study` and `image_id`. The code and all other tables are a third archive.
+The input images and references are a separate data set ("Plant and microbe images with reference segmentations from
+ten public datasets for the bitter lesson", https://doi.org/10.5281/zenodo.25576531), matched by `study` and `image_id`. The code and all other tables are a third archive.
 """
 
 RES_README = """# Study 2 results
