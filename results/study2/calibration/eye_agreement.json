@@ -1,0 +1,62 @@
+{
+ "n": 43,
+ "agreement": 0.8372093023255814,
+ "disagreements": [
+  {
+   "eye_id": "F001",
+   "model": "kontext",
+   "study": "lesions",
+   "image_id": "basil_downy_mildew_google_0073.jpg",
+   "invalid_type": NaN,
+   "judgement": "not_map"
+  },
+  {
+   "eye_id": "F003",
+   "model": "seedream55",
+   "study": "fungal",
+   "image_id": "2024-12-30__1_FG_N-10_3_MV.003",
+   "invalid_type": "invented",
+   "judgement": "map"
+  },
+  {
+   "eye_id": "F016",
+   "model": "seedream4",
+   "study": "fungal",
+   "image_id": "2024-12-30__1_FG_N-10_3_MV.003",
+   "invalid_type": NaN,
+   "judgement": "not_map"
+  },
+  {
+   "eye_id": "F024",
+   "model": "kontext",
+   "study": "veins",
+   "image_id": "SLF-T111-B2SH",
+   "invalid_type": NaN,
+   "judgement": "not_map"
+  },
+  {
+   "eye_id": "F028",
+   "model": "qwen3",
+   "study": "anatomy",
+   "image_id": "108.png",
+   "invalid_type": NaN,
+   "judgement": "not_map"
+  },
+  {
+   "eye_id": "F029",
+   "model": "kontext",
+   "study": "scs",
+   "image_id": "SCS_VS_288",
+   "invalid_type": NaN,
+   "judgement": "not_map"
+  },
+  {
+   "eye_id": "F042",
+   "model": "seedream4",
+   "study": "veins",
+   "image_id": "SLF-T111-B2SH",
+   "invalid_type": "invented",
+   "judgement": "map"
+  }
+ ]
+}

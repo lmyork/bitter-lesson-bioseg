@@ -32,7 +32,7 @@ def load_keys(env_file: Path | None = None) -> dict[str, str]:
     names = ("FAL_KEY", *C.OPENROUTER_KEY_VARS)
     keys = {k: os.environ.get(k, "") for k in names}
     files = [Path(env_file)] if env_file else []
-    files += [f for f in (C.ROOT / ".env.study2", C.ENV_FILE_DEFAULT) if f not in files]
+    files += [f for f in C.ENV_FILES if f not in files]
     for f in files:
         if f and f.is_file():
             for line in f.read_text().splitlines():
@@ -41,9 +41,9 @@ def load_keys(env_file: Path | None = None) -> dict[str, str]:
                     k = k.strip().removeprefix("export ").strip()
                     if k in keys and not keys[k]:
                         keys[k] = v.strip().strip('"').strip("'")
-    # the dedicated benchmark key wins (variable, else the stored "agenticforge-openrouter" file); the general key is
+    # the dedicated benchmark key wins (variable, else the file named by BL_BENCH_KEY_FILE); the general key is
     # the fallback. Which one is used is recorded by name only.
-    if not keys.get("OPENROUTER_BENCH_KEY") and C.BENCH_KEY_FILE.is_file():
+    if not keys.get("OPENROUTER_BENCH_KEY") and C.BENCH_KEY_FILE and C.BENCH_KEY_FILE.is_file():
         v = C.BENCH_KEY_FILE.read_text().strip()
         if v:
             keys["OPENROUTER_BENCH_KEY"] = v

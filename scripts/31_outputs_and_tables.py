@@ -121,6 +121,13 @@ def tables() -> None:
             if p.suffix in (".csv", ".json", ".txt"):
                 (RES / d).mkdir(exist_ok=True)
                 shutil.copy(p, RES / d / p.name)
+    (RES / "calibration").mkdir()            # small files the paper's numbers and the output table read
+    for f in ("eye_agreement.json", "eye_check_key.csv", "eye_check_dev_key.csv", "prompt_bias.csv"):
+        shutil.copy(C.OUT / "calibration" / f, RES / "calibration" / f)
+    shutil.copytree(C.OUT / "paper", RES / "paper")
+    from bitter_lesson.study2.analysis import paper_figures
+    paper_figures.build()
+    paper_figures.record()
     (RES / "README.md").write_text(RES_README)
     print(RES, f"{sum(p.stat().st_size for p in RES.rglob('*') if p.is_file()) / 1e6:.1f} MB")
 
@@ -183,6 +190,8 @@ model outputs, are two separate archives; `study` and `image_id` match across al
 - `checks/`, `roundtrip/`: checks of the scoring
 - `prompts/`, `legend.json`: prompts, and class numbers and colours
 - `retries.jsonl`: retried calls and why
+- `calibration/`: the check of the validity rule by eye
+- `paper/`: every number and table of the paper, as LaTeX; `figures.json`: hashes of its figures
 
 Tables: CC BY 4.0. Code: MIT.
 """

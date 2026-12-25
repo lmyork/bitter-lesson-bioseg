@@ -18,6 +18,9 @@ breadth         studies where each model reached the H1 margin on average, again
                 bound established
 h1_monte_carlo  the registered H1 bootstrap repeated with other seeds (Monte Carlo error of a borderline bound)
 signflip        exact parent-level sign-flip tests for H4 and H5' (sensitivity to the parent bootstrap)
+traits          the registered trait of each study measured on the model's map against the reference: bias, absolute
+                error and whether the images keep their order (CHANGELOG 84)
+unclipped       overall skill and model order without clipping skill to [0, 1] (CHANGELOG 84)
 
 Everything reads the score tables and output/study2/outputs.csv; nothing calls a model."""
 
@@ -173,8 +176,9 @@ def floor_ceiling(o: pd.DataFrame) -> dict:
     an = an[an["arm"] == "base"].set_index(["study", "image_id"])
     sk = []
     for s, i in d[["study", "image_id"]].drop_duplicates().itertuples(index=False):
-        if not (item_dir(s, i) / "item.json").is_file():        # a replay without the prepared images
-            return out
+        if not (item_dir(s, i) / "input.png").is_file():        # tables only: keep the stored values
+            old = _stored(PIXEL).get("floor_ceiling", {})
+            return out | {k: v for k, v in old.items() if k.startswith("unchanged_photo")}
         rec, ref, png = load_prepared(s, i, "base")
         hw = tuple(json.loads((item_dir(s, i) / "item.json").read_text())["native_hw"])
         row = evaluate(s, png, Mapping.from_dict(rec["mapping"]), ref, png, hw)
@@ -184,6 +188,14 @@ def floor_ceiling(o: pd.DataFrame) -> dict:
         sk.append(min(1.0, max(0.0, (v - a["primary_floor"]) / (a["primary_ceil"] - a["primary_floor"]))))
     out["unchanged_photo_skill"], out["unchanged_photo_n"] = float(np.mean(sk)), len(sk)
     return out
+
+
+PIXEL = "exploratory.json"           # values measured on the images are read from here when the images are absent
+
+
+def _stored(name: str) -> dict:
+    f = C.OUT / "analysis" / name
+    return json.loads(f.read_text()) if f.is_file() else {}
 
 
 def seed_pixels(o: pd.DataFrame) -> dict:
@@ -207,7 +219,7 @@ def seed_pixels(o: pd.DataFrame) -> dict:
             r[k] = float(np.abs(u - w).mean()) if u.shape == w.shape else None
         if r:
             out[t] = r
-    return out
+    return out or _stored(PIXEL).get("seed_pixels", {})
 
 
 # ------------------------------------------------------------------ variance
@@ -348,6 +360,60 @@ def jpeg_png_only(o: pd.DataFrame) -> dict:
             "max_abs": float(d.abs().max())}
 
 
+# ------------------------------------------------------------------ traits
+TRAITS = {"rosettes": "leaf count", "cells": "cell count", "colonies": "colony count", "wheat": "head area (%)",
+          "lesions": "lesion area (%)", "prmi": "root area (%)", "veins": "vein area (%)", "scs": "canopy area (%)",
+          "fungal": "colony area (%)"}
+# root anatomy is left out: its registered trait, aerenchyma area, is close to zero in most of the ten images
+
+
+def trait_values(e: pd.DataFrame, study: str) -> pd.DataFrame:
+    """Trait on the model's map (p) and on the reference (r), one row per output."""
+    d = e[e["study"] == study]
+    if study in ("rosettes", "cells", "colonies"):
+        p, r = d["n_pred"], d["n_ref"]
+    elif study == "wheat":      # fg_pct is the head area of the reference; the score stores the difference
+        p, r = d["fg_pct"] + d["head_area_bias"], d["fg_pct"]
+    else:
+        p, r = d["pred_pct"], d["ref_pct"]
+    return pd.DataFrame({"model": d["model"], "image_id": d["image_id"], "p": p.astype(float), "r": r.astype(float)})
+
+
+def trait_agreement(p, r) -> dict:
+    """Bias, absolute error and Spearman rho with a Fisher-z interval (variance 1.06/(n-3), as in H3)."""
+    p, r = np.asarray(p, float), np.asarray(r, float)
+    k = np.isfinite(p) & np.isfinite(r)
+    p, r = p[k], r[k]
+    rho = float(st.spearmanr(p, r).statistic) if len(p) > 3 and np.ptp(p) > 0 and np.ptp(r) > 0 else float("nan")
+    z, h = np.arctanh(np.clip(rho, -.9999, .9999)), st.norm.ppf(.975) * np.sqrt(1.06 / max(len(p) - 3, 1))
+    return {"n": int(len(p)), "ref_mean": float(r.mean()), "model_mean": float(p.mean()), "bias": float((p - r).mean()),
+            "mae": float(np.abs(p - r).mean()), "rho": rho, "rho_lo": float(np.tanh(z - h)), "rho_hi": float(np.tanh(z + h))}
+
+
+def traits() -> dict:
+    e = H.load("exp1")
+    e = e[(e["draw"] == 1) & e["model"].isin(T1)]
+    out = {}
+    for s, name in TRAITS.items():
+        v = trait_values(e, s)
+        per = {m: trait_agreement(g["p"], g["r"]) for m, g in v.groupby("model")}
+        rho = np.array([x["rho"] for x in per.values()])
+        out[s] = {"trait": name, "models": per, "median_rho": float(np.nanmedian(rho)), "n_rho": int(np.isfinite(rho).sum()),
+                  "min_rho": float(np.nanmin(rho)), "max_rho": float(np.nanmax(rho))}
+    return out
+
+
+def unclipped() -> dict:
+    """Overall skill per scored model with and without the clipping to [0, 1]."""
+    b = pd.read_csv(C.OUT / "analysis" / "bench_scores.csv", low_memory=False)
+    raw = (b["raw_primary"] - b["primary_floor"]) / (b["primary_ceil"] - b["primary_floor"])
+    d = pd.DataFrame({"model": b["model"], "study": b["study"], "clipped": b["overall"], "unclipped": raw})
+    m = d.groupby(["model", "study"]).mean().groupby("model").mean().sort_values("clipped", ascending=False)
+    return {"models": m.to_dict(orient="index"), "n_models": int(len(m)),
+            "same_order": bool(m["unclipped"].is_monotonic_decreasing),
+            "max_drop_current": float((m["clipped"] - m["unclipped"])[m.index.isin(list(T1))].max())}
+
+
 # ------------------------------------------------------------------ figures
 LAB_COLOUR = {lab: SERIES[i % len(SERIES)] for i, lab in enumerate(PAIRS_T0_T1)}
 # label placement where points crowd (points per tag: dx, dy in points, alignment)
@@ -431,10 +497,18 @@ def run(out_dir=None, n_seeds: int = 100) -> dict:
            "gains": gains(pc), "floor_ceiling": floor_ceiling(o), "seed_pixels": seed_pixels(o),
            "gain_ci": gain_intervals(o), "usable": usable(o),
            "variance": variance(o), "best_of_two": best_of_two(o), "breadth": breadth(),
-           "h1_monte_carlo": h1_monte_carlo(n_seeds), "signflip": signflip(), "jpeg_png_only": jpeg_png_only(o)}
+           "h1_monte_carlo": h1_monte_carlo(n_seeds), "signflip": signflip(), "jpeg_png_only": jpeg_png_only(o),
+           "traits": traits(), "unclipped": unclipped()}
     (out_dir / "exploratory.json").write_text(json.dumps(H.jsonable(res), indent=1))
-    figs = C.OUT / "figures"
-    figs.mkdir(parents=True, exist_ok=True)
-    fig_progress(res["progress"], figs / "fig0_progress.png")
-    fig_paired(pc, res["gains"], figs / "fig3b_paired_change.png")
+    figures()
     return res
+
+
+def figures(fig_dir=None) -> None:
+    """The two exploratory charts, from outputs.csv."""
+    figs = fig_dir or (C.OUT / "figures")
+    figs.mkdir(parents=True, exist_ok=True)
+    o = _outputs()
+    pc = paired_changes(o)
+    fig_progress(progress(o), figs / "fig0_progress.png")
+    fig_paired(pc, gains(pc), figs / "fig3b_paired_change.png")

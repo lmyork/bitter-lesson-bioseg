@@ -282,6 +282,31 @@ def failures(path) -> bool:
     return True
 
 
+# Picked by eye after the results were seen, to show what strict overlap does not (CHANGELOG 88)
+STRICT = [("lesions", "wheat_leaf_rust_Google_0058.jpg", "Rust on wheat", "reference outlines the leaf"),
+          ("lesions", "bean_rust_8.jpg", "Rust on bean", "reference outlines the leaves"),
+          ("prmi", "Sesame_T012_L044_2012.08.01_135606_BCC_DPI150.jpg", "Roots in soil", "same roots, other width"),
+          ("veins", "BNT-T208-B2SH", "Leaf veins", "right places, too thin")]
+
+
+def strict_overlap(path) -> bool:
+    """Supplementary figure: photo, reference and Nano Banana 3's map where strict overlap is low or moderate."""
+    from ..pool import item_dir
+    s = pd.read_csv(C.OUT / "scores" / "exp1.csv", dtype={"image_id": str}, low_memory=False)
+    s = s[(s["model"] == "nb3") & (s["draw"] == 1)].set_index(["study", "image_id"])["iou"]
+    blocks = []
+    for study, iid, title, note in STRICT:
+        out = _output("nb3", study, iid)
+        if out is None:
+            return False
+        m = json.loads((item_dir(study, iid) / "item.json").read_text())["mapping"]
+        inp, ref = (_content(x, m) for x in _input_and_reference(study, iid))
+        blocks.append({"title": title, "side": f"IoU {s[(study, iid)]:.2f}", "note": note,
+                       "tiles": [_rgb(inp), _rgb(ref), _rgb(_content(out, m))]})
+    _panel_rows(TEXT_W, blocks, 1.1, path, ("photo", "reference", "Nano Banana 3"))
+    return True
+
+
 def _beyond_tiles(p: dict) -> list:
     """Input, standard output and finer output of one §9.4 panel, cropped to the image area."""
     from ..pool import item_dir, load_prepared
@@ -343,6 +368,8 @@ def beyond_chosen(path) -> bool:
 
 
 def all_gallery(fig_dir=None) -> list[str]:
+    if not any(C.PREPARED.glob("*/*/base/input.png")):      # tables only
+        return []
     fig_dir = fig_dir or (C.OUT / "figures")
     fig_dir.mkdir(parents=True, exist_ok=True)
     made = []
@@ -357,6 +384,8 @@ def all_gallery(fig_dir=None) -> list[str]:
         made.append("fig7_failures.png")
     if beyond_chosen(fig_dir / "fig8_beyond.png"):
         made.append("fig8_beyond.png")
+    if strict_overlap(fig_dir / "figS4_strict_overlap.png"):
+        made.append("figS4_strict_overlap.png")
     if beyond_labels(fig_dir / "figS1_beyond_all.png"):
         made.append("figS1_beyond_all.png")
     return made

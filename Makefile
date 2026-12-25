@@ -5,8 +5,31 @@ S2      = $(PY) -I scripts/28_study2.py
 YESFLAG = $(if $(YES),--yes,)
 ENVFLAG = $(if $(ENV_FILE),--env-file $(ENV_FILE),)
 
-.PHONY: env test status offline pilot calibrate freeze benchmark finish rescore index preview site release paper weights
+REPRO   = $(PY) scripts/reproduce.py
+OPTS    = $(if $(ARCHIVES),--archives $(ARCHIVES),) $(if $(JOBS),--jobs $(JOBS),)
 
+.PHONY: reproduce-tables reproduce-scores figures figures-all run-model run-all env test status offline pilot calibrate freeze benchmark finish rescore index preview site release paper weights
+
+# ---- reproduce the paper (see README.md); results go to reproduction/, never over the published ones
+reproduce-tables:       ## 1. from the result tables: statistics, numbers, tables, charts (no key, no download)
+	$(REPRO) tables
+
+reproduce-scores:       ## 2. from the raw model outputs: every score, then all of the above (no key; ARCHIVES=folder)
+	$(REPRO) scores $(OPTS)
+
+figures:                ## the nine charts, from the result tables (no key, no download)
+	$(REPRO) charts
+
+figures-all:            ## every figure, image panels included (no key; ARCHIVES=folder)
+	$(REPRO) figures $(OPTS)
+
+run-model:              ## $ 3. from the images: MODEL=nb3 [YES=1]; prints the cost and stops without YES=1
+	$(REPRO) run $(MODEL) $(OPTS) $(YESFLAG) $(ENVFLAG)
+
+run-all:                ## $ every call in the paper again [YES=1]
+	$(REPRO) run all $(OPTS) $(YESFLAG) $(ENVFLAG)
+
+# ---- the study itself, as it was run
 env:                    ## create the environment exactly as used
 	python3 -m venv .venv && $(PY) -m pip install -r reproduce/requirements-lock.txt && $(PY) -m pip install -e .
 

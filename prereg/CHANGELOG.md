@@ -453,3 +453,39 @@ or where the implementation deviates from its wording. They are part of the regi
 83. **Introduction and discussion set the study in functional phenomics** (`manuscript-study2/main.tex`).
     - **Added:** what functional phenomics is, why images and segmentation matter to it, and a discussion paragraph on what this means for science, breeding and agriculture, including that trait recovery (genotype differences, heritability, loci) was not tested. Six papers are newly cited or cited in new places.
     - No score, test or analysis changes.
+
+84. **Trait recovery and unclipped skill added; abstract shortened and a conclusion added** (`src/bitter_lesson/study2/analysis/exploratory.py`, `src/bitter_lesson/study2/paper.py`, `tests/study2/test_pipeline.py`, `manuscript-study2/main.tex`).
+    - **Why:** an outside read of the preprint asked for trait-level results. The design registered a trait for each study and planned to report its bias, but the paper only pointed to the data release.
+    - **Added (exploratory, after the results were seen):** for nine studies, the trait on the model's map against the reference: bias, absolute error and Spearman correlation across the ten images. Root anatomy is left out because aerenchyma area is close to zero in most of its images. Also overall skill without clipping to [0, 1].
+    - **Corrected:** the abstract called the current-minus-earliest difference "the registered comparison" but gave the value from the corrected root anatomy prompt. It now gives both values.
+    - **Text:** the discussion says that the cause of the progress cannot be identified; the abstract is shorter; a conclusion is added.
+    - No model was called. No score, registered test or verdict changes.
+
+85. **Background section and wider literature** (`manuscript-study2/main.tex`, `manuscript-study2/references.bib`).
+    - **Added:** where image generators come from; earlier work that treats segmentation as drawing; image analysis and generative models in plant science and microscopy; and the three studies closest to this one. Methods taken from the literature (local thickness, symmetric best Dice, the modified Hartung-Knapp interval) are now cited.
+    - **Text:** the discussion gives the evidence that some generators are trained on vision tasks, so targeted training may explain part of the progress.
+    - No model was called. No score, test or analysis changes.
+
+86. **How image generators work, and what that might explain** (`manuscript-study2/main.tex`, `manuscript-study2/references.bib`).
+    - **Added:** a background paragraph on the published designs and what the labs do not disclose, and a discussion paragraph on what those designs might explain about the failures, marked as untested and set against our own zoom and structure-width results. The introduction now says in one sentence what these models are.
+    - No model was called. No score, test or analysis changes.
+
+87. **Intervals for the comparison with published models, and a metric corrected** (`src/bitter_lesson/study2/published.py`, `src/bitter_lesson/study2/paper.py`, `tests/study2/test_pipeline.py`, `manuscript-study2/main.tex`).
+    - **Why:** the paper counted which published models did "better" from point values, with ten images on our side and no interval.
+    - **Added (exploratory, after the results were seen):** 95% t intervals over the ten images for Nano Banana 3 and for the paired differences on the released masks; the spread the papers state, where they state one. A difference is now called clear only when the published score or its whole range lies outside our interval.
+    - **Corrected:** the leaf-vein paper's 0.945 is an F-beta score with beta = 2, not F1. Our value is now computed in the same metric.
+    - **Text:** the paper says that no specialist was trained or run, that the aim is a first estimate over many tasks, and what a conclusive comparison would need.
+    - No model was called. No registered score, test or verdict changes.
+
+88. **What strict overlap does not show** (`src/bitter_lesson/study2/published.py`, `src/bitter_lesson/study2/paper.py`, `src/bitter_lesson/study2/analysis/gallery.py`, `manuscript-study2/main.tex`, `manuscript-study2/references.bib`).
+    - **Why:** many maps look better than their scores, so the lowest-scoring lesion, root and vein maps were looked at beside their references. This was done after the results were seen and was not blinded.
+    - **Found:** in two lesion images (wheat and bean rust) the reference outlines whole leaves while the model marked the spots. No reference was changed and no image was removed; all scores stand.
+    - **Added (exploratory):** the tolerant F1 of the released vein and fungal masks beside Nano Banana 3's; precision and recall of its two lowest-scoring vein maps; the lesion-area correlation without the two rust images; a supplementary figure of four hand-picked examples.
+    - **Text:** the discussion opens with what the best model can do, says when an approximate map is enough and when it is not, treats the references as measurements with their own error, and cites published losses of trained models on new regions and species.
+    - No model was called. No registered score, test or verdict changes.
+
+89. **Packaging so that others can reproduce the study** (`scripts/reproduce.py`, `Makefile`, `src/bitter_lesson/study2/config.py`, `src/bitter_lesson/study2/providers.py`, `src/bitter_lesson/study2/__main__.py`, `src/bitter_lesson/study2/paper.py`, `src/bitter_lesson/study2/analysis/exploratory.py`, `src/bitter_lesson/study2/analysis/gallery.py`, `src/bitter_lesson/study2/analysis/paper_figures.py`, `src/bitter_lesson/study2/studies/microbe_uav.py`, `reproduce/archives.json`, `reproduce/requirements-lock.txt`, `tests/study2/test_design.py`, `tests/study2/test_reproduce.py`).
+    - **Added:** three starting points (result tables; raw outputs; images), each with one command, and a comparison with the published results. Every figure can be drawn under its number in the paper.
+    - **Changed:** API keys are read only from the environment or a `.env` file in the repository, no longer from the author's own folders. The cost estimate of `run --models` counts only the chosen models. The fungal archive is looked for inside the repository.
+    - **Changed:** the few values measured on the images are stored as tables, so the numbers can be rebuilt without the images. Figure S5 is drawn from the released images of the preliminary study, with a slightly different layout.
+    - No model was called. No score, test or analysis changes.

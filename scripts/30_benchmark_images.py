@@ -155,7 +155,7 @@ def main() -> None:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)
-    n_pre = preliminary()
+    n_pre, n_arms = preliminary(), arms()
     (OUT / "GPL-2.0.txt").write_bytes(GPL.read_bytes())
     (OUT / "legend.json").write_text(json.dumps(legend(), indent=1))
     bib = (C.ROOT / "manuscript-study2" / "references.bib").read_text()
@@ -169,7 +169,31 @@ def main() -> None:
     with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as zf:
         for p in sorted(p for p in OUT.rglob("*") if p.is_file()):
             zf.write(p, f"{NAME}/{p.relative_to(OUT)}")
-    print(z, round(z.stat().st_size / 1e6, 1), "MB", len(rows), "images +", n_pre, "preliminary")
+    print(z, round(z.stat().st_size / 1e6, 1), "MB", len(rows), "images +", n_arms, "arms +", n_pre, "preliminary")
+
+
+def arms() -> int:
+    """The zoomed and noise-added versions of main images (zoom and noise experiments). The reference is the parent's:
+    `mapping` says which part of it the picture shows."""
+    from bitter_lesson.study2.runner import jobs_for
+    rows = []
+    for k, iid, arm in sorted({(j.study, j.image_id, j.arm) for e in ("zoom", "separation") for j in jobs_for(e)} ):
+        if arm == "base":
+            continue
+        rec, _, png = load_prepared(k, iid, arm)
+        assert sha(png) == rec["input_sha256"], (k, iid, arm)
+        q = OUT / "arms" / k / f"{_safe(iid).removesuffix('.png').removesuffix('.jpg')}__{arm}.png"
+        q.parent.mkdir(parents=True, exist_ok=True)
+        q.write_bytes(png)
+        src = SOURCES[k]
+        rows.append({"study": k, "image_id": iid, "arm": arm, "image": str(q.relative_to(OUT)),
+                     "mapping": json.dumps(rec["mapping"]), "source": src[0], "licence": src[1],
+                     "licence_url": URL[src[1]], "source_url": src[2], "sha256": sha(png)})
+    with open(OUT / "arms" / "images.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+    return len(rows)
 
 
 def _tile(img: np.ndarray, side: int = 200) -> np.ndarray:
@@ -232,6 +256,8 @@ for zero-shot plant and microbe image segmentation" (Larry M. York), from ten pu
   come from them.
 - **20 extra images** in `extra/`, used only in the pilot or for the examples of finer labels. Do not mix them into
   benchmark scores.
+- **Zoomed and noise-added versions** of some main images in `arms/`, for the zoom and noise experiments
+  (`arms/images.csv`). They share the reference of the main image.
 - **80 images of the preliminary study** in `preliminary/`, an earlier test of Nano Banana 3 on seven plant data sets: 68
   scored and 12 used only as worked examples. They were picked by hand, so do not mix them in either. The *Populus*
   scans are the full originals; the model was sent the leaf area, cropped and padded.
@@ -253,7 +279,7 @@ for zero-shot plant and microbe image segmentation" (Larry M. York), from ten pu
 This is a collection: **each image keeps its source's licence** (`LICENSES.md`). Seven sources are CC BY 4.0, one is
 CC0, and the *Populus* scans in `preliminary/` are GPL-2.0. Disease lesions (`lesions`, CC BY-NC 4.0) and colony counting (`colonies`, CC BY-NC 2.0) may not be used
 commercially, so neither may the package as a whole. For commercial use, leave out those two sources everywhere:
-`lesions` and `colonies`, also in `extra/`, and `plantseg_disease` in `preliminary/`.
+`lesions` and `colonies`, also in `extra/` and `arms/`, and `plantseg_disease` in `preliminary/`.
 
 If you use the images, cite the original datasets as well as this collection.
 """

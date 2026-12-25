@@ -13,5 +13,7 @@ model outputs, are two separate archives; `study` and `image_id` match across al
 - `checks/`, `roundtrip/`: checks of the scoring
 - `prompts/`, `legend.json`: prompts, and class numbers and colours
 - `retries.jsonl`: retried calls and why
+- `calibration/`: the check of the validity rule by eye
+- `paper/`: every number and table of the paper, as LaTeX; `figures.json`: hashes of its figures
 
 Tables: CC BY 4.0. Code: MIT.

@@ -16,7 +16,7 @@ import pandas as pd
 
 from . import config as C
 
-MS = C.ROOT / "manuscript-study2"
+MS = C.ROOT / "manuscript-study2"    # the LaTeX source, where present; it is not part of the public repository
 PENDING = r"\textbf{[pending]}"
 
 
@@ -156,7 +156,10 @@ def numbers(res: dict, card: pd.DataFrame, simulated: bool) -> dict[str, str]:
     n.update(_exploratory_text(res, simulated))
     try:
         from .providers import Ledger
-        n["SpentUSD"] = _n(Ledger().totals()["total"], 2) if not simulated else PENDING
+        store, led = C.OUT / "analysis" / "spent.json", Ledger().totals()
+        if led["n_calls"]:                  # the ledger stays with the author; its total is released
+            store.write_text(json.dumps({"total_usd": round(led["total"], 2)}) + "\n")
+        n["SpentUSD"] = _n(json.loads(store.read_text())["total_usd"], 2) if not simulated else PENDING
     except Exception:  # noqa: BLE001
         n["SpentUSD"] = PENDING
     return n
@@ -230,17 +233,30 @@ def _results_text(res: dict, h1: dict, B: dict, Cc: dict) -> dict[str, str]:
     n["TomatoStandard"] = _n(sts.loc[sts["study"] == "lesions", "iou"].iloc[0]).lstrip("+") if len(tom) else PENDING
     gaps = release_gaps().values()
     n["GapMin"], n["GapMax"] = str(min(gaps)), str(max(gaps))
-    from .published import MASKS, comparison
+    from .published import MASKS, comparison, lesion_reference_check, t_interval, weakest_veins
     if MASKS.is_file():
         cmp_, d = {r["study"]: r for r in comparison()}, pd.read_csv(MASKS)
         words = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
-        tr = [r["better"] for k, r in cmp_.items() if k != "scs" and r["better"]]      # SAM 3 was not trained on SCS
+        tr = [r["better"] if r["clear"] else "unclear" for k, r in cmp_.items() if k != "scs" and r["better"]]  # SAM 3 was not trained on SCS
+        n["PubUnclear"] = words[tr.count("unclear")]
+        name = lambda v: _names_plain([_study(k) for k, r in cmp_.items()  # noqa: E731
+                                if k != "scs" and r["better"] and (r["better"] if r["clear"] else "unclear") == v])
+        n["PubBehindNames"], n["PubAheadNames"], n["PubUnclearNames"] = name("published"), name("ours"), name("unclear")
+        n["PubSamLo"], n["PubSamHi"] = _n(cmp_["scs"]["ours_lo"]), _n(cmp_["scs"]["ours_hi"])
         n["PubBehind"], n["PubAhead"], n["PubN"] = (words[x] for x in (tr.count("published"), tr.count("ours"), len(tr)))
         n["PubSamTheirs"], n["PubSamOurs"] = _n(cmp_["scs"]["hi"]), _n(cmp_["scs"]["ours"])
         for k, nm in (("veins", "Vein"), ("fungal", "Fungal")):
             g = d[d["study"] == k]
             n[f"Rel{nm}Theirs"], n[f"Rel{nm}Ours"] = _n(g["released_iou"].mean()), _n(g["nb3_iou"].mean())
+            dm = t_interval(g["released_iou"] - g["nb3_iou"])
+            n[f"Rel{nm}Diff"], n[f"Rel{nm}DiffLo"], n[f"Rel{nm}DiffHi"] = (_n(v) for v in dm)
+            n[f"Rel{nm}TolTheirs"], n[f"Rel{nm}TolOurs"] = _n(g["released_tol_f1"].mean()), _n(g["nb3_tol_f1"].mean())
             n[f"Rel{nm}Wins"] = str(int((g["released_iou"] > g["nb3_iou"]).sum()))
+        wv, lc = weakest_veins(), lesion_reference_check()
+        n["WeakVeinPrec"] = str(int(100 * wv["precision"].min()))
+        n["WeakVeinRecLo"], n["WeakVeinRecHi"] = f"{100 * wv['recall'].min():.0f}", f"{100 * wv['recall'].max():.0f}"
+        n["LeafRefIou"], n["LeafRefRho"] = _n(lc["iou_max"]), _n(lc["rho_without"])
+        n["LeafRefPct"], n["LeafPredPct"] = str(int(lc["ref_min"])), f"{lc['pred_max']:.0f}"
     rd = [v["score_diff_twin_minus_chosen"] for v in (sec.get("route_differences") or {}).values()]
     rn = sum(v["n"] for v in rd)
     n["RouteAbs"] = _n(sum(v["n"] * v["mean_abs"] for v in rd) / rn) if rn else PENDING
@@ -333,20 +349,6 @@ def preliminary_table() -> str:
     return "\n".join(L + [r"\bottomrule", r"\end{tabular}"]) + "\n"
 
 
-def preliminary_figure(fd: Path) -> None:
-    """The preliminary study's overview plate, without its key (the caption gives it)."""
-    src = C.ROOT / "preprint_stats" / "report" / "overview.pdf"
-    if not (src.is_file() and shutil.which("pdftoppm")):
-        return
-    import cv2
-    out = fd / "figS2_preliminary.png"
-    subprocess.run(["pdftoppm", "-r", "300", "-png", "-singlefile", str(src), str(out.with_suffix(""))], check=True)
-    im = cv2.imread(str(out))
-    h, w = im.shape[:2]
-    im[int(.765 * h):, int(.515 * w):] = 255
-    cv2.imwrite(str(out), im)
-
-
 THIN = ("veins", "prmi")
 
 
@@ -356,13 +358,18 @@ def _thin() -> tuple[pd.DataFrame, dict]:
     import numpy as np
 
     from .models import T1, REFS
-    from .pool import load_prepared
+    from .pool import item_dir, load_prepared
     from .scoring import iou, tolerant_f1
     d = pd.concat([pd.read_csv(C.OUT / "scores" / f, dtype={"image_id": str}, low_memory=False)
                    for f in ("exp1.csv", "refs.csv")])
     d = d[d["study"].isin(THIN) & (d["arm"] == "base") & (d["draw"] == 1) & d["model"].isin(list(T1) + list(REFS))]
     if not (d.groupby(["model", "study"])["image_id"].nunique() == 10).all():
         raise ValueError("thin-structure table: every model needs ten images per study")
+    store = C.OUT / "analysis" / "thin_all_target.csv"
+    if not all((item_dir(s, i) / "input.png").is_file() for s in THIN for i in d.loc[d["study"] == s, "image_id"].unique()):
+        f = pd.read_csv(store).set_index("study")      # tables only
+        return d.groupby(["model", "study"])[["iou", "tol_f1"]].mean().unstack("study"), \
+            {s: tuple(f.loc[s, ["iou", "tol_f1"]]) for s in THIN}
     flat = {}
     for s in THIN:
         v = []
@@ -372,6 +379,7 @@ def _thin() -> tuple[pd.DataFrame, dict]:
             roi = np.asarray(ref["roi"]) > 0 if "roi" in ref else np.ones_like(g)
             v.append((iou(roi, g & roi), tolerant_f1(roi, g & roi, int(tol))))
         flat[s] = tuple(np.mean(v, axis=0))
+    pd.DataFrame([{"study": s, "iou": a, "tol_f1": b} for s, (a, b) in flat.items()]).to_csv(store, index=False)
     return d.groupby(["model", "study"])[["iou", "tol_f1"]].mean().unstack("study"), flat
 
 
@@ -450,7 +458,10 @@ EXPLORATORY_KEYS = ("ProgYear ProgLo ProgHi ProgR ProgNModels ProgNImages NImpro
                     "SeedSame SeedNear SeedNearMax InflLo InflHi InflMean BoTNImages VarRest VarStudy VarImage VarStudyImage VarModel "
                     "VarModelStudy CrossR BoTN BoTNModels BoTFirst BoTBest BoTNbFirst BoTNbBest BestSingle BestPerImage "
                     "BreadthTop BreadthTopN BreadthTopShown MCSeeds MCModel MCModelPct MCHoldPct SignFourP SignFiveP "
-                    "SignFourHolmP SignFiveHolmP JpegPngN JpegPngMeanAbs DoseAttained DoseN").split()
+                    "SignFourHolmP SignFiveHolmP JpegPngN JpegPngMeanAbs DoseAttained DoseN "
+                    "TraitN TraitHighN TraitHighMin TraitHeadBias TraitHeadRef TraitCellBias TraitCellRef TraitLesionRho TraitVeinRho "
+                    "TraitLesionMed TraitVeinMed TraitColonyMed TraitColonyMin TraitColonyMax UnclipN UnclipOrder UnclipDrop "
+                    "HtwoRegEst HtwoRegLo HtwoRegHi").split()
 
 
 def _exploratory_text(res: dict, simulated: bool) -> dict[str, str]:
@@ -522,10 +533,51 @@ def _exploratory_text(res: dict, simulated: bool) -> dict[str, str]:
     j = x.get("jpeg_png_only") or {}
     if j:
         n.update(JpegPngN=str(j["n"]), JpegPngMeanAbs=_n(j["mean_abs"], 3))
+    n.update(_trait_text(x))
+    reg = json.loads((C.PREREG / "registered_prompt_results.json").read_text())["H2"]
+    n.update(HtwoRegEst=_n(reg["estimate"]), HtwoRegLo=_n(reg["ci95"][0]), HtwoRegHi=_n(reg["ci95"][1]))
     da = (res.get("family_C") or {}).get("H5p_dose_attained") or {}
     if da:
         n.update(DoseAttained=str(da["n_attained"]), DoseN=str(da["n_parents"]))
     return n
+
+
+TRAIT_HIGH = 0.7      # "kept most of the order" in the text
+
+
+def _trait_text(x: dict) -> dict[str, str]:
+    """Macros on trait recovery and unclipped skill (CHANGELOG 84)."""
+    words = ("none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine")
+    t, u = x["traits"], x["unclipped"]
+    nb = {s: v["models"]["nb3"] for s, v in t.items()}
+    high = [v["rho"] for v in nb.values() if v["rho"] >= TRAIT_HIGH]
+    return {"TraitN": words[len(t)], "TraitHighN": words[len(high)], "TraitHighMin": _n(min(high)),
+            "TraitHeadBias": _n(nb["wheat"]["bias"], 1), "TraitHeadRef": _n(nb["wheat"]["ref_mean"], 1),
+            "TraitCellBias": _n(nb["cells"]["bias"], 1), "TraitCellRef": _n(nb["cells"]["ref_mean"], 1),
+            "TraitLesionRho": _n(nb["lesions"]["rho"]), "TraitVeinRho": _n(nb["veins"]["rho"]),
+            "TraitLesionMed": _n(t["lesions"]["median_rho"]), "TraitVeinMed": _n(t["veins"]["median_rho"]),
+            "TraitColonyMed": _n(t["colonies"]["median_rho"]), "TraitColonyMin": _n(t["colonies"]["min_rho"]),
+            "TraitColonyMax": _n(t["colonies"]["max_rho"]), "UnclipN": str(u["n_models"]),
+            "UnclipOrder": "did not change" if u["same_order"] else "changed", "UnclipDrop": _n(u["max_drop_current"])}
+
+
+def traits_table() -> str:
+    """Trait recovery (exploratory): Nano Banana 3 against the reference, and the spread over the current models."""
+    f = C.OUT / "analysis" / "exploratory.json"
+    t = json.loads(f.read_text()).get("traits") if f.is_file() else None
+    if not t:
+        return r"\textit{Pending.}" + "\n"
+    L = [r"\begin{tabular}{@{}llrrrrlrl@{}}", r"\toprule",
+         r"& & & \multicolumn{4}{c}{Nano Banana 3} & \multicolumn{2}{c}{$\rho$, current models}\\",
+         r"\cmidrule(lr){4-7}\cmidrule(l){8-9}",
+         r"Study & Trait & Reference & Mean & Bias & Abs. error & $\rho$ (95\% CI) & Median & Range\\", r"\midrule"]
+    for s, v in sorted(t.items(), key=lambda kv: -kv[1]["models"]["nb3"]["rho"]):
+        a = v["models"]["nb3"]
+        bias = _minus(f"{a['bias']:+.1f}")
+        L.append(f"{_tex(C.STUDY[s].title.split(' (')[0])} & {_tex(v['trait'])} & {_n(a['ref_mean'], 1)} & {_n(a['model_mean'], 1)} & "
+                 f"{bias} & {_n(a['mae'], 1)} & {_n(a['rho'])} ({_n(a['rho_lo'])} to {_n(a['rho_hi'])}) & "
+                 f"{_n(v['median_rho'])} & {_n(v['min_rho'])} to {_n(v['max_rho'])}" + r"\\")
+    return "\n".join(L + [r"\bottomrule", r"\end{tabular}"]) + "\n"
 
 
 def _names_plain(items: list[str]) -> str:
@@ -652,17 +704,18 @@ def illustrative_table(res: dict) -> str:
 
 def published_table() -> str:
     """Table: the anchor model beside the published score of the model built for each dataset (descriptive)."""
-    from .published import comparison
+    from .published import STATED_SPREAD, comparison
     EOL = r"\\"
     f = lambda r, v: "--" if v is None else (f"{100 * v:.1f}\\%" if r["metric"].startswith("count") else f"{v:.3f}" if v == 0.945 else f"{v:.2f}")  # noqa: E731
     rows = []
     for r in comparison():
         pub = "--" if r["lo"] is None else f(r, r["lo"]) + ("" if f(r, r["lo"]) == f(r, r["hi"]) else "--" + f(r, r["hi"]))
         mark = r"$^{a}$" if r["same_images"] else r"$^{b}$" if r["study"] == "scs" else ""
-        rows.append(f"{_tex(C.STUDY[r['study']].title.split(' (')[0])} & {_tex(r['metric'])} & {f(r, r['ours'])} & {pub}{mark} & "
+        met = "$F_2$" if r["metric"] == "F2" else _tex(r["metric"])
+        rows.append(f"{_tex(C.STUDY[r['study']].title.split(' (')[0])} & {met} & {f(r, r['ours'])} & {f(r, r['ours_lo'])}--{f(r, r['ours_hi'])} & {pub}{mark} & {STATED_SPREAD.get(r['study'], '--')} & "
                     f"{_tex(r['model'])} \\citep{{{r['cite']}}}" + EOL)
-    return "\n".join([r"\begin{tabular}{@{}lllll@{}}", r"\toprule",
-                      r"Study & Metric & Nano Banana 3 & Published & Published model" + EOL, r"\midrule", *rows,
+    return "\n".join([r"\begin{tabular}{@{}lllllll@{}}", r"\toprule",
+                      r"Study & Metric & Nano Banana 3 & 95\% CI & Published & Stated spread & Published model" + EOL, r"\midrule", *rows,
                       r"\bottomrule", r"\end{tabular}"]) + "\n"
 
 
@@ -712,26 +765,37 @@ def build(simulated: bool = False) -> str:
     ana, figs = base / "analysis", base / "figures"
     res = json.loads((ana / "results.json").read_text()) if (ana / "results.json").is_file() else {}
     card = pd.read_csv(ana / "scorecard.csv") if (ana / "scorecard.csv").is_file() else pd.DataFrame()
-    MS.mkdir(exist_ok=True)
+    here = (MS / "main.tex").is_file()
+    dst = MS if here else base / "paper"
+    dst.mkdir(parents=True, exist_ok=True)
     nums = numbers(res, card, simulated)
-    (MS / "numbers.tex").write_text("% generated by bitter_lesson.study2.paper; do not edit\n" + "".join(
+    (dst / "numbers.tex").write_text("% generated by bitter_lesson.study2.paper; do not edit\n" + "".join(
         f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in nums.items()))
-    (MS / "table_scorecard.tex").write_text(scorecard_table(card))
-    (MS / "table_models.tex").write_text(models_table())
-    (MS / "table_deviations.tex").write_text(deviations_table())
-    (MS / "table_secondary.tex").write_text(secondary_table(res))
-    (MS / "table_anatomy_prompt.tex").write_text(anatomy_prompt_table())
-    (MS / "table_thin.tex").write_text(thin_table())
-    (MS / "table_preliminary.tex").write_text(preliminary_table())
-    (MS / "table_before_after.tex").write_text(before_after_table({} if simulated else res, card))
+    (dst / "table_scorecard.tex").write_text(scorecard_table(card))
+    (dst / "table_models.tex").write_text(models_table())
+    (dst / "table_deviations.tex").write_text(deviations_table())
+    (dst / "table_secondary.tex").write_text(secondary_table(res))
+    (dst / "table_anatomy_prompt.tex").write_text(anatomy_prompt_table())
+    (dst / "table_thin.tex").write_text(thin_table())
+    (dst / "table_traits.tex").write_text(traits_table())
+    (dst / "table_preliminary.tex").write_text(preliminary_table())
+    (dst / "table_before_after.tex").write_text(before_after_table({} if simulated else res, card))
     if not simulated:
-        (MS / "table_published.tex").write_text(published_table())
-    (MS / "table_illustrative.tex").write_text(illustrative_table(res))
+        (dst / "table_published.tex").write_text(published_table())
+    (dst / "table_illustrative.tex").write_text(illustrative_table(res))
+    if not here:                             # numbers and tables only: the paper itself is not in the repository
+        return str(dst)
+    if not simulated:                        # the copy that is released and checked by scripts/reproduce.py
+        (base / "paper").mkdir(parents=True, exist_ok=True)
+        for p in [MS / "numbers.tex", *MS.glob("table_*.tex")]:
+            shutil.copy(p, base / "paper" / p.name)
     fd = MS / "figures"
     fd.mkdir(exist_ok=True)
     for p in figs.glob("*.png") if figs.is_dir() else []:
         shutil.copy(p, fd / p.name)
-    preliminary_figure(fd)
+    from .analysis.paper_figures import preliminary
+    if preliminary(fd / "figS2_preliminary.png") is False and not (fd / "figS2_preliminary.png").is_file():
+        raise FileNotFoundError("images of the preliminary study (figure S5)")
     tect = shutil.which("tectonic") or ("/tmp/tectonic-bin/tectonic" if Path("/tmp/tectonic-bin/tectonic").is_file()
                                         else None)
     if tect and (MS / "main.tex").is_file():

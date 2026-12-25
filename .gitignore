@@ -56,3 +56,7 @@ runs/study2/superseded_calls/
 runs/study2/replaced_calls/
 manuscript-study2/figures/
 manuscript-study2/*.pdf
+
+# Written by scripts/reproduce.py and `figures`
+/reproduction/
+/figures/

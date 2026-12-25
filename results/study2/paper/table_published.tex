@@ -1,0 +1,16 @@
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+Study & Metric & Nano Banana 3 & 95\% CI & Published & Stated spread & Published model\\
+\midrule
+Wheat organs & mIoU & 0.53 & 0.42--0.64 & 0.61--0.74 & -- & SegFormer-B1 \citep{wheat}\\
+Rosette leaves & SBD & 0.78 & 0.73--0.83 & 0.58--0.68 & SD 0.10, 0.09 & Edge CNN \citep{bell2019}\\
+Epidermal cells & F1 at IoU 0.5 & 0.74 & 0.66--0.82 & -- & -- & YOLOv11 \citep{stomata}\\
+Disease lesions & IoU & 0.37 & 0.14--0.60 & -- & -- & SegNeXt \citep{disease}\\
+Root anatomy & mIoU & 0.40 & 0.34--0.45 & 0.59--0.61 & -- & Two-stage U-Net \citep{anatomy}\\
+Soil roots & IoU & 0.46 & 0.31--0.62 & 0.34 & -- & U-Net \citep{prmi}\\
+Leaf veins & $F_2$ & 0.74 & 0.61--0.87 & 0.945 & $\pm$ 0.06$^{c}$ & CNN ensemble \citep{leafveincnn}\\
+Colony counting & count sMAPE & 9.9\% & 3.9\%--15.8\% & 3.8\%--4.9\% & -- & Cascade R-CNN \citep{agar}\\
+Soybean canopy UAV & IoU & 0.88 & 0.86--0.90 & 0.91$^{b}$ & -- & SAM 3, zero-shot \citep{sam3crops}\\
+Fungal colonies & IoU & 0.84 & 0.75--0.93 & 0.95$^{a}$ & -- & U-Net \citep{fungaldata}\\
+\bottomrule
+\end{tabular}

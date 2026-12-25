@@ -8,7 +8,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 # ------------------------------------------------------------------ paths
-ROOT = Path(os.environ.get("BL_STUDY2_ROOT", Path(__file__).resolve().parents[3]))
+CODE_ROOT = Path(__file__).resolve().parents[3]   # this repository
+ROOT = Path(os.environ.get("BL_STUDY2_ROOT", CODE_ROOT))   # where data, runs and results live (scripts/reproduce.py)
 DATA = ROOT / "data" / "study2"
 CACHE = DATA / "cache"            # downloaded source files (untrusted data; read with python -I)
 POOLS = DATA / "pools"            # one JSONL per study: eligible pool after unit grouping
@@ -18,7 +19,7 @@ RUNS = ROOT / "runs" / "study2"   # model outputs, call log, ledger
 OUT = ROOT / "output" / "study2"  # scores, analysis tables, figures
 AUDIT = ROOT / "audit" / "independence"
 PREREG = ROOT / "prereg"
-ENV_FILE_DEFAULT = Path.home() / "code" / "agenticforge-platform" / ".env"
+ENV_FILES = (CODE_ROOT / ".env.study2", CODE_ROOT / ".env")   # API keys, if not in the environment; never committed
 
 # ------------------------------------------------------------------ seeds
 SEED_BASE = 20261218                 # selector seed = SEED_BASE + study number
@@ -81,8 +82,8 @@ BUDGET_CAP_USD = 110.0                # $100 registered; raised by the author fo
 PROVIDER_CAPS_USD = {"fal": 50.0, "openrouter": 70.0}  # fal: ~$43 expected (CHANGELOG 49); OpenRouter: the dedicated key's $70 limit (CHANGELOG 45)
 # OpenRouter key: the dedicated benchmark key if set, else the general key (never logged or written)
 OPENROUTER_KEY_VARS = ("OPENROUTER_BENCH_KEY", "OPENROUTER_API_KEY")
-# the dedicated benchmark key, stored by the author as "agenticforge-openrouter" (mode 600, outside every repository)
-BENCH_KEY_FILE = Path(os.environ.get("BL_BENCH_KEY_FILE", Path.home() / ".config/agenticforge/secrets/agenticforge-openrouter"))
+# optional: a file outside the repository that holds only the dedicated OpenRouter key
+BENCH_KEY_FILE = Path(os.environ["BL_BENCH_KEY_FILE"]) if os.environ.get("BL_BENCH_KEY_FILE") else None
 
 
 @dataclass(frozen=True)

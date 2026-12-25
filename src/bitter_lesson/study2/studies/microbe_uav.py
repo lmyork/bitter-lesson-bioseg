@@ -172,7 +172,7 @@ class Scs(StudyAdapter):
 class Fungal(StudyAdapter):
     key, task = "fungal", "binary"
     palette = [("background", BLACK), ("fungal colony", TARGET)]
-    ZIP = Path(os.environ.get("MV003_ZIP", Path.home() / "fungal_nitrogen_images_ORNL_2026.zip"))
+    ZIP = Path(os.environ.get("MV003_ZIP", C.ROOT / "data/raw/new_sets/mv003/fungal_nitrogen_images_ORNL_2026.zip"))
     OFFSET = (1188, 684)               # gt masks (2656 x 3984) -> 1504 x 1504 transmission frame
     FRAME = 1504
     PILOT_PLATES = {"13", "16", "26"}

@@ -405,13 +405,13 @@ def test_stored_bench_key_file_used(tmp_path, monkeypatch):
     from bitter_lesson.study2.providers import load_keys
     for k in ("OPENROUTER_BENCH_KEY", "OPENROUTER_API_KEY", "FAL_KEY"):
         monkeypatch.delenv(k, raising=False)
-    f = tmp_path / "agenticforge-openrouter"
+    f = tmp_path / "bench-key"
     f.write_text("stored\n")
     monkeypatch.setattr(C, "BENCH_KEY_FILE", f)
     env = tmp_path / "e"
     env.write_text("OPENROUTER_API_KEY=general\nFAL_KEY=f\n")
     k = load_keys(env)
-    assert k["OPENROUTER_API_KEY"] == "stored" and k["openrouter_key_name"] == "agenticforge-openrouter"
+    assert k["OPENROUTER_API_KEY"] == "stored" and k["openrouter_key_name"] == "bench-key"
 
 
 def test_sparse_correct_map_is_not_empty():

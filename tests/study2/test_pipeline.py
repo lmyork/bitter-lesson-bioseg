@@ -290,3 +290,20 @@ def test_scorecard_colonies_and_counting(rng):
     r.update(image_id="x", model="perfect", draw=1, arm="base")
     d = add_scores(pd.DataFrame([r]), anc).iloc[0]
     assert d["overall"] == pytest.approx(1.0) and d["counting"] == pytest.approx(1.0)
+
+
+def test_trait_agreement_separates_bias_from_order():
+    from bitter_lesson.study2.analysis.exploratory import trait_agreement
+    r = np.arange(1.0, 11.0)
+    a = trait_agreement(r + 5, r)                       # a shared bias keeps the order
+    assert a["bias"] == 5 and a["mae"] == 5 and a["rho"] == pytest.approx(1)
+    b = trait_agreement(r[::-1], r)                     # no bias, order reversed
+    assert b["bias"] == 0 and b["mae"] == 5 and b["rho"] == pytest.approx(-1)
+    assert np.isnan(trait_agreement(np.ones(10), r)["rho"])
+
+
+def test_published_comparison_interval():
+    """The t interval is the textbook one, and a published score inside it is never called a clear difference."""
+    from bitter_lesson.study2.published import t_interval
+    m, lo, hi = t_interval([0.0, 1.0, 2.0, 3.0, 4.0])
+    assert m == 2.0 and abs((hi - lo) / 2 - 2.776445 * (2.5 ** 0.5) / 5 ** 0.5) < 1e-5

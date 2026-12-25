@@ -20,6 +20,8 @@ Stages, in order (no step before `run` spends money):
   index     output/study2/outputs.csv: one row per model output (ids, call metadata, file, validity, scores)
   calibrate pilot calibration: routes, pilot prices, validity thresholds, by-eye sheet, prompt bias (§6.2)
   pipeline  status | A | B | C | D | finish   the run book (design §16); B and D spend money with --yes
+  exploratory | replaced   exploratory analyses; root anatomy with the registered prompt
+  figures   every figure of the paper into figures/, numbered as in the paper
   site | release | paper   website, data release, preprint from the analysis outputs (--simulated for a preview)
 """
 
@@ -84,6 +86,9 @@ def main(argv=None):
     p.add_argument("--quick", action="store_true")
     p.add_argument("--simulated", action="store_true")
     p.add_argument("--note", default="")
+    sub.add_parser("exploratory")
+    sub.add_parser("replaced")
+    sub.add_parser("figures")
     for name in ("site", "release", "paper"):
         p = sub.add_parser(name)
         p.add_argument("--simulated", action="store_true")
@@ -154,7 +159,7 @@ def main(argv=None):
         from pathlib import Path
         from .providers import Client, Ledger, load_keys
         from .runner import estimate_cost, jobs_for, run
-        cost = sum(estimate_cost(jobs_for(e)) for e in a.experiments)
+        cost = sum(estimate_cost([j for j in jobs_for(e) if not a.models or j.model in a.models]) for e in a.experiments)
         print(f"about to run {a.experiments}: estimated ${cost:.2f}")
         if not a.yes:
             print("add --yes to spend money")
@@ -213,6 +218,16 @@ def main(argv=None):
             P.analyse_all(products=False)
         else:
             P.finish(simulated=a.simulated)
+    elif a.cmd == "exploratory":
+        from .analysis import exploratory
+        exploratory.run()
+    elif a.cmd == "replaced":
+        from . import replaced
+        replaced.compare()
+    elif a.cmd == "figures":
+        from .analysis.paper_figures import build
+        for name, state in build().items():
+            print(f"{name:14s} {state}")
     elif a.cmd == "site":
         from .site import build
         print(build(simulated=a.simulated))
