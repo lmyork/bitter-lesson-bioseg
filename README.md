@@ -115,7 +115,7 @@ Examples picked by eye are listed by file name in the code and described that wa
 | `reproduce/` | package versions, checksums of the archives, and the record of every image and call |
 | `prereg/` | the [registration](https://osf.io/a372c) and [every change since](prereg/CHANGELOG.md) |
 | `data/study2/` | which images were drawn, and from what |
-| `docs/` | the study design; the [preliminary study](docs/preliminary-study.md) of one model on seven datasets |
+| `docs/` | the [registered study design](docs/study-design-v1.1.md) (the earlier plans and reviews it mentions are not kept here); the [preliminary study](docs/preliminary-study.md) of one model on seven datasets |
 | [`AGENTS.md`](AGENTS.md) | instructions for AI coding agents working in this repository |
 | `audit/` | which source images belong to the same plant or plot |
 

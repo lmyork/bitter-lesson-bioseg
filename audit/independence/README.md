@@ -5,7 +5,7 @@ Treat the rules below as frozen for benchmark v1.0. Change them only with a date
 decision log, and never after seeing model outputs on the images concerned.
 
 Related: `docs/metadata-issues.md` (what metadata is missing and why it matters),
-`docs/archive/study-plan-v2.md` (study design at the time; current: `docs/study-design-v1.0.md`).
+`docs/study-design-v1.1.md` (the registered study design).
 
 ## Files
 
