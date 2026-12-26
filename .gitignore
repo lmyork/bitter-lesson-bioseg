@@ -41,21 +41,15 @@ data/study2/cache/
 data/study2/prepared/
 runs/study2/calls/
 release/
-manuscript-study2/*.aux
-manuscript-study2/*.log
-manuscript-study2/*.out
-manuscript-study2/*.bbl
-manuscript-study2/*.blg
+# the paper has its own repository, checked out here by the author; the code writes to it when present
+/manuscript-study2/
 site-preview/
-manuscript-study2/main-simulated.pdf
 
 # Study 2: no images, built products or archived responses in git (rebuild with the Makefile)
 /site/
 output/study2/
 runs/study2/superseded_calls/
 runs/study2/replaced_calls/
-manuscript-study2/figures/
-manuscript-study2/*.pdf
 
 # Written by scripts/reproduce.py and `figures`
 /reproduction/

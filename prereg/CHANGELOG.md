@@ -489,3 +489,8 @@ or where the implementation deviates from its wording. They are part of the regi
     - **Changed:** API keys are read only from the environment or a `.env` file in the repository, no longer from the author's own folders. The cost estimate of `run --models` counts only the chosen models. The fungal archive is looked for inside the repository.
     - **Changed:** the few values measured on the images are stored as tables, so the numbers can be rebuilt without the images. Figure S5 is drawn from the released images of the preliminary study, with a slightly different layout.
     - No model was called. No score, test or analysis changes.
+
+90. **Link to the fungal dataset corrected** (`src/bitter_lesson/study2/release.py`, `reproduce/archives.json`, `results/study2/items.csv`, `manuscript-study2/references.bib`).
+    - **Why:** the record has three versions. The one cited (10.5281/zenodo.18611664) holds only a preview picture. The latest (10.5281/zenodo.18612453) holds the images, in a zip with the same checksum as in the first version.
+    - **Changed:** the citation, the source link in the item table, and the licence notes, citations, image tables and checksums inside the two Zenodo archives, which were not yet published. Every image, reference and model output in them is byte-identical. The registered design keeps the old link.
+    - No model was called. No score, test or analysis changes.

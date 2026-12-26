@@ -49,7 +49,7 @@ SOURCES = {
     "colonies": ("AGAR (Annotated Germs for Automated Recognition), public demo set (AGAR_representative)",
                  "CC BY-NC 2.0", "https://agar.neurosys.com/"),
     "scs": ("Soybean Canopy Segmentation (SCS)", "CC BY 4.0", "https://zenodo.org/records/22233849"),
-    "fungal": ("MicroVision MV003", "CC BY 4.0", "https://zenodo.org/records/18611664"),
+    "fungal": ("MicroVision MV003", "CC BY 4.0", "https://zenodo.org/records/18612453"),
 }
 EXT = {"png": "png", "jpeg": "jpg", "jpg": "jpg", "webp": "webp", "gif": "gif"}
 

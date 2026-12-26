@@ -1,15 +1,15 @@
 {
  "images": {
   "file": "benchmark-images-v1.zip",
-  "bytes": 254512651,
-  "sha256": "48c96fbebf34794ef44c09bf4a6d1163e1e06d3f81df7ba3c28b3e0ad7c62f3b",
+  "bytes": 254512653,
+  "sha256": "c7bb611f22c1683f6cbb3cb6f5f68a586b047e3b3a4c5253e59dc7d806d4be76",
   "doi": "10.5281/zenodo.25576531",
   "url": "https://zenodo.org/records/25576531/files/benchmark-images-v1.zip?download=1"
  },
  "outputs": {
   "file": "model-outputs-v1.zip",
-  "bytes": 2195226517,
-  "sha256": "4e92600f134e1ca8ffb1d2b739be4d336dda3a3d1eb51ba9e4396ab436ec985f",
+  "bytes": 2195227042,
+  "sha256": "b6a0593c95ce9b285a02c9c6f28adbfa92c14a8ca8dbf7d5ef1ac5450314505b",
   "doi": "10.5281/zenodo.25576541",
   "url": "https://zenodo.org/records/25576541/files/model-outputs-v1.zip?download=1"
  }
