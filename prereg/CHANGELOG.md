@@ -503,3 +503,7 @@ or where the implementation deviates from its wording. They are part of the regi
 93. **BioSegBench published on Phenotyper** (`src/bitter_lesson/study2/site_assets/app.js`, `manuscript-study2/main.tex`).
     - **Change:** the deployed benchmark loads images and downloads from a versioned Cloudflare asset prefix, and the preprint points readers to the benchmark website. The local build uses relative paths.
     - No model was called. No score, test or analysis changes.
+
+94. **Source links on BioSegBench study pages** (`src/bitter_lesson/study2/site.py`, `src/bitter_lesson/study2/site_assets/app.js`).
+    - **Change:** each study links to its source dataset. The soil roots page uses the Dryad DOI cited in the paper.
+    - No model was called. No score, test or analysis changes.

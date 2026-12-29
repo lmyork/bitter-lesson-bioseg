@@ -156,6 +156,7 @@ def _models() -> dict:
 
 def bench_data(base: Path, with_images: bool, img_out: Path | None) -> dict:
     from .models import PAIRS_T0_T1
+    from .release import SOURCES
     ana = base / "analysis"
     read = lambda f: pd.read_csv(ana / f) if (ana / f).is_file() else pd.DataFrame()  # noqa: E731
     card, mbs, gens = read("scorecard.csv"), read("model_by_study.csv"), read("generations.csv")
@@ -193,8 +194,11 @@ def bench_data(base: Path, with_images: bool, img_out: Path | None) -> dict:
         if s.key not in sel:
             continue
         seq = sel[s.key]["sequence"][:10]                   # stage 1: positions 1-10
-        studies.append({"key": s.key, "title": s.title.split(" (")[0], "source": s.title.split(" (")[1].rstrip(")")
-                        if " (" in s.title else "", "task": s.task, "metric": s.primary,
+        source, _, source_url = SOURCES[s.key]
+        if s.key == "prmi":
+            source_url = "https://doi.org/10.5061/dryad.2v6wwpzp4"  # The dataset DOI cited in the paper.
+        studies.append({"key": s.key, "title": s.title.split(" (")[0], "source": source, "source_url": source_url,
+                        "task": s.task, "metric": s.primary,
                         "blurb": STUDY_BLURB.get(s.key, ""), "ceiling": _num(ceil.get(s.key)),
                         "floor": _num(floor.get(s.key))})
         for e in seq:

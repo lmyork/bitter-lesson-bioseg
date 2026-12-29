@@ -551,7 +551,8 @@
       })]));
     return [
       h("div", { class: "toolbar" }, h("a", { href: "#/studies" }, "← All studies"), h("div", { class: "chips" }, B.studies.map((x) => h("a", { class: "chip" + (x.key === key ? " on" : ""), href: `#/studies/${x.key}` }, x.title)))),
-      h("h1", {}, st.title), h("p", { class: "lead" }, st.blurb, ` Source: ${st.source}. Task: ${st.task}. Score: ${metricOf(key)}.`),
+      h("h1", {}, st.title), h("p", { class: "lead" }, st.blurb, ` Task: ${st.task}. Score: ${metricOf(key)}.`),
+      h("p", {}, "Source dataset ", st.source_url ? h("a", { href: st.source_url }, st.source) : st.source),
       key === "veins" ? h("p", {}, "Grey on the reference marks the unannotated area. Scoring is limited to the traced region. The paper also reports an exploratory F1 that allows offsets of up to three pixels on the 1024-pixel grid.") : null,
       h("div", { class: "card" }, h("div", { class: "card-head" }, h("h2", {}, "The ten images"), h("span", { class: "sub" }, "Click one to compare every model on it.")),
         h("div", { class: "strip" }, list.map((it) => h("a", { class: "thumb", href: `#/compare?i=${it.uid}`, title: `Image ${it.pos}` }, h("img", { src: img(it.uid, "thumb"), alt: `image ${it.pos}`, loading: "lazy" }), h("span", { class: "badge" }, it.pos))))),
