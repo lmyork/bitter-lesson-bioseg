@@ -264,7 +264,7 @@ def _results_text(res: dict, h1: dict, B: dict, Cc: dict) -> dict[str, str]:
     gaps = release_gaps().values()
     n.update(ReleasesFirst=_release_range(0), ReleasesNow=_release_range(1))
     n["GapMin"], n["GapMax"] = str(min(gaps)), str(max(gaps))
-    from .published import MASKS, comparison, lesion_reference_check, t_interval, weakest_veins
+    from .published import ANATOMY, MASKS, comparison, lesion_reference_check, t_interval, weakest_veins
     if MASKS.is_file():
         cmp_, d = {r["study"]: r for r in comparison()}, pd.read_csv(MASKS)
         words = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
@@ -283,6 +283,12 @@ def _results_text(res: dict, h1: dict, B: dict, Cc: dict) -> dict[str, str]:
             n[f"Rel{nm}Diff"], n[f"Rel{nm}DiffLo"], n[f"Rel{nm}DiffHi"] = (_n(v) for v in dm)
             n[f"Rel{nm}TolTheirs"], n[f"Rel{nm}TolOurs"] = _n(g["released_tol_f1"].mean()), _n(g["nb3_tol_f1"].mean())
             n[f"Rel{nm}Wins"] = str(int((g["released_iou"] > g["nb3_iou"]).sum()))
+        if ANATOMY.is_file():
+            g = pd.read_csv(ANATOMY)
+            n["RelAnatTheirs"], n["RelAnatOurs"] = _n(g["released_miou_full"].mean()), _n(g["nb3_miou"].mean())
+            n["RelAnatDiff"], n["RelAnatDiffLo"], n["RelAnatDiffHi"] = (
+                _n(v) for v in t_interval(g["released_miou_full"] - g["nb3_miou"]))
+            n["RelAnatWins"], n["RelAnatCrop"] = str(int((g["released_miou_full"] > g["nb3_miou"]).sum())), _n(g["released_miou_crop"].mean())
         wv, lc = weakest_veins(), lesion_reference_check()
         n["WeakVeinPrec"] = str(int(100 * wv["precision"].min()))
         n["WeakVeinRecLo"], n["WeakVeinRecHi"] = f"{100 * wv['recall'].min():.0f}", f"{100 * wv['recall'].max():.0f}"

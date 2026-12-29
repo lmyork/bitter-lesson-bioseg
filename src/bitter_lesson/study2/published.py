@@ -39,6 +39,7 @@ PUBLISHED = {
 # 31); the vein abstract gives "94.5% +/- 6%" without saying what the 6% is. The others state none that we found.
 STATED_SPREAD = {"rosettes": "SD 0.10, 0.09", "veins": r"$\pm$ 0.06$^{c}$"}
 MASKS = C.OUT / "analysis" / "published_masks.csv"
+ANATOMY = C.OUT / "analysis" / "published_anatomy.csv"
 
 
 def t_interval(x) -> tuple[float, float, float]:
@@ -121,6 +122,36 @@ def released_masks() -> pd.DataFrame:
                          "released_tol_f1": s["tol_f1"], "nb3_tol_f1": float(mine["tol_f1"])})
     d = pd.DataFrame(rows)
     d.to_csv(MASKS, index=False)
+    return d
+
+
+def anatomy_model(maps) -> pd.DataFrame:
+    """mIoU of the root anatomy authors' trained model on the ten benchmark images (CHANGELOG 99). `maps` holds its
+    class maps from reproduce/root_anatomy_model.sh: full/ (whole photographs) and crop/ (the crops the generators saw)."""
+    from pathlib import Path
+
+    import cv2
+    from .pool import load_prepared
+    from .prepare import Mapping
+    from .scoring import score
+    from .selector import load_selection
+    o = pd.read_csv(C.OUT / "scores" / "exp1.csv", dtype={"image_id": str}, low_memory=False)
+    o = o[(o["model"] == "nb3") & (o["draw"] == 1) & (o["study"] == "anatomy")].set_index("image_id")
+    rows = []
+    for q in load_selection()["studies"]["anatomy"]["sequence"][:10]:
+        i = q["image_id"]
+        rec, ref, _ = load_prepared("anatomy", i)
+        x0, y0, x1, y1 = (int(v) for v in rec["crop"]["box"])
+        r = {"study": "anatomy", "image_id": i}
+        for k in ("full", "crop"):
+            p = cv2.imread(str(Path(maps) / k / i), cv2.IMREAD_GRAYSCALE)
+            p = p[y0:y1, x0:x1] if k == "full" else p
+            if p.shape != ref["labels"].shape:
+                raise ValueError(f"{i}: map {p.shape} against reference {ref['labels'].shape}")
+            r[f"released_miou_{k}"] = score("anatomy", "semantic", {"labels": p}, ref, Mapping.from_dict(rec["mapping"]))["miou"]
+        rows.append({**r, "nb3_miou": float(o.loc[i, "miou"])})
+    d = pd.DataFrame(rows)
+    d.to_csv(ANATOMY, index=False)
     return d
 
 

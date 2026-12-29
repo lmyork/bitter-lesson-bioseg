@@ -75,7 +75,8 @@ To test **a new model**, add a line to `src/bitter_lesson/study2/models.py`. The
 ### What is not recomputed
 
 - **The authors' own masks** for leaf veins and fungal colonies (`published_masks.csv`) come from the source datasets, so
-  their scores are carried over.
+  their scores are carried over. So are those of the root anatomy authors' trained model
+  (`published_anatomy.csv`), which `reproduce/root_anatomy_model.sh` runs again on a CPU.
 - **From the tables alone**, a few values measured on the images are carried over too; the command lists them.
   `make reproduce-scores` recomputes them.
 - **Drawing the sample again** from the ten source datasets uses the code in `src/bitter_lesson/study2/studies/`. Some

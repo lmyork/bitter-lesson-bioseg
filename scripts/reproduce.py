@@ -34,7 +34,7 @@ RES = HERE / "results" / "study2"
 SCORES = ("exp1", "exp2", "refs", "zoom", "separation", "draws2", "preflight", "crossprov", "seedcheck")
 PILOT = ("preflight", "crossprov", "seedcheck")
 # measured on the images or on files that are not redistributed; carried over where those are absent
-CARRIED = ("spent.json", "published_masks.csv", "thin_all_target.csv", "anatomy_prompt.csv", "anatomy_prompt.json", "exploratory.json")
+CARRIED = ("spent.json", "published_masks.csv", "published_anatomy.csv", "thin_all_target.csv", "anatomy_prompt.csv", "anatomy_prompt.json", "exploratory.json")
 
 
 # ---------------------------------------------------------------- archives
@@ -323,14 +323,14 @@ def scores(a) -> int:
     for d in ("calibration", "checks"):                              # pilot labels and simulations: inputs here
         shutil.copytree(RES / d, out / d)
     (out / "analysis").mkdir()
-    for f in ("published_masks.csv", "spent.json"):
+    for f in ("published_masks.csv", "published_anatomy.csv", "spent.json"):
         shutil.copy(RES / "analysis" / f, out / "analysis")
     parallel(root, [("score", "exp1"), ("score", "exp1", "--jpeg-rescore"), ("roundtrip", "exp1"), ("score", "zoom"),
                     ("score", "exp2"), ("anchors", "exp1", "exp2", "refs", "zoom", "separation", "draws2"),
                     *[("score", e) for e in SCORES if e not in ("exp1", "zoom", "exp2")], ("illustrative", "score")], a.jobs)
     for step in ("analyse", "index", "exploratory", "replaced", "paper", "figures"):
         cli(root, step)
-    bad = compare(root, ("scores", "anchors", "roundtrip", "outputs.csv", "analysis", "paper"), ("published_masks.csv", "spent.json"))
+    bad = compare(root, ("scores", "anchors", "roundtrip", "outputs.csv", "analysis", "paper"), ("published_masks.csv", "published_anatomy.csv", "spent.json"))
     print(f"\nScores: {out}\nFigures: {root / 'figures'}")
     return bad
 

@@ -532,3 +532,10 @@ or where the implementation deviates from its wording. They are part of the regi
 98. **How colour carried the labels, and requests to model providers** (`src/bitter_lesson/study2/paper.py`).
     - **Added:** from the stored scores of the current models, the share of pixels in an exactly allowed colour by task, and how often a map had fewer or more objects than the reference. Chosen after the results were seen and marked as exploratory.
     - No model was called. No score, test or registered analysis changes.
+
+99. **The root anatomy authors' model run on our images** (`src/bitter_lesson/study2/published.py`, `src/bitter_lesson/study2/paper.py`, `scripts/reproduce.py`, `reproduce/root_anatomy_model.sh`).
+    - **Why:** the design (§7, descriptive analyses) planned this comparison, and entry 66 recorded that published scores were used instead. The authors have released their trained weights (doi.org/10.5281/zenodo.17737703), so it could be run after all.
+    - **Change:** their two-stage model was run on a CPU on the ten benchmark images, all from their own test split, and scored with the benchmark scorer. Main result: run on the whole photograph, as they do, and scored on our crop. Also given: run on the crop the generators saw.
+    - **Check:** on all 45 of their test images their own script gives a mean IoU of 0.626, close to the 0.59 to 0.61 in their paper.
+    - **Still not done:** soil roots. We found no released weights for the models of the dataset paper.
+    - Descriptive only: run after the benchmark results were seen. No paid model was called, and no registered score, test or verdict changes.
