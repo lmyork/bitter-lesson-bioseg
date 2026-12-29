@@ -1,4 +1,4 @@
-/* GenSeg Bench data browser. No dependencies; every number comes from data/bench.js (window.BENCH), built by
+/* BioSegBench data browser. No dependencies; every number comes from data/bench.js (window.BENCH), built by
    bitter_lesson.study2.site from the analysis outputs. Text from the data goes into the DOM as text nodes. */
 (function () {
   "use strict";
@@ -66,7 +66,8 @@
   const byStudy = (k) => ITEMS.filter((i) => i.study === k).sort((a, b) => a.pos - b.pos);
   const BS = {};
   for (const r of B.by_study) (BS[r.model] = BS[r.model] || {})[r.study] = r;
-  const img = (uid, f) => `img/${encodeURIComponent(uid)}/${f}.webp`;
+  const asset = (path) => (B.asset_base || "") + path;
+  const img = (uid, f) => asset(`img/${encodeURIComponent(uid)}/${f}.webp`);
   const METRIC = { miou: "mIoU", iou: "IoU", sbd: "SBD", f1_050: "F1", det_f1: "F1" };
   const metricOf = (k) => METRIC[STUDY[k].metric] || STUDY[k].metric;
   const genLabel = { T1: "current", T0: "earliest", R: "open-weight" };
@@ -189,21 +190,28 @@
     const allUp = overallGens.length && overallGens.every((g) => g.diff > 0);
     const value = card.filter((r) => r.per_dollar != null && M[r.model].gen === "T1").sort((a, b) => b.per_dollar - a.per_dollar)[0];
 
-    const showcase = ["rosettes", "anatomy", "colonies", "cells", "wheat"].filter((k) => STUDY[k]).map((k) => byStudy(k)[0]).filter(Boolean);
-    const mosaic = h("div", { class: "mosaic" },
-      showcase.map((it) => h("a", { href: `#/compare?i=${it.uid}`, title: STUDY[it.study].title }, h("img", { src: img(it.uid, "thumb"), alt: STUDY[it.study].title + " input" }))),
-      showcase.map((it) => h("a", { href: `#/compare?i=${it.uid}`, title: "Best model output" },
-        h("img", { src: it.out[top.model] && it.out[top.model].img ? img(it.uid, top.model) : img(it.uid, "ref"), alt: name(top.model) + " output", loading: "lazy" }))));
+    // Use the fifth highest scoring image of the leading model, as in Figure 1.
+    const showcase = ["rosettes", "anatomy", "colonies"].map((key) =>
+      byStudy(key).filter((it) => it.out[top.model]?.score != null)
+        .sort((a, b) => b.out[top.model].score - a.out[top.model].score || b.id.localeCompare(a.id))[4])
+      .filter((it) => it?.out[top.model].img);
+    const examples = showcase.length ? h("div", { class: "hero-examples" },
+      h("div", { class: "example-labels" }, ["Input", "Reference", name(top.model)].map((label) => h("span", {}, label))),
+      showcase.map((it) => h("a", { class: "example-row", href: `#/compare?i=${it.uid}&m=${top.model}`,
+        "aria-label": `Compare ${STUDY[it.study].title}, image ${it.pos}` },
+        [["input", "Input"], ["ref", "Reference"], [top.model, name(top.model)]].map(([file, label]) =>
+          h("img", { src: img(it.uid, file), alt: `${STUDY[it.study].title} · ${label}` })),
+        h("span", {}, STUDY[it.study].title, h("b", {}, `${f2(it.out[top.model].score)} ${metricOf(it.study)}`))))) : null;
 
     return [
-      h("section", { class: "hero" },
+      h("section", { class: "hero" + (examples ? "" : " no-examples") },
         h("div", {},
-          h("h1", {}, "Can general image generators segment plants and microbes?"),
-          h("p", { class: "lead" }, `We asked ${Object.keys(M).length} image-generation models to turn ${ITEMS.length} research images into colour-coded label maps across ${B.studies.length} imaging setups, and scored every answer against expert annotation.`),
+          h("h1", {}, "Can image generators segment plants and microbes?"),
+          h("p", { class: "lead" }, "We asked general-purpose image generators to turn research images into colour-coded label maps using a written prompt. Explore how their answers compare with expert annotations."),
           h("div", { class: "btns" },
-            h("a", { class: "btn primary", href: "#/compare" }, "Compare model outputs →"),
+            h("a", { class: "btn primary", href: "#/compare" }, "Compare model outputs"),
             h("a", { class: "btn", href: "#/leaderboard" }, "See the leaderboard"))),
-        h("div", {}, mosaic, h("div", { class: "small muted", style: { marginTop: "6px" } }, `Top: input images. Bottom: ${name(top.model)}'s answers. Click any image to compare all models.`))),
+        examples),
 
       h("div", { class: "grid g5" },
         [[Object.keys(M).length, "models from " + new Set(Object.values(M).map((m) => m.lab)).size + " labs"], [B.studies.length, "studies, from field to microscope"],
@@ -215,7 +223,7 @@
           h("p", {}, `Overall skill ${f2(top.overall[0])}, ahead of ${name(second.model)} at ${f2(second.overall[0])}. It is the only model in the top tier.`)),
         h("div", { class: "card finding" }, h("div", { class: "k" }, "New beats old"), h("div", { class: "big" }, (B.h2.est > 0 ? "+" : "") + f2(B.h2.est)),
           h("p", {}, `${allUp ? "Every lab's" : "The average"} current model beat its earliest one on the same images (raw score). Old models often handed back the photo instead of a map.`)),
-        h("div", { class: "card finding" }, h("div", { class: "k" }, "Task matters most"), h("div", { class: "big" }, `${f2(t1Means[0][1])} vs ${f2(t1Means[t1Means.length - 1][1])}`),
+        h("div", { class: "card finding" }, h("div", { class: "k" }, "Scores vary by task"), h("div", { class: "big" }, `${f2(t1Means[0][1])} vs ${f2(t1Means[t1Means.length - 1][1])}`),
           h("p", {}, `Average current-model score on ${STUDY[t1Means[0][0]].title} against ${STUDY[t1Means[t1Means.length - 1][0]].title}. Within a study, images whose target blends into the background tend to score lower.`)),
         value ? h("div", { class: "card finding" }, h("div", { class: "k" }, "Best value"), h("div", { class: "big" }, name(value.model)),
           h("p", {}, `Skill ${f2(value.overall[0])} for about ${money(value.cost)} per image: the most skill per dollar among current models.`)) : null),
@@ -227,6 +235,9 @@
           click: () => go(`#/h2h?a=${r.model}&b=${r.model === top.model ? second.model : top.model}`) })), { aria: "Overall skill by model" }),
         h("div", { class: "small muted" }, "Shaded bands group models the benchmark cannot separate (tiers)."))),
 
+      h("div", { class: "section btns" },
+        h("a", { class: "btn", href: "#/generations" }, "Earliest vs current models"),
+        h("a", { class: "btn", href: "#/beyond" }, "Examples with finer labels")),
       h("div", { class: "section" }, h("div", { class: "card-head" }, h("h2", {}, "The ten studies"), h("a", { href: "#/studies" }, "All studies →")), studyCards()),
     ];
   }
@@ -334,7 +345,7 @@
     if (q.get("i") && ITEM[q.get("i")]) cmp.uid = q.get("i");
     if (!cmp.uid) cmp.uid = (byStudy(B.studies[0].key)[0] || ITEMS[0]).uid;
     if (q.get("m")) cmp.models = q.get("m").split(",").filter((t) => M[t]);
-    if (!cmp.models) cmp.models = [...T1];
+    if (!cmp.models) cmp.models = T1.slice(0, 2);
     if (q.get("p")) { const p = PRESETS().find((x) => x[0] === q.get("p")); if (p) cmp.models = [...p[2]]; }
     const it = ITEM[cmp.uid], st = STUDY[it.study];
     const sel = new Set(cmp.models);
@@ -373,7 +384,7 @@
           o && o.retry ? h("span", { class: "typepill retry", title: "The first call failed; this is the logged retry (CHANGELOG 61)" }, "retry") : null),
         v.kind === "model" ? h("div", { class: "meter" }, h("i", { style: { width: pct(clamp(sc || 0, 0, 1)) } })) : null,
         h("div", { class: "cap" },
-          h("div", {}, h("div", { class: "nm" }, v.label), h("div", { class: "lab" }, v.kind === "model" ? `${M[v.t].lab} · ${genLabel[M[v.t].gen]}` : v.kind === "ref" ? "what a perfect answer looks like" : `${st.title}, image ${it.pos}`)),
+          h("div", {}, h("div", { class: "nm" }, v.label), h("div", { class: "lab" }, v.kind === "model" ? `${M[v.t].lab} · ${genLabel[M[v.t].gen]}` : v.kind === "ref" ? (it.study === "veins" ? "Grey shows the unscored area" : "what a perfect answer looks like") : `${st.title}, image ${it.pos}`)),
           v.kind === "model" ? h("div", { class: "score" }, h("b", {}, f2(sc)), h("small", {}, metricOf(it.study))) : null));
     }));
 
@@ -382,6 +393,7 @@
       h("div", { class: "card-head" },
         h("div", {}, h("h1", { style: { fontSize: "26px" } }, `${st.title} · image ${it.pos}`), h("div", { class: "sub" }, st.blurb, " Score: ", metricOf(it.study), it.ceiling != null && it.ceiling < 0.995 ? ` (a perfect answer scores ${f2(it.ceiling)} here)` : "")),
         h("div", { class: "btns" },
+          h("a", { class: "btn sm", href: "#/h2h" }, "Head to head"),
           h("button", { class: "btn sm", disabled: idx <= 0, onclick: () => update({ uid: list[idx - 1].uid }) }, "← Previous image"),
           h("button", { class: "btn sm", disabled: idx >= list.length - 1, onclick: () => update({ uid: list[idx + 1].uid }) }, "Next image →"))),
       h("div", { class: "toolbar" },
@@ -540,6 +552,7 @@
     return [
       h("div", { class: "toolbar" }, h("a", { href: "#/studies" }, "← All studies"), h("div", { class: "chips" }, B.studies.map((x) => h("a", { class: "chip" + (x.key === key ? " on" : ""), href: `#/studies/${x.key}` }, x.title)))),
       h("h1", {}, st.title), h("p", { class: "lead" }, st.blurb, ` Source: ${st.source}. Task: ${st.task}. Score: ${metricOf(key)}.`),
+      key === "veins" ? h("p", {}, "Grey on the reference marks the unannotated area. Scoring is limited to the traced region. The paper also reports an exploratory F1 that allows offsets of up to three pixels on the 1024-pixel grid.") : null,
       h("div", { class: "card" }, h("div", { class: "card-head" }, h("h2", {}, "The ten images"), h("span", { class: "sub" }, "Click one to compare every model on it.")),
         h("div", { class: "strip" }, list.map((it) => h("a", { class: "thumb", href: `#/compare?i=${it.uid}`, title: `Image ${it.pos}` }, h("img", { src: img(it.uid, "thumb"), alt: `image ${it.pos}`, loading: "lazy" }), h("span", { class: "badge" }, it.pos))))),
       h("div", { class: "section grid g2" },
@@ -641,7 +654,7 @@
   function beyond() {
     const groups = [];
     for (const r of B.beyond || []) { const g = groups.find((x) => x[0].variant === r.variant && x[0].set === r.set); if (g) g.push(r); else groups.push([r]); }
-    const tile = (src, cap) => h("figure", {}, src ? h("img", { src, alt: cap, loading: "lazy" }) : h("div", { class: "none" }, "No image"), h("figcaption", {}, cap));
+    const tile = (src, cap) => h("figure", {}, src ? h("img", { src: asset(src), alt: cap, loading: "lazy" }) : h("div", { class: "none" }, "No image"), h("figcaption", {}, cap));
     return [
       h("h1", {}, "Asking new questions of the same images"),
       h("p", { class: "lead" }, "A trained model only finds the classes it was trained on. Here one changed sentence in the prompt asked Nano Banana 3 for finer classes than the datasets ever labelled."),
@@ -667,7 +680,7 @@
       h("h2", {}, "How answers are scored"),
       h("p", {}, "Each output is mapped back onto the original image, its colours are decoded to labels, and the labels are compared with the expert annotation using the study's usual measure (IoU, mIoU, F1 or Dice). Every output counts: a model that returns the photo, or refuses, is scored too. Refusals and errors score 0; a returned photo is decoded like any other answer and scores whatever it earns."),
       h("p", {}, "Raw scores are not comparable across studies, so each image also gets a floor (the best constant answer, such as \"all background\") and a ceiling (a perfect answer passed through the same processing). Skill = (score − floor) / (ceiling − floor), so 0 means no better than one flat answer and 1 means perfect."),
-      h("p", {}, `The "label map", "photo returned" and "invented scene" tags come from an automatic rule${B.eye_agreement ? ` that agreed with a blind expert on ${Math.round(100 * B.eye_agreement)}% of test images` : ""}. They describe the output and do not change its score, so a tagged output can still score well.`),
+      h("p", {}, `The "label map", "photo returned" and "invented scene" tags come from an automatic rule${B.eye_agreement ? ` that agreed with the author's blind judgement on ${Math.round(100 * B.eye_agreement)}% of held-out pilot outputs` : ""}. They describe the output and do not change its score, so a tagged output can still score well.`),
       B.tests && B.tests.length ? h("h2", {}, "What the registered tests found") : null,
       B.tests && B.tests.length ? h("ul", {}, B.tests.map((t) => h("li", {}, t.q + " ", h("b", {}, t.ok ? "Yes" : "Not shown"), t.est != null ? ` (${f2(t.est)}, 95% interval ${f2(t.ci[0])} to ${f2(t.ci[1])}).` : "."))) : null,
       B.tests && B.tests.length ? h("p", {}, "The zoom and noise effects are small averages over these models and studies, and were not shown to generalise beyond them.") : null,
@@ -678,15 +691,20 @@
       h("h2", {}, "Caveats"),
       h("ul", {}, h("li", {}, "Images come from public datasets, so models may have seen them in training."), h("li", {}, "Hosted models bundle the model, the provider and the image codec; results describe the system as called."),
         h("li", {}, "Prices are as billed, or the list price where the provider reported none, and change often."), h("li", {}, "The prompts were developed with Nano Banana 3, which may favour it."), h("li", {}, "The same model can score quite differently on a second try, so do not read much into one image.")),
+      h("h2", {}, "Paper and citation"),
+      h("p", {}, "York, L. M. (2026). ", h("cite", {}, "The Bitter Lesson Is Pretty Sweet: General-purpose AI image generators for zero-shot plant and microbe image segmentation"), ". Preprint, version 1."),
       h("h2", {}, "Downloads"),
+      h("p", {}, "The image and output archives are shared for non-commercial, academic purposes. Images keep their source licences, including CC BY-NC 4.0 for PlantSeg lesions and CC BY-NC 2.0 for AGAR colonies."),
       h("ul", {},
-        B.has_paper ? h("li", {}, h("a", { href: "paper.pdf" }, "Preprint (PDF)")) : null,
-        h("li", {}, h("a", { href: "data/outputs.csv" }, "outputs.csv"), ": one row per model output, with scores and output type"),
-        h("li", {}, h("a", { href: "data/scorecard.csv" }, "scorecard.csv"), ", ", h("a", { href: "data/model_by_study.csv" }, "model_by_study.csv"), ", ", h("a", { href: "data/generations.csv" }, "generations.csv"), ", ", h("a", { href: "data/pairwise.csv" }, "pairwise.csv"), ", ", h("a", { href: "data/ranks.csv" }, "ranks.csv")),
-        h("li", {}, "The images with references, the raw model outputs, and the code with all tables are three separate archives, linked from the paper. Images keep their source licences; the leaf-lesion images (PlantSeg) are CC BY-NC 4.0 and the colony images (AGAR, NeuroSYS) CC BY-NC 2.0.")),
-      h("h2", {}, "Scoring a new model"),
-      h("p", {}, "Add the model to the code's model list as a reference, run it on the frozen images, and rescore. It lands on the same scale and anchors as every model here."),
-      h("pre", {}, ".venv/bin/python -I scripts/28_study2.py run refs --models NEWTAG --yes\nmake rescore site"));
+        B.has_paper ? h("li", {}, h("a", { href: asset("paper.pdf") }, "Preprint (PDF)")) : null,
+        !B.simulated ? h("li", {}, h("a", { href: asset("data/outputs.csv") }, "outputs.csv"), " · one row per model output, with scores and output type") : null,
+        h("li", {}, ["scorecard", "model_by_study", "generations", "pairwise", "ranks"].flatMap((name, i) =>
+          [i ? ", " : null, h("a", { href: asset(`data/${name}.csv`) }, `${name}.csv`)])),
+        h("li", {}, h("a", { href: "https://doi.org/10.5281/zenodo.25576531" }, "Benchmark images and references on Zenodo")),
+        h("li", {}, h("a", { href: "https://doi.org/10.5281/zenodo.25576541" }, "Raw model outputs on Zenodo")),
+        h("li", {}, "Zenodo links will resolve when the archive records are published. The code and tables archive is awaiting a DOI.")),
+      h("h2", {}, "Acknowledgements"),
+      h("p", {}, "The author used coding agents from Anthropic, OpenAI and Google to develop and test code, run analyses, review the design and results, and edit the paper. OpenAI and Google also make image models tested here. The author directed the work and is responsible for its content."));
   }
 
   // ------------------------------------------------------------------ router
@@ -698,7 +716,13 @@
     const parts = path.split("/").filter(Boolean);
     const q = new URLSearchParams(qs || "");
     const r = parts[0] || "";
-    document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("on", a.dataset.r === r));
+    const navRoute = { h2h: "compare", generations: "", beyond: "" }[r] ?? r;
+    document.querySelectorAll("#nav a").forEach((a) => {
+      const active = a.dataset.r === navRoute;
+      a.classList.toggle("on", active);
+      if (active) a.setAttribute("aria-current", "location");
+      else a.removeAttribute("aria-current");
+    });
     app.className = r === "compare" ? "wide" : "";
     let view;
     if (r === "leaderboard") view = leaderboard();
@@ -724,7 +748,7 @@
     document.documentElement.dataset.theme = t; localStorage.setItem("theme", t); render();
   });
   if (B.simulated) document.getElementById("banner").append(h("div", { class: "banner" }, "SIMULATED OUTPUTS: these numbers test the pipeline and are not results"));
-  add(document.getElementById("foot"), [`GenSeg Bench ${B.version} · ${Object.keys(M).length} models · ${ITEMS.length} images · `,
+  add(document.getElementById("foot"), [`BioSegBench ${B.version} · ${Object.keys(M).length} models · ${ITEMS.length} images · `,
     B.osf ? h("a", { href: B.osf }, "pre-registered on OSF") : "pre-registered", " · ", h("a", { href: "#/about" }, "method & downloads")]);
   lastRoute = location.hash.split("?")[0];
   render();

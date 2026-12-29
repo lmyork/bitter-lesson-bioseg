@@ -115,15 +115,17 @@ def _item_images(study: str, iid: str, uid: str, cache: Path) -> dict:
     m = rec["mapping"]
     box, canvas = m["box"], (m["canvas_w"], m["canvas_h"])
     d = cache / "items" / uid
-    if not (d / "ref.webp").is_file():
-        inp, ref = _input_and_reference(study, iid, mark_unscored=False)
+    # Keep the older cached vein reference from hiding the unannotated region.
+    ref_name = "ref-with-roi.webp" if study == "veins" else "ref.webp"
+    if not (d / ref_name).is_file():
+        inp, ref = _input_and_reference(study, iid)
         ci = _crop(inp, box, canvas)
         _encode(ci, d / "input.webp", LONG_SIDE)
         _encode(ci, d / "thumb.webp", THUMB_SIDE)
-        _encode(_crop(ref, box, canvas), d / "ref.webp", LONG_SIDE)
+        _encode(_crop(ref, box, canvas), d / ref_name, LONG_SIDE)
     import cv2
     t = cv2.imread(str(d / "input.webp"))
-    return {"box": box, "canvas": canvas, "w": int(t.shape[1]), "h": int(t.shape[0])}
+    return {"box": box, "canvas": canvas, "w": int(t.shape[1]), "h": int(t.shape[0]), "ref_name": ref_name}
 
 
 def _output_image(row, box, canvas, cache: Path) -> Path | None:
@@ -214,7 +216,7 @@ def bench_data(base: Path, with_images: bool, img_out: Path | None) -> dict:
                     for f in ("input.webp", "ref.webp", "thumb.webp"):
                         dst = img_out / uid / f
                         dst.parent.mkdir(parents=True, exist_ok=True)
-                        shutil.copyfile(cache / "items" / uid / f, dst)
+                        shutil.copyfile(cache / "items" / uid / (geo["ref_name"] if f == "ref.webp" else f), dst)
                 except FileNotFoundError:
                     geo = None
             for r in g.to_dict("records"):

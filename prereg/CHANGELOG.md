@@ -494,3 +494,12 @@ or where the implementation deviates from its wording. They are part of the regi
     - **Why:** the record has three versions. The one cited (10.5281/zenodo.18611664) holds only a preview picture. The latest (10.5281/zenodo.18612453) holds the images, in a zip with the same checksum as in the first version.
     - **Changed:** the citation, the source link in the item table, and the licence notes, citations, image tables and checksums inside the two Zenodo archives, which were not yet published. Every image, reference and model output in them is byte-identical. The registered design keeps the old link.
     - No model was called. No score, test or analysis changes.
+
+92. **BioSegBench local website preview** (`src/bitter_lesson/study2/site.py`, `src/bitter_lesson/study2/site_assets/index.html`, `src/bitter_lesson/study2/site_assets/app.js`, `src/bitter_lesson/study2/site_assets/app.css`).
+    - **Change:** five main navigation links, typical examples on the overview, a two-model starting view in the image comparator, and updated citation, archive, licence and methods text.
+    - **Display:** generate a fresh cached leaf-vein reference with grey outside the scored region. The website build copies the latest local preprint when available.
+    - No model was called. No score, test or analysis changes.
+
+93. **BioSegBench published on Phenotyper** (`src/bitter_lesson/study2/site_assets/app.js`, `manuscript-study2/main.tex`).
+    - **Change:** the deployed benchmark loads images and downloads from a versioned Cloudflare asset prefix, and the preprint points readers to the benchmark website. The local build uses relative paths.
+    - No model was called. No score, test or analysis changes.

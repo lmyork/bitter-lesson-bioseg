@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Plant &amp; Microbe Segmentation Benchmark for image generators</title>
-<meta name="description" content="How well do general image generators segment plant and microbial images? Scores, every image and every model output, side by side.">
+<title>BioSegBench — The Bitter Lesson Is Pretty Sweet</title>
+<meta name="description" content="Explore results from The Bitter Lesson Is Pretty Sweet, a benchmark of general-purpose AI image generators for zero-shot plant and microbe image segmentation.">
 <link rel="stylesheet" href="app.css">
 <script>
   (function () { var t = localStorage.getItem("theme"); if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; document.documentElement.dataset.theme = t; })();
@@ -15,16 +15,13 @@
 <header class="top">
   <a class="brand" href="#/">
     <span class="logo"><i style="background:var(--s1)"></i><i style="background:var(--s3)"></i><i style="background:var(--s2)"></i><i style="background:var(--s5)"></i></span>
-    <span>GenSeg Bench <small>plants &amp; microbes</small></span>
+    <span>BioSegBench</span>
   </a>
-  <nav id="nav">
+  <nav id="nav" aria-label="Main navigation">
     <a href="#/" data-r="">Overview</a>
     <a href="#/leaderboard" data-r="leaderboard">Leaderboard</a>
     <a href="#/compare" data-r="compare">Compare images</a>
-    <a href="#/h2h" data-r="h2h">Head to head</a>
     <a href="#/studies" data-r="studies">Studies</a>
-    <a href="#/generations" data-r="generations">Old vs new</a>
-    <a href="#/beyond" data-r="beyond">New questions</a>
     <a href="#/about" data-r="about">Method &amp; data</a>
   </nav>
   <button class="icon-btn" id="theme" title="Light or dark" aria-label="Toggle light or dark theme"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
