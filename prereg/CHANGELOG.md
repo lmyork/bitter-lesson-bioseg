@@ -539,3 +539,7 @@ or where the implementation deviates from its wording. They are part of the regi
     - **Check:** on all 45 of their test images their own script gives a mean IoU of 0.626, close to the 0.59 to 0.61 in their paper.
     - **Still not done:** soil roots. We found no released weights for the models of the dataset paper.
     - Descriptive only: run after the benchmark results were seen. No paid model was called, and no registered score, test or verdict changes.
+
+100. **Preprint file taken off the website, code archive DOI added** (`src/bitter_lesson/study2/site.py`).
+    - The website no longer hosts the PDF and will link to bioRxiv when the preprint is posted. It lists the code archive (doi.org/10.5281/zenodo.25764602).
+    - No model was called. No score, test or analysis changes.

@@ -8,7 +8,6 @@ between generations, and every benchmark image with every model's output.
   data/*.csv                    the analysis tables, for download
   img/<item_uid>/               input.webp, ref.webp, thumb.webp and <model>.webp per benchmark image, cropped
                                 to the image area (padding removed); outputs are shown as returned, resized
-  paper.pdf                     the preprint with its supplement, when built
 
 Images are cached by output hash in output/study2/site_cache, so a rebuild re-encodes only new outputs.
 With simulated=True the site is built from the simulated outputs, without images, and carries a banner."""
@@ -385,11 +384,7 @@ def build(simulated: bool = False, out_dir=None) -> str:
             shutil.copy(base / "analysis" / f, out / "data" / f)
     if not simulated and (base / "outputs.csv").is_file():
         shutil.copy(base / "outputs.csv", out / "data" / "outputs.csv")
-    pdf = C.ROOT / "manuscript-study2" / "preprint.pdf"
-    if not simulated and pdf.is_file():
-        shutil.copy(pdf, out / "paper.pdf")
     data = bench_data(base, with_images=not simulated, img_out=out / "img")
     data["simulated"] = simulated
-    data["has_paper"] = (out / "paper.pdf").is_file()
     (out / "data" / "bench.js").write_text("window.BENCH=" + json.dumps(data, separators=(",", ":")) + ";\n")
     return str(out / "index.html")

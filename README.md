@@ -123,7 +123,14 @@ Examples picked by eye are listed by file name in the code and described that wa
 
 ## Cite
 
-Use the "Cite this repository" button on GitHub, or [`CITATION.cff`](CITATION.cff).
+Use the "Cite this repository" button on GitHub, or [`CITATION.cff`](CITATION.cff). The preprint is being submitted to
+bioRxiv.
+
+| Archive | DOI |
+|---|---|
+| Code and result tables (this repository, v1.0.0) | [10.5281/zenodo.25764602](https://doi.org/10.5281/zenodo.25764602) |
+| Images and references | [10.5281/zenodo.25576531](https://doi.org/10.5281/zenodo.25576531) |
+| Raw model outputs | [10.5281/zenodo.25576541](https://doi.org/10.5281/zenodo.25576541) |
 
 ## Licence
 

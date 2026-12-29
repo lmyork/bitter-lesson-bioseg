@@ -750,17 +750,16 @@
       h("ul", {}, h("li", {}, "Images come from public datasets, so models may have seen them in training."), h("li", {}, "Hosted models bundle the model, the provider and the image codec; results describe the system as called."),
         h("li", {}, "Prices are as billed, or the list price where the provider reported none, and change often."), h("li", {}, "The prompts were developed with Nano Banana 3, which may favour it."), h("li", {}, "The same model can score quite differently on a second try, so do not read much into one image.")),
       h("h2", {}, "Paper and citation"),
-      h("p", {}, "York, L. M. (2026). ", h("cite", {}, "The Bitter Lesson Is Pretty Sweet: General-purpose AI image generators for zero-shot plant and microbe image segmentation"), ". Preprint, version 1."),
+      h("p", {}, "York, L. M. (2026). ", h("cite", {}, "The Bitter Lesson Is Pretty Sweet: General-purpose AI image generators for zero-shot plant and microbe image segmentation"), ". Preprint, in submission to bioRxiv; the link will be added here when it is posted."),
       h("h2", {}, "Downloads"),
       h("p", {}, "The image and output archives are shared for non-commercial, academic purposes. Images keep their source licences, including CC BY-NC 4.0 for PlantSeg lesions and CC BY-NC 2.0 for AGAR colonies."),
       h("ul", {},
-        B.has_paper ? h("li", {}, h("a", { href: asset("paper.pdf") }, "Preprint with supplement (PDF)")) : null,
         !B.simulated ? h("li", {}, h("a", { href: asset("data/outputs.csv") }, "outputs.csv"), " · one row per model output, with scores and output type") : null,
         h("li", {}, ["scorecard", "model_by_study", "generations", "pairwise", "ranks"].flatMap((name, i) =>
           [i ? ", " : null, h("a", { href: asset(`data/${name}.csv`) }, `${name}.csv`)])),
         h("li", {}, h("a", { href: "https://doi.org/10.5281/zenodo.25576531" }, "Benchmark images and references on Zenodo")),
         h("li", {}, h("a", { href: "https://doi.org/10.5281/zenodo.25576541" }, "Raw model outputs on Zenodo")),
-        h("li", {}, "Zenodo links will resolve when the archive records are published. The code and tables archive is awaiting a DOI.")),
+        h("li", {}, h("a", { href: "https://doi.org/10.5281/zenodo.25764602" }, "Code and result tables on Zenodo"), " · also on ", h("a", { href: "https://github.com/lmyork/bitter-lesson-bioseg" }, "GitHub"))),
       h("h2", {}, "Acknowledgements"),
       h("p", {}, "The author used coding agents from Anthropic, OpenAI and Google to develop and test code, run analyses, review the design and results, and edit the paper. OpenAI and Google also make image models tested here. The author directed the work and is responsible for its content."));
   }

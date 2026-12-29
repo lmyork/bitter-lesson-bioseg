@@ -7,6 +7,8 @@ abstract: >-
   CC BY 4.0.
 type: software
 version: 1.0.0
+date-released: 2026-12-29
+doi: 10.5281/zenodo.25764602
 license: MIT
 authors:
   - given-names: Larry M.
@@ -17,3 +19,11 @@ authors:
 repository-code: https://github.com/lmyork/bitter-lesson-bioseg
 url: https://phenotyper.com/biosegbench/
 keywords: [image segmentation, plant phenotyping, image generation models, zero-shot, benchmark, functional phenomics]
+references:
+  - type: article
+    title: "The Bitter Lesson Is Pretty Sweet: General-purpose AI image generators for zero-shot plant and microbe image segmentation"
+    authors:
+      - given-names: Larry M.
+        family-names: York
+    year: 2026
+    notes: Preprint, submitted to bioRxiv

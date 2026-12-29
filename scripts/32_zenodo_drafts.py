@@ -1,5 +1,5 @@
-"""Create (or finish) the two Zenodo drafts from release/zenodo-{images,outputs}.md, reserve their DOIs and upload the
-zips. Never publishes: that is done by hand on zenodo.org. State is kept in release/zenodo_state.json.
+"""Create (or finish) the three Zenodo drafts from release/zenodo-{images,outputs,code}.md, reserve their DOIs and upload
+the zips (`reserve` as a second argument stops after the DOIs, which the code archive itself has to state). Never publishes: that is done by hand on zenodo.org. State is kept in release/zenodo_state.json.
 
     uv run --with requests python scripts/32_zenodo_drafts.py <file holding a token with scope deposit:write>"""
 import hashlib
@@ -21,7 +21,8 @@ CREATOR = {"person_or_org": {"type": "personal", "family_name": "York", "given_n
                              "identifiers": [{"scheme": "orcid", "identifier": "0000-0002-1995-9479"}]},
            "affiliations": [{"name": "AgenticForge Labs, LLC"}]}
 SETS = {"images": ("benchmark-images-v1.zip", ["cc-by-4.0", "cc-by-nc-4.0", "cc-by-nc-2.0", "cc0-1.0", "gpl-2.0-only"]),
-        "outputs": ("model-outputs-v1.zip", ["cc-by-4.0", "cc-by-nc-4.0", "cc-by-nc-2.0", "gpl-2.0-only"])}
+        "outputs": ("model-outputs-v1.zip", ["cc-by-4.0", "cc-by-nc-4.0", "cc-by-nc-2.0", "gpl-2.0-only"]),
+        "code": ("bitter-lesson-bioseg-1.0.0.zip", ["mit", "cc-by-4.0"])}
 
 
 def to_html(md: str) -> str:
@@ -47,13 +48,16 @@ def metadata(kind: str, dois: dict) -> dict:
             rel.append(("url" if x.startswith("http") else "doi", x, "isderivedfrom"))
         if "outputs" in dois:
             rel.append(("doi", dois["outputs"], "issourceof"))
+    elif kind == "code":
+        rel += [("doi", dois[k], "issupplementedby") for k in ("images", "outputs")]
+        rel.append(("url", "https://github.com/lmyork/bitter-lesson-bioseg", "isidenticalto"))
     else:
         desc = desc.replace("[ADD IMAGES DOI]", "https://doi.org/" + dois["images"])
         rel.append(("doi", dois["images"], "isderivedfrom"))
     assert "[ADD" not in desc
     field = lambda k: re.search(rf"^\*\*{k}:\*\* (.+)$", t, re.M).group(1)
-    return {"title": field("Title"), "resource_type": {"id": "dataset"}, "creators": [CREATOR],
-            "publication_date": time.strftime("%Y-%m-%d"), "publisher": "Zenodo", "version": "1.0",
+    return {"title": field("Title"), "resource_type": {"id": "software" if kind == "code" else "dataset"}, "creators": [CREATOR],
+            "publication_date": time.strftime("%Y-%m-%d"), "publisher": "Zenodo", "version": "1.0.0" if kind == "code" else "1.0",
             "description": to_html(desc), "rights": [{"id": r} for r in SETS[kind][1]],
             "languages": [{"id": "eng"}], "subjects": [{"subject": s.strip()} for s in field("Keywords").split(";")],
             "related_identifiers": [{"scheme": s, "identifier": i, "relation_type": {"id": r}} for s, i, r in rel]}
@@ -78,7 +82,7 @@ def put(token: str, url: str, p: Path) -> bool:
     return r.returncode == 0 and r.stdout.startswith("20")
 
 
-def main(token: str) -> None:
+def main(token: str, reserve: bool = False) -> None:
     s = requests.Session()
     s.headers["Authorization"] = f"Bearer {token}"
     s.headers["Accept"] = "application/vnd.inveniordm.v1+json"     # the default reply is Zenodo's older format
@@ -108,6 +112,8 @@ def main(token: str) -> None:
             STATE.write_text(json.dumps(state, indent=1))
         dois[k] = state[k]["doi"]
         print(k, "draft", state[k]["id"], "DOI", dois[k], flush=True)
+    if reserve:
+        return
     for k, (name, _) in SETS.items():
         i, p = state[k]["id"], REL / name
         have = {e["key"]: e for e in call("GET", f"/records/{i}/draft/files").get("entries", [])}
@@ -138,4 +144,4 @@ def main(token: str) -> None:
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]).read_text().strip())
+    main(Path(sys.argv[1]).read_text().strip(), "reserve" in sys.argv[2:])
