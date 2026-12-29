@@ -30,6 +30,10 @@ button, select, input { font: inherit; color: inherit; }
 /* header */
 .top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 24px; padding: 0 28px; height: 60px;
   background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--ring); }
+.home { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.parent { color: var(--ink-2); font-weight: 520; }
+.parent:hover { color: var(--ink); }
+.home .sep { color: var(--ink-3); }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; white-space: nowrap; color: var(--ink); }
 .brand:hover { text-decoration: none; }
 .brand .logo { width: 28px; height: 28px; border-radius: 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 4px; background: var(--surface-2); }
@@ -287,3 +291,8 @@ footer { max-width: 1320px; margin: 40px auto 0; padding: 20px 28px 40px; color:
 table.data.models td { vertical-align: top; }
 table.data td.wrap { white-space: normal; min-width: 170px; }
 table.data .wrap { overflow-wrap: anywhere; }
+@media (max-width: 1100px) {
+  .top { height: auto; padding: 8px 28px; display: grid; grid-template-columns: 1fr auto; gap: 6px; }
+  .top nav { grid-column: 1 / -1; grid-row: 2; flex-wrap: wrap; }
+}
+@media (max-width: 760px) { .top { padding: 8px 12px; } }

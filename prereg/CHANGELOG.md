@@ -549,3 +549,7 @@ or where the implementation deviates from its wording. They are part of the regi
     - The citations in the dataset list of the preliminary study (`datasets.xml`) now match the reference list of the paper.
     - Pictures for the README and the archive pages are drawn from the stored outputs and scores by `scripts/34_infographics.py`.
     - No model was called. No score, test or analysis changes.
+
+102. **Website links back to Phenotyper** (`src/bitter_lesson/study2/site_assets/index.html`, `src/bitter_lesson/study2/site_assets/app.css`, `src/bitter_lesson/study2/site_assets/app.js`).
+    - The header and footer of the results website link to phenotyper.com, and the menu moves to a second row on narrower screens. Made after release 1.0.0.
+    - No model was called. No score, test or analysis changes.

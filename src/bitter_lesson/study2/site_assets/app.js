@@ -807,7 +807,8 @@
   });
   if (B.simulated) document.getElementById("banner").append(h("div", { class: "banner" }, "SIMULATED OUTPUTS: these numbers test the pipeline and are not results"));
   add(document.getElementById("foot"), [`BioSegBench ${B.version} · ${Object.keys(M).length} models · ${ITEMS.length} images · `,
-    B.osf ? h("a", { href: B.osf }, "pre-registered on OSF") : "pre-registered", " · ", h("a", { href: "#/about" }, "method & downloads")]);
+    B.osf ? h("a", { href: B.osf }, "pre-registered on OSF") : "pre-registered", " · ", h("a", { href: "#/about" }, "method & downloads"),
+    " · part of ", h("a", { href: "https://phenotyper.com/" }, "Phenotyper")]);
   lastRoute = location.hash.split("?")[0];
   render();
 })();
