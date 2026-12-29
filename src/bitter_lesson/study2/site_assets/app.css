@@ -31,8 +31,11 @@ button, select, input { font: inherit; color: inherit; }
 .top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 24px; padding: 0 28px; height: 60px;
   background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--ring); }
 .home { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
-.parent { color: var(--ink-2); font-weight: 520; }
-.parent:hover { color: var(--ink); }
+.parent { display: flex; align-items: center; gap: 7px; color: #023676; font: 500 22px/1 Outfit, Inter, sans-serif; letter-spacing: -.04em; }
+.parent:hover { text-decoration: none; }
+.parent img { display: block; }
+[data-theme="dark"] .parent { color: #fff; }
+[data-theme="dark"] .parent img { filter: brightness(0) invert(1); }
 .home .sep { color: var(--ink-3); }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; white-space: nowrap; color: var(--ink); }
 .brand:hover { text-decoration: none; }
@@ -291,8 +294,9 @@ footer { max-width: 1320px; margin: 40px auto 0; padding: 20px 28px 40px; color:
 table.data.models td { vertical-align: top; }
 table.data td.wrap { white-space: normal; min-width: 170px; }
 table.data .wrap { overflow-wrap: anywhere; }
-@media (max-width: 1100px) {
+@media (max-width: 1160px) {
   .top { height: auto; padding: 8px 28px; display: grid; grid-template-columns: 1fr auto; gap: 6px; }
   .top nav { grid-column: 1 / -1; grid-row: 2; flex-wrap: wrap; }
 }
 @media (max-width: 760px) { .top { padding: 8px 12px; } }
+@media (max-width: 430px) { .brand .logo { display: none; } }

@@ -553,3 +553,7 @@ or where the implementation deviates from its wording. They are part of the regi
 102. **Website links back to Phenotyper** (`src/bitter_lesson/study2/site_assets/index.html`, `src/bitter_lesson/study2/site_assets/app.css`, `src/bitter_lesson/study2/site_assets/app.js`).
     - The header and footer of the results website link to phenotyper.com, and the menu moves to a second row on narrower screens. Made after release 1.0.0.
     - No model was called. No score, test or analysis changes.
+
+103. **Phenotyper logo on the website** (`src/bitter_lesson/study2/site_assets/index.html`, `src/bitter_lesson/study2/site_assets/app.css`, `src/bitter_lesson/study2/site_assets/app.js`).
+    - The link added in entry 102 now shows the phenotyper logo and wordmark, loaded from phenotyper.com.
+    - No model was called. No score, test or analysis changes.
