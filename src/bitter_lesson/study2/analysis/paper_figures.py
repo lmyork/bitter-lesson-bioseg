@@ -52,6 +52,7 @@ def preliminary(path) -> bool:
     from matplotlib.colors import to_rgb
 
     from ...metrics import render_vivid_instances
+    from . import figures  # noqa: F401  (sets the shared chart style, so the fonts match however this is called)
     base = next((p for p in (C.ROOT, C.ROOT / "release" / "benchmark-images-v1")
                  if (p / "preliminary" / "images.csv").is_file()), None)
     if base is None:

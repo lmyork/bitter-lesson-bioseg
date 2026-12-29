@@ -543,3 +543,9 @@ or where the implementation deviates from its wording. They are part of the regi
 100. **Preprint file taken off the website, code archive DOI added** (`src/bitter_lesson/study2/site.py`).
     - The website no longer hosts the PDF and will link to bioRxiv when the preprint is posted. It lists the code archive (doi.org/10.5281/zenodo.25764602).
     - No model was called. No score, test or analysis changes.
+
+101. **Check of the paper against the shared code** (`src/bitter_lesson/study2/analysis/paper_figures.py`).
+    - **Found:** the panel titles of Fig. S11 in the paper had another font than the figure this code draws, because the paper step did not load the shared chart style. The images were the same. Fixed.
+    - The citations in the dataset list of the preliminary study (`datasets.xml`) now match the reference list of the paper.
+    - Pictures for the README and the archive pages are drawn from the stored outputs and scores by `scripts/34_infographics.py`.
+    - No model was called. No score, test or analysis changes.

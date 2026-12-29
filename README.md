@@ -2,8 +2,41 @@
 
 Code, tests and result tables for *The Bitter Lesson Is Pretty Sweet: General-purpose AI image generators
 for zero-shot plant and microbe image segmentation* (Larry M. York): a pre-registered benchmark of 17 image generators
-on ten plant and microbe datasets. Browse every image and score on the
-[benchmark website](https://phenotyper.com/biosegbench/).
+on ten plant and microbe datasets.
+
+**[Website](https://phenotyper.com/biosegbench/)** (every image and score) ·
+**[Preprint](https://doi.org/10.64898/2026.12.29.777195)** (bioRxiv; the link works once it is posted) ·
+**[Images](https://doi.org/10.5281/zenodo.25576531)** ·
+**[Model outputs](https://doi.org/10.5281/zenodo.25576541)** ·
+**[Archived code](https://doi.org/10.5281/zenodo.25764602)** ·
+**[Registration](https://osf.io/a372c)**
+
+![A drone photo of soybean and a written prompt go to an image generator, which returns a map that is scored against the reference](docs/images/how-it-works.png)
+
+## What we found
+
+- **Fast progress.** Across five labs, the mean score rose from 0.24 for the earliest model to 0.55 for the current one, on
+  a scale where 1 is perfect agreement with human annotations.
+- **Uneven progress.** Rosette leaves, bacterial colonies and epidermal cells work best. Disease lesions, root anatomy and soil roots remain hard.
+- **Not a replacement for trained models.** On the same images, models built for root anatomy, leaf veins and fungal
+  colonies scored higher than the best generator.
+
+![Photos, reference maps and the maps drawn by an early and a current model from Google and OpenAI](docs/images/earliest-and-current.png)
+
+The scores are out of 1. The photo shown for each dataset is the middle one of five by average score over the current models.
+Photos: ALED, SCS, StomataQuant and MV003, all CC BY 4.0; the
+[image archive](https://doi.org/10.5281/zenodo.25576531) cites the sources.
+
+![Overall skill of 17 models against their release month](docs/images/progress.png)
+
+Each point is a model. Skill is 0 for the best constant answer, such as an empty map, and 1 for a perfect map. Lines join the earliest and the current model of a lab.
+
+## The images
+
+Ten photos from each of ten public datasets, each with a reference map. Eight are shown; the disease lesions and bacterial
+colonies are in the [image archive](https://doi.org/10.5281/zenodo.25576531) under non-commercial licences.
+
+![Example photos and reference maps from eight datasets](docs/images/datasets.png)
 
 ## Reproduce it
 
@@ -123,8 +156,7 @@ Examples picked by eye are listed by file name in the code and described that wa
 
 ## Cite
 
-Use the "Cite this repository" button on GitHub, or [`CITATION.cff`](CITATION.cff). The preprint is being submitted to
-bioRxiv.
+Use the "Cite this repository" button on GitHub, or [`CITATION.cff`](CITATION.cff).
 
 | Archive | DOI |
 |---|---|

@@ -19,7 +19,7 @@
       <year>2023</year>
       <paper_title>Few-Shot Learning Enables Population-Scale Analysis of Leaf Traits in Populus trichocarpa</paper_title>
       <venue>Plant Phenomics / arXiv:2301.10351</venue>
-      <paper_doi>arXiv:2301.10351</paper_doi>
+      <paper_doi>10.34133/plantphenomics.0072</paper_doi>
       <dataset_doi>10.13139/ORNLNCCS/1908723</dataset_doi>
       <code_doi>10.11578/dc.20230321.1</code_doi>
       <license>Public Research / ORNL Constellation</license>
@@ -70,7 +70,7 @@ Rules:
     <n_test>10</n_test>
     <n_exemplars>2</n_exemplars>
     <citation>
-      <authors>Wang S, et al. (Global Wheat GWFSS Consortium)</authors>
+      <authors>Wang Z, et al. (Global Wheat GWFSS Consortium)</authors>
       <year>2025</year>
       <paper_title>The Global Wheat Full Semantic Organ Segmentation (GWFSS) Dataset</paper_title>
       <venue>Plant Phenomics</venue>
@@ -125,10 +125,10 @@ Rules:
     <n_exemplars>2</n_exemplars>
     <citation>
       <authors>Bell J, Dee HM</authors>
-      <year>2016</year>
-      <paper_title>Aberystwyth Leaf Evaluation Dataset: Edge-CNN / Leaf Instance Segmentation (PSI Tray 031/032)</paper_title>
-      <venue>Zenodo / Plant Methods follow-up (2019)</venue>
-      <paper_doi>10.5281/zenodo.168158</paper_doi>
+      <year>2019</year>
+      <paper_title>Leaf segmentation through the classification of edges</paper_title>
+      <venue>arXiv preprint</venue>
+      <paper_doi>10.48550/arXiv.1904.03124</paper_doi>
       <dataset_doi>10.5281/zenodo.168158</dataset_doi>
       <license>cc-by-4.0</license>
     </citation>
@@ -210,10 +210,10 @@ Rules:
     <n_exemplars>2</n_exemplars>
     <citation>
       <authors>Wei T, Chen Z, Yu X, Chapman S, Melloy P, Huang Z</authors>
-      <year>2024</year>
-      <paper_title>PlantSeg: A Large-Scale In-the-Wild Dataset for Plant Disease Segmentation</paper_title>
+      <year>2026</year>
+      <paper_title>A Large-Scale In-the-wild Dataset for Plant Disease Segmentation</paper_title>
       <venue>Scientific Data / arXiv:2409.04038</venue>
-      <paper_doi>arXiv:2409.04038</paper_doi>
+      <paper_doi>10.1038/s41597-025-06513-4</paper_doi>
       <dataset_doi>10.5281/zenodo.17719108</dataset_doi>
       <license>cc-by-nc-4.0</license>
     </citation>
@@ -255,10 +255,10 @@ Rules:
     <n_exemplars>2</n_exemplars>
     <citation>
       <authors>Qian Y, Kok YE, Janes G, Nakombo-Gbassault P, Atkinson B, Atkinson JA, et al.</authors>
-      <year>2025</year>
+      <year>2026</year>
       <paper_title>Root Segmentation Beyond Species Boundaries: A Generalizable Framework for Anatomical Analysis</paper_title>
       <venue>Plant Phenomics (PMC13043615)</venue>
-      <paper_doi>PMC13043615</paper_doi>
+      <paper_doi>10.1016/j.plaphe.2025.100146</paper_doi>
       <dataset_doi>10.5281/zenodo.17726414</dataset_doi>
       <license>cc-by-4.0</license>
     </citation>
@@ -320,7 +320,7 @@ Rules:
       <year>2022</year>
       <paper_title>PRMI: A Dataset of Minirhizotron Images for Diverse Plant Root Study</paper_title>
       <venue>AAAI / arXiv:2201.08002 (Dryad / Zenodo 5974905)</venue>
-      <paper_doi>arXiv:2201.08002</paper_doi>
+      <paper_doi>10.48550/arXiv.2201.08002</paper_doi>
       <dataset_doi>10.5061/dryad.2v6wwpzp4</dataset_doi>
       <zenodo_record>5974905</zenodo_record>
       <license>cc-zero</license>
