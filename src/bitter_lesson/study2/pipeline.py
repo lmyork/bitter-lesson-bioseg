@@ -70,7 +70,7 @@ def status() -> dict:
         "analysed": (C.OUT / "analysis" / "results.json").is_file(),
         "site": (C.ROOT / "site" / "index.html").is_file(),
         "release": (C.ROOT / "release" / "v1" / "MANIFEST.sha256").is_file(),
-        "paper": (C.ROOT / "manuscript-study2" / "main.pdf").is_file() and not (C.ROOT / "manuscript-study2" /
+        "paper": (C.ROOT / "manuscript-study2" / "preprint.pdf").is_file() and not (C.ROOT / "manuscript-study2" /
                                                                                 ".simulated").is_file(),
     }
     try:

@@ -141,7 +141,7 @@ def h2_emergence(df: pd.DataFrame, pairs: dict[str, tuple[str, str]], n_boot: in
         both = [w for w in (W[s][[t0, t1]].dropna() for s in studies if t0 in W[s] and t1 in W[s]) if len(w)]
         n_pairs[l], n_cells[l] = int(sum(len(w) for w in both)), len(both)
         by_lab[l] = float(np.mean([(w[t1] - w[t0]).mean() for w in both])) if both else np.nan
-        # equal-weight study means of each model on the paired (positions 1-5) images, for Figure 3
+        # equal-weight study means of each model on the paired (positions 1-5) images
         levels[l] = {t: float(np.mean([w[m].mean() for w in both])) if both else np.nan
                      for t, m in (("t0", t0), ("t1", t1))}
     ci = [float(np.quantile(reps, 0.025)), float(np.quantile(reps, 0.975))] if len(reps) else [np.nan, np.nan]

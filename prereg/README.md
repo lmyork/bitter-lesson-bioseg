@@ -25,7 +25,7 @@ from the source datasets to every confirmatory test, sensitivity analysis and fi
    - whether any model output had been seen;
    - which results it affects.
 
-   `prereg verify` lists changed files that have no log entry. Every such change is reported in the paper's deviations table (Table 5).
+   `prereg verify` lists changed files that have no log entry. Every such change is reported in the deviations table of the paper's supplement.
 
 ## Commands
 

@@ -55,7 +55,7 @@ def freeze(note: str = "") -> Path:
     from .illustrative import all_prompts as illustrative_prompts
     doc["illustrative_prompts"] = {k: v["sha256"] for k, v in illustrative_prompts().items()}
     log = C.PREREG / "CHANGELOG.md"
-    if log.is_file():  # entries after this number are deviations (paper Table 6)
+    if log.is_file():  # entries after this number are deviations (listed in the supplement)
         import re
         doc["changelog_entries"] = max((int(i) for i in re.findall(r"^(\d+)\. \*\*", log.read_text(), re.M)),
                                        default=0)

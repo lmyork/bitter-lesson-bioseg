@@ -54,7 +54,7 @@ def _style(ax):
 
 
 def heatmap(mbs: pd.DataFrame, path, ceiling: pd.Series | None = None, floor: pd.Series | None = None):
-    """Figure 2: current model x study mean primary score as decoded (sequential blue), each cell printing the
+    """Current model x study mean primary score as decoded (sequential blue), each cell printing the
     mean and its 95% interval; the last rows, set apart, give the perfect answer read back from the output grid
     and the best constant answer (the per-image ceiling and floor of the skill scale, averaged)."""
     d = mbs[mbs["model"].isin(T1)].pivot(index="model", columns="study", values="mean")
@@ -117,7 +117,7 @@ def _dodge(vals: list[float], gap: float) -> list[float]:
 
 
 def emergence(levels: dict, path, ylabel: str = "mean primary score over studies"):
-    """Figure 3: per lab, equal-weight mean over studies of T0 and T1 on the same positions 1-5 images (from the
+    """Per lab, equal-weight mean over studies of T0 and T1 on the same positions 1-5 images (from the
     H2 result, so the figure shows exactly the paired data that H2 tests; slope chart, direct labels)."""
     fig, ax = plt.subplots(figsize=(COL_W, 3.1))
     labs = [l for l in PAIRS_T0_T1 if l in levels]
@@ -139,7 +139,7 @@ def emergence(levels: dict, path, ylabel: str = "mean primary score over studies
 
 
 def forest(h3: dict, title: str, path):
-    """Figure 5: per-study Spearman rho with the pooled estimate and its interval."""
+    """Per-study Spearman rho with the pooled estimate and its interval."""
     tab = pd.DataFrame(h3["studies"]).dropna(subset=["z"])
     fig, ax = plt.subplots(figsize=(COL_W, 0.23 * len(tab) + 0.95))
     for i, r in enumerate(tab.itertuples()):
@@ -162,7 +162,7 @@ def forest(h3: dict, title: str, path):
 
 
 def paired(effects: dict[str, dict], path):
-    """Figure 6: per-study model-averaged paired differences for H4 and H5', with the overall estimate."""
+    """Per-study model-averaged paired differences for H4 and H5', with the overall estimate."""
     keys = [k for k in ("H4", "H5p") if k in effects]
     fig, axes = plt.subplots(len(keys), 1, figsize=(COL_W, 2.55 * len(keys)), squeeze=False)
     names = {"H4": "Zoom (H4): drawn at 2x minus 1x", "H5p": "Added noise (H5\u2032): noisy minus original"}

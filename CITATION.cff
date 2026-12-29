@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: If you use this code or these tables, please cite them and the paper.
+title: Code and result tables for the bitter lesson in plant and microbe image segmentation
+abstract: >-
+  Code, tests, prompts, change log and result tables of a pre-registered benchmark of 17 general-purpose image
+  generators on ten plant and microbe segmentation datasets. Code is under the MIT licence and tables are under
+  CC BY 4.0.
+type: software
+version: 1.0.0
+license: MIT
+authors:
+  - given-names: Larry M.
+    family-names: York
+    email: larry.york@agenticforgelabs.com
+    affiliation: AgenticForge Labs, LLC
+    orcid: https://orcid.org/0000-0002-1995-9479
+repository-code: https://github.com/lmyork/bitter-lesson-bioseg
+url: https://phenotyper.com/biosegbench/
+keywords: [image segmentation, plant phenotyping, image generation models, zero-shot, benchmark, functional phenomics]

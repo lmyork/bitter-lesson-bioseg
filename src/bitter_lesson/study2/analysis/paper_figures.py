@@ -18,23 +18,23 @@ from .. import config as C
 FIGURES = {
     "figure_1": ("fig1_overview", "images"),
     "figure_2": ("fig0_progress", "chart"),
-    "figure_3": ("fig3b_paired_change", "chart"),
+    "figure_3": ("fig7_failures", "images"),
     "figure_4": ("fig2_heatmap", "chart"),
-    "figure_5": ("fig5b_forest_bhatt", "chart"),
-    "figure_6": ("fig5a_forest_thick", "chart"),
-    "figure_7": ("bench_scorecard", "chart"),
-    "figure_8": ("fig6_zoom_separation", "chart"),
-    "figure_9": ("fig7_failures", "images"),
-    "figure_10": ("bench_value", "chart"),
-    "figure_11": ("fig8_beyond", "images"),
+    "figure_5": ("fig8_beyond", "images"),
     "figure_S1": ("fig3_emergence", "chart"),
-    "figure_S2": ("fig4_what_changed", "images"),
-    "figure_S3": ("figS1_beyond_all", "images"),
-    "figure_S4": ("figS4_strict_overlap", "images"),
-    "figure_S5": ("figS2_preliminary", "images"),
+    "figure_S2": ("fig3b_paired_change", "chart"),
+    "figure_S3": ("fig4_what_changed", "images"),
+    "figure_S4": ("fig5b_forest_bhatt", "chart"),
+    "figure_S5": ("fig5a_forest_thick", "chart"),
+    "figure_S6": ("bench_scorecard", "chart"),
+    "figure_S7": ("fig6_zoom_separation", "chart"),
+    "figure_S8": ("bench_value", "chart"),
+    "figure_S9": ("figS1_beyond_all", "images"),
+    "figure_S10": ("figS4_strict_overlap", "images"),
+    "figure_S11": ("figS2_preliminary", "images"),
 }
 
-# Figure S5: panel title, data set, image, file suffix of the decoded map (results/preliminary/maps)
+# Preliminary study: panel title, data set, image, file suffix of the decoded map (results/preliminary/maps)
 PRELIMINARY = (("A   Rosette", "arabidopsis_aled", "aled_07_d37", "inst"), ("B   Wheat", "wheat_gwfss", "gwfss_0200", "cls"),
                ("C   Lesions", "plantseg_disease", "pseg_04_bean", "bin"),
                ("D   Veins", "populus_veins", "C_1_14_18_bot", "vein"), ("E   Cells", "plant_cells", "cell_03", "inst"),
@@ -46,7 +46,7 @@ CLASS_COLOURS = {"wheat_gwfss": (DARK, "#ffbc3b", "#68abef", "#51ae91"),
 
 
 def preliminary(path) -> bool:
-    """Figure S5: input, reference and decoded map for one image of each preliminary data set. The maps were decoded
+    """Preliminary study: input, reference and decoded map for one image of each preliminary data set. The maps were decoded
     from the raw outputs by scripts/03_run_nanobanana.py."""
     import matplotlib.pyplot as plt
     from matplotlib.colors import to_rgb

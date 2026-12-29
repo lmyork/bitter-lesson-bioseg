@@ -1,6 +1,6 @@
 """Preprint build (design §11, §16): writes manuscript-study2/numbers.tex (every number quoted in the text, as
-LaTeX macros), table_scorecard.tex, table_models.tex and table_deviations.tex from the analysis outputs, copies
-the figures, and compiles main.tex with tectonic if it is installed. The text never contains a hand-typed result,
+LaTeX macros) and every table_*.tex from the analysis outputs, copies the figures, and runs the paper's build.sh, which
+makes main.pdf, supplement.pdf and preprint.pdf (both in one file), if tectonic and uv are installed. The text never contains a hand-typed result,
 so rebuilding after the real run updates every number. With simulated=True the numbers come from the simulated
 outputs and the PDF carries a SIMULATED watermark line."""
 
@@ -154,6 +154,8 @@ def numbers(res: dict, card: pd.DataFrame, simulated: bool) -> dict[str, str]:
         n["NFormatOne"] = str(int((c["format"] >= 0.995).sum())) if "format" in c else PENDING
     n.update(_results_text(res, h1, B, Cc))
     n.update(_exploratory_text(res, simulated))
+    n.update(_software_text())
+    n.update(_colour_text())
     try:
         from .providers import Ledger
         store, led = C.OUT / "analysis" / "spent.json", Ledger().totals()
@@ -162,6 +164,34 @@ def numbers(res: dict, card: pd.DataFrame, simulated: bool) -> dict[str, str]:
         n["SpentUSD"] = _n(json.loads(store.read_text())["total_usd"], 2) if not simulated else PENDING
     except Exception:  # noqa: BLE001
         n["SpentUSD"] = PENDING
+    return n
+
+
+def _software_text() -> dict[str, str]:
+    """Package versions from the environment lock, and the calls by provider and date from the published call table."""
+    lock = dict(re.findall(r"^([\w-]+)==(\S+)$", (C.CODE_ROOT / "reproduce" / "requirements-lock.txt").read_text(), re.M))
+    n = {f"Ver{k}": _tex(lock[p]) for k, p in (("Numpy", "numpy"), ("Scipy", "scipy"), ("Pandas", "pandas"),
+         ("Statsmodels", "statsmodels"), ("Matplotlib", "matplotlib"), ("Opencv", "opencv-python-headless"),
+         ("Pillow", "pillow"))}
+    c = pd.read_csv(C.CODE_ROOT / "results" / "study2" / "calls.csv", usecols=["provider", "t_start"])
+    a, b = (pd.to_datetime(c["t_start"], utc=True).agg(f) for f in ("min", "max"))
+    dates = f"{a.day}--{b.day} {b:%B %Y}" if (a.year, a.month) == (b.year, b.month) else f"{a.day} {a:%B %Y} to {b.day} {b:%B %Y}"
+    return {**n, "NCalls": f"{len(c):,}", "NCallsFal": f"{(c['provider'] == 'fal').sum():,}",
+            "NCallsOpenrouter": f"{(c['provider'] == 'openrouter').sum():,}", "CallDates": dates}
+
+
+def _colour_text() -> dict[str, str]:
+    """How well the current models used colour as a label: exact colours by size of the palette, and objects drawn
+    against objects in the reference. Descriptive, chosen after the results were seen (CHANGELOG 98)."""
+    s, a = (pd.read_csv(C.OUT / d / "exp1.csv", low_memory=False) for d in ("scores", "anchors"))
+    pure = 100 * s.groupby("study")["vf_palette_pure"].mean()
+    two = pure[[x.key for x in C.STUDIES if x.task not in ("semantic", "instance")]]
+    n = {"PureTwoLo": f"{two.min():.0f}", "PureTwoHi": f"{two.max():.0f}", "PureWheat": f"{pure['wheat']:.0f}",
+         "PureAnatomy": f"{pure['anatomy']:.0f}"}
+    for k, tag in (("rosettes", "Leaf"), ("cells", "Cell")):
+        g = s[s["study"] == k]
+        n.update({f"{tag}Outputs": str(len(g)), f"{tag}Fewer": str((g["n_pred"] < g["n_ref"]).sum()),
+                  f"{tag}More": str((g["n_pred"] > g["n_ref"]).sum()), f"{tag}Ceiling": _n(a.loc[a["study"] == k, "primary_ceil"].mean())})
     return n
 
 
@@ -232,6 +262,7 @@ def _results_text(res: dict, h1: dict, B: dict, Cc: dict) -> dict[str, str]:
     n["TomatoFruitOnly"] = _n(tom["fruit_only_iou"].iloc[0]).lstrip("+") if len(tom) else PENDING
     n["TomatoStandard"] = _n(sts.loc[sts["study"] == "lesions", "iou"].iloc[0]).lstrip("+") if len(tom) else PENDING
     gaps = release_gaps().values()
+    n.update(ReleasesFirst=_release_range(0), ReleasesNow=_release_range(1))
     n["GapMin"], n["GapMax"] = str(min(gaps)), str(max(gaps))
     from .published import MASKS, comparison, lesion_reference_check, t_interval, weakest_veins
     if MASKS.is_file():
@@ -608,7 +639,7 @@ def scorecard_table(card: pd.DataFrame) -> str:
 
 
 def secondary_table(res: dict) -> str:
-    """Table 3: sensitivity of the confirmatory results and the secondary checks."""
+    """Sensitivity of the confirmatory results and the secondary checks."""
     rows = []
     sens = dict(res.get("family_A_sensitivity") or {})
     if (res.get("secondary") or {}).get("aspect_compliant_only"):
@@ -663,7 +694,7 @@ def _pct_n(x) -> str:
 
 
 def illustrative_table(res: dict) -> str:
-    """Table 5: §9.4, per variant and model: merge-back gap and colony-type agreement (descriptive)."""
+    """Finer labels, §9.4, per variant and model: merge-back gap and colony-type agreement (descriptive)."""
     il = (res.get("secondary") or {}).get("illustrative") or {}
     if not il:
         return r"\textit{Pending.}" + "\n"
@@ -733,6 +764,13 @@ def release_gaps() -> dict[str, int]:
     return {lab: ym(RELEASED[b]) - ym(BY_TAG[a].release) for lab, (a, b) in PAIRS_T0_T1.items()}
 
 
+def _release_range(k: int) -> str:
+    """First and last release month of the paired models: k = 0 the earliest models, 1 the current ones."""
+    from .models import PAIRS_T0_T1, release_month
+    a, b = (pd.Timestamp(m) for m in (f(release_month(p[k]) for p in PAIRS_T0_T1.values()) for f in (min, max)))
+    return f"{a:%B}{'' if a.year == b.year else f' {a.year}'} to {b:%B %Y}"
+
+
 def models_table() -> str:
     from .models import MODELS, BY_TAG
     lines = [r"\begin{tabular}{@{}lllllr@{}}", r"\toprule", r"Lab & Model & Gen. & Released & Route (endpoint) & \$/call\\",
@@ -748,7 +786,7 @@ def models_table() -> str:
 
 
 def deviations_table() -> str:
-    """Post-freeze CHANGELOG entries (Table 6). Entries are numbered; the freeze entry number is read from
+    """Post-freeze CHANGELOG entries. Entries are numbered; the freeze entry number is read from
     prereg/MANIFEST.json (changelog_entries at freeze) when it exists."""
     log = (C.ROOT / "prereg" / "CHANGELOG.md").read_text()
     entries = re.findall(r"^(\d+)\. \*\*(.+?)\*\*", log, re.M)
@@ -797,15 +835,17 @@ def build(simulated: bool = False) -> str:
         shutil.copy(p, fd / p.name)
     from .analysis.paper_figures import preliminary
     if preliminary(fd / "figS2_preliminary.png") is False and not (fd / "figS2_preliminary.png").is_file():
-        raise FileNotFoundError("images of the preliminary study (figure S5)")
-    tect = shutil.which("tectonic") or ("/tmp/tectonic-bin/tectonic" if Path("/tmp/tectonic-bin/tectonic").is_file()
-                                        else None)
-    if tect and (MS / "main.tex").is_file():
-        r = subprocess.run([tect, "main.tex"], cwd=MS, capture_output=True, text=True)
-        if r.returncode != 0:
-            raise RuntimeError("manuscript did not compile:\n" + r.stderr[-3000:])
-        if simulated:                       # never leave a simulated PDF where the real one goes
-            (MS / "main.pdf").replace(MS / "main-simulated.pdf")
-            return str(MS / "main-simulated.pdf")
-        return str(MS / "main.pdf")
-    return str(MS / "numbers.tex")
+        raise FileNotFoundError("images of the preliminary study")
+    if not shutil.which("tectonic"):
+        return str(MS / "numbers.tex")
+    if simulated:                            # never leave a simulated PDF where the real one goes
+        cmd, pdf = ["tectonic", "main.tex"], "main.pdf"
+    else:
+        cmd, pdf = ["sh", "build.sh"], "preprint.pdf"
+    r = subprocess.run(cmd, cwd=MS, capture_output=True, text=True)
+    if r.returncode != 0:
+        raise RuntimeError("the paper did not compile:\n" + (r.stdout + r.stderr)[-3000:])
+    if simulated:
+        (MS / "main.pdf").replace(MS / "main-simulated.pdf")
+        pdf = "main-simulated.pdf"
+    return str(MS / pdf)

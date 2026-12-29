@@ -15,7 +15,6 @@ Everything is driven from a single machine-readable registry ([`datasets.xml`](.
 bitter-lesson-bioseg/
 ├── datasets.xml                   # Authoritative registry: URLs, DOIs, licenses, palettes, prompts, baselines
 ├── pyproject.toml                 # Installable Python package definition (src layout)
-├── requirements.txt               # Core dependencies (numpy, opencv-python, scipy, pillow, matplotlib)
 ├── .env.example                   # Template for OPENROUTER_API_KEY (never commit .env or API keys)
 ├── src/bitter_lesson/
 │   ├── registry.py                # Stdlib XML parser for datasets.xml
@@ -75,10 +74,8 @@ All 7 benchmarks focus on plant biological phenomics and must cite the original 
 ### 1. Environment Setup
 
 ```bash
-python -m venv .venv
+make env
 source .venv/bin/activate
-pip install -r requirements.txt
-pip install -e .
 ```
 
 Copy `.env.example` to `.env` (gitignored) and add your OpenRouter key when running live inference:

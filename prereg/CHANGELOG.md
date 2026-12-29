@@ -522,3 +522,13 @@ or where the implementation deviates from its wording. They are part of the regi
     - **Added:** for each model, where it was run, the options sent, notes, and the average cost and median time per image from the recorded calls, with an estimator for other image sets.
     - **Removed:** the total cost of the study.
     - No model was called. No score, test or analysis changes.
+
+97. **Code matched to the final layout of the paper** (`src/bitter_lesson/study2/paper.py`, `src/bitter_lesson/study2/pipeline.py`, `src/bitter_lesson/study2/prereg.py`, `src/bitter_lesson/study2/site.py`, `src/bitter_lesson/study2/analysis/paper_figures.py`, `src/bitter_lesson/study2/analysis/figures.py`, `src/bitter_lesson/study2/analysis/gallery.py`, `src/bitter_lesson/study2/analysis/stats.py`, `tests/study2/test_reproduce.py`, `reproduce/requirements-lock.txt`, `pyproject.toml`).
+    - **Why:** the paper now has a short main text and a supplement, so eleven of the sixteen figures have new numbers.
+    - **Changed:** figure numbers, and the build of the paper, which makes the main text, the supplement and one file with both. Package versions and the number and dates of the calls are written for the methods section.
+    - **Packaging:** name, version 1.0.0, authors and licence; Python 3.12 or later, as the instructions already said; one build of OpenCV instead of two. The lock listed a development release of `wrapt`, an indirect dependency; it now has 2.5.2, the version in the environment that was used.
+    - No model was called. No score, test or analysis changes.
+
+98. **How colour carried the labels, and requests to model providers** (`src/bitter_lesson/study2/paper.py`).
+    - **Added:** from the stored scores of the current models, the share of pixels in an exactly allowed colour by task, and how often a map had fewer or more objects than the reference. Chosen after the results were seen and marked as exploratory.
+    - No model was called. No score, test or registered analysis changes.

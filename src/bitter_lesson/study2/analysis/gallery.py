@@ -1,5 +1,5 @@
-"""Image figures (design §11): Figure 1 (a typical result of the best model per study), Figure 4 (earliest and current
-model per lab on the median image of each study) and Figure 7 (failure modes). Images are shown as sent and as
+"""Image figures (design §11): the overview (a typical result of the best model per study), what changed (earliest and current
+model per lab on the median image of each study) and the failure modes. Images are shown as sent and as
 returned; the reference is painted with the study's palette by the same code that paints perfect answers.
 Figures 4 and 7 need real outputs in the call cache and are skipped otherwise."""
 
@@ -69,7 +69,7 @@ METRIC = {"wheat": "mIoU", "rosettes": "SBD", "cells": "F1", "lesions": "IoU", "
 
 
 def overview(path, e1: pd.DataFrame) -> bool:
-    """Figure 1: photo, reference and the best model's output for every study, five studies to a row, ordered by the
+    """Photo, reference and the best model's output for every study, five studies to a row, ordered by the
     model's mean skill. The image is its typical one: the fifth best of its ten by score (first draws)."""
     d = _skills(e1)
     if d is None:
@@ -138,7 +138,7 @@ def _wrap(name: str, width: int = 13) -> str:
 
 
 def what_changed(e1: pd.DataFrame, e2: pd.DataFrame, path) -> bool:
-    """Figure 4: for each study, the image whose mean current-generation score is the median among positions
+    """For each study, the image whose mean current-generation score is the median among positions
     1-5; rows: input, reference, then earliest and current model of each lab."""
     if not (len(e1) and len(e2)):
         return False
@@ -173,7 +173,7 @@ def what_changed(e1: pd.DataFrame, e2: pd.DataFrame, path) -> bool:
     return True
 
 
-# Figure 7 examples (CHANGELOG 70), picked by eye so that each shows its failure plainly; the first outputs the
+# Failure examples (CHANGELOG 70), picked by eye so that each shows its failure plainly; the first outputs the
 # validity rule had flagged included shaded label maps it had misread. (experiment, model, study, image, title, note)
 FAILURES = (
     ("exp2", "qwen1", "wheat", "Arvalis/ARVALIS_ (10).png", "Photo returned", "almost unchanged; one blue line added"),
@@ -262,7 +262,7 @@ def _content(img: np.ndarray, m: dict) -> np.ndarray:
 
 
 def failures(path) -> bool:
-    """Figure 7: one plain example of each failure mode, as photo, correct answer and what the model returned."""
+    """One plain example of each failure mode, as photo, correct answer and what the model returned."""
     from ..pool import item_dir
     blocks = []
     for exp, model, study, iid, title, note in FAILURES:
@@ -331,7 +331,7 @@ def _beyond_block(p: dict, title: str, side: str = "") -> dict:
 
 
 def beyond_labels(path) -> bool:
-    """Figure S3 (§9.4): every finer-label output of the set fixed in advance."""
+    """Every finer-label output of the set fixed in advance."""
     from ..illustrative import SHORT, VARIANTS, panels
     ps = panels("fixed")
     if not ps:
@@ -354,7 +354,7 @@ CHOSEN_TITLES = {"tomato_late_blight_google_0221.jpg": "Tomato: disease by organ
 
 
 def beyond_chosen(path) -> bool:
-    """Figure 8: the hand-picked examples, then the first wheat image and the first mixed plate of the fixed set."""
+    """The hand-picked examples, then the first wheat image and the first mixed plate of the fixed set."""
     from ..illustrative import panels
     ch, fx = panels("chosen"), panels("fixed")
     if not ch or not fx:

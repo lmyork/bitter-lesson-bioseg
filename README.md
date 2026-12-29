@@ -2,7 +2,8 @@
 
 Code, tests and result tables for *The Bitter Lesson Is Pretty Sweet: General-purpose AI image generators
 for zero-shot plant and microbe image segmentation* (Larry M. York): a pre-registered benchmark of 17 image generators
-on ten plant and microbe datasets.
+on ten plant and microbe datasets. Browse every image and score on the
+[benchmark website](https://phenotyper.com/biosegbench/).
 
 ## Reproduce it
 
@@ -89,18 +90,18 @@ Files are named as in the paper, in the `figures/` folder of each run under `rep
 |---|---|---|---|
 | 1 | Typical result per dataset | `gallery.py` `overview` | images |
 | 2 | Skill against release date | `exploratory.py` `fig_progress` | tables |
-| 3 | Change from earliest to current model | `exploratory.py` `fig_paired` | tables |
+| 3 | How outputs fail | `gallery.py` `failures` | images |
 | 4 | Score per model and dataset | `figures.py` `heatmap` | tables |
-| 5, 6 | Colour separation; target fineness | `figures.py` `forest` | tables |
-| 7 | Scorecard | `figures.py` `scorecard_fig` | tables |
-| 8 | Zoom and noise | `figures.py` `paired` | tables |
-| 9 | How outputs fail | `gallery.py` `failures` | images |
-| 10 | Skill against cost | `figures.py` `value_fig` | tables |
-| 11, S3 | Finer labels | `gallery.py` `beyond_chosen`, `beyond_labels` | images |
+| 5, S9 | Finer labels | `gallery.py` `beyond_chosen`, `beyond_labels` | images |
 | S1 | Earliest and current model per lab | `figures.py` `emergence` | tables |
-| S2 | The same, on the images | `gallery.py` `what_changed` | images |
-| S4 | What strict overlap does not show | `gallery.py` `strict_overlap` | images |
-| S5 | Preliminary study | `paper_figures.py` `preliminary` | images |
+| S2 | Change per lab and dataset | `exploratory.py` `fig_paired` | tables |
+| S3 | Earliest and current models, on the images | `gallery.py` `what_changed` | images |
+| S4, S5 | Colour separation; target fineness | `figures.py` `forest` | tables |
+| S6 | Scorecard | `figures.py` `scorecard_fig` | tables |
+| S7 | Zoom and noise | `figures.py` `paired` | tables |
+| S8 | Skill against cost | `figures.py` `value_fig` | tables |
+| S10 | What strict overlap does not show | `gallery.py` `strict_overlap` | images |
+| S11 | Preliminary study | `paper_figures.py` `preliminary` | images |
 
 Examples picked by eye are listed by file name in the code and described that way in the paper.
 
@@ -118,6 +119,10 @@ Examples picked by eye are listed by file name in the code and described that wa
 | `docs/` | the [registered study design](docs/study-design-v1.1.md) (the earlier plans and reviews it mentions are not kept here); the [preliminary study](docs/preliminary-study.md) of one model on seven datasets |
 | [`AGENTS.md`](AGENTS.md) | instructions for AI coding agents working in this repository |
 | `audit/` | which source images belong to the same plant or plot |
+
+## Cite
+
+Use the "Cite this repository" button on GitHub, or [`CITATION.cff`](CITATION.cff).
 
 ## Licence
 

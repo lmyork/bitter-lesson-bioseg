@@ -52,7 +52,8 @@ def test_every_figure_of_the_paper_has_code():
     from bitter_lesson.study2.analysis.paper_figures import FIGURES
     want = json.loads((ROOT / "results" / "study2" / "figures.json").read_text())
     assert set(want) == set(FIGURES) and len(FIGURES) == 16
-    tex = ROOT / "manuscript-study2" / "main.tex"
-    if tex.is_file():
-        used = re.findall(r"\\fig(?:wide)?\{([\w]+)\.png\}", tex.read_text())
-        assert used == [v[0] for v in FIGURES.values()]          # same pictures, in the paper's order
+    parts = [ROOT / "manuscript-study2" / f for f in ("main.tex", "supplement.tex")]
+    if all(p.is_file() for p in parts):
+        used = [re.findall(r"\\fig(?:wide)?\{([\w]+)\.png\}", p.read_text()) for p in parts]
+        want = [[v[0] for n, v in FIGURES.items() if n.startswith("figure_S") == s] for s in (False, True)]
+        assert used == want                                      # same pictures, in the order of the paper and supplement
