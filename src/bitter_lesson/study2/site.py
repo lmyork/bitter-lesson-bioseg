@@ -54,6 +54,23 @@ SCORE_DEFS = [
     ("counting", "Counts objects", "Count accuracy where objects are counted (leaves, cells, colonies)."),
 ]
 
+# What a user should know about a model beyond its settings, which are read from the recorded calls.
+MODEL_NOTE = {
+    "nb3": "Takes no seed. We developed the prompts with this model, which may favour it.",
+    "gpt26s": "Takes no seed or resolution setting. Images that were not square came back larger, up to 1536 pixels.",
+    "mai27": "Release date is that of the public preview.",
+    "grok2": "Returned JPEG although we asked for PNG. Takes no quality setting.",
+    "hy35": "A preview version, so it may change. Release date is that of the preview.",
+    "nb1": "Takes no seed.",
+    "gpt2": "OpenAI's earliest image model still available. Takes no seed or resolution setting. Images that were not "
+            "square came back larger, up to 1536 pixels.",
+    "seedream4": "Returns JPEG only. Its prompt rewriting cannot be switched off.",
+    "kontext": "Takes one input image, so a worked example cannot be added.",
+    "qwen1": "Open weights. Takes one input image, so a worked example cannot be added.",
+    "klein": "Open weights, 5.6 billion parameters, non-commercial licence.",
+    "kontext_dev": "Open weights, 12 billion parameters. Takes one input image, so a worked example cannot be added.",
+}
+
 TYPE_LABEL = {"map": "label map", "photo": "photo returned", "invented": "invented scene", "empty": "empty", "not assessed": "not assessed",
               "refusal": "refused", "error": "error"}
 
@@ -142,6 +159,43 @@ def _output_image(row, box, canvas, cache: Path) -> Path | None:
 
 
 # ------------------------------------------------------------------ data
+def _options(settings: dict) -> list[str]:
+    """The settings sent with every call, in words. Shape and seed values differ by image."""
+    out = []
+    if "resolution" in settings:
+        out.append("1K output")
+    elif "image_size" in settings:
+        out.append("size set to about 1 megapixel")
+    if settings.get("quality"):
+        out.append(f"{settings['quality']} quality")
+    if settings.get("output_format"):
+        out.append(f"{settings['output_format'].upper()} requested")
+    if settings.get("background"):
+        out.append(f"{settings['background']} background")
+    if False in (settings.get("enable_prompt_expansion"), settings.get("enhance_prompt")):
+        out.append("prompt rewriting off")
+    if "seed" in settings:
+        out.append("seed set")
+    return out
+
+
+def _use(tag: str, g: pd.DataFrame) -> dict:
+    """How a model was called in the benchmark, and what one image cost, from its recorded first-draw calls."""
+    from .models import BY_TAG, release_month
+    m = BY_TAG[tag]
+    page = "https://fal.ai/models/" if m.provider == "fal" else "https://openrouter.ai/"
+    e = {"provider": {"fal": "fal", "openrouter": "OpenRouter"}[m.provider], "endpoint": m.endpoint,
+         "url": page + m.endpoint, "weights": m.weights or None, "released": release_month(tag) or m.release,
+         "note": MODEL_NOTE.get(tag, "")}
+    if len(g):
+        c = pd.to_numeric(g["cost_usd"], errors="coerce")
+        e.update(options=_options(json.loads(g["settings"].iloc[0])), n=len(g), secs=_num(g["latency_s"].median(), 0),
+                 cost={"mean": _num(c.mean()), "lo": _num(c.min()), "hi": _num(c.max()),
+                       "billed": bool((g["cost_source"] == "provider").all()),
+                       "by_study": {s: _num(v) for s, v in c.groupby(g["study"]).mean().items()}})
+    return e
+
+
 def _models() -> dict:
     from .models import BY_TAG, PAIRS_T0_T1
     gen_of_pair = {t: lab for lab, ts in PAIRS_T0_T1.items() for t in ts}
@@ -149,8 +203,7 @@ def _models() -> dict:
     for t, m in BY_TAG.items():
         if m.gen not in ("T1", "T0", "R"):
             continue
-        out[t] = {"name": m.name, "lab": m.lab, "gen": m.gen, "price": _num(m.price, 4),
-                  "pair_lab": gen_of_pair.get(t)}
+        out[t] = {"name": m.name, "lab": m.lab, "gen": m.gen, "pair_lab": gen_of_pair.get(t)}
     return out
 
 
@@ -185,6 +238,9 @@ def bench_data(base: Path, with_images: bool, img_out: Path | None) -> dict:
     o = pd.read_csv(base / "outputs.csv", low_memory=False) if (base / "outputs.csv").is_file() else pd.DataFrame()
     if len(o):
         o = o[o["experiment"].isin(EXPERIMENTS) & (o["arm"].fillna("base") == "base") & (o["draw"] == 1)]
+        if with_images:                                     # recorded calls only: simulated ones have no real cost
+            for t in models:
+                models[t].update(_use(t, o[o["model"] == t]))
     anc = pd.read_csv(base / "anchors" / "exp1.csv") if (base / "anchors" / "exp1.csv").is_file() else pd.DataFrame()
     ceil = anc.groupby("study")["primary_ceil"].mean() if len(anc) else pd.Series(dtype=float)
     floor = anc.groupby("study")["primary_floor"].mean() if len(anc) else pd.Series(dtype=float)
@@ -300,13 +356,8 @@ def bench_data(base: Path, with_images: bool, img_out: Path | None) -> dict:
     except Exception:  # noqa: BLE001
         eye = None
     osf = C.ROOT / "prereg" / "OSF.txt"
-    from .providers import Ledger
-    try:
-        spent = round(Ledger().totals()["total"], 2)
-    except Exception:  # noqa: BLE001
-        spent = None
     return {
-        "version": "v1 (round 1)", "osf": osf.read_text().strip() if osf.is_file() else None, "spent": spent,
+        "version": "v1 (round 1)", "osf": osf.read_text().strip() if osf.is_file() else None,
         "models": models, "pairs": {lab: ts for lab, ts in PAIRS_T0_T1.items()},
         "score_defs": [{"key": k, "label": lab, "desc": d} for k, lab, d in SCORE_DEFS],
         "type_label": TYPE_LABEL, "scorecard": scorecard, "by_study": by_study, "generations": generations,

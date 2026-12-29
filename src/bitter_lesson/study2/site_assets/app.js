@@ -214,9 +214,9 @@
             h("a", { class: "btn", href: "#/leaderboard" }, "See the leaderboard"))),
         examples),
 
-      h("div", { class: "grid g5" },
+      h("div", { class: "grid g4" },
         [[Object.keys(M).length, "models from " + new Set(Object.values(M).map((m) => m.lab)).size + " labs"], [B.studies.length, "studies, from field to microscope"],
-         [ITEMS.length, "benchmark images"], [nOutputs.toLocaleString(), "model outputs, all viewable"], [B.spent != null ? "$" + Math.round(B.spent) : "–", "total API cost"]]
+         [ITEMS.length, "benchmark images"], [nOutputs.toLocaleString(), "model outputs, all viewable"]]
           .map(([v, l]) => h("div", { class: "card stat" }, h("div", { class: "v" }, v), h("div", { class: "l" }, l)))),
 
       h("div", { class: "grid g4 section" },
@@ -227,7 +227,7 @@
         h("div", { class: "card finding" }, h("div", { class: "k" }, "Scores vary by task"), h("div", { class: "big" }, `${f2(t1Means[0][1])} vs ${f2(t1Means[t1Means.length - 1][1])}`),
           h("p", {}, `Average current-model score on ${STUDY[t1Means[0][0]].title} against ${STUDY[t1Means[t1Means.length - 1][0]].title}. Within a study, images whose target blends into the background tend to score lower.`)),
         value ? h("div", { class: "card finding" }, h("div", { class: "k" }, "Best value"), h("div", { class: "big" }, name(value.model)),
-          h("p", {}, `Skill ${f2(value.overall[0])} for about ${money(value.cost)} per image: the most skill per dollar among current models.`)) : null),
+          h("p", {}, `Skill ${f2(value.overall[0])} for about ${money(value.cost)} per image: the most skill per dollar among current models. `, h("a", { href: "#/models" }, "Costs and estimator →"))) : null),
 
       h("div", { class: "section" }, section("Overall skill", "0 = the best constant answer, 1 = a perfect answer. Bars are 95% intervals. Click a model to compare it head to head.",
         legend([["var(--s1)", "current model"], ["var(--s1)", "open-weight reference", "ring"]]),
@@ -673,6 +673,61 @@
     ];
   }
 
+  // ------------------------------------------------------------------ models and costs
+  const est = { images: 100, parts: 1, tries: 1, study: "all" };
+  const usd = (x) => "$" + (x < 1 ? x.toFixed(x < 0.1 ? 3 : 2) : x.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+  const hours = (sec) => (sec < 90 ? `${Math.round(sec)} s` : sec < 5400 ? `${Math.round(sec / 60)} min` : `${(sec / 3600).toFixed(sec < 36000 ? 1 : 0)} h`);
+  const each$ = (x) => "$" + x.toFixed(4).replace(/0$/, "");
+  function modelsPage() {
+    const tags = ORDER.filter((t) => M[t].cost);
+    if (!tags.length) return [h("h1", {}, "Models and costs"), h("p", { class: "lead" }, "Shown for recorded results only.")];
+    const month = (r) => (/^\d{4}-\d{2}$/.test(r || "") ? new Date(r + "-15T12:00:00Z").toLocaleDateString("en-GB", { month: "short", year: "numeric" }) : r || "–");
+    const range = (c) => (c.hi - c.lo < 0.0005 ? "same for every image" : `${each$(c.lo)} to ${each$(c.hi)}`);
+
+    const body = h("tbody"), said = h("p", { class: "sub", "aria-live": "polite" });
+    function fill() {
+      const calls = est.images * est.parts * est.tries;
+      said.textContent = `${calls.toLocaleString("en-US")} calls per model.`;
+      const rows = tags.map((t) => ({ t, each: est.study === "all" ? M[t].cost.mean : M[t].cost.by_study[est.study] }))
+        .filter((r) => r.each != null).sort((a, b) => a.each - b.each);
+      body.replaceChildren(...rows.map(({ t, each }) => h("tr", {},
+        h("td", {}, name(t), " ", M[t].gen === "T1" ? null : modelPill(t)), h("td", { class: "n" }, each$(each)),
+        h("td", { class: "n" }, h("b", {}, usd(each * calls))), h("td", { class: "n" }, hours(M[t].secs * calls)),
+        h("td", { class: "n" }, CARD[t] ? f2(CARD[t].overall[0]) : "–"))));
+    }
+    const field = (label, key, max) => h("label", { class: "field" }, label,
+      h("input", { type: "number", min: 1, max, step: 1, value: est[key], oninput: (e) => { est[key] = clamp(Math.floor(+e.target.value) || 1, 1, max); fill(); }, onblur: (e) => { e.target.value = est[key]; } }));
+    fill();
+
+    return [
+      h("h1", {}, "Models and costs"),
+      h("p", { class: "lead" }, "Where we ran each model, the options we set, and what one image cost. Use the estimator to plan your own images."),
+      section("Estimate a cost for your images", "Based on the average we paid per image. One call sends one image and returns one label map of about 1 megapixel.",
+        h("div", { class: "toolbar est" },
+          field("Images", "images", 10000000), field("Tiles per image", "parts", 10000), field("Prompts or repeats per image", "tries", 1000),
+          h("label", { class: "field" }, "Priced like", h("select", { onchange: (e) => { est.study = e.target.value; fill(); } },
+            h("option", { value: "all", selected: est.study === "all" }, "all ten studies"), B.studies.map((x) => h("option", { value: x.key, selected: est.study === x.key }, x.title))))),
+        said,
+        h("div", { class: "tablewrap" }, h("table", { class: "data" }, h("thead", {}, h("tr", {}, ["Model", "Per image", "Estimated cost", "Time, one at a time", "Overall skill"].map((x) => h("th", {}, x)))), body)),
+        h("ul", { class: "small muted" },
+          h("li", {}, "Use tiles if you cut large photos into pieces to keep small structures visible. Each tile is one call."),
+          h("li", {}, "Allow extra for testing prompts and for repeating failed calls. Larger outputs may cost more."),
+          h("li", {}, "Calls can run in parallel, within the provider's limits, so real runs can be much faster."),
+          h("li", {}, "Overall skill covers all 100 images, so the earliest models, which ran on 50, have none here."))),
+      h("div", { class: "section" }, section("How we used each model", "Every model received the same prompt and the same PNG for each image, padded and resized to a 1024-pixel long side. Options are those we set; a model may offer others.",
+        h("div", { class: "tablewrap" }, h("table", { class: "data models" },
+          h("thead", {}, h("tr", {}, ["Model", "Released", "Where we ran it", "Options we set", "Average per image", "Typical time", "Notes"].map((x) => h("th", {}, x)))),
+          h("tbody", {}, tags.map((t) => { const m = M[t]; return h("tr", {},
+            h("td", {}, h("b", {}, m.name), " ", m.gen === "T1" ? null : modelPill(t), h("div", { class: "small muted" }, `${m.lab} · ${m.n} images`)),
+            h("td", {}, month(m.released)),
+            h("td", {}, h("a", { href: m.url }, m.provider), h("div", { class: "small muted wrap" }, m.endpoint), m.weights ? h("a", { class: "small", href: "https://huggingface.co/" + m.weights }, "open weights") : null),
+            h("td", { class: "wrap" }, m.options.join(", ")),
+            h("td", {}, h("b", {}, each$(m.cost.mean)), h("div", { class: "small muted" }, range(m.cost)), h("div", { class: "small muted" }, m.cost.billed ? "as billed" : "list price")),
+            h("td", {}, `${m.secs} s`), h("td", { class: "wrap" }, m.note || "–")); })))),
+        h("p", { class: "small muted" }, "Prices are in US dollars from December 2026: the amount the provider reported for each call, or its list price where it reported none. They change often, so check the linked page before a large run. Typical time is the median per call."))),
+    ];
+  }
+
   // ------------------------------------------------------------------ about
   function about() {
     return h("div", { class: "prose" },
@@ -734,6 +789,7 @@
     else if (r === "studies") view = studies(parts[1], q);
     else if (r === "generations") view = generations();
     else if (r === "beyond") view = beyond();
+    else if (r === "models") view = modelsPage();
     else if (r === "about") view = about();
     else view = overview();
     app.replaceChildren();

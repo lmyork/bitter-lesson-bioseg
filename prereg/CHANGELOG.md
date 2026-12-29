@@ -517,3 +517,8 @@ or where the implementation deviates from its wording. They are part of the regi
     - **Why:** the site gave the gain between generations without the scores behind it.
     - **Added:** the mean scores of the earliest and current models, the gain with the registered root anatomy prompt, what the 0 to 1 score means, and which photos the published colony counts left out.
     - No model was called. No score, test or analysis changes.
+
+96. **Models and costs page on BioSegBench** (`src/bitter_lesson/study2/site.py`, `src/bitter_lesson/study2/site_assets/index.html`, `src/bitter_lesson/study2/site_assets/app.js`, `src/bitter_lesson/study2/site_assets/app.css`).
+    - **Added:** for each model, where it was run, the options sent, notes, and the average cost and median time per image from the recorded calls, with an estimator for other image sets.
+    - **Removed:** the total cost of the study.
+    - No model was called. No score, test or analysis changes.
