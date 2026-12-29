@@ -208,6 +208,7 @@
         h("div", {},
           h("h1", {}, "Can image generators segment plants and microbes?"),
           h("p", { class: "lead" }, "We asked general-purpose image generators to turn research images into colour-coded label maps using a written prompt. Explore how their answers compare with expert annotations."),
+          h("p", { class: "sub" }, "Each task is scored from 0 to 1 with its usual measure, where 1 is perfect agreement with the annotation."),
           h("div", { class: "btns" },
             h("a", { class: "btn primary", href: "#/compare" }, "Compare model outputs"),
             h("a", { class: "btn", href: "#/leaderboard" }, "See the leaderboard"))),
@@ -220,9 +221,9 @@
 
       h("div", { class: "grid g4 section" },
         h("div", { class: "card finding" }, h("div", { class: "k" }, "Leader"), h("div", { class: "big" }, name(top.model)),
-          h("p", {}, `Overall skill ${f2(top.overall[0])}, ahead of ${name(second.model)} at ${f2(second.overall[0])}. It is the only model in the top tier.`)),
-        h("div", { class: "card finding" }, h("div", { class: "k" }, "New beats old"), h("div", { class: "big" }, (B.h2.est > 0 ? "+" : "") + f2(B.h2.est)),
-          h("p", {}, `${allUp ? "Every lab's" : "The average"} current model beat its earliest one on the same images (raw score). Old models often handed back the photo instead of a map.`)),
+          h("p", {}, `Overall skill ${f2(top.overall[0])} (0 = the best constant answer, 1 = perfect), ahead of ${name(second.model)} at ${f2(second.overall[0])}. It is the only model in the top tier.`)),
+        h("div", { class: "card finding" }, h("div", { class: "k" }, "New beats old"), h("div", { class: "big" }, B.h2.from != null ? `${f2(B.h2.from)} → ${f2(B.h2.to)}` : (B.h2.est > 0 ? "+" : "") + f2(B.h2.est)),
+          h("p", {}, `Mean score of ${LABS.length} labs' earliest and current models on the same images, a gain of ${f2(B.h2.est)}. ${allUp ? "Every lab improved. " : ""}Old models often handed back the photo instead of a map.`)),
         h("div", { class: "card finding" }, h("div", { class: "k" }, "Scores vary by task"), h("div", { class: "big" }, `${f2(t1Means[0][1])} vs ${f2(t1Means[t1Means.length - 1][1])}`),
           h("p", {}, `Average current-model score on ${STUDY[t1Means[0][0]].title} against ${STUDY[t1Means[t1Means.length - 1][0]].title}. Within a study, images whose target blends into the background tend to score lower.`)),
         value ? h("div", { class: "card finding" }, h("div", { class: "k" }, "Best value"), h("div", { class: "big" }, name(value.model)),
@@ -526,7 +527,7 @@
     const val = (r, v) => (r.metric.startsWith("count") ? `${(100 * v).toFixed(1)}%` : v === 0.945 ? "0.945" : f2(v));
     const pub = (r) => (r.lo == null ? "–" : val(r, r.lo) === val(r, r.hi) ? val(r, r.lo) : `${val(r, r.lo)}–${val(r, r.hi)}`);
     return h("div", { class: "section" }, section("Against models built for each dataset",
-      "Nano Banana 3 beside the score published for each dataset's own model. Those models still lead in most studies. Most published scores come from other test images, so small differences mean little. The better score is bold.",
+      "Nano Banana 3 beside the score published for each dataset's own model. Those models still lead in most studies. Most published scores come from other test images, so small differences mean little. The published colony counts left out the dataset's \"vague\" photos, which are three of our ten plates. The better score is bold.",
       h("div", { class: "tablewrap" }, h("table", { class: "data" },
         h("thead", {}, h("tr", {}, ["Study", "Measure", "Nano Banana 3", "Published", "Model", "Note"].map((x) => h("th", {}, x)))),
         h("tbody", {}, P.map((r) => h("tr", {}, h("td", {}, h("a", { href: `#/studies/${r.study}` }, STUDY[r.study].title)),
@@ -632,7 +633,8 @@
 
     return [
       h("h1", {}, "Earliest vs current models"),
-      h("p", { class: "lead" }, `Five labs have both an early image-editing model and a current one. On the same images, current models score ${f2(B.h2.est)} higher on average in raw score (95% interval ${f2(B.h2.ci[0])}–${f2(B.h2.ci[1])}). The chart below uses the skill scale, so its gains differ slightly.`),
+      h("p", { class: "lead" }, `Five labs have both an early image-editing model and a current one. On the same images, ${B.h2.from != null ? `the mean score rose from ${f2(B.h2.from)} to ${f2(B.h2.to)}, a gain of ${f2(B.h2.est)}` : `current models score ${f2(B.h2.est)} higher on average`} (95% interval ${f2(B.h2.ci[0])}–${f2(B.h2.ci[1])}). Scores run from 0 to 1, where 1 is perfect agreement with the annotation. The chart below uses the skill scale, where 0 is the best constant answer, so its values differ.`),
+      B.h2.reg == null ? null : h("p", { class: "sub" }, `These figures use the corrected root anatomy prompt. With the registered prompt the gain was ${f2(B.h2.reg)}.`),
       h("div", { class: "grid g2" },
         section("Overall skill, earliest → current", "Same five images per study for both models. Hover a line for the models and the interval.", slope),
         section("What each model returned", `On the same images (positions 1–5 of each study). Old models often returned something other than a map. Where both models returned a valid one (${B.h2.valid_pairs} of ${B.h2.pairs} pairs), current models still scored ${f2(B.h2.valid)} higher.`,
@@ -697,7 +699,7 @@
       h("h2", {}, "Downloads"),
       h("p", {}, "The image and output archives are shared for non-commercial, academic purposes. Images keep their source licences, including CC BY-NC 4.0 for PlantSeg lesions and CC BY-NC 2.0 for AGAR colonies."),
       h("ul", {},
-        B.has_paper ? h("li", {}, h("a", { href: asset("paper.pdf") }, "Preprint (PDF)")) : null,
+        B.has_paper ? h("li", {}, h("a", { href: asset("paper.pdf") }, "Preprint with supplement (PDF)")) : null,
         !B.simulated ? h("li", {}, h("a", { href: asset("data/outputs.csv") }, "outputs.csv"), " · one row per model output, with scores and output type") : null,
         h("li", {}, ["scorecard", "model_by_study", "generations", "pairwise", "ranks"].flatMap((name, i) =>
           [i ? ", " : null, h("a", { href: asset(`data/${name}.csv`) }, `${name}.csv`)])),

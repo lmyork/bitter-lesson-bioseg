@@ -495,6 +495,11 @@ or where the implementation deviates from its wording. They are part of the regi
     - **Changed:** the citation, the source link in the item table, and the licence notes, citations, image tables and checksums inside the two Zenodo archives, which were not yet published. Every image, reference and model output in them is byte-identical. The registered design keeps the old link.
     - No model was called. No score, test or analysis changes.
 
+91. **Mean scores behind the change between generations stated** (`src/bitter_lesson/study2/paper.py`).
+    - **Why:** the abstract gave the gain (0.31) without the scores it came from.
+    - **Added:** the mean primary score of the earliest and of the current models on the paired images, from the published table of paired changes.
+    - No model was called. No score, test or analysis changes.
+
 92. **BioSegBench local website preview** (`src/bitter_lesson/study2/site.py`, `src/bitter_lesson/study2/site_assets/index.html`, `src/bitter_lesson/study2/site_assets/app.js`, `src/bitter_lesson/study2/site_assets/app.css`).
     - **Change:** five main navigation links, typical examples on the overview, a two-model starting view in the image comparator, and updated citation, archive, licence and methods text.
     - **Display:** generate a fresh cached leaf-vein reference with grey outside the scored region. The website build copies the latest local preprint when available.
@@ -506,4 +511,9 @@ or where the implementation deviates from its wording. They are part of the regi
 
 94. **Source links on BioSegBench study pages** (`src/bitter_lesson/study2/site.py`, `src/bitter_lesson/study2/site_assets/app.js`).
     - **Change:** each study links to its source dataset. The soil roots page uses the Dryad DOI cited in the paper.
+    - No model was called. No score, test or analysis changes.
+
+95. **BioSegBench text follows the revised abstract** (`src/bitter_lesson/study2/site.py`, `src/bitter_lesson/study2/site_assets/app.js`).
+    - **Why:** the site gave the gain between generations without the scores behind it.
+    - **Added:** the mean scores of the earliest and current models, the gain with the registered root anatomy prompt, what the 0 to 1 score means, and which photos the published colony counts left out.
     - No model was called. No score, test or analysis changes.

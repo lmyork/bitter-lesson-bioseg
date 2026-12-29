@@ -272,6 +272,13 @@ def bench_data(base: Path, with_images: bool, img_out: Path | None) -> dict:
                     row[k] = f"img/beyond/{n}"
             beyond.append(row)
 
+    # mean score behind the gain in H2: the earliest and the current models on the same images
+    exp = json.loads((ana / "exploratory.json").read_text()) if (ana / "exploratory.json").is_file() else {}
+    pc = exp.get("paired_changes") or []
+    level = lambda k: _num(sum(p[k] for p in pc) / len(pc), 3) if pc else None  # noqa: E731
+    reg_file = C.PREREG / "registered_prompt_results.json"
+    reg = json.loads(reg_file.read_text())["H2"] if with_images and reg_file.is_file() else {}
+
     A = res.get("family_A") or {}
     h1, h2 = A.get("H1") or {}, A.get("H2") or {}
     hv = ((res.get("family_A_sensitivity") or {}).get("valid_only") or {}).get("H2") or {}
@@ -305,7 +312,8 @@ def bench_data(base: Path, with_images: bool, img_out: Path | None) -> dict:
         "type_label": TYPE_LABEL, "scorecard": scorecard, "by_study": by_study, "generations": generations,
         "studies": studies, "items": items,
         "h1": {"holds": h1.get("holds"), "p": _num(h1.get("p"), 3), "n_studies": h1.get("n_studies_positive")},
-        "h2": {"est": _num(h2.get("estimate"), 3), "ci": [_num(x, 3) for x in (h2.get("ci95") or [None, None])],
+        "h2": {"from": level("t0"), "to": level("t1"), "reg": _num(reg.get("estimate"), 3),
+               "est": _num(h2.get("estimate"), 3), "ci": [_num(x, 3) for x in (h2.get("ci95") or [None, None])],
                "valid": _num(hv.get("estimate"), 3), "valid_pairs": sum((hv.get("n_pairs") or {}).values()),
                "pairs": sum((h2.get("n_pairs") or {}).values())},
         "tests": tests, "eye_agreement": eye, "beyond": beyond, "published": published,

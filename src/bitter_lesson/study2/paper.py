@@ -461,7 +461,7 @@ EXPLORATORY_KEYS = ("ProgYear ProgLo ProgHi ProgR ProgNModels ProgNImages NImpro
                     "SignFourHolmP SignFiveHolmP JpegPngN JpegPngMeanAbs DoseAttained DoseN "
                     "TraitN TraitHighN TraitHighMin TraitHeadBias TraitHeadRef TraitCellBias TraitCellRef TraitLesionRho TraitVeinRho "
                     "TraitLesionMed TraitVeinMed TraitColonyMed TraitColonyMin TraitColonyMax UnclipN UnclipOrder UnclipDrop "
-                    "HtwoRegEst HtwoRegLo HtwoRegHi").split()
+                    "HtwoRegEst HtwoRegLo HtwoRegHi HtwoFrom HtwoTo").split()
 
 
 def _exploratory_text(res: dict, simulated: bool) -> dict[str, str]:
@@ -536,6 +536,8 @@ def _exploratory_text(res: dict, simulated: bool) -> dict[str, str]:
     n.update(_trait_text(x))
     reg = json.loads((C.PREREG / "registered_prompt_results.json").read_text())["H2"]
     n.update(HtwoRegEst=_n(reg["estimate"]), HtwoRegLo=_n(reg["ci95"][0]), HtwoRegHi=_n(reg["ci95"][1]))
+    level = lambda k: _n(sum(p[k] for p in x["paired_changes"]) / len(x["paired_changes"]))  # noqa: E731
+    n.update(HtwoFrom=level("t0"), HtwoTo=level("t1"))       # mean score of the earliest and the current models
     da = (res.get("family_C") or {}).get("H5p_dose_attained") or {}
     if da:
         n.update(DoseAttained=str(da["n_attained"]), DoseN=str(da["n_parents"]))
