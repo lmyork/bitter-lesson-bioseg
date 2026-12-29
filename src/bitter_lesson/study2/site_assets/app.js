@@ -18,6 +18,8 @@
       else if (k === "html") el.innerHTML = v;            // only for fixed strings written in this file
       else el.setAttribute(k, v === true ? "" : v);
     }
+    // links to other sites open in a new tab
+    if (tag === "a" && /^https?:/.test(attrs?.href || "") && !/^https:\/\/(www\.)?phenotyper\.com\//.test(attrs.href)) { el.target = "_blank"; el.rel = "noopener"; }
     add(el, kids);
     return el;
   }

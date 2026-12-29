@@ -557,3 +557,7 @@ or where the implementation deviates from its wording. They are part of the regi
 103. **Phenotyper logo on the website** (`src/bitter_lesson/study2/site_assets/index.html`, `src/bitter_lesson/study2/site_assets/app.css`, `src/bitter_lesson/study2/site_assets/app.js`).
     - The link added in entry 102 now shows the phenotyper logo and wordmark, loaded from phenotyper.com.
     - No model was called. No score, test or analysis changes.
+
+104. **Website links to datasets open in a new tab** (`src/bitter_lesson/study2/site_assets/app.js`).
+    - So do all other links that leave the website.
+    - No model was called. No score, test or analysis changes.
